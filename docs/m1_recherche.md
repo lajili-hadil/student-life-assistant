@@ -28,6 +28,32 @@ python -m scripts.run_dev_retrieval --pack data/raw/handoff_membre1 \
     --models bm25 e5-base bge-m3 --chunk-configs 300:50 120:30 60:15
 ```
 
+## Utiliser la vraie recherche dans le pipeline et l'API
+
+Par défaut (`RETRIEVER=mock`), tout reste simulé : la CI et l'interface marchent sans modèle.
+Pour la vraie recherche, dans `.env` :
+
+```
+RETRIEVER=dense
+CORPUS_DIR=data/raw/handoff_membre1
+EMBEDDING_MODEL=bge-m3
+INDEX_DIR=data/index/bge-m3
+```
+
+- `src/retrieval/service.py` : `build_retriever()` construit l'index une fois, le sauvegarde dans `INDEX_DIR` et le recharge aux démarrages suivants ; il est reconstruit automatiquement si le corpus, le modèle ou le découpage changent.
+- `python -m scripts.build_index --corpus ... --out data/index/bge-m3 --question "..."` : préconstruire l'index et tester une question.
+- `POST /api/chat` renvoie alors de vrais passages, avec titre, page et URL du PDF dans `sources`.
+- Reranker et générateur restent simulés (membres 2 et 3) ; le refus du reranker simulé est désactivé (`RERANK_THRESHOLD=0`), car le score de recherche ne sépare pas les questions sans réponse.
+- Modèle affiné : `EMBEDDING_MODEL_PATH=models/<run>` (préfixes de `EMBEDDING_MODEL` conservés).
+
+Pour les membres 2 et 3, en Python :
+
+```python
+from src.retrieval.service import build_retriever
+retriever = build_retriever("data/raw/handoff_membre1", index_dir="data/index/bge-m3")
+passages = retriever.retrieve("ما هي الوثائق المطلوبة بعد التربص؟", k=20)  # list[Passage]
+```
+
 ## Choix et limites
 
 - **Pas de filtre sur la langue** : une question en arabe ou en anglais doit retrouver des pages en français.
