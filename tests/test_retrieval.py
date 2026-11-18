@@ -93,3 +93,18 @@ def test_context_is_used_for_indexing_only():
     assert top.chunk.doc_id == "DOC2"
     assert "Projet" not in top.chunk.text
     assert BM25Retriever(chunks, use_context=False).retrieve("projet fin études", "fr", k=1)[0].score == 0
+
+
+def test_hybrid_fuses_rankings_and_ignores_empty_bm25():
+    from src.retrieval.hybrid import HybridRetriever
+
+    chunks = build_chunks(pages(), chunk_size=50, overlap=0)
+    dense = DenseRetriever(HashingEmbedder(), chunks)
+    hybrid = HybridRetriever(dense, BM25Retriever(chunks))
+    top = hybrid.retrieve("rapport de stage attestation journal", "fr", k=3)
+    assert top[0].chunk.doc_id == "DOC2" and top[0].stage == "hybrid"
+    assert [p.score for p in top] == sorted((p.score for p in top), reverse=True)
+    # aucun mot en commun avec le corpus : BM25 ne doit pas changer le classement dense
+    query = "ما هي الوثائق المطلوبة"
+    dense_ids = [p.chunk.chunk_id for p in dense.retrieve(query, "ar", k=3)]
+    assert [p.chunk.chunk_id for p in hybrid.retrieve(query, "ar", k=3)] == dense_ids

@@ -8,6 +8,9 @@ Exemples :
     python -m scripts.run_dev_retrieval --pack data/raw/handoff_membre1 \
         --models bm25 e5-base bge-m3 --chunk-configs 300:50 120:30 60:15 --context non oui
 
+    # recherche hybride (dense + BM25, fusion RRF)
+    python -m scripts.run_dev_retrieval --pack data/raw/handoff_membre1 --models bge-m3 hybrid:bge-m3
+
 Sorties dans --out (défaut docs/results/dev_retrieval, un sous-dossier par configuration) :
     resultats_dev.jsonl   format du contrat (question_id, results, latency_ms)
     metrics.json          Hit@1, Hit@k, MRR par langue, scores top-1, latence
@@ -34,14 +37,20 @@ def run(pack: Path, model: str, chunk_size: int, overlap: int, k: int, out: Path
     chunks = build_chunks(pages, chunk_size, overlap)
     questions = load_dev_questions(pack)
 
+    hybrid = model.startswith("hybrid:")
+    dense_key = model.split(":", 1)[1] if hybrid else model
     if model == "bm25":
         retriever = BM25Retriever(chunks, use_context)
     else:
-        if model not in embedder_cache:  # le modèle n'est chargé qu'une fois
+        if dense_key not in embedder_cache:  # le modèle n'est chargé qu'une fois
             from src.retrieval.embedders import load_embedder
 
-            embedder_cache[model] = load_embedder(model, device=device)
-        retriever = DenseRetriever(embedder_cache[model], chunks, use_context)
+            embedder_cache[dense_key] = load_embedder(dense_key, device=device)
+        retriever = DenseRetriever(embedder_cache[dense_key], chunks, use_context)
+        if hybrid:
+            from src.retrieval.hybrid import HybridRetriever
+
+            retriever = HybridRetriever(retriever, BM25Retriever(chunks, use_context))
 
     results = []
     for q in questions:
@@ -50,13 +59,14 @@ def run(pack: Path, model: str, chunk_size: int, overlap: int, k: int, out: Path
         latency = (time.perf_counter() - t0) * 1000
         results.append(to_contract(q["id"], passages, latency))
 
-    tag = f"{model.replace('/', '_')}__cs{chunk_size}_ov{overlap}" + ("_ctx" if use_context else "")
+    tag = f"{model.replace('/', '_').replace(':', '-')}__cs{chunk_size}_ov{overlap}" + ("_ctx" if use_context else "")
     run_dir = out / tag
     run_dir.mkdir(parents=True, exist_ok=True)
     with open(run_dir / "resultats_dev.jsonl", "w", encoding="utf-8") as f:
         f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in results)
     metrics = evaluate(results, questions, k)
-    config = {"model": getattr(getattr(retriever, "embedder", None), "name", model),
+    name = getattr(getattr(retriever, "dense", retriever), "embedder", None)
+    config = {"model": ("hybride RRF : " if hybrid else "") + getattr(name, "name", model),
               "chunk_size": chunk_size, "overlap": overlap, "token_unit": "mot",
               "n_chunks": len(chunks), "k": k, "context_header": use_context}
     (run_dir / "metrics.json").write_text(json.dumps(metrics, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -93,7 +103,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pack", type=Path, required=True, help="dossier handoff_membre1")
     ap.add_argument("--models", nargs="+", default=["bm25"],
-                    help="bm25, hashing-test, e5-small, e5-base, e5-large, bge-m3 ou un id Hugging Face")
+                    help="bm25, hashing-test, e5-base, bge-m3, un id Hugging Face, "
+                         "ou hybrid:<modèle> (ex. hybrid:bge-m3)")
     ap.add_argument("--chunk-configs", nargs="+", default=["300:50"], help="taille:chevauchement en mots")
     ap.add_argument("--context", nargs="+", choices=["non", "oui"], default=["oui"],
                     help="ajouter le titre (famille + titre de page) devant chaque passage à l'indexation")

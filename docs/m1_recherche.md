@@ -9,6 +9,7 @@
 | Chunking | `src/ingestion/chunking.py` | Découpe par blocs (étapes numérotées, puces, rubriques), jamais à cheval sur deux pages ; `chunk_id` = `DOC002:p3:c01` ; métadonnées du manifest conservées |
 | Embeddings | `src/retrieval/embedders.py` | Candidats `e5-small/base/large` (préfixes `query:` / `passage:`) et `bge-m3` |
 | Recherche | `src/retrieval/retriever.py` | `DenseRetriever` (index numpy, cosinus) et `BM25Retriever` ; sortie au format du contrat via `to_contract()` |
+| Hybride | `src/retrieval/hybrid.py` | Fusion dense + BM25 par Reciprocal Rank Fusion ; BM25 ignoré quand il ne trouve aucun mot commun (questions AR sur pages FR) |
 | Évaluation | `src/evaluation/retrieval_eval.py` | Hit@1, Hit@3, Hit@k, MRR par langue ; scores top-1 avec / sans réponse ; latence |
 | Script | `scripts/run_dev_retrieval.py` | Lance plusieurs modèles × tailles de chunks et produit `comparaison.md` |
 | Colab | `notebooks/m1_baseline_retrieval_colab.ipynb` | Exécution sur GPU des vrais modèles |
@@ -58,5 +59,5 @@ Limite connue : écarter les quasi-doublons supprime aussi le seul négatif qui 
 ## Prochaines étapes
 
 1. Lancer la comparaison `e5-base` / `bge-m3` sur Colab et analyser les erreurs, surtout en arabe.
-2. Recherche hybride dense + BM25 (le code BM25 est prêt).
+2. Recherche hybride : comparer `bge-m3` et `hybrid:bge-m3` sur Colab.
 3. Dès que le membre 4 livre les paires : lancer le fine-tuning (notebook, section 7) et comparer avant / après par langue.
