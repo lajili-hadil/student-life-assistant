@@ -6,7 +6,7 @@ Exemples :
 
     # comparaison des deux candidats (Colab, GPU conseillé)
     python -m scripts.run_dev_retrieval --pack data/raw/handoff_membre1 \
-        --models bm25 e5-base bge-m3 --chunk-configs 300:50 120:30 60:15
+        --models bm25 e5-base bge-m3 --chunk-configs 300:50 120:30 60:15 --context non oui
 
 Sorties dans --out (défaut docs/results/dev_retrieval, un sous-dossier par configuration) :
     resultats_dev.jsonl   format du contrat (question_id, results, latency_ms)
@@ -28,26 +28,20 @@ from src.ingestion.loader import load_dev_questions, load_pages
 from src.retrieval.retriever import BM25Retriever, DenseRetriever, to_contract
 
 
-def build_retriever(model: str, chunks, device: str | None):
-    if model == "bm25":
-        return BM25Retriever(chunks)
-    from src.retrieval.embedders import load_embedder
-
-    return DenseRetriever(load_embedder(model, device=device), chunks)
-
-
 def run(pack: Path, model: str, chunk_size: int, overlap: int, k: int, out: Path,
-        device: str | None, embedder_cache: dict) -> dict:
+        device: str | None, embedder_cache: dict, use_context: bool) -> dict:
     pages = load_pages(pack)
     chunks = build_chunks(pages, chunk_size, overlap)
     questions = load_dev_questions(pack)
 
-    if model in embedder_cache:  # ne recharge pas le modèle à chaque configuration
-        retriever = DenseRetriever(embedder_cache[model], chunks)
+    if model == "bm25":
+        retriever = BM25Retriever(chunks, use_context)
     else:
-        retriever = build_retriever(model, chunks, device)
-        if isinstance(retriever, DenseRetriever):
-            embedder_cache[model] = retriever.embedder
+        if model not in embedder_cache:  # le modèle n'est chargé qu'une fois
+            from src.retrieval.embedders import load_embedder
+
+            embedder_cache[model] = load_embedder(model, device=device)
+        retriever = DenseRetriever(embedder_cache[model], chunks, use_context)
 
     results = []
     for q in questions:
@@ -56,7 +50,7 @@ def run(pack: Path, model: str, chunk_size: int, overlap: int, k: int, out: Path
         latency = (time.perf_counter() - t0) * 1000
         results.append(to_contract(q["id"], passages, latency))
 
-    tag = f"{model.replace('/', '_')}__cs{chunk_size}_ov{overlap}"
+    tag = f"{model.replace('/', '_')}__cs{chunk_size}_ov{overlap}" + ("_ctx" if use_context else "")
     run_dir = out / tag
     run_dir.mkdir(parents=True, exist_ok=True)
     with open(run_dir / "resultats_dev.jsonl", "w", encoding="utf-8") as f:
@@ -64,16 +58,16 @@ def run(pack: Path, model: str, chunk_size: int, overlap: int, k: int, out: Path
     metrics = evaluate(results, questions, k)
     config = {"model": getattr(getattr(retriever, "embedder", None), "name", model),
               "chunk_size": chunk_size, "overlap": overlap, "token_unit": "mot",
-              "n_chunks": len(chunks), "k": k}
+              "n_chunks": len(chunks), "k": k, "context_header": use_context}
     (run_dir / "metrics.json").write_text(json.dumps(metrics, indent=2, ensure_ascii=False), encoding="utf-8")
     (run_dir / "config.json").write_text(json.dumps(config, indent=2, ensure_ascii=False), encoding="utf-8")
     return {"tag": tag, "config": config, "metrics": metrics}
 
 
 def comparison_table(runs: list[dict], k: int) -> str:
-    head = ("| Modèle | Chunks (taille:chev.) | Hit@1 | Hit@3 | MRR "
+    head = ("| Modèle | Chunks (taille:chev.) | Titre | Hit@1 | Hit@3 | MRR "
             "| Hit@1 FR | Hit@1 EN | Hit@1 AR | Score top-1 avec / sans réponse | Latence p95 (ms) |")
-    lines = [head, "|" + "---|" * 10]
+    lines = [head, "|" + "---|" * 11]
     for r in runs:
         m, c = r["metrics"], r["config"]
 
@@ -82,7 +76,8 @@ def comparison_table(runs: list[dict], k: int) -> str:
 
         s = m["scores_top1"]
         lat = m.get("latency_ms", {}).get("p95", "—")
-        lines.append(f"| {c['model']} | {c['chunk_size']}:{c['overlap']} ({c['n_chunks']}) "
+        ctx = "oui" if c.get("context_header") else "non"
+        lines.append(f"| {c['model']} | {c['chunk_size']}:{c['overlap']} ({c['n_chunks']}) | {ctx} "
                      f"| {g('all', 'hit@1')} | {g('all', 'hit@3')} | {g('all', 'mrr')} "
                      f"| {g('fr', 'hit@1')} | {g('en', 'hit@1')} | {g('ar', 'hit@1')} "
                      f"| {s['answerable_mean']} / {s['unanswerable_mean']} | {lat} |")
@@ -100,6 +95,8 @@ def main() -> None:
     ap.add_argument("--models", nargs="+", default=["bm25"],
                     help="bm25, hashing-test, e5-small, e5-base, e5-large, bge-m3 ou un id Hugging Face")
     ap.add_argument("--chunk-configs", nargs="+", default=["300:50"], help="taille:chevauchement en mots")
+    ap.add_argument("--context", nargs="+", choices=["non", "oui"], default=["oui"],
+                    help="ajouter le titre (famille + titre de page) devant chaque passage à l'indexation")
     ap.add_argument("--k", type=int, default=5)
     ap.add_argument("--out", type=Path, default=Path("docs/results/dev_retrieval"))
     ap.add_argument("--device", default=None, help="cuda, cpu… (auto par défaut)")
@@ -109,9 +106,10 @@ def main() -> None:
     for model in args.models:
         for cfg in args.chunk_configs:
             cs, ov = (int(x) for x in cfg.split(":"))
-            r = run(args.pack, model, cs, ov, args.k, args.out, args.device, cache)
-            print(f"{r['tag']}: {json.dumps(r['metrics'].get('all'), ensure_ascii=False)}")
-            runs.append(r)
+            for ctx in args.context:
+                r = run(args.pack, model, cs, ov, args.k, args.out, args.device, cache, ctx == "oui")
+                print(f"{r['tag']}: {json.dumps(r['metrics'].get('all'), ensure_ascii=False)}")
+                runs.append(r)
     table = comparison_table(runs, args.k)
     (args.out / "comparaison.md").write_text(
         "# Recherche — questions de développement (24 DEV, pas un test final)\n\n" + table + "\n",

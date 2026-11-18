@@ -73,3 +73,23 @@ def test_loader_skips_archived_sources(tmp_path):
     (tmp_path / "corpus" / "pages.jsonl").write_text("\n".join(json.dumps(r) for r in recs), encoding="utf-8")
     assert [p.source_id for p in load_pages(tmp_path)] == ["NEW"]
     assert len(load_pages(tmp_path, include_archived=True)) == 2
+
+
+def test_context_header_has_family_and_page_title():
+    meta = {"family": "PFE"}
+    page = Page("DOC3", 3, HEADER + "FICHE DE PROPOSITION DE SUJET\nTitre du sujet ………", meta=meta)
+    other = Page("DOC3", 1, HEADER + "Objet : Demande de stage PFE\nTexte.", meta=meta)
+    chunks = build_chunks([page, other], chunk_size=50, overlap=0)
+    assert chunks[0].context == "Projet de fin d'études (PFE) — FICHE DE PROPOSITION DE SUJET"
+    assert chunks[1].context.endswith("Demande de stage PFE")
+    assert "PFE" not in chunks[0].text.split("\n")[1]  # le texte affiché n'est pas modifié
+
+
+def test_context_is_used_for_indexing_only():
+    chunks = build_chunks(pages(), chunk_size=50, overlap=0)
+    for c in chunks:
+        c.context = "Projet de fin d'études" if c.doc_id == "DOC2" else "Stage d'été"
+    top = BM25Retriever(chunks, use_context=True).retrieve("projet fin études", "fr", k=1)[0]
+    assert top.chunk.doc_id == "DOC2"
+    assert "Projet" not in top.chunk.text
+    assert BM25Retriever(chunks, use_context=False).retrieve("projet fin études", "fr", k=1)[0].score == 0

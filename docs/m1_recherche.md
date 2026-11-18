@@ -36,6 +36,7 @@ python -m scripts.run_dev_retrieval --pack data/raw/handoff_membre1 \
 - **Vérité terrain au niveau page**, pas au niveau chunk.
 - **Pas de seuil de refus** : les 6 questions sans réponse servent seulement à observer l'écart de score avec les questions qui en ont une. Le score de similarité n'est pas une probabilité.
 - **Index en mémoire** : pgvector sera branché avec le membre 5 quand le corpus grandira.
+- **Titre de contexte** (`Chunk.context`) : famille du document + titre de la page, ajouté devant le passage pour l'indexation seulement (le texte affiché et cité n'est pas modifié). Objectif : distinguer stage d'été et PFE, dont les procédures ont presque le même texte, et aider les pages formulaires. Option `--context non oui` du script pour comparer.
 
 ## Prochaines étapes
 
