@@ -49,11 +49,16 @@ class Chunk(BaseModel):
 
 
 class Passage(BaseModel):
-    """Chunk retrouvé pour une question, avec son score et l'étage qui l'a produit."""
+    """Chunk retrouvé pour une question, avec son score et l'étage qui l'a produit.
+
+    `dense_score` conserve le score de la recherche dense quand un étage suivant
+    (reranker) remplace `score` par le sien, pour comparer les deux en aval.
+    """
 
     chunk: Chunk
     score: float
     stage: Stage
+    dense_score: float | None = None
 
 
 class Citation(BaseModel):
