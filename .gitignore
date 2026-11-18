@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+
+# Données brutes et modèles (trop lourds pour Git)
+data/raw/*
+!data/raw/.gitkeep
+models/*
+!models/.gitkeep
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+*.gguf
+
+# Suivi d'expériences
+wandb/
+mlruns/
+
+# Éditeurs / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

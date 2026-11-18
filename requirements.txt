@@ -1,0 +1,22 @@
+# Socle
+pydantic>=2.6
+fastapi>=0.110
+uvicorn>=0.29
+httpx>=0.27
+psycopg[binary]>=3.1
+pgvector>=0.2
+python-dotenv>=1.0
+
+# Tests et qualité
+pytest>=8.0
+ruff>=0.4
+
+# Deep learning (à installer selon le module ; décommenter au besoin)
+# torch
+# transformers
+# sentence-transformers
+# peft
+# bitsandbytes
+# rank-bm25
+# pymupdf
+# gradio

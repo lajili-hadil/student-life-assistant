@@ -1,0 +1,41 @@
+from fastapi.testclient import TestClient
+
+from src.api.main import app
+from src.common.interfaces import MockGenerator, MockRetriever
+from src.common.schemas import Passage
+from src.evaluation.metrics import mrr_at_k, recall_at_k, refusal_scores
+from src.pipeline import RAGPipeline, build_demo_pipeline
+
+
+class AlwaysRefuse:
+    def rerank(self, query, passages, k=5):
+        return passages
+
+    def should_refuse(self, passages: list[Passage]) -> bool:
+        return True
+
+
+def test_demo_pipeline_returns_sources():
+    answer = build_demo_pipeline().answer("Comment s'inscrire ?", "fr")
+    assert not answer.refused
+    assert answer.sources
+
+
+def test_refusal_in_each_language():
+    pipe = RAGPipeline(MockRetriever(), AlwaysRefuse(), MockGenerator())
+    for lang in ("fr", "en", "ar"):
+        answer = pipe.answer("question hors corpus", lang)
+        assert answer.refused and answer.language == lang and not answer.sources
+
+
+def test_chat_endpoint():
+    res = TestClient(app).post("/api/chat", json={"question": "Inscription ?", "language": "fr"})
+    assert res.status_code == 200
+    assert "sources" in res.json()
+
+
+def test_metrics():
+    assert recall_at_k(["a", "b", "c"], ["b", "z"], k=2) == 0.5
+    assert mrr_at_k(["a", "b", "c"], ["c"], k=3) == 1 / 3
+    scores = refusal_scores(refused=[True, True, False], answerable=[False, True, False])
+    assert scores == {"precision": 0.5, "recall": 0.5}

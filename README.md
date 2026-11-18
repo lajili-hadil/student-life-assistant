@@ -1,0 +1,60 @@
+# Academic and Student-Life Assistant
+
+Assistant universitaire trilingue (FR / EN / AR) fondé sur le RAG : recherche dense affinée, reranking, génération par LLM open source et citations des sources officielles.
+
+Projet du module **Deep Learning avancé** — équipe de 5 personnes. Le cahier des charges est dans [`docs/cahier_des_charges.docx`](docs/cahier_des_charges.docx).
+
+## Pipeline
+
+```
+question → détection de langue → recherche dense (+ BM25) → reranking → seuil de refus
+        → génération avec citations → (vérification NLI) → réponse + sources
+```
+
+## Organisation du code
+
+| Dossier | Contenu | Responsable |
+|---|---|---|
+| `src/common/` | Formats d'échange partagés (`schemas.py`) et interfaces (`interfaces.py`) | Toute l'équipe |
+| `src/ingestion/` | Extraction des PDF, nettoyage, chunking avec numéro de page | M1 |
+| `src/retrieval/` | Embeddings, index pgvector, recherche dense et hybride | M1 |
+| `src/reranking/` | Cross-encoder, seuil de refus, vérification NLI | M2 |
+| `src/generation/` | LLM, prompts, citations, reformulation de la question | M3 |
+| `src/evaluation/` | Métriques (Recall@k, MRR, fidélité, refus) et banc d'évaluation | M4 |
+| `src/api/` | API FastAPI | M5 |
+| `src/app/` | Interface de chat (Gradio ou Streamlit) | M5 |
+| `training/` | Scripts d'entraînement : `embeddings/`, `reranker/`, `llm_lora/` | M1, M2, M3 |
+| `data/` | `raw/` (PDF, non versionnés), `processed/`, `eval/` (jeux de test) | M4 |
+| `notebooks/` | Explorations ; ne pas y mettre de code utilisé par le pipeline | Tous |
+| `docs/decisions/` | Décisions d'architecture | Tous |
+
+## Démarrage
+
+```bash
+git clone <url-du-repo>
+cd student-life-assistant
+python -m venv .venv && source .venv/bin/activate   # Windows : .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env
+docker compose up -d db          # PostgreSQL + pgvector
+pytest
+```
+
+## Règles de travail
+
+Voir [`CONTRIBUTING.md`](CONTRIBUTING.md). En résumé :
+
+- `main` est protégée : on n'y pousse jamais directement.
+- Chacun travaille sur sa branche `feature/...` et ouvre une pull request vers `develop`.
+- Toute PR est relue par un autre membre et les tests doivent passer.
+- Un changement dans `src/common/` doit être annoncé à toute l'équipe : il touche tout le monde.
+
+## Planning
+
+| Semaine | Jalon |
+|---|---|
+| S1 | Formats d'échange figés, corpus initial |
+| S2 | Baseline RAG de bout en bout mesurée |
+| S3 | Embeddings et reranker affinés |
+| S4 | Noyau validable : intégration, ablations, démo |
+| S5–S8 | Extensions : QLoRA, vérification NLI, pages procédures et clubs, import admin |
