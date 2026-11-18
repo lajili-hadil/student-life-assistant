@@ -43,7 +43,10 @@ class MockRetriever:
 
 
 class MockReranker:
-    threshold = 0.5
+    """Garde l'ordre de la recherche. Refuse si le meilleur score est sous `threshold`."""
+
+    def __init__(self, threshold: float = 0.5):
+        self.threshold = threshold
 
     def rerank(self, query: str, passages: list[Passage], k: int = 5) -> list[Passage]:
         return sorted(passages, key=lambda p: p.score, reverse=True)[:k]
@@ -57,8 +60,8 @@ class MockGenerator:
         self, query: str, language: Lang, passages: list[Passage], history: list[Turn]
     ) -> Answer:
         sources = [
-            Citation(doc_id=p.chunk.doc_id, title="Document de démonstration",
-                     page=p.chunk.page, source_url="https://example.org")
+            Citation(doc_id=p.chunk.doc_id, title=p.chunk.context or p.chunk.doc_id,
+                     page=p.chunk.page, source_url=p.chunk.source_url or "")
             for p in passages
         ]
         return Answer(answer=f"[démo] {passages[0].chunk.text}", language=language,

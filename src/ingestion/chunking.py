@@ -24,6 +24,32 @@ TokenCounter = Callable[[str], int]
 _BLOCK_START = re.compile(r"^(?:\d+\s*[.)-]\s|[▪•\-]\s|[A-ZÉÈÀÂÎÔÛÇ’' ]{6,}$|[A-ZÉ][^:]{2,40}:)")
 
 
+FAMILY_LABELS = {
+    "STAGE": "Stage d'été (stage de perfectionnement ouvrier ou technicien)",
+    "PFE": "Projet de fin d'études (PFE)",
+}
+
+_TITLE = re.compile(r"^[A-ZÉÈÀÂÎÔÛÇ0-9’'\- ]{12,}$")
+
+
+def page_title(text: str) -> str | None:
+    """Titre de la page : ligne « Objet : … » ou première ligne en majuscules."""
+    lines = text.splitlines()
+    for line in lines:
+        if line.lower().startswith("objet"):
+            return line.split(":", 1)[-1].strip() or None
+    for line in lines:
+        if _TITLE.match(line.strip()):
+            return line.strip()
+    return None
+
+
+def context_header(family: str | None, title: str | None) -> str | None:
+    parts = [FAMILY_LABELS.get(family or "", family), title]
+    parts = [p for p in parts if p]
+    return " — ".join(parts) if parts else None
+
+
 def word_count(text: str) -> int:
     return len(text.split())
 
@@ -88,6 +114,7 @@ def build_chunks(pages: list[Page], chunk_size: int = 300, overlap: int = 50,
     out: list[Chunk] = []
     for page in pages:
         cleaned = clean_page(page.text, boilerplate)
+        context = context_header(page.meta.get("family"), page_title(cleaned))
         for i, text in enumerate(chunk_page(cleaned, chunk_size, overlap, count), start=1):
             out.append(Chunk(
                 chunk_id=f"{page.source_id}:p{page.page}:c{i:02d}",
@@ -95,6 +122,7 @@ def build_chunks(pages: list[Page], chunk_size: int = 300, overlap: int = 50,
                 page=page.page,
                 language=page.language,
                 text=text,
+                context=context,
                 **page.meta,
             ))
     return out

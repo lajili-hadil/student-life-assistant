@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+
 from src.common.interfaces import (
     Generator,
     MockGenerator,
@@ -41,3 +43,31 @@ class RAGPipeline:
 def build_demo_pipeline() -> RAGPipeline:
     """Pipeline entièrement simulé, pour développer l'API et l'interface dès la semaine 1."""
     return RAGPipeline(MockRetriever(), MockReranker(), MockGenerator())
+
+
+def build_pipeline() -> RAGPipeline:
+    """Pipeline configuré par variables d'environnement (voir .env.example).
+
+    RETRIEVER=mock (défaut) : tout simulé, aucun modèle à télécharger (CI, développement UI).
+    RETRIEVER=dense : vraie recherche du membre 1 sur CORPUS_DIR, avec EMBEDDING_MODEL
+    (défaut bge-m3) ; index mis en cache dans INDEX_DIR. Reranker et générateur restent
+    simulés tant que les membres 2 et 3 n'ont pas branché les leurs ; le refus du reranker
+    simulé est désactivé (RERANK_THRESHOLD=0) car un seuil sur le score de recherche
+    ne sépare pas les questions sans réponse.
+    """
+    if os.getenv("RETRIEVER", "mock") != "dense":
+        return build_demo_pipeline()
+
+    from src.retrieval.service import build_retriever
+
+    corpus = os.getenv("CORPUS_DIR")
+    if not corpus:
+        raise RuntimeError("RETRIEVER=dense demande CORPUS_DIR (dossier du pack du membre 4)")
+    retriever = build_retriever(
+        corpus,
+        model=os.getenv("EMBEDDING_MODEL") or "bge-m3",
+        index_dir=os.getenv("INDEX_DIR") or None,
+        model_path=os.getenv("EMBEDDING_MODEL_PATH") or None,
+    )
+    threshold = float(os.getenv("RERANK_THRESHOLD", "0"))
+    return RAGPipeline(retriever, MockReranker(threshold), MockGenerator())

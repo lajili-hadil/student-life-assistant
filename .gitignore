@@ -14,6 +14,7 @@ venv/
 # Données brutes et modèles (trop lourds pour Git)
 data/raw/*
 !data/raw/.gitkeep
+data/index/
 models/*
 !models/.gitkeep
 *.safetensors

@@ -45,6 +45,7 @@ class Chunk(BaseModel):
     file: str | None = None
     verification_status: str | None = None
     warning: str | None = None
+    context: str | None = None  # titre ajouté devant le texte pour l'indexation (pas affiché)
 
 
 class Passage(BaseModel):
