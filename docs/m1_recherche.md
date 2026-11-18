@@ -38,8 +38,25 @@ python -m scripts.run_dev_retrieval --pack data/raw/handoff_membre1 \
 - **Index en mémoire** : pgvector sera branché avec le membre 5 quand le corpus grandira.
 - **Titre de contexte** (`Chunk.context`) : famille du document + titre de la page, ajouté devant le passage pour l'indexation seulement (le texte affiché et cité n'est pas modifié). Objectif : distinguer stage d'été et PFE, dont les procédures ont presque le même texte, et aider les pages formulaires. Option `--context non oui` du script pour comparer.
 
+## Fine-tuning contrastif
+
+`training/embeddings/` — prêt, en attente des paires du membre 4.
+
+| Étape | Choix |
+|---|---|
+| Données | Format du membre 4 (`source_id`, `page`, `evidence`, `intent_group`) ; le passage positif est retrouvé automatiquement à partir de l'evidence |
+| Séparation | Train / validation par `intent_group` : les traductions d'une même question restent du même côté. Les 24 DEV ne servent jamais à l'entraînement |
+| Négatifs difficiles | Extraits avec le modèle de base. Sont écartés : les chunks de la même page et les quasi-doublons du positif (Jaccard ≥ 0,5). Sur le corpus actuel, les passages stage / PFE équivalents ont un Jaccard de 0,73 à 0,99, les autres ≤ 0,28 |
+| Perte | MultipleNegativesRankingLoss (InfoNCE), batch sampler sans doublons |
+| Hyperparamètres par défaut | 2 époques, lr 1e-5, batch 16, max_seq_length 256, warmup 10 % |
+| Sorties | Modèle dans `models/` (non versionné), rapport avant / après dans `docs/results/finetune/` |
+
+Limite connue : écarter les quasi-doublons supprime aussi le seul négatif qui aiderait à distinguer les étapes propres au stage (ex. documents à remettre après le stage, absents de la procédure PFE).
+
+`--smoke` génère des paires factices pour tester le script : ses chiffres ne sont pas des résultats.
+
 ## Prochaines étapes
 
 1. Lancer la comparaison `e5-base` / `bge-m3` sur Colab et analyser les erreurs, surtout en arabe.
 2. Recherche hybride dense + BM25 (le code BM25 est prêt).
-3. Dès que le membre 4 livre le corpus complémentaire et les paires d'entraînement : fine-tuning contrastif.
+3. Dès que le membre 4 livre les paires : lancer le fine-tuning (notebook, section 7) et comparer avant / après par langue.
