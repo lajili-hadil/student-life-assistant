@@ -1,0 +1,44 @@
+# Membre 1 — Recherche : baseline
+
+## Ce qui est en place
+
+| Étape | Fichier | Rôle |
+|---|---|---|
+| Chargement | `src/ingestion/loader.py` | Lit `manifest.json` et `pages.jsonl` du pack ; n'indexe que les sources `index_default: true` (DOC002, DOC003 ; DOC001 archivé) |
+| Nettoyage | `src/ingestion/cleaning.py` | Retire les en-têtes et pieds de page répétés, réduit les pointillés des formulaires, garde les lignes |
+| Chunking | `src/ingestion/chunking.py` | Découpe par blocs (étapes numérotées, puces, rubriques), jamais à cheval sur deux pages ; `chunk_id` = `DOC002:p3:c01` ; métadonnées du manifest conservées |
+| Embeddings | `src/retrieval/embedders.py` | Candidats `e5-small/base/large` (préfixes `query:` / `passage:`) et `bge-m3` |
+| Recherche | `src/retrieval/retriever.py` | `DenseRetriever` (index numpy, cosinus) et `BM25Retriever` ; sortie au format du contrat via `to_contract()` |
+| Évaluation | `src/evaluation/retrieval_eval.py` | Hit@1, Hit@3, Hit@k, MRR par langue ; scores top-1 avec / sans réponse ; latence |
+| Script | `scripts/run_dev_retrieval.py` | Lance plusieurs modèles × tailles de chunks et produit `comparaison.md` |
+| Colab | `notebooks/m1_baseline_retrieval_colab.ipynb` | Exécution sur GPU des vrais modèles |
+
+## Lancer
+
+```bash
+# données du membre 4, non versionnées
+unzip PACK_MEMBRE_1.zip -d data/raw
+
+# test rapide sans modèle
+python -m scripts.run_dev_retrieval --pack data/raw/handoff_membre1 --models bm25
+
+# comparaison (GPU) : pip install -r requirements-ml.txt
+python -m scripts.run_dev_retrieval --pack data/raw/handoff_membre1 \
+    --models bm25 e5-base bge-m3 --chunk-configs 300:50 120:30 60:15
+```
+
+## Choix et limites
+
+- **Pas de filtre sur la langue** : une question en arabe ou en anglais doit retrouver des pages en français.
+- **Taille des chunks en mots**, pas en tokens du modèle. Les pages font 120 à 240 mots une fois nettoyées : avec 300:50, un chunk = une page. Les tailles plus petites sont là pour comparer.
+- **Hit@5 n'est pas informatif aujourd'hui** : avec 6 pages, 5 résultats couvrent presque tout le corpus (BM25 obtient Hit@5 = 1 en arabe sans comprendre la question). Les décisions se prennent sur Hit@1 et MRR, en gardant à l'esprit que le hasard donne Hit@1 ≈ 0,17.
+- **Échantillon minuscule** : 18 questions avec réponse (12 FR, 3 EN, 3 AR). Une différence de 1 question en arabe = 33 points. Rien de significatif avant le test humain du membre 4.
+- **Vérité terrain au niveau page**, pas au niveau chunk.
+- **Pas de seuil de refus** : les 6 questions sans réponse servent seulement à observer l'écart de score avec les questions qui en ont une. Le score de similarité n'est pas une probabilité.
+- **Index en mémoire** : pgvector sera branché avec le membre 5 quand le corpus grandira.
+
+## Prochaines étapes
+
+1. Lancer la comparaison `e5-base` / `bge-m3` sur Colab et analyser les erreurs, surtout en arabe.
+2. Recherche hybride dense + BM25 (le code BM25 est prêt).
+3. Dès que le membre 4 livre le corpus complémentaire et les paires d'entraînement : fine-tuning contrastif.

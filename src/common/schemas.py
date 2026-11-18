@@ -28,13 +28,23 @@ class Document(BaseModel):
 
 
 class Chunk(BaseModel):
-    """Passage découpé dans un document, avec sa page d'origine."""
+    """Passage découpé dans un document, avec sa page d'origine.
+
+    `doc_id` correspond au `source_id` du manifest (ex. DOC002).
+    Les champs après `text` sont des métadonnées de traçabilité, optionnelles.
+    """
 
     chunk_id: str
     doc_id: str
     page: int = Field(ge=1)
     language: Lang
     text: str
+    version: str | None = None
+    family: str | None = None
+    source_url: str | None = None
+    file: str | None = None
+    verification_status: str | None = None
+    warning: str | None = None
 
 
 class Passage(BaseModel):
