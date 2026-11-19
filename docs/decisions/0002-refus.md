@@ -1,6 +1,6 @@
 # 0002 — Responsabilité du refus
 
-**Statut :** proposé par M3 — à valider par M2 et M5
+**Statut :** validé par M3 — en attente de M2 et M5
 
 ## Contexte
 

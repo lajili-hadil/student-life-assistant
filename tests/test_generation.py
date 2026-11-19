@@ -5,6 +5,12 @@ from __future__ import annotations
 import importlib
 import json
 
+from scripts.run_dev_generation import (
+    comparison_table,
+    evaluate_answer,
+    sentence_support,
+    summarize,
+)
 from src.common.schemas import Chunk, Passage, Turn
 from src.generation import FakeGenerator
 from src.generation.citations import build_citations, markers_to_chunk_ids, title_for
@@ -124,3 +130,66 @@ def test_generator_module_imports_without_torch() -> None:
     module = importlib.import_module("src.generation.generator")
     assert hasattr(module, "HFGenerator")
     assert hasattr(module, "load_generator")
+
+
+def test_hf_generator_configuration_without_loading() -> None:
+    from src.generation.generator import HFGenerator
+
+    generator = HFGenerator(model_id="modele/fictif", load_in_4bit=False, max_new_tokens=64)
+    assert generator.name == "modele/fictif"
+    assert generator.max_new_tokens == 64
+    assert generator._model is None
+
+
+def test_hf_generator_render_fallback() -> None:
+    from src.generation.generator import HFGenerator
+
+    class MinimalTokenizer:
+        def __getattr__(self, name: str) -> object:
+            raise AttributeError(name)
+
+    generator = HFGenerator(model_id="modele/fictif")
+    generator._tokenizer = MinimalTokenizer()
+    rendered = generator._render([
+        {"role": "system", "content": "regles"},
+        {"role": "user", "content": "question"},
+    ])
+    assert "regles" in rendered
+    assert "assistant:" in rendered
+
+
+def test_sentence_support() -> None:
+    assert sentence_support("Un fait [p1]. Un autre fait [p2].") == 1.0
+    assert sentence_support("Un fait sans marqueur.") == 0.0
+    assert sentence_support("") == 0.0
+
+
+def test_evaluate_answer_metrics() -> None:
+    passages = make_passages()
+    answer = FakeGenerator().generate("question", "fr", passages, [])
+    metrics = evaluate_answer(answer, {"language": "fr", "answerable": True}, passages)
+    assert metrics["language_ok"]
+    assert metrics["citations_ok"]
+    assert metrics["refusal_ok"]
+
+    other = FakeGenerator().generate("question", "ar", passages, [])
+    wrong = evaluate_answer(other, {"language": "fr", "answerable": True}, passages)
+    assert not wrong["language_ok"]
+
+
+def test_summarize_and_comparison_table() -> None:
+    base = {
+        "language_ok": 1,
+        "has_sources": 1,
+        "citations_ok": 1,
+        "refusal_ok": 1,
+        "supported": 1,
+    }
+    rows = [
+        {"language": "fr", "metrics": dict(base), "latency_ms": 10.0},
+        {"language": "ar", "metrics": dict(base, language_ok=0), "latency_ms": 30.0},
+    ]
+    summary = summarize(rows)
+    assert summary["all"]["n"] == 2
+    assert summary["latency_ms"]["p95"] == 30.0
+    assert "| candidat-a |" in comparison_table("candidat-a", summary)

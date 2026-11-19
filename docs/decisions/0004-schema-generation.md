@@ -1,6 +1,6 @@
 # 0004 — Schéma d'exemples pour le QLoRA
 
-**Statut :** proposé par M3 — à valider par M4
+**Statut :** validé par M3 — en attente de M4
 
 ## Contexte
 

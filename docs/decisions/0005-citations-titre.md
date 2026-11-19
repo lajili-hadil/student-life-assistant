@@ -1,6 +1,6 @@
 # 0005 — Résolution du titre des citations
 
-**Statut :** proposé par M3 — à valider par M1 et M4
+**Statut :** validé par M3 — en attente de M1 et M4
 
 ## Contexte
 

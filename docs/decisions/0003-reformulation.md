@@ -1,6 +1,6 @@
 # 0003 — Place de la reformulation dans le pipeline
 
-**Statut :** proposé par M3 — à valider par M1 et M5
+**Statut :** validé par M3 — en attente de M1 et M5
 
 ## Contexte
 
