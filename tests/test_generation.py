@@ -1,0 +1,126 @@
+"""Tests du module de génération, sans GPU ni téléchargement."""
+
+from __future__ import annotations
+
+import importlib
+import json
+
+from src.common.schemas import Chunk, Passage, Turn
+from src.generation import FakeGenerator
+from src.generation.citations import build_citations, markers_to_chunk_ids, title_for
+from src.generation.prompts import SYSTEM_PROMPTS, build_messages
+from src.generation.query_rewrite import rewrite_query
+from src.generation.structured_output import parse_answer, strip_fences
+
+
+def make_passages() -> list[Passage]:
+    """Deux passages conformes au contrat, sans données du projet."""
+    return [
+        Passage(
+            chunk=Chunk(
+                chunk_id="DOC002:p3:c01",
+                doc_id="DOC002",
+                page=3,
+                language="fr",
+                text="L'inscription se fait en ligne avant le 15 septembre.",
+                source_url="https://univ.example/inscriptions",
+            ),
+            score=0.9,
+            stage="rerank",
+        ),
+        Passage(
+            chunk=Chunk(
+                chunk_id="DOC003:p1:c01",
+                doc_id="DOC003",
+                page=1,
+                language="fr",
+                text="Les bourses sont ouvertes jusqu'au 31 mars.",
+                file="guide_bourses.pdf",
+            ),
+            score=0.7,
+            stage="rerank",
+        ),
+    ]
+
+
+def test_fake_generator_honors_contract() -> None:
+    answer = FakeGenerator().generate("Comment s'inscrire ?", "fr", make_passages(), [])
+    assert answer.language == "fr"
+    assert not answer.refused
+    assert "[p1]" in answer.answer
+    assert [citation.doc_id for citation in answer.sources] == ["DOC002"]
+    assert 0.0 <= answer.confidence <= 1.0
+
+
+def test_fake_generator_refuses_without_passages() -> None:
+    answer = FakeGenerator().generate("question hors corpus", "ar", [], [])
+    assert answer.refused
+    assert answer.language == "ar"
+    assert not answer.sources
+
+
+def test_parse_answer_uses_markers_and_clamps_confidence() -> None:
+    raw = json.dumps({
+        "answer": "Étape 1 [p1]. Étape 2 [p2].",
+        "language": "fr",
+        "sources": ["DOC003:p1:c01"],
+        "confidence": 1.4,
+    }, ensure_ascii=False)
+    answer = parse_answer(raw, "fr", make_passages())
+    assert answer.confidence == 1.0
+    assert {citation.doc_id for citation in answer.sources} == {"DOC002", "DOC003"}
+
+
+def test_parse_answer_refusal() -> None:
+    answer = parse_answer('{"answer": "ignoré", "refused": true}', "en", make_passages())
+    assert answer.refused
+    assert answer.language == "en"
+    assert not answer.sources
+
+
+def test_parse_answer_malformed_fallback() -> None:
+    answer = parse_answer("réponse brute", "ar", make_passages())
+    assert answer.answer == "réponse brute"
+    assert answer.confidence == 0.3
+    assert len(answer.sources) == 2
+
+
+def test_strip_fences() -> None:
+    assert strip_fences('```json\n{"a": 1}\n```') == '{"a": 1}'
+
+
+def test_citation_title_fallback() -> None:
+    passages = make_passages()
+    assert title_for(passages[0]) == "DOC002"
+    assert title_for(passages[1]) == "guide_bourses.pdf"
+    citations = build_citations(passages, {passages[1].chunk.chunk_id})
+    assert [citation.doc_id for citation in citations] == ["DOC003"]
+
+
+def test_markers_to_chunk_ids() -> None:
+    assert markers_to_chunk_ids("texte [p2] et [p9]", make_passages()) == {"DOC003:p1:c01"}
+
+
+def test_rewrite_query() -> None:
+    history = [
+        Turn(role="user", content="Comment demander une bourse ?"),
+        Turn(role="assistant", content="Déposez le dossier avant le 31 mars."),
+    ]
+    rewritten = rewrite_query("Et pour les étudiants internationaux ?", history)
+    assert "contexte" in rewritten and "bourse" in rewritten
+    assert rewrite_query("Quelle est la date ?", []) == "Quelle est la date ?"
+
+
+def test_build_messages_contains_passages_and_language() -> None:
+    messages = build_messages("Comment s'inscrire ?", "ar", make_passages())
+    assert messages[0]["role"] == "system"
+    assert "العربية" in SYSTEM_PROMPTS["ar"]
+    assert "PASSAGES:" in messages[1]["content"]
+    assert "[p1]" in messages[1]["content"]
+    assert "doc=DOC002 page=3" in messages[1]["content"]
+
+
+def test_generator_module_imports_without_torch() -> None:
+    module = importlib.import_module("src.generation.generator")
+    assert hasattr(module, "HFGenerator")
+    assert hasattr(module, "load_generator")

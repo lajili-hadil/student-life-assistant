@@ -1,0 +1,38 @@
+{
+  "ar": {
+    "language_ok": 1,
+    "has_sources": 1,
+    "citations_ok": 1,
+    "refusal_ok": 1,
+    "supported": 0.5,
+    "n": 2
+  },
+  "en": {
+    "language_ok": 1,
+    "has_sources": 1,
+    "citations_ok": 1,
+    "refusal_ok": 0.5,
+    "supported": 0.5,
+    "n": 2
+  },
+  "fr": {
+    "language_ok": 1,
+    "has_sources": 1,
+    "citations_ok": 1,
+    "refusal_ok": 1,
+    "supported": 0.5,
+    "n": 2
+  },
+  "all": {
+    "language_ok": 1,
+    "has_sources": 1,
+    "citations_ok": 1,
+    "refusal_ok": 0.833,
+    "supported": 0.5,
+    "n": 6
+  },
+  "latency_ms": {
+    "mean": 0.0,
+    "p95": 0.1
+  }
+}
