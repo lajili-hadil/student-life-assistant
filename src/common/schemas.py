@@ -98,3 +98,16 @@ class TrainingPair(BaseModel):
     positive_chunk_id: str
     hard_negative_chunk_ids: list[str] = []
     synthetic: bool = True
+
+
+class GenerationExample(BaseModel):
+    """Exemple supervisé pour le LLM : question, passages, réponse citée ou refus."""
+
+    example_id: str
+    question: str
+    language: Lang
+    chunk_ids: list[str]
+    answer: str | None = None
+    source_chunk_ids: list[str] = []
+    refused: bool = False
+    synthetic: bool = True

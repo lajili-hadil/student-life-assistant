@@ -27,6 +27,10 @@ class Generator(Protocol):  # M3
     ) -> Answer: ...
 
 
+class QueryRewriter(Protocol):  # M3
+    def rewrite(self, query: str, language: Lang, history: list[Turn]) -> str: ...
+
+
 # --- Mocks -----------------------------------------------------------------
 
 
