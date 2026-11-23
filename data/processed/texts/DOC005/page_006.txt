@@ -1,0 +1,27 @@
+Feuille 4MECA
+B2=UE | C2=Module | D2=ECTS | F2=Vol. Hor. | G2=P1 | H2=P2
+B3=S1
+B4=IoT et gestion des données | C4=Péréphériques et techniques d'interfaçage | D4=2 | E4=8 | F4=21 | G4=21
+C5=Machine Learning | D5=3 | F5=42 | G5=21 | H5=21
+C6=Projet IOT Industriel | D6=3 | F6=42 | G6=21 | H6=21
+B7=Innovation, entrepreneuriat et gestion de projet | C7=Gestion projet  | D7=1.5 | E7=3 | F7=21 | H7=21
+C8=Design et ingénierie de l'innovation  | D8=1.5 | F8=42 | G8=21 | H8=21
+B9=Comunication, culture, citoyenneté Français | C9=CCC F4 | D9=3 | E9=3 | F9=30 | H9=30
+B10=Expérience professionnelle | C10=Stage d'immersion en entreprise | D10=2 | E10=2
+B11=Modélisation et comportement des systèmes mécaniques | C11=Mécanique vibratoire | D11=2 | E11=8 | F11=21 | H11=21
+C12=Modélisation par Eléments Finis | D12=3 | F12=30 | H12=30
+C13=Transmission de puissance | D13=3 | F13=30 | G13=30
+B14=Systèmes Automatisés | C14=Systèmes industriels Automatisés | D14=3 | E14=6 | F14=42 | G14=33 | H14=9
+C15=Supervision des Systèmes Industriels | D15=3 | F15=42 | G15=21 | H15=21
+B16=Total | D16=30 | E16=30 | F16=363 | G16=168 | H16=195
+B17=Systèmes temps réel embarqués | C17=Conception des systèmes embarqués temps réel | D17=3 | E17=3 | F17=42 | G17=21 | H17=21
+B18=Traitement d'image | C18=Computer Vision | D18=3.5 | E18=3.5 | F18=51 | G18=21 | H18=30
+B19=Méthodes Numériques pour l'ingénieur | C19=Optimisation et méthodes numériques | D19=3 | E19=3 | F19=42 | G19=21 | H19=21
+B20=Comunication, culture, citoyenneté Anglais | C20=CCC A4 | D20=3 | E20=3 | F20=42 | G20=21 | H20=21
+B21=Projet d'intégration | C21=Projet integré | D21=7 | E21=7 | F21=30 | G21=15 | H21=15
+B22=Fabrication mécanique et industrialisation | C22=Techniques de Fabrication  | D22=2 | E22=4.5 | F22=30 | G22=30
+C23=Technologie des machines Numériques et CFAO | D23=2.5 | F23=42 | G23=21 | H23=21
+B24=Robotique et systèmes mécatroniques | C24=Robotique | D24=2 | E24=6 | F24=42 | G24=21 | H24=21
+C25=Commande des Systèmes Mécatroniques | D25=2 | F25=42 | G25=21 | H25=21
+C26=Machine Electrique 2 | D26=2 | F26=21 | H26=21
+B27=Total | D27=30 | E27=30 | F27=384 | G27=192 | H27=192

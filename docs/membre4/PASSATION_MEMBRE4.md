@@ -112,7 +112,7 @@ Le règlement est reçu et son actualité a été confirmée par Achref. Il n’
 
 ## Reproduire et évaluer
 
-Utiliser Python avec les dépendances `pypdf`, `openpyxl` et `pydantic`, ainsi que le code M1 de ce dépôt. La base develop a été vérifiée au commit `cb5d5464f7a4c426a0046546d481d6dee608ecf3`. Installer les dépendances optionnelles avec `pip install -r scripts/membre4/requirements_m4.txt`. Les sources brutes sont à importer depuis le pack local, voir `docs/membre4/IMPORT_SOURCES.md`.
+Utiliser Python avec les dépendances `pypdf`, `openpyxl` et `pydantic`, ainsi que le code M1 de ce dépôt. La base develop a été vérifiée au commit `cb5d5464f7a4c426a0046546d481d6dee608ecf3`. Installer les dépendances optionnelles avec `pip install -r scripts/membre4/requirements_m4.txt`. Les 23 sources originales sont désormais incluses dans Git, avec les extractions ; le pack local n'est plus nécessaire pour reconstruire le corpus. Voir `docs/membre4/IMPORT_SOURCES.md`.
 
 ```powershell
 python -X utf8 scripts/membre4/build_data.py

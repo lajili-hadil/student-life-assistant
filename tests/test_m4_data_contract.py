@@ -113,3 +113,12 @@ def test_school_source_confirmation_is_distinct_from_question_human_approval():
         .encode("utf-8")
     ).hexdigest()
     assert digest == report["reviewed_dataset_sha256"]
+
+
+def test_all_original_sources_are_present_with_exact_manifest_hashes():
+    sources = json.loads((DATA / "corpus/manifest.json").read_text(encoding="utf-8"))
+    assert len(sources) == 23
+    for source in sources:
+        original = DATA / source["file"]
+        assert original.is_file(), source["file"]
+        assert hashlib.sha256(original.read_bytes()).hexdigest() == source["sha256"]

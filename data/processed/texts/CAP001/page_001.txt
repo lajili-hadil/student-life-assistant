@@ -1,0 +1,1 @@
+Formulaire Lettre d'affectation. Vous pouvez télécharger une demande de stage ou Lettre d'affectation à travers le formulaire. Vous ne pouvez obtenir qu'une seule et unique Lettre d'affectation. Contact affiché : contact.stage@esprit.tn. Champs : nom, adresse, e-mail, téléphone de la société; période de stage du / au.

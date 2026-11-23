@@ -11,9 +11,7 @@ venv/
 # Secrets
 .env
 
-# Données brutes et modèles (trop lourds pour Git)
-data/raw/*
-!data/raw/.gitkeep
+# Modèles (les sources documentaires M4 sont versionnées dans data/raw)
 models/*
 !models/.gitkeep
 *.safetensors
@@ -33,7 +31,6 @@ mlruns/
 Thumbs.db
 
 # M4 generated duplicates and local handoff archives
-data/processed/texts/
 livrables/
 archives_nettoyage/
 tmp/

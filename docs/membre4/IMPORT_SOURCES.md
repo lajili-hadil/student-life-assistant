@@ -1,21 +1,22 @@
-# Importer les sources originales
+# Accéder aux sources et reconstruire le corpus
 
-Le dépôt contient le registre, les textes extraits, les annotations et les scripts. Les PDF, captures et le classeur originaux ne sont pas versionnés, conformément à `CONTRIBUTING.md`. Les textes répétés de `data/processed/texts` sont régénérables et ne sont pas dupliqués dans Git : leur contenu est déjà présent dans le corpus JSONL.
+Les 23 sources originales sont incluses dans data/raw : 12 PDF, 8 PNG, 1 JPG, 1 classeur Excel et 1 extrait texte du site. Le registre, le corpus, les extractions par page, les jeux de questions et les scripts sont également présents. Le pack séparé n’est plus nécessaire après clonage de la branche M4.
 
-Le pack local d’Achref s’appelle `PACK_MEMBRE4_ESPRIM_2026-11-23.zip`. Il est conservé sur son poste dans `livrables`, hors Git. Aucun lien de partage en ligne n’a été fourni ; demander le pack à Achref par le canal de partage autorisé de l’équipe. Ne pas utiliser un chemin Windows local comme un lien de téléchargement accessible aux autres membres.
+Depuis une copie du dépôt, sélectionner la branche codex/membre4-data-evaluation-20261123, installer les dépendances optionnelles et vérifier les données :
 
-Une fois ce ZIP obtenu :
+    pip install -r scripts/membre4/requirements_m4.txt
+    python -X utf8 scripts/membre4/check_data.py
 
-```powershell
-pip install -r scripts/membre4/requirements_m4.txt
-python scripts/membre4/import_sources.py --pack "chemin/vers/PACK_MEMBRE4_ESPRIM_2026-11-23.zip"
-python -X utf8 scripts/membre4/build_data.py
-python -X utf8 scripts/membre4/prepare_deliverables.py
-python -X utf8 scripts/membre4/check_data.py
-```
+Pour reconstruire les fichiers générés, conserver les annotations humaines dans une copie distincte, puis exécuter :
 
-L’import ne lit que les sources déclarées dans le manifeste et vérifie les SHA256 avant écriture. Il refuse d’écraser un fichier différent. Le ZIP n’est pas extrait aveuglément et aucun code du ZIP n’est exécuté. Les fichiers restent ignorés par Git.
+    python -X utf8 scripts/membre4/build_data.py
+    python -X utf8 scripts/membre4/prepare_deliverables.py
+    python -X utf8 scripts/membre4/create_90_candidates.py
+    python -X utf8 scripts/membre4/record_school_review.py
+    python -X utf8 scripts/membre4/check_data.py
 
-On peut lire les questions, relire la calibration et lancer la baseline lexicale sur le corpus extrait sans posséder les PDF. Les originaux restent nécessaires pour valider la fidélité de l’extraction et les règles métier.
+Le registre donne le chemin et l’empreinte SHA256 de chaque original. Le fichier .gitattributes empêche la conversion des fins de ligne dans data/raw, y compris pour l’extrait texte du site. Les octets des sources restent identiques après clonage.
 
-Le snapshot de corpus reste stable si seuls les chemins locaux changent. Modifier un original ou son extraction impose un nouveau snapshot et une revalidation des labels concernés. Les données d’entraînement et les 90 questions candidates restent en attente de revue humaine.
+Le script import_sources.py reste disponible pour restaurer les mêmes originaux depuis un pack facultatif. Il ne lit que les fichiers du manifeste et refuse un contenu dont l’empreinte diffère.
+
+Les anciens dossiers de nettoyage et les ZIP de sauvegarde sont des doublons locaux ; les données actives sont dans data. Les poids de modèles et secrets restent exclus de Git. La présence de tous les fichiers ne signifie pas que la calibration, le test humain et l’audit du chatbot sont terminés.

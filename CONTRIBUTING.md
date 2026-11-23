@@ -38,9 +38,12 @@ Modules : `ingestion`, `retrieval`, `reranking`, `generation`, `eval`, `data`, `
 - Tests verts (la CI tourne automatiquement).
 - Résultats d'expérience : joindre le tableau de métriques dans la description.
 
-## Ce qu'on ne pousse jamais
+## Sources documentaires et fichiers hors Git
 
-- Les PDF bruts et les gros fichiers de données (`data/raw/`).
+Les sources documentaires du projet (PDF, images et plans Excel) sont versionnées dans `data/raw/`, à la demande explicite du membre 4, avec leurs empreintes dans le registre. Les dates et versions originales sont conservées. `.gitattributes` préserve leurs octets pour que les vérifications SHA256 soient reproductibles après clonage.
+
+On ne pousse jamais :
+
 - Les poids de modèles (`models/`, `*.safetensors`, `*.bin`) : les partager via Hugging Face Hub ou Google Drive, et noter le lien dans `docs/models.md`.
 - Le fichier `.env` et toute clé ou token.
 

@@ -10,4 +10,4 @@ Ne pas entraîner sur les documents réservés au test. Les données synthétiqu
 
 Un lot supplémentaire de 90 questions avec réponses et preuves est disponible dans `evaluation/test/candidats_90_validation_humaine`. Il est assisté par IA, contient 30 intentions traduites dans trois langues, et attend une validation humaine. Il ne doit pas être présenté comme rédigé humainement ni remplacer automatiquement le test humain final. Le script `scripts/membre4/create_90_candidates.py` le reconstruit.
 
-Les PDF bruts ne doivent pas être poussés sur GitHub conformément au CONTRIBUTING du projet. Le pack ZIP est destiné à une passation locale ; vérifier les autorisations avant une redistribution publique.
+Les PDF, images et le classeur originaux sont inclus dans `raw/`, avec leurs empreintes dans le registre. Les textes par page sont également inclus dans `processed/texts/`. Un clone de la branche M4 suffit pour accéder aux données ; le pack ZIP est une copie facultative.

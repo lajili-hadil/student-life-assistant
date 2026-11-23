@@ -36,7 +36,7 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         if not target.exists():
             target.write_bytes(payload)
-    print(f"{len(planned)} raw sources verified; files remain ignored by Git.")
+    print(f"{len(planned)} raw sources verified against the manifest.")
 
 
 if __name__ == "__main__":

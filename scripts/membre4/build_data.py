@@ -762,7 +762,7 @@ def extract(sources):
             pages.append(row)
             txt = DATA / "processed/texts" / sid / f"page_{n:03}.txt"
             txt.parent.mkdir(parents=True, exist_ok=True)
-            txt.write_text(text + "\n", encoding="utf-8")
+            txt.write_text("\n".join(line.rstrip() for line in text.splitlines()) + "\n", encoding="utf-8")
             if not meta["content_usable"]:
                 issues.append(
                     {
