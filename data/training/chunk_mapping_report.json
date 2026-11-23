@@ -1,0 +1,8 @@
+{
+  "mapped": 75,
+  "unmapped": [],
+  "chunk_count": 10,
+  "schema_check": "All pair payloads validated with the supplied local TrainingPair model. No shared schema modified.",
+  "source_code_snapshot": "develop cb5d5464f7a4c426a0046546d481d6dee608ecf3, inspected on 2026-11-23",
+  "train_negatives_source_disjoint_from_validation_and_test": true
+}

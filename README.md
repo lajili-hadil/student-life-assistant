@@ -58,3 +58,7 @@ Voir [`CONTRIBUTING.md`](CONTRIBUTING.md). En résumé :
 | S3 | Embeddings et reranker affinés |
 | S4 | Noyau validable : intégration, ablations, démo |
 | S5–S8 | Extensions : QLoRA, vérification NLI, pages procédures et clubs, import admin |
+
+## Données et évaluation du membre 4
+
+Voir [la passation M4](docs/membre4/PASSATION_MEMBRE4.md) pour le registre, les corpus versionnés, la calibration et les 90 candidats à validation humaine. Les originaux restent hors Git ; [importer les sources depuis le pack local](docs/membre4/IMPORT_SOURCES.md). Aucun test humain final ni seuil de refus calibré n’est déclaré livré.

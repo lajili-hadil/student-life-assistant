@@ -1,0 +1,217 @@
+﻿doc_id,page,sheet,row,module,ue,semester,section_marker,semester_status,ects,hours,p1,p2,source_cells
+DOC005,1,3A,4,Langage de Modélisation (UML),Modélisation et  Programmation Objet,S1,S1,explicit,4,42,21,21,3A!B4:H4
+DOC005,1,3A,5,Conception par Objet et Prog. Java,Modélisation et  Programmation Objet,S1,S1,explicit,3,42,21,21,3A!B5:H5
+DOC005,1,3A,6,Administration & sécurité des SE (Unix),Administration & sécurité des SE (Unix),S1,S1,explicit,3,42,21,21,3A!B6:H6
+DOC005,1,3A,7,CCC A3,Comm. Anglais,S1,S1,explicit,3,42,21,21,3A!B7:H7
+DOC005,1,3A,8,Théorie des langages,Théorie des langages,S1,S1,explicit,3,42,21,21,3A!B8:H8
+DOC005,1,3A,9,SOA,Architecutre orienté service,S1,S1,explicit,2,21,21,,3A!B9:H9
+DOC005,1,3A,10,Technologies Web 2.0 (Django),Développement web et mobile,S1,S1,explicit,3,21,,21,3A!B10:H10
+DOC005,1,3A,11,Programmation des terminaux mobiles,Développement web et mobile,S1,S1,explicit,2,21,21,,3A!B11:H11
+DOC005,1,3A,12,Infrastructure des réseaux IP,Réseau IP et routage,S1,S1,explicit,3,42,21,21,3A!B12:H12
+DOC005,1,3A,13,CCNA,Réseau IP et routage,S1,S1,explicit,1,,,,3A!B13:H13
+DOC005,1,3A,14,Projet Intégré Système et Réseau,Projet Intégré : Système et Réseau,S1,S1,explicit,4,21,,21,3A!B14:H14
+DOC005,1,3A,17,Génie logiciel  et atelier GL,Génie Logiciel,S2,S2,explicit,3,42,21,21,3A!B17:H17
+DOC005,1,3A,18,Système de gestion de base de données,Développement web et mobile,S2,S2,explicit,4,42,21,21,3A!B18:H18
+DOC005,1,3A,19,Projet développement Web Java,PI web,S2,S2,explicit,6,42,21,21,3A!B19:H19
+DOC005,1,3A,20,Techniques d'éstimation pour l'ingénieur,Techniques d'éstimation pour l'ingénieur,S2,S2,explicit,4,42,21,21,3A!B20:H20
+DOC005,1,3A,21,Analyse numérique,Méthodes numériques pour l'ingénieur,S2,S2,explicit,4,42,21,21,3A!B21:H21
+DOC005,1,3A,22,Machine Learning Fondamentale,Méthodes numériques pour l'ingénieur,S2,S2,explicit,2,21,21,,3A!B22:H22
+DOC005,1,3A,23,CCC F3,Comm. Français,S2,S2,explicit,3,42,21,21,3A!B23:H23
+DOC005,1,3A,24,Analyse et Décisions Financières,Management de l'entreprise,S2,S2,explicit,1.5,21,,21,3A!B24:H24
+DOC005,1,3A,25,Environnement de l'entreprise,Management de l'entreprise,S2,S2,explicit,1.5,21,21,,3A!B25:H25
+DOC005,2,3MECA,4,Electronique,Systèmes électroniques et Instrumentation,,S1,ambiguous_not_inferred,5,63,42,21,3MECA!B4:H4
+DOC005,2,3MECA,5,Capteurs et Instrumentations,Systèmes électroniques et Instrumentation,,S1,ambiguous_not_inferred,3,30,,30,3MECA!B5:H5
+DOC005,2,3MECA,6,Algo et Prog. C,Programmation,,S1,ambiguous_not_inferred,2,30,30,,3MECA!B6:H6
+DOC005,2,3MECA,7,POO  C++,Programmation,,S1,ambiguous_not_inferred,2,30,,30,3MECA!B7:H7
+DOC005,2,3MECA,8,Maths pour l'ingénieur,Mathématiques appliquées,,S1,ambiguous_not_inferred,3,42,21,21,3MECA!B8:H8
+DOC005,2,3MECA,9,Probabilité et statiqtique,Mathématiques appliquées,,S1,ambiguous_not_inferred,3,42,21,21,3MECA!B9:H9
+DOC005,2,3MECA,10,Python pour calcul scientifique,Mathématiques appliquées,,S1,ambiguous_not_inferred,2,30,30,,3MECA!B10:H10
+DOC005,2,3MECA,11,CCC A3,"Comunication, culture, citoyenneté Anglais",,S1,ambiguous_not_inferred,3,42,21,21,3MECA!B11:H11
+DOC005,2,3MECA,12,Résistance des Matériaux,Conception mécanique et dimensionnement,,S1,ambiguous_not_inferred,2.5,21,21,,3MECA!B12:H12
+DOC005,2,3MECA,13,CAO Mécanique avancé,Conception mécanique et dimensionnement,,S1,ambiguous_not_inferred,2,21,,21,3MECA!B13:H13
+DOC005,2,3MECA,14,Mécanique des Milieux Continus,Conception mécanique et dimensionnement,,S1,ambiguous_not_inferred,2.5,21,,21,3MECA!B14:H14
+DOC005,2,3MECA,16,Microcontrolleurs et Systèmes Embarqués,Architectures matérielles et développement des systèmes embarqués,,S1,ambiguous_not_inferred,2,30,30,,3MECA!B16:H16
+DOC005,2,3MECA,17,Circuits Programmables et conception FPGA,Architectures matérielles et développement des systèmes embarqués,,S1,ambiguous_not_inferred,2,30,30,,3MECA!B17:H17
+DOC005,2,3MECA,18,Atelier C embarqué,Architectures matérielles et développement des systèmes embarqués,,S1,ambiguous_not_inferred,2,30,,30,3MECA!B18:H18
+DOC005,2,3MECA,19,Introduction à l'intelligence artificielle,Systèmes cyberphysiques et intelligence artificielle,,S1,ambiguous_not_inferred,2,30,,30,3MECA!B19:H19
+DOC005,2,3MECA,20,Sytèmes Cyberphysiques,Systèmes cyberphysiques et intelligence artificielle,,S1,ambiguous_not_inferred,2,30,,30,3MECA!B20:H20
+DOC005,2,3MECA,21,Electrotechnique et Convertisseurs Electriques,Énergie électrique et électronique de puissance,,S1,ambiguous_not_inferred,4,63,31.5,31.5,3MECA!B21:H21
+DOC005,2,3MECA,22,Automatique,Énergie électrique et électronique de puissance,,S1,ambiguous_not_inferred,2,30,30,,3MECA!B22:H22
+DOC005,2,3MECA,23,CCC F3,"Comunication, culture, citoyenneté Français",,S1,ambiguous_not_inferred,3,42,21,21,3MECA!B23:H23
+DOC005,2,3MECA,24,Projet Intégré,Projet d'intégration,,S1,ambiguous_not_inferred,6,21,10.5,10.5,3MECA!B24:H24
+DOC005,2,3MECA,25,Mécanique des fluides et systèmes hydrauliques et pneumatiques,Mécanique des systèmes et fluides,,S1,ambiguous_not_inferred,2,42,21,21,3MECA!B25:H25
+DOC005,2,3MECA,26,Environnement de l'entreprise,Management et environnement de l'entreprise,,S1,ambiguous_not_inferred,1.5,21,21,,3MECA!B26:H26
+DOC005,2,3MECA,27,Analyse et décision financière,Management et environnement de l'entreprise,,S1,ambiguous_not_inferred,1.5,21,,21,3MECA!B27:H27
+DOC005,3,3EET,4,Electronique,Systèmes électroniques et Instrumentation,,S1,ambiguous_not_inferred,5,63,42,21,3EET!B4:H4
+DOC005,3,3EET,5,Capteurs et Instrumentations,Systèmes électroniques et Instrumentation,,S1,ambiguous_not_inferred,3,30,,30,3EET!B5:H5
+DOC005,3,3EET,6,Algo et Prog. C,Programmation,,S1,ambiguous_not_inferred,2,30,30,,3EET!B6:H6
+DOC005,3,3EET,7,POO  C++,Programmation,,S1,ambiguous_not_inferred,2,30,,30,3EET!B7:H7
+DOC005,3,3EET,8,Maths pour l'ingénieur,Mathématiques appliquées,,S1,ambiguous_not_inferred,3,42,21,21,3EET!B8:H8
+DOC005,3,3EET,9,Probabilité et statiqtique,Mathématiques appliquées,,S1,ambiguous_not_inferred,3,42,21,21,3EET!B9:H9
+DOC005,3,3EET,10,Python pour calcul scientifique,Mathématiques appliquées,,S1,ambiguous_not_inferred,2,30,30,,3EET!B10:H10
+DOC005,3,3EET,11,CCC A3,"Comunication, culture, citoyenneté Anglais",,S1,ambiguous_not_inferred,3,42,21,21,3EET!B11:H11
+DOC005,3,3EET,12,"Signaux, ondes et propagation pour les télécommunications embarquées",Teélécommunication et Réseaux,,S1,ambiguous_not_inferred,4,42,21,21,3EET!B12:H12
+DOC005,3,3EET,13,Réseau IP et routage,Teélécommunication et Réseaux,,S1,ambiguous_not_inferred,3,30,,30,3EET!B13:H13
+DOC005,3,3EET,15,Microcontrolleurs et Systèmes Embarqués,Architectures matérielles et développement des systèmes embarqués,,S1,ambiguous_not_inferred,2,30,30,,3EET!B15:H15
+DOC005,3,3EET,16,Circuits Programmables et conception FPGA,Architectures matérielles et développement des systèmes embarqués,,S1,ambiguous_not_inferred,2,30,30,,3EET!B16:H16
+DOC005,3,3EET,17,Atelier C embarqué,Architectures matérielles et développement des systèmes embarqués,,S1,ambiguous_not_inferred,2,30,,30,3EET!B17:H17
+DOC005,3,3EET,18,Introduction à l'intelligence artificielle,Systèmes cyberphysiques et intelligence artificielle,,S1,ambiguous_not_inferred,2,30,,30,3EET!B18:H18
+DOC005,3,3EET,19,Sytèmes Cyberphysiques,Systèmes cyberphysiques et intelligence artificielle,,S1,ambiguous_not_inferred,2,30,,30,3EET!B19:H19
+DOC005,3,3EET,20,Electrotechnique et Convertisseurs Electriques,Énergie électrique et électronique de puissance,,S1,ambiguous_not_inferred,4,63,31.5,31.5,3EET!B20:H20
+DOC005,3,3EET,21,Automatique,Énergie électrique et électronique de puissance,,S1,ambiguous_not_inferred,2,30,30,,3EET!B21:H21
+DOC005,3,3EET,22,CCC F3,"Comunication, culture, citoyenneté Français",,S1,ambiguous_not_inferred,3,42,21,21,3EET!B22:H22
+DOC005,3,3EET,23,Projet Intégré,Projet d'intégration,,S1,ambiguous_not_inferred,6,21,10.5,10.5,3EET!B23:H23
+DOC005,3,3EET,24,Génie logiciel et modélisation UML,Ingénierie logicielle et modélisation des systèmes,,S1,ambiguous_not_inferred,2,42,21,21,3EET!B24:H24
+DOC005,3,3EET,25,Environnement de l'entreprise,Management et environnement de l'entreprise,,S1,ambiguous_not_inferred,1.5,21,21,,3EET!B25:H25
+DOC005,3,3EET,26,Analyse et décision financière,Management et environnement de l'entreprise,,S1,ambiguous_not_inferred,1.5,21,,21,3EET!B26:H26
+DOC005,4,4DS,5,Machine learning avancé,Apprentissage automatique et développement d’applications I,S1,S1,explicit,2,42,21,21,4DS!B5:H5
+DOC005,4,4DS,6,Sys exploi avancés,Administration Systèmes et Réseaux,S1,S1,explicit,2,21,21,,4DS!B6:H6
+DOC005,4,4DS,7,Services et administration réseaux,Administration Systèmes et Réseaux,S1,S1,explicit,2,21,21,,4DS!B7:H7
+DOC005,4,4DS,8,Sécurité informatique,Administration Systèmes et Réseaux,S1,S1,explicit,2,21,21,,4DS!B8:H8
+DOC005,4,4DS,9,Virtualisation et Cloud,Administration Systèmes et Réseaux,S1,S1,explicit,2,30,30,,4DS!B9:H9
+DOC005,4,4DS,10,Architecture des SI,Architecture n tiers I,S1,S1,explicit,3,42,21,21,4DS!B10:H10
+DOC005,4,4DS,11,Gestion de Projet,Management et Pilotage des projets,S1,S1,explicit,1.5,21,,21,4DS!B11:H11
+DOC005,4,4DS,12,Design & Ingénierie de l'innovation,Management et Pilotage des projets,S1,S1,explicit,2,42,21,21,4DS!B12:H12
+DOC005,4,4DS,13,CCC F4,"Comunication, culture, citoyenneté Français",S1,S1,explicit,2,30,,30,4DS!B13:H13
+DOC005,4,4DS,14,Stage d'immersion en entreprise,Stage,S1,S1,explicit,2,,,,4DS!B14:H14
+DOC005,4,4DS,15,Probabilités,Modélisation pour la data science I,S1,S1,explicit,3,42,21,21,4DS!B15:H15
+DOC005,4,4DS,16,Statistiques,Modélisation pour la data science I,S1,S1,explicit,2,21,,21,4DS!B16:H16
+DOC005,4,4DS,17,Informatique décisionelle,Intelligence des données I,S1,S1,explicit,3,42,21,21,4DS!B17:H17
+DOC005,4,4DS,20,Deep learning,Apprentissage automatique et développement d’applications II,S2,S2,explicit,2,21,21,,4DS!B20:H20
+DOC005,4,4DS,21,Application coté client,Apprentissage automatique et développement d’applications II,S2,S2,explicit,2,21,,21,4DS!B21:H21
+DOC005,4,4DS,22,MLOPS,Architecture n tiers II,S2,S2,explicit,2,21,,21,4DS!B22:H22
+DOC005,4,4DS,23,Archi web distribué,Architecture n tiers II,S2,S2,explicit,3,30,30,,4DS!B23:H23
+DOC005,4,4DS,24,Programmation Linéaire,Recherche Opérationnelle,S2,S2,explicit,2,30,30,,4DS!B24:H24
+DOC005,4,4DS,25,Graphes et appli,Recherche Opérationnelle,S2,S2,explicit,2,21,,21,4DS!B25:H25
+DOC005,4,4DS,26,CCC A3,"Comunication, culture, citoyenneté Anglais",S2,S2,explicit,3,42,21,21,4DS!B26:H26
+DOC005,4,4DS,27,Administration des bases de données,Gestion des Données,S2,S2,explicit,2,21,21,,4DS!B27:H27
+DOC005,4,4DS,28,Big Data,Gestion des Données,S2,S2,explicit,2,21,,21,4DS!B28:H28
+DOC005,4,4DS,29,Projet d'intégration,Projet d'intégration,S2,S2,explicit,6,84,42,42,4DS!B29:H29
+DOC005,4,4DS,30,Série Temporelle,Modélisation pour la data science II,S2,S2,explicit,2,21,21,,4DS!B30:H30
+DOC005,4,4DS,31,Advance Deep Learning,Intelligence des données II,S2,S2,explicit,3,21,,21,4DS!B31:H31
+DOC005,5,4CC,5,Machine learning avancé,Apprentissage automatique et développement d’applications I,S1,S1,explicit,2,42,21,21,4CC!B5:H5
+DOC005,5,4CC,6,Sys exploi avancés,Administration Systèmes et Réseaux,S1,S1,explicit,2,21,21,,4CC!B6:H6
+DOC005,5,4CC,7,Services et administration réseaux,Administration Systèmes et Réseaux,S1,S1,explicit,2,21,21,,4CC!B7:H7
+DOC005,5,4CC,8,Sécurité informatique,Administration Systèmes et Réseaux,S1,S1,explicit,2,21,21,,4CC!B8:H8
+DOC005,5,4CC,9,Virtualisation et Cloud,Administration Systèmes et Réseaux,S1,S1,explicit,2,30,30,,4CC!B9:H9
+DOC005,5,4CC,10,Architecture des SI,Architecture n tiers I,S1,S1,explicit,3,42,21,21,4CC!B10:H10
+DOC005,5,4CC,11,Gestion de Projet,Management et Pilotage des projets,S1,S1,explicit,1.5,21,,21,4CC!B11:H11
+DOC005,5,4CC,12,Design & Ingénierie de l'innovation,Management et Pilotage des projets,S1,S1,explicit,2,42,21,21,4CC!B12:H12
+DOC005,5,4CC,13,CCC F4,"Comunication, culture, citoyenneté Français",S1,S1,explicit,2,30,,30,4CC!B13:H13
+DOC005,5,4CC,14,Stage d'immersion en entreprise,Stage,S1,S1,explicit,2,,,,4CC!B14:H14
+DOC005,5,4CC,15,Access Control & Identity Managment,Securing Systems,S1,S1,explicit,2,21,,21,4CC!B15:H15
+DOC005,5,4CC,16,Cyber defense - systems & Net,and Infrastructures I,S1,S1,explicit,2,21,,21,4CC!B16:H16
+DOC005,5,4CC,17,Certification CCNA security,and Infrastructures I,S1,S1,explicit,1,9,,9,4CC!B17:H17
+DOC005,5,4CC,18,Administration des serveurs Unix,Administration et automatisation desinfrastructures Cloud I,S1,S1,explicit,2,30,30,,4CC!B18:H18
+DOC005,5,4CC,19,Advanced cloud infrastructure,Administration et automatisation desinfrastructures Cloud I,S1,S1,explicit,1,12,,12,4CC!B19:H19
+DOC005,5,4CC,22,Deep learning,Apprentissage automatique et développement,S2,S2,explicit,2,21,21,,4CC!B22:H22
+DOC005,5,4CC,23,Application coté client,d’applications II,S2,S2,explicit,2,21,,21,4CC!B23:H23
+DOC005,5,4CC,24,DEVOPS,Architecture n tiers II,S2,S2,explicit,2,21,,21,4CC!B24:H24
+DOC005,5,4CC,25,Archi web distribué,Architecture n tiers II,S2,S2,explicit,3,30,30,,4CC!B25:H25
+DOC005,5,4CC,26,Programmation Linéaire,Recherche Opérationnelle,S2,S2,explicit,2,30,30,,4CC!B26:H26
+DOC005,5,4CC,27,Graphes et appli,Recherche Opérationnelle,S2,S2,explicit,2,21,,21,4CC!B27:H27
+DOC005,5,4CC,28,CCC A3,"Comunication, culture, citoyenneté Anglais",S2,S2,explicit,3,42,21,21,4CC!B28:H28
+DOC005,5,4CC,29,Administration des bases de données,Gestion des Données,S2,S2,explicit,2,21,21,,4CC!B29:H29
+DOC005,5,4CC,30,Big Data,Gestion des Données,S2,S2,explicit,2,21,,21,4CC!B30:H30
+DOC005,5,4CC,31,Projet d'intégration,Projet d'intégration,S2,S2,explicit,6,84,42,42,4CC!B31:H31
+DOC005,5,4CC,32,Sécurité opérationnelle avancée,Securing Systems and Infrastructures II,S2,S2,explicit,2,21,21,,4CC!B32:H32
+DOC005,5,4CC,33,Orchestration of Containerized,Administration et automatisation des infrastructures Cloud II,S2,S2,explicit,2,30,,30,4CC!B33:H33
+DOC005,5,4CC,34,Initiation à l'automatisation,Administration et automatisation des infrastructures Cloud II,S2,S2,explicit,1,12,12,,4CC!B34:H34
+DOC005,6,4MECA,4,Péréphériques et techniques d'interfaçage,IoT et gestion des données,,S1,ambiguous_not_inferred,2,21,21,,4MECA!B4:H4
+DOC005,6,4MECA,5,Machine Learning,IoT et gestion des données,,S1,ambiguous_not_inferred,3,42,21,21,4MECA!B5:H5
+DOC005,6,4MECA,6,Projet IOT Industriel,IoT et gestion des données,,S1,ambiguous_not_inferred,3,42,21,21,4MECA!B6:H6
+DOC005,6,4MECA,7,Gestion projet,"Innovation, entrepreneuriat et gestion de projet",,S1,ambiguous_not_inferred,1.5,21,,21,4MECA!B7:H7
+DOC005,6,4MECA,8,Design et ingénierie de l'innovation,"Innovation, entrepreneuriat et gestion de projet",,S1,ambiguous_not_inferred,1.5,42,21,21,4MECA!B8:H8
+DOC005,6,4MECA,9,CCC F4,"Comunication, culture, citoyenneté Français",,S1,ambiguous_not_inferred,3,30,,30,4MECA!B9:H9
+DOC005,6,4MECA,10,Stage d'immersion en entreprise,Expérience professionnelle,,S1,ambiguous_not_inferred,2,,,,4MECA!B10:H10
+DOC005,6,4MECA,11,Mécanique vibratoire,Modélisation et comportement des systèmes mécaniques,,S1,ambiguous_not_inferred,2,21,,21,4MECA!B11:H11
+DOC005,6,4MECA,12,Modélisation par Eléments Finis,Modélisation et comportement des systèmes mécaniques,,S1,ambiguous_not_inferred,3,30,,30,4MECA!B12:H12
+DOC005,6,4MECA,13,Transmission de puissance,Modélisation et comportement des systèmes mécaniques,,S1,ambiguous_not_inferred,3,30,30,,4MECA!B13:H13
+DOC005,6,4MECA,14,Systèmes industriels Automatisés,Systèmes Automatisés,,S1,ambiguous_not_inferred,3,42,33,9,4MECA!B14:H14
+DOC005,6,4MECA,15,Supervision des Systèmes Industriels,Systèmes Automatisés,,S1,ambiguous_not_inferred,3,42,21,21,4MECA!B15:H15
+DOC005,6,4MECA,17,Conception des systèmes embarqués temps réel,Systèmes temps réel embarqués,,S1,ambiguous_not_inferred,3,42,21,21,4MECA!B17:H17
+DOC005,6,4MECA,18,Computer Vision,Traitement d'image,,S1,ambiguous_not_inferred,3.5,51,21,30,4MECA!B18:H18
+DOC005,6,4MECA,19,Optimisation et méthodes numériques,Méthodes Numériques pour l'ingénieur,,S1,ambiguous_not_inferred,3,42,21,21,4MECA!B19:H19
+DOC005,6,4MECA,20,CCC A4,"Comunication, culture, citoyenneté Anglais",,S1,ambiguous_not_inferred,3,42,21,21,4MECA!B20:H20
+DOC005,6,4MECA,21,Projet integré,Projet d'intégration,,S1,ambiguous_not_inferred,7,30,15,15,4MECA!B21:H21
+DOC005,6,4MECA,22,Techniques de Fabrication,Fabrication mécanique et industrialisation,,S1,ambiguous_not_inferred,2,30,30,,4MECA!B22:H22
+DOC005,6,4MECA,23,Technologie des machines Numériques et CFAO,Fabrication mécanique et industrialisation,,S1,ambiguous_not_inferred,2.5,42,21,21,4MECA!B23:H23
+DOC005,6,4MECA,24,Robotique,Robotique et systèmes mécatroniques,,S1,ambiguous_not_inferred,2,42,21,21,4MECA!B24:H24
+DOC005,6,4MECA,25,Commande des Systèmes Mécatroniques,Robotique et systèmes mécatroniques,,S1,ambiguous_not_inferred,2,42,21,21,4MECA!B25:H25
+DOC005,6,4MECA,26,Machine Electrique 2,Robotique et systèmes mécatroniques,,S1,ambiguous_not_inferred,2,21,,21,4MECA!B26:H26
+DOC005,7,4EET,4,Péréphériques et techniques d'interfaçage,IoT et gestion des données,,S1,ambiguous_not_inferred,2,21,21,,4EET!B4:H4
+DOC005,7,4EET,5,Machine Learning,IoT et gestion des données,,S1,ambiguous_not_inferred,3,42,21,21,4EET!B5:H5
+DOC005,7,4EET,6,Projet IOT Industriel,IoT et gestion des données,,S1,ambiguous_not_inferred,3,42,21,21,4EET!B6:H6
+DOC005,7,4EET,7,Gestion projet,"Innovation, entrepreneuriat et gestion de projet",,S1,ambiguous_not_inferred,1.5,21,,21,4EET!B7:H7
+DOC005,7,4EET,8,Design et ingénierie de l'innovation,"Innovation, entrepreneuriat et gestion de projet",,S1,ambiguous_not_inferred,1.5,42,21,21,4EET!B8:H8
+DOC005,7,4EET,9,CCC F4,"Comunication, culture, citoyenneté Français",,S1,ambiguous_not_inferred,3,30,,30,4EET!B9:H9
+DOC005,7,4EET,10,Stage d'immersion en entreprise,Expérience professionnelle,,S1,ambiguous_not_inferred,2,,,,4EET!B10:H10
+DOC005,7,4EET,11,"Théorie de l’information, codage et communications numériques",Transmission et cryptographie,,S1,ambiguous_not_inferred,4,42,21,21,4EET!B11:H11
+DOC005,7,4EET,12,"Systèmes de transmission optiques, RF et micro-ondes",Transmission et cryptographie,,S1,ambiguous_not_inferred,4,42,21,21,4EET!B12:H12
+DOC005,7,4EET,13,Système d’exploitation Linux,Systèmes et sécurité,,S1,ambiguous_not_inferred,2,21,21,,4EET!B13:H13
+DOC005,7,4EET,14,Cybersécurité,Systèmes et sécurité,,S1,ambiguous_not_inferred,4,42,21,21,4EET!B14:H14
+DOC005,7,4EET,16,Conception des systèmes embarqués temps réel,Systèmes temps réel embarqués,,S1,ambiguous_not_inferred,3,42,21,21,4EET!B16:H16
+DOC005,7,4EET,17,Développement pour systèmes embarqués,Systèmes temps réel embarqués,,S1,ambiguous_not_inferred,3,42,21,21,4EET!B17:H17
+DOC005,7,4EET,18,Machine Learning pour systèmes embarqués,Systèmes temps réel embarqués,,S1,ambiguous_not_inferred,1.5,21,21,,4EET!B18:H18
+DOC005,7,4EET,19,Computer Vision,Traitement d'image,,S1,ambiguous_not_inferred,3.5,52,30,21,4EET!B19:H19
+DOC005,7,4EET,20,Optimisation et méthodes numériques,Méthodes Numériques pour l'ingénieur,,S1,ambiguous_not_inferred,3,42,21,21,4EET!B20:H20
+DOC005,7,4EET,21,CCC A4,"Comunication, culture, citoyenneté Anglais",,S1,ambiguous_not_inferred,3,42,21,21,4EET!B21:H21
+DOC005,7,4EET,22,Projet integré,Projet d'intégration,,S1,ambiguous_not_inferred,7,30,15,15,4EET!B22:H22
+DOC005,7,4EET,23,Réseaux mobiles et softwarisation des réseaux,Réseaux,,S1,ambiguous_not_inferred,3,51,30,21,4EET!B23:H23
+DOC005,7,4EET,24,Technologies avancés sans fil,Réseaux,,S1,ambiguous_not_inferred,3,42,21,21,4EET!B24:H24
+DOC005,8,5DS,4,Projet IA & congition,Analyse des données,,S1,ambiguous_not_inferred,4,30,21,9,5DS!B4:H4
+DOC005,8,5DS,5,Deep Learning Avancé,Analyse des données,,S1,ambiguous_not_inferred,1.5,21,21,,5DS!B5:H5
+DOC005,8,5DS,6,Big Data Analytics,Analyse des données,,S1,ambiguous_not_inferred,1.5,21,21,,5DS!B6:H6
+DOC005,8,5DS,7,Optimisation pour la  ML,Optimisation pour l'IA,,S1,ambiguous_not_inferred,2,30,21,9,5DS!B7:H7
+DOC005,8,5DS,8,Probabilité 2,Optimisation pour l'IA,,S1,ambiguous_not_inferred,2,30,21,9,5DS!B8:H8
+DOC005,8,5DS,9,NLP et spécialisation,IA avancé,,S1,ambiguous_not_inferred,4,42,21,21,5DS!B9:H9
+DOC005,8,5DS,10,M-vision,IA avancé,,S1,ambiguous_not_inferred,2,21,21,,5DS!B10:H10
+DOC005,8,5DS,11,Initiation au cloud,Cloud et Sécurité,,S1,ambiguous_not_inferred,2,21,21,,5DS!B11:H11
+DOC005,8,5DS,12,Blockchain,Cloud et Sécurité,,S1,ambiguous_not_inferred,2,30,21,9,5DS!B12:H12
+DOC005,8,5DS,13,Préparation à la vie professionnelle F,Préparation à la vie professionnelle,,S1,ambiguous_not_inferred,1.5,15,,15,5DS!B13:H13
+DOC005,8,5DS,14,Préparation à la vie professionnelle A,Préparation à la vie professionnelle,,S1,ambiguous_not_inferred,1.5,15,,15,5DS!B14:H14
+DOC005,8,5DS,15,Déveloopement durable et responsabilité sociétale,Préparation à la vie professionnelle,,S1,ambiguous_not_inferred,1,15,,15,5DS!B15:H15
+DOC005,8,5DS,16,Stage ingénieur,Stage et professionnalisation,,S1,ambiguous_not_inferred,5,,,,5DS!B16:H16
+DOC005,8,5DS,17,Stage PFE,PFE,,S1,ambiguous_not_inferred,30,,,,5DS!B17:H17
+DOC005,9,5CC,3,DEVops,Gestion des données,,,ambiguous_not_inferred,3,30,21,9,5CC!B3:H3
+DOC005,9,5CC,4,Big DATA,Gestion des données,,,ambiguous_not_inferred,1,15,15,,5CC!B4:H4
+DOC005,9,5CC,5,Deep learning,Gestion des données,,,ambiguous_not_inferred,2,21,21,,5CC!B5:H5
+DOC005,9,5CC,6,Projet DATA CENTER,Projet DATA CENTER,,,ambiguous_not_inferred,4,30,30,9,5CC!B6:H6
+DOC005,9,5CC,7,Sécurité du cloud computing,Cloud et Virtualisation,,,ambiguous_not_inferred,2,30,                         ,9,5CC!B7:H7
+DOC005,9,5CC,8,Labs: Cybersecurity and coding,Cloud et Virtualisation,,,ambiguous_not_inferred,2,30,21,9,5CC!B8:H8
+DOC005,9,5CC,9,Digital Forensics,Cloud et Virtualisation,,,ambiguous_not_inferred,1,15,15,,5CC!B9:H9
+DOC005,9,5CC,10,Préparations aux certifications opérationnelles CEH,Préparations aux certifications professionnelles,,,ambiguous_not_inferred,2,30,21,9,5CC!B10:H10
+DOC005,9,5CC,11,Préparations aux certifications d'audit et management ISO,Préparations aux certifications professionnelles,,,ambiguous_not_inferred,2,30,21,9,5CC!B11:H11
+DOC005,9,5CC,12,AWS Fundamentals,AWS,,,ambiguous_not_inferred,2,30,21,9,5CC!B12:H12
+DOC005,9,5CC,13,Préparation à la vie professionnelle F,Préparation à la vie professionnelle,,,ambiguous_not_inferred,1.5,15,,15,5CC!B13:H13
+DOC005,9,5CC,14,Préparation à la vie professionnelle A,Préparation à la vie professionnelle,,,ambiguous_not_inferred,1.5,15,,15,5CC!B14:H14
+DOC005,9,5CC,15,Déveloopement durable et responsabilité sociétale,Préparation à la vie professionnelle,,,ambiguous_not_inferred,1,15,,15,5CC!B15:H15
+DOC005,9,5CC,16,Stage ingénieur,Stage et professionnalisation,,,ambiguous_not_inferred,5,,,,5CC!B16:H16
+DOC005,9,5CC,17,Stage PFE,PFE,,,ambiguous_not_inferred,30,,,,5CC!B17:H17
+DOC005,10,5MECA,4,Fiabilité et Sureté de Fonctionnement,Maintenance Industrielle,,S1,ambiguous_not_inferred,2,21,21,,5MECA!B4:H4
+DOC005,10,5MECA,5,Techniques de Maintenance Industrielle,Maintenance Industrielle,,S1,ambiguous_not_inferred,3,30,21,9,5MECA!B5:H5
+DOC005,10,5MECA,6,Surveillance et Diagnostic,Maintenance Industrielle,,S1,ambiguous_not_inferred,2,21,21,,5MECA!B6:H6
+DOC005,10,5MECA,7,RTOS,Commande Des Systèmes Mécatroniques,,S1,ambiguous_not_inferred,3,42,21,21,5MECA!B7:H7
+DOC005,10,5MECA,8,Techniques avancées de Commande des Systèmes Mécatroniques,Commande Des Systèmes Mécatroniques,,S1,ambiguous_not_inferred,2,21,21,,5MECA!B8:H8
+DOC005,10,5MECA,9,LEAN manufactiruing,Flux indutriel,,S1,ambiguous_not_inferred,3,30,21,9,5MECA!B9:H9
+DOC005,10,5MECA,10,Gestion de la qualité,Flux indutriel,,S1,ambiguous_not_inferred,2,21,21,,5MECA!B10:H10
+DOC005,10,5MECA,11,Supply chain,Gestion de production,,S1,ambiguous_not_inferred,2,30,21,,5MECA!B11:H11
+DOC005,10,5MECA,12,Gestion de la Production,Gestion de production,,S1,ambiguous_not_inferred,2,21,21,,5MECA!B12:H12
+DOC005,10,5MECA,13,Déveloopement durable et responsabilité sociétale,Préaparation à la vie professionnelles,,S1,ambiguous_not_inferred,1,15,,15,5MECA!B13:H13
+DOC005,10,5MECA,14,Préparation à la vie Professionnel F,Préaparation à la vie professionnelles,,S1,ambiguous_not_inferred,1.5,15,,15,5MECA!B14:H14
+DOC005,10,5MECA,15,Préparation à la vie Professionnel A,Préaparation à la vie professionnelles,,S1,ambiguous_not_inferred,1.5,15,,15,5MECA!B15:H15
+DOC005,10,5MECA,16,Stage Ingénieur,Stage et professionnalisation,,S1,ambiguous_not_inferred,5,,,,5MECA!B16:H16
+DOC005,10,5MECA,17,Stage PFE,PFE,,S1,ambiguous_not_inferred,30,,,,5MECA!B17:H17
+DOC005,11,5EET,4,Service et administration réseaux,Réseaux avancés,,S1,ambiguous_not_inferred,3,21,21,,5EET!B4:H4
+DOC005,11,5EET,5,BlockCHain et Cybersécurité,Réseaux avancés,,S1,ambiguous_not_inferred,3,30,21,9,5EET!B5:H5
+DOC005,11,5EET,6,Réseaux intelligents et NGN,Réseaux avancés,,S1,ambiguous_not_inferred,2,21,21,,5EET!B6:H6
+DOC005,11,5EET,7,NoC et réseaux à haut débit,Réseaux avancés,,S1,ambiguous_not_inferred,2,21,21,,5EET!B7:H7
+DOC005,11,5EET,8,Projet IA embarqué,Objets connectés et services,,S1,ambiguous_not_inferred,3,42,21,21,5EET!B8:H8
+DOC005,11,5EET,9,Wearable technologies,Objets connectés et services,,S1,ambiguous_not_inferred,2,21,21,,5EET!B9:H9
+DOC005,11,5EET,10,RTOS,Conception et developpements des système cyberphysique,,S1,ambiguous_not_inferred,3,42,21,21,5EET!B10:H10
+DOC005,11,5EET,11,Devops et test et validation,Conception et developpements des système cyberphysique,,S1,ambiguous_not_inferred,3,42,21,21,5EET!B11:H11
+DOC005,11,5EET,12,Déveloopement durable et responsabilité sociétale,Préaparation à la vie professionnelles,,S1,ambiguous_not_inferred,1,15,,15,5EET!B12:H12
+DOC005,11,5EET,13,Préparation à la vie professionnelle Français,Préaparation à la vie professionnelles,,S1,ambiguous_not_inferred,1.5,15, ,15,5EET!B13:H13
+DOC005,11,5EET,14,Préparation à la vie professionnell Anglais,Préaparation à la vie professionnelles,,S1,ambiguous_not_inferred,1.5,15,,15,5EET!B14:H14
+DOC005,11,5EET,15,Stage  Ingénieur,Stage et professionnalisation,,S1,ambiguous_not_inferred,5,,,,5EET!B15:H15
+DOC005,11,5EET,16,Stage PFE,PFE,,S1,ambiguous_not_inferred,30,,,,5EET!B16:H16

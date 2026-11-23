@@ -1,0 +1,74 @@
+[
+  {
+    "event_id": "EVT001",
+    "title": "SciData mini-training",
+    "date_as_printed": "2025-09-17",
+    "source": {
+      "doc_id": "DOC008",
+      "page": 2
+    },
+    "status": "historical_or_date_unresolved",
+    "upcoming": false,
+    "warning": "Date explicite, événement historique."
+  },
+  {
+    "event_id": "EVT002",
+    "title": "Participation TWiSE Night INSAT Tunis",
+    "date_as_printed": "2025-09-26",
+    "source": {
+      "doc_id": "DOC008",
+      "page": 3
+    },
+    "status": "historical_or_date_unresolved",
+    "upcoming": false,
+    "warning": "Date explicite, événement historique."
+  },
+  {
+    "event_id": "EVT003",
+    "title": "IEEE Insight Cybersecurity Hackathon",
+    "date_as_printed": "2025-11-29 / 2025-11-30",
+    "source": {
+      "doc_id": "DOC008",
+      "page": 6
+    },
+    "status": "historical_or_date_unresolved",
+    "upcoming": false,
+    "warning": "Dates imprimées, historique. Autres dates de cette page sans année et jours de semaine incohérents avec 2025."
+  },
+  {
+    "event_id": "EVT004",
+    "title": "Assemblée générale IEEE",
+    "date_as_printed": "Tuesday November 12, 8:00 PM",
+    "source": {
+      "doc_id": "DOC008",
+      "page": 6
+    },
+    "status": "historical_or_date_unresolved",
+    "upcoming": false,
+    "warning": "Année absente, ne pas normaliser en 2025 automatiquement."
+  },
+  {
+    "event_id": "EVT005",
+    "title": "Workshop cybersécurité IEEE",
+    "date_as_printed": "Friday November 15, 1:00 PM–4:00 PM",
+    "source": {
+      "doc_id": "DOC008",
+      "page": 6
+    },
+    "status": "historical_or_date_unresolved",
+    "upcoming": false,
+    "warning": "Année absente, ne pas présenter comme événement à venir."
+  },
+  {
+    "event_id": "EVT006",
+    "title": "Compétition n8n",
+    "date_as_printed": "Saturday April 25",
+    "source": {
+      "doc_id": "DOC008",
+      "page": 12
+    },
+    "status": "historical_or_date_unresolved",
+    "upcoming": false,
+    "warning": "Année absente, date non résolue."
+  }
+]

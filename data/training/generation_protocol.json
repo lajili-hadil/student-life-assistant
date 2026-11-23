@@ -1,0 +1,16 @@
+{
+  "created_on": "2026-11-23",
+  "generation": "assistant selected five source-supported facts per brochure; multilingual templates; no external API used",
+  "counts": {
+    "train": 60,
+    "validation": 15
+  },
+  "limitations": [
+    "Only 20 train fact groups, three languages per group; small and templated, not a sufficient learning corpus by itself.",
+    "Some questions contain the expected technical term and are easy; diversify after human review.",
+    "Arabic wording and semantic sufficiency require a human reviewer.",
+    "All examples remain quarantined, approved_for_training=false.",
+    "No synthetic questions generated from reserved test documents."
+  ],
+  "no_test_overlap_claim": "Source-disjoint by manifest; semantic overlap still requires human review when test questions are written."
+}

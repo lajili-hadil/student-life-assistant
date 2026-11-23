@@ -1,0 +1,102 @@
+{
+  "created_on": "2026-11-23",
+  "core_corpus_id": "ESPRIM-core-6470bd3da9b7a6a6",
+  "review_corpus_id": "ESPRIM-review-d02ed655afad22b4",
+  "core_sources": [
+    {
+      "doc_id": "DOC002",
+      "sha256": "584411fc13bbb0c5b7544c00ed526307a833edc97767f0543d13d1c8411bcab6"
+    },
+    {
+      "doc_id": "DOC003",
+      "sha256": "8383c2ca40d3481c6374d39892828cf442f5a7e755e646f5dc701d3b09429bb0"
+    }
+  ],
+  "review_sources": [
+    {
+      "doc_id": "DOC002",
+      "sha256": "584411fc13bbb0c5b7544c00ed526307a833edc97767f0543d13d1c8411bcab6"
+    },
+    {
+      "doc_id": "DOC003",
+      "sha256": "8383c2ca40d3481c6374d39892828cf442f5a7e755e646f5dc701d3b09429bb0"
+    },
+    {
+      "doc_id": "DOC004",
+      "sha256": "bc983d38f28bda825c87f659ed3fb232a716707162ee82b289f561a7be460093"
+    },
+    {
+      "doc_id": "DOC005",
+      "sha256": "f4a984cfb339d16df913dc82074a47841eee3e8e6caabfd89cbe1ab24b387343"
+    },
+    {
+      "doc_id": "DOC006",
+      "sha256": "ef955d05b519c3ade9a71e68f9b0bde8cb2fd9f4eec74361604c71d947b81a25"
+    },
+    {
+      "doc_id": "DOC008",
+      "sha256": "302974354b50af1b3f68208e24fec602c4be608291fbcd72d5813227a216c31c"
+    },
+    {
+      "doc_id": "DOC009",
+      "sha256": "745a849db5a80876451b9ad34b78ca34f0dc904327e1e85b757fd120e96afd9d"
+    },
+    {
+      "doc_id": "DOC010",
+      "sha256": "36ab10977b99c2f8b7973dccabda747a07feb42eb0772a1eac21da6b904a562f"
+    },
+    {
+      "doc_id": "DOC011",
+      "sha256": "d15a6284cc8393030eeaa9cdcf80e71c6b5fef1b98f0b3b2b20fd65b4ed4d5cb"
+    },
+    {
+      "doc_id": "DOC012",
+      "sha256": "53bd05d80a471db709a1c1ca8554976dddcbc1d091af860b11dcb4b060b09fea"
+    },
+    {
+      "doc_id": "DOC013",
+      "sha256": "0951fdd9c98f34836e092da7294f207121cc8e8037d6d906298338ad0cca552a"
+    },
+    {
+      "doc_id": "DOC014",
+      "sha256": "15eb2b6914ff6443b47bf665fe052042e8acd57ba39e93308fe9838c3f46a3bc"
+    },
+    {
+      "doc_id": "IMG001",
+      "sha256": "69e6022e31b360b480a60b42661e52e41afb4d2598b9625acb702ef042f5634a"
+    },
+    {
+      "doc_id": "IMG002",
+      "sha256": "1d85e0ca507f07c8b11ef9368d0a266501ca538d2852708fc018e5d06cfeded7"
+    },
+    {
+      "doc_id": "IMG003",
+      "sha256": "d9860645c2de52efcf98b5a13a4d2d1fb601298d4ac1a98e78f1e21da64a1b9e"
+    },
+    {
+      "doc_id": "IMG004",
+      "sha256": "22746fd45ea077d618617e9b176a9afd5154b11455957e8269aa589b9952f2f0"
+    },
+    {
+      "doc_id": "IMG005",
+      "sha256": "1ee45dac51010d9934d8b217b81741eb602c20c8a44aefa293957282972b51f3"
+    },
+    {
+      "doc_id": "IMG006",
+      "sha256": "7f4f68cfd00c73bbc05f21b9a4240ee5a212d130b55c4a907344daf0dc8857ae"
+    },
+    {
+      "doc_id": "CAP001",
+      "sha256": "ddea1159a18ca66a85622bc6b678231a496a4a1587101e9a7d69d48c7c6fbeb2"
+    },
+    {
+      "doc_id": "CAP002",
+      "sha256": "93eb4ea0f81bf6b41d9db34b05bb9d1353b6c1c1a2f16e5923e0434394970ee4"
+    }
+  ],
+  "extraction_version": "m4-2026-11-23-v1",
+  "snapshot_hash_includes_extracted_text": true,
+  "github_develop_commit": "cb5d5464f7a4c426a0046546d481d6dee608ecf3",
+  "production_status": "expanded_sources_pending_human_scope_and_permission_review",
+  "page_number_policy": "PDF physical pages 1-based; XLSX uses explicitly typed sheet ordinals; images use locator_kind=image; web export uses snapshot ordinal"
+}

@@ -31,3 +31,9 @@ mlruns/
 .idea/
 .DS_Store
 Thumbs.db
+
+# M4 generated duplicates and local handoff archives
+data/processed/texts/
+livrables/
+archives_nettoyage/
+tmp/
