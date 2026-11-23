@@ -1,0 +1,38 @@
+{
+  "reported_on": "2026-11-23",
+  "reported_by": "Achref",
+  "assertion": "Les sources, procédures et clubs, y compris les documents anciens ou ESPRIT, sont déjà validés d'après l'école.",
+  "basis": "Confirmation explicite de l'utilisateur dans la conversation du projet",
+  "scope": "Sources métier du corpus, procédures et fiches clubs; hors aperçu du questionnaire",
+  "school_reviewer_name": null,
+  "written_school_attachment": null,
+  "does_not_assert": [
+    "Un calendrier 2025-2026 ou une opportunité 2024 n'est pas redaté automatiquement en 2026-2027.",
+    "Aucune validation humaine des 90 questions ou de la calibration n'a été déclarée par l'utilisateur.",
+    "Le seuil du reranker n'a pas été calibré par cette confirmation."
+  ],
+  "source_sha256": {
+    "DOC001": "8cc7b4e8dc009bb930c37e6416f94fc368104313a2cd4a3680d1a33c4f89a753",
+    "DOC002": "584411fc13bbb0c5b7544c00ed526307a833edc97767f0543d13d1c8411bcab6",
+    "DOC003": "8383c2ca40d3481c6374d39892828cf442f5a7e755e646f5dc701d3b09429bb0",
+    "DOC004": "bc983d38f28bda825c87f659ed3fb232a716707162ee82b289f561a7be460093",
+    "DOC005": "f4a984cfb339d16df913dc82074a47841eee3e8e6caabfd89cbe1ab24b387343",
+    "DOC006": "ef955d05b519c3ade9a71e68f9b0bde8cb2fd9f4eec74361604c71d947b81a25",
+    "DOC007": "53247d97a8b7057b364791edc40574aeb84f51246a3ebb02fc9c9297d348dd91",
+    "DOC008": "302974354b50af1b3f68208e24fec602c4be608291fbcd72d5813227a216c31c",
+    "DOC009": "745a849db5a80876451b9ad34b78ca34f0dc904327e1e85b757fd120e96afd9d",
+    "DOC010": "36ab10977b99c2f8b7973dccabda747a07feb42eb0772a1eac21da6b904a562f",
+    "DOC011": "d15a6284cc8393030eeaa9cdcf80e71c6b5fef1b98f0b3b2b20fd65b4ed4d5cb",
+    "DOC012": "53bd05d80a471db709a1c1ca8554976dddcbc1d091af860b11dcb4b060b09fea",
+    "DOC013": "0951fdd9c98f34836e092da7294f207121cc8e8037d6d906298338ad0cca552a",
+    "DOC014": "15eb2b6914ff6443b47bf665fe052042e8acd57ba39e93308fe9838c3f46a3bc",
+    "IMG001": "69e6022e31b360b480a60b42661e52e41afb4d2598b9625acb702ef042f5634a",
+    "IMG002": "1d85e0ca507f07c8b11ef9368d0a266501ca538d2852708fc018e5d06cfeded7",
+    "IMG003": "d9860645c2de52efcf98b5a13a4d2d1fb601298d4ac1a98e78f1e21da64a1b9e",
+    "IMG004": "22746fd45ea077d618617e9b176a9afd5154b11455957e8269aa589b9952f2f0",
+    "IMG005": "1ee45dac51010d9934d8b217b81741eb602c20c8a44aefa293957282972b51f3",
+    "IMG006": "7f4f68cfd00c73bbc05f21b9a4240ee5a212d130b55c4a907344daf0dc8857ae",
+    "CAP001": "ddea1159a18ca66a85622bc6b678231a496a4a1587101e9a7d69d48c7c6fbeb2",
+    "CAP002": "93eb4ea0f81bf6b41d9db34b05bb9d1353b6c1c1a2f16e5923e0434394970ee4"
+  }
+}

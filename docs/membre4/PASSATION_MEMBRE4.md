@@ -2,6 +2,8 @@
 
 Academic and Student-Life Assistant — ESPRIM — 23 novembre 2026
 
+Mise à jour du 23 novembre : Achref confirme que l'école a validé les sources, procédures et clubs, y compris le périmètre des documents ESPRIT. Cette confirmation est enregistrée avec les empreintes dans `data/provenance/validation_ecole_2026-11-23.json`. Les 90 candidats ont été revus par l'assistant sur les sources, les réponses et les traductions, avec corrections de formulation consignées dans `revue_assistant_90.json`. Leur validation humaine reste distincte. Le corpus effectivement indexé et le seuil de refus restent à figer avec Wiem.
+
 Le dossier est organisé et le corpus est extrait. Les jeux de développement, de calibration et de données synthétiques sont livrés avec leur état de relecture. La clôture du membre 4 exige encore les validations humaines, les 90 questions humaines et un audit de sorties réelles du chatbot. Aucun de ces résultats n’a été simulé.
 
 ## Ce qui est livré
@@ -15,7 +17,7 @@ Le dossier est organisé et le corpus est extrait. Les jeux de développement, d
 | Corpus étendu | 83 enregistrements exploitables pour revue, avec sources historiques ou à confirmer | Profil `review`, pas une approbation de production |
 | Plans ingénieur | 216 lignes de modules, cellules, ECTS et volumes tels que fournis | Semestres ambigus non inventés |
 | Plans prépa | Six tableaux transcrits visuellement, totaux réconciliés | Relecture humaine des valeurs à faire |
-| Procédures | Demande stage, demande PFE, validation fin de stage, plus mobilité | Quatre brouillons ; choix F04 à valider, mobilité non confirmée pour ESPRIM |
+| Procédures | Demande stage, demande PFE, validation fin de stage, plus mobilité | Validation école confirmée par Achref ; détails absents non inventés |
 | Clubs et événements | 11 clubs et six entrées d’événements historiques ou à date non résolue | Période 2025–2026, pas un calendrier actuel |
 | DEV | 24 questions existantes, format harmonisé | Brouillon assisté par IA |
 | Calibration | V1 intacte, V2 de 30 questions dont 15 refus proches | Relecture avec Wiem avant réglage |
@@ -86,7 +88,7 @@ Une traduction ou une paraphrase doit rester dans le même groupe d’intention 
 
 ## Prochaines actions humaines dans l’ordre
 
-1. Achref et l’équipe valident le périmètre, les droits de réutilisation interne et la version des nouvelles sources. La transmission par utilisateur est enregistrée ; aucune autorisation institutionnelle écrite n’a été inventée.
+1. La validation métier de l'école est confirmée par Achref. Conserver l'édition et les traces de cette confirmation ; aucune pièce écrite ni identité de signataire non fournie n'est inventée. Choisir avec M1/Wiem les sources effectivement indexées avant le réglage du seuil.
 2. Achref et Wiem relisent les 30 annotations de calibration sur le snapshot choisi et renseignent leurs identités. Revoir les refus à chaque ajout de source. Ne régler aucun seuil sur le test.
 3. Deux personnes rédigent et relisent les 90 questions humaines dans le CSV fourni : 30 FR, 30 EN, 30 AR ; 24 positives et 6 sans réponse par langue selon le plan proposé. `target_answerable` est une consigne, pas un label établi. Remplir `answerable`, preuves, raison, auteur et relecteur.
 4. Relire le synthétique et les négatifs ; ne passer `approved_for_training` à true que pour les exemples acceptés. Diversifier les questions faciles contenant déjà la réponse.
@@ -98,11 +100,11 @@ Une traduction ou une paraphrase doit rester dans le même groupe d’intention 
 | Sujet | Ce qui manque |
 |---|---|
 | Finance | Grille applicable et règlement financier de Madame Hiba. Un lien candidat 2026–2027 avait été repéré mais n’a pas été validé ici. |
-| Mobilité | Confirmation de l’accès ESPRIM aux dispositifs ESPRIT, offres actuelles, conditions, calendrier et financement. La présentation est désormais disponible. |
+| Mobilité | Présentation et usage ESPRIM validés par l'école selon Achref. Compléter uniquement les offres, conditions, calendrier et financement absents des fichiers. |
 | Certifications | Conditions, calendrier, prix et contact ; les simples mentions de TOEIC, CCNA ou CSWA ne suffisent pas. |
-| Troisième procédure ESPRIM | Fiche de validation de fin de stage proposée et sourcée ; faire accepter le choix pour F04. Sinon, obtenir mobilité confirmée ou une procédure scolarité comme attestation/réinscription. |
+| Procédures ESPRIM | Les fiches sont validées par l'école selon Achref ; conserver les champs explicitement non précisés plutôt que compléter par supposition. |
 | Stage et PFE | Durées et délais, correction affectation, fiche d’accord versus proposition de sujet. |
-| Clubs | Actualisation 2026–2027, adhésion, contacts autorisés et événements à venir. Les documents 2025–2026 sont disponibles. |
+| Clubs | Sources validées par l'école selon Achref. Compléter les modalités d'adhésion, contacts et prochains événements si ces informations ne figurent pas dans les fichiers. |
 | Services étudiants | Accompagnement emploi/stages et avantages carte étudiante. |
 | Plans | Année applicable et certaines limites de semestres ; le fichier ingénieur est reçu. |
 
@@ -115,6 +117,8 @@ Utiliser Python avec les dépendances `pypdf`, `openpyxl` et `pydantic`, ainsi q
 ```powershell
 python -X utf8 scripts/membre4/build_data.py
 python -X utf8 scripts/membre4/prepare_deliverables.py
+python -X utf8 scripts/membre4/create_90_candidates.py
+python -X utf8 scripts/membre4/record_school_review.py
 python -X utf8 scripts/membre4/check_data.py
 python -X utf8 scripts/membre4/test_evaluate.py
 python -X utf8 scripts/membre4/run_bm25_baseline.py

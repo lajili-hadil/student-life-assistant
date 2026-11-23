@@ -1,5 +1,6 @@
 """Check the actual M4 handoff, without raw PDFs or model downloads in CI."""
 
+import hashlib
 import json
 import re
 from collections import Counter
@@ -84,3 +85,31 @@ def test_no_human_test_or_human_audit_is_falsely_declared_complete():
         (DATA / "evaluation/results/status.json").read_text(encoding="utf-8")
     )
     assert not status["real_final_results"]
+
+
+def test_school_source_confirmation_is_distinct_from_question_human_approval():
+    approval = json.loads(
+        (DATA / "provenance/validation_ecole_2026-11-23.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    sources = json.loads((DATA / "corpus/manifest.json").read_text(encoding="utf-8"))
+    for source in sources:
+        if source["doc_id"] in approval["source_sha256"]:
+            assert source["sha256"] == approval["source_sha256"][source["doc_id"]]
+            assert (
+                source["school_validation_status"]
+                == "school_confirmation_reported_by_user"
+            )
+    folder = DATA / "evaluation/test/candidats_90_validation_humaine"
+    report = json.loads(
+        (folder / "revue_assistant_90.json").read_text(encoding="utf-8")
+    )
+    assert report["questions_reviewed"] == 90
+    assert not report["human_review_completed"]
+    digest = hashlib.sha256(
+        (folder / "questions_90_A_VALIDER.jsonl")
+        .read_text(encoding="utf-8")
+        .encode("utf-8")
+    ).hexdigest()
+    assert digest == report["reviewed_dataset_sha256"]

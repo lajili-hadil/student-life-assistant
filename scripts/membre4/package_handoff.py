@@ -52,6 +52,8 @@ def main():
         "src/__init__.py",
         "src/common/__init__.py",
         "src/common/schemas.py",
+        "src/evaluation/__init__.py",
+        "src/evaluation/m4_eval.py",
         "src/ingestion/__init__.py",
         "src/ingestion/loader.py",
         "src/ingestion/cleaning.py",

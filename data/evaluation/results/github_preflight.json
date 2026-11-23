@@ -1,10 +1,12 @@
 {
   "date": "2026-11-23",
   "base_develop_commit": "cb5d5464f7a4c426a0046546d481d6dee608ecf3",
-  "pytest_passed": 31,
+  "pytest_passed": 32,
   "ruff_src_tests": "passed",
   "data_quality_check": "passed",
   "raw_sources_imported_locally_but_ignored": 23,
   "shared_schemas_modified": false,
-  "final_human_test_ready": false
+  "final_human_test_ready": false,
+  "school_source_confirmation_recorded": true,
+  "assistant_reviewed_candidates": 90
 }

@@ -97,6 +97,7 @@
   "extraction_version": "m4-2026-11-23-v1",
   "snapshot_hash_includes_extracted_text": true,
   "github_develop_commit": "cb5d5464f7a4c426a0046546d481d6dee608ecf3",
-  "production_status": "expanded_sources_pending_human_scope_and_permission_review",
-  "page_number_policy": "PDF physical pages 1-based; XLSX uses explicitly typed sheet ordinals; images use locator_kind=image; web export uses snapshot ordinal"
+  "production_status": "source_approval_reported; expanded_index_and_refusal_threshold_not_yet_frozen",
+  "page_number_policy": "PDF physical pages 1-based; XLSX uses explicitly typed sheet ordinals; images use locator_kind=image; web export uses snapshot ordinal",
+  "school_validation_status": "confirmed_as_reported_by_Achref_2026-11-23"
 }

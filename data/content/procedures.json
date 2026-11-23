@@ -2,7 +2,7 @@
   {
     "procedure_id": "PROC001",
     "title": "Demander un stage de perfectionnement",
-    "status": "draft_source_supported",
+    "status": "school_validation_reported",
     "scope": "ESPRIM stage ouvrier ou technicien",
     "sources": [
       {
@@ -75,12 +75,13 @@
       "Délai de délivrance",
       "Canal électronique",
       "Remplacement ou correction affectation"
-    ]
+    ],
+    "school_validation_status": "confirmed_as_reported_by_Achref_2026-11-23"
   },
   {
     "procedure_id": "PROC002",
     "title": "Demander une affectation PFE",
-    "status": "draft_inconsistency_to_resolve",
+    "status": "school_validation_reported",
     "scope": "ESPRIM PFE",
     "sources": [
       {
@@ -152,12 +153,13 @@
       "Date limite",
       "Circuit de validation du sujet",
       "Modalités de correction affectation"
-    ]
+    ],
+    "school_validation_status": "confirmed_as_reported_by_Achref_2026-11-23"
   },
   {
     "procedure_id": "PROC003",
     "title": "Faire valider un stage professionnel",
-    "status": "draft_source_supported",
+    "status": "school_validation_reported",
     "scope": "ESPRIM validation de fin de stage, distincte de la demande initiale",
     "sources": [
       {
@@ -209,13 +211,14 @@
       "Format du rapport et du journal",
       "Calendrier et organisation de l’évaluation",
       "Confirmer avec l’équipe que cette procédure de validation est retenue comme troisième procédure F04; ne pas la compter comme une troisième famille administrative"
-    ]
+    ],
+    "school_validation_status": "confirmed_as_reported_by_Achref_2026-11-23"
   },
   {
     "procedure_id": "PROC004",
     "title": "Candidater à une mobilité internationale",
-    "status": "draft_not_validated_for_ESPRIM",
-    "scope": "Présentation ESPRIT du 23 octobre 2024; périmètre ESPRIM à confirmer",
+    "status": "school_validation_reported",
+    "scope": "Présentation ESPRIT du 23 octobre 2024; usage ESPRIM confirmé par l'école selon Achref; modalités et dates de l'édition conservées.",
     "sources": [
       {
         "doc_id": "DOC006",
@@ -307,6 +310,7 @@
       "Offres actuelles",
       "Calendrier",
       "Pièces et financement par destination"
-    ]
+    ],
+    "school_validation_status": "confirmed_as_reported_by_Achref_2026-11-23"
   }
 ]
