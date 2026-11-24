@@ -1,7 +1,11 @@
 """Préparation des données pour le fine-tuning contrastif des embeddings.
 
-Entrée : paires au format du membre 4 (JSONL), une par ligne :
-    {"id", "question", "language", "source_id", "page", "evidence", "intent_group", "origin"}
+Entrée : paires du membre 4 (JSONL), une par ligne. Deux formats acceptés :
+    v1 : {"id", "question", "language", "source_id", "page", "evidence": str, "intent_group"}
+    v2 : {"qid", "question", "language", "gold_pages": [{doc_id, page}],
+          "evidence": [{doc_id, page, quote}], "intent_group", "split",
+          "approved_for_training": bool, "corpus_id"}
+En v2, seuls les exemples `approved_for_training: true` sont gardés, sauf demande explicite.
 
 Étapes :
 1. retrouver le chunk positif à partir de source_id + page + evidence ;
@@ -35,6 +39,30 @@ class Example:
     negatives: list[Chunk] = field(default_factory=list)
     source_id: str = ""
     page: int = 0
+    split: str | None = None
+    gold_pages: list[tuple[str, int]] = field(default_factory=list)
+
+
+def normalize_pair(p: dict) -> dict:
+    """Ramène v1 et v2 à : id, question, language, answerable, gold, quotes, group, split, approved."""
+    if "gold_pages" in p:
+        gold = [(g["doc_id"], int(g["page"])) for g in p["gold_pages"]]
+        quotes = [e.get("quote", "") for e in p.get("evidence") or [] if isinstance(e, dict)]
+    else:
+        gold = [(p["source_id"], int(p["page"]))] if p.get("source_id") else []
+        quotes = [p["evidence"]] if isinstance(p.get("evidence"), str) and p["evidence"] else []
+    return {
+        "id": p.get("qid") or p["id"],
+        "question": p["question"],
+        "language": p.get("language", "fr"),
+        "answerable": p.get("answerable", True) is not False,
+        "gold": gold,
+        "quotes": [q for q in quotes if q.strip()],
+        "group": p.get("intent_group") or p.get("qid") or p["id"],
+        "split": p.get("split"),
+        "approved": p.get("approved_for_training"),
+        "corpus_id": p.get("corpus_id"),
+    }
 
 
 def load_pairs(path: str | Path) -> list[dict]:
@@ -56,35 +84,43 @@ def jaccard(a: str, b: str) -> float:
 
 
 def match_positive(pair: dict, chunks: list[Chunk]) -> Chunk | None:
-    """Chunk de la bonne page qui contient l'evidence ; sinon celui qui la recouvre le plus."""
-    page_chunks = [c for c in chunks if c.doc_id == pair["source_id"] and c.page == int(pair["page"])]
+    """Chunk d'une des pages attendues qui contient une citation de preuve ;
+    sinon celui qui recouvre le plus de mots de la preuve ; sinon le premier de la page."""
+    p = pair if "gold" in pair else normalize_pair(pair)
+    gold = set(p["gold"])
+    page_chunks = [c for c in chunks if (c.doc_id, c.page) in gold]
     if not page_chunks:
         return None
-    evidence = _norm(pair.get("evidence") or "")
-    if evidence:
+    quotes = [_norm(q) for q in p["quotes"]]
+    for q in quotes:
         for c in page_chunks:
-            if evidence in _norm(c.text):
+            if q and q in _norm(c.text):
                 return c
-        ev_tokens = set(tokenize(evidence))
-        return max(page_chunks, key=lambda c: len(ev_tokens & set(tokenize(c.text))))
+    if quotes:
+        tokens = set(tokenize(" ".join(quotes)))
+        return max(page_chunks, key=lambda c: len(tokens & set(tokenize(c.text))))
     return page_chunks[0]
 
 
-def build_examples(pairs: list[dict], chunks: list[Chunk]) -> tuple[list[Example], list[str]]:
+def build_examples(pairs: list[dict], chunks: list[Chunk],
+                   include_unapproved: bool = False) -> tuple[list[Example], list[str]]:
     """Retourne les exemples et la liste des paires ignorées (avec la raison)."""
     examples, skipped = [], []
-    for p in pairs:
-        if p.get("answerable") is False:
-            skipped.append(f"{p.get('id')}: question sans réponse (inutile pour le contrastif)")
+    for raw in pairs:
+        p = normalize_pair(raw)
+        if not p["answerable"]:
+            skipped.append(f"{p['id']}: question sans réponse (inutile pour le contrastif)")
+            continue
+        if p["approved"] is False and not include_unapproved:
+            skipped.append(f"{p['id']}: non approuvée pour l'entraînement (approved_for_training=false)")
             continue
         pos = match_positive(p, chunks)
         if pos is None:
-            skipped.append(f"{p.get('id')}: page {p.get('source_id')} p{p.get('page')} absente de l'index")
+            skipped.append(f"{p['id']}: pages {p['gold']} absentes de l'index")
             continue
         examples.append(Example(
-            id=p["id"], question=p["question"], language=p.get("language", "fr"),
-            group=p.get("intent_group") or p["id"], positive=pos,
-            source_id=pos.doc_id, page=pos.page,
+            id=p["id"], question=p["question"], language=p["language"], group=p["group"],
+            positive=pos, source_id=pos.doc_id, page=pos.page, split=p["split"], gold_pages=p["gold"],
         ))
     return examples, skipped
 
@@ -100,10 +136,13 @@ def group_split(examples: list[Example], val_ratio: float = 0.2,
     return train, val
 
 
-def is_false_negative(candidate: Chunk, positive: Chunk, dup_threshold: float) -> bool:
+def is_false_negative(candidate: Chunk, positive: Chunk, dup_threshold: float,
+                      gold_pages: list[tuple[str, int]] | None = None) -> bool:
     if candidate.chunk_id == positive.chunk_id:
         return True
     if (candidate.doc_id, candidate.page) == (positive.doc_id, positive.page):
+        return True
+    if gold_pages and (candidate.doc_id, candidate.page) in set(gold_pages):
         return True
     return jaccard(candidate.text, positive.text) >= dup_threshold
 
@@ -123,13 +162,13 @@ def mine_hard_negatives(examples: list[Example], retriever, n: int = 1, top_k: i
         for p in retriever.retrieve(ex.question, ex.language, top_k):
             if len(ex.negatives) >= n:
                 break
-            if is_false_negative(p.chunk, ex.positive, dup_threshold):
+            if is_false_negative(p.chunk, ex.positive, dup_threshold, ex.gold_pages):
                 if p.chunk.chunk_id != ex.positive.chunk_id:
                     stats["rejected_duplicates"] += 1
                 continue
             ex.negatives.append(p.chunk)
             stats["hard"] += 1
-        pool = [c for c in all_chunks if not is_false_negative(c, ex.positive, dup_threshold)
+        pool = [c for c in all_chunks if not is_false_negative(c, ex.positive, dup_threshold, ex.gold_pages)
                 and c not in ex.negatives]
         while len(ex.negatives) < n and pool:
             ex.negatives.append(pool.pop(rng.randrange(len(pool))))
@@ -140,7 +179,19 @@ def mine_hard_negatives(examples: list[Example], retriever, n: int = 1, top_k: i
 def as_eval_questions(examples: list[Example]) -> list[dict]:
     """Format attendu par src.evaluation.retrieval_eval.evaluate."""
     return [{"id": e.id, "question": e.question, "language": e.language, "answerable": True,
-             "source_id": e.source_id, "page": e.page} for e in examples]
+             "gold_pages": [{"doc_id": d, "page": pg} for d, pg in (e.gold_pages or [(e.source_id, e.page)])]}
+            for e in examples]
+
+
+def split_examples(examples: list[Example], val_ratio: float = 0.2,
+                   seed: int = 42) -> tuple[list[Example], list[Example], str]:
+    """Utilise le champ `split` du membre 4 s'il est présent (train / validation), sinon
+    une séparation par intent_group. Retourne (train, validation, méthode)."""
+    if examples and all(e.split in ("train", "validation") for e in examples):
+        return ([e for e in examples if e.split == "train"],
+                [e for e in examples if e.split == "validation"], "split du membre 4")
+    train, val = group_split(examples, val_ratio, seed)
+    return train, val, "par intent_group"
 
 
 def smoke_pairs(chunks: list[Chunk]) -> list[dict]:
