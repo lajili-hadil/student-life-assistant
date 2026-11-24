@@ -40,16 +40,24 @@ CANDIDATES: dict[str, ModelSpec] = {
 
 
 class SentenceTransformerEmbedder:
-    """Enveloppe sentence-transformers. Vecteurs normalisés : produit scalaire = cosinus."""
+    """Enveloppe sentence-transformers. Vecteurs normalisés : produit scalaire = cosinus.
 
-    def __init__(self, key_or_hf_id: str, device: str | None = None, batch_size: int = 16):
-        from sentence_transformers import SentenceTransformer
+    `key_or_hf_id` fixe les préfixes (ex. « bge-m3 », « e5-base ») ; `model_path` permet de
+    charger un modèle affiné localement en gardant les préfixes du modèle de base ;
+    `model` permet de réutiliser un modèle déjà chargé (évaluation pendant l'entraînement).
+    """
 
+    def __init__(self, key_or_hf_id: str, device: str | None = None, batch_size: int = 16,
+                 model_path: str | None = None, model=None):
         self.spec = CANDIDATES.get(key_or_hf_id, ModelSpec(key_or_hf_id))
-        self.name = self.spec.hf_id
+        self.name = model_path or self.spec.hf_id
         self.batch_size = batch_size
-        self.model = SentenceTransformer(self.spec.hf_id, device=device)
-        self.model.max_seq_length = self.spec.max_seq_length
+        if model is None:
+            from sentence_transformers import SentenceTransformer
+
+            model = SentenceTransformer(model_path or self.spec.hf_id, device=device)
+            model.max_seq_length = self.spec.max_seq_length
+        self.model = model
 
     def _encode(self, texts: list[str]) -> np.ndarray:
         return self.model.encode(texts, batch_size=self.batch_size, normalize_embeddings=True,
@@ -85,7 +93,7 @@ class HashingEmbedder:
     encode_passages = encode_queries
 
 
-def load_embedder(key: str, device: str | None = None) -> Embedder:
+def load_embedder(key: str, device: str | None = None, model_path: str | None = None) -> Embedder:
     if key == "hashing-test":
         return HashingEmbedder()
-    return SentenceTransformerEmbedder(key, device=device)
+    return SentenceTransformerEmbedder(key, device=device, model_path=model_path)
