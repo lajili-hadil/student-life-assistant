@@ -8,9 +8,12 @@ Exemples :
     # vérifier que tout tourne (paires factices, pas de résultats publiables)
     python -m training.embeddings.train_contrastive --pack data/raw/handoff_membre1 --smoke
 
-    # vrai entraînement, avec les paires du membre 4 (Colab, GPU)
-    python -m training.embeddings.train_contrastive --pack data/raw/handoff_membre1 \
-        --pairs data/processed/train_pairs.jsonl --base bge-m3 --epochs 2
+    # paires du membre 4 (dépôt) : train + validation, documents du snapshot « review »
+    python -m training.embeddings.train_contrastive --pack data \
+        --pairs data/training/train_synthetic_DRAFT.jsonl data/training/validation_synthetic_DRAFT.jsonl
+
+    Les paires non relues (approved_for_training=false) sont refusées ; --include-unapproved
+    permet un essai technique, marqué comme tel dans le rapport (résultats non publiables).
 
 Sorties :
     models/<run>/                        modèle affiné (non versionné : trop lourd)
@@ -26,16 +29,16 @@ from pathlib import Path
 
 from src.evaluation.retrieval_eval import evaluate
 from src.ingestion.chunking import build_chunks
-from src.ingestion.loader import load_dev_questions, load_pages
+from src.ingestion.loader import load_corpus, load_dev_questions, snapshot_for
 from src.retrieval.embedders import SentenceTransformerEmbedder
 from src.retrieval.retriever import DenseRetriever, index_text, to_contract
 from training.embeddings.data import (
     as_eval_questions,
     build_examples,
-    group_split,
     load_pairs,
     mine_hard_negatives,
     smoke_pairs,
+    split_examples,
 )
 
 
@@ -63,7 +66,11 @@ def to_dataset(examples, spec, use_context: bool, n_neg: int):
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pack", type=Path, required=True, help="dossier handoff_membre1 (corpus + DEV)")
-    ap.add_argument("--pairs", type=Path, help="paires d'entraînement (format du membre 4)")
+    ap.add_argument("--pairs", type=Path, nargs="+", help="fichier(s) de paires (format du membre 4)")
+    ap.add_argument("--include-unapproved", action="store_true",
+                    help="garder les paires non relues : essai technique uniquement")
+    ap.add_argument("--snapshot", default=None,
+                    help="corpus d'entraînement (défaut : celui des paires, ex. review)")
     ap.add_argument("--smoke", action="store_true", help="paires factices pour tester le script")
     ap.add_argument("--base", default="bge-m3", help="clé (bge-m3, e5-base…) ou id Hugging Face")
     ap.add_argument("--base-path", default=None, help="chemin local du modèle de base (optionnel)")
@@ -107,26 +114,43 @@ def main() -> None:
     run_name = args.run_name or f"{args.base.replace('/', '_')}-ft-{time.strftime('%Y%m%d-%H%M')}"
     if args.smoke:
         run_name += "-SMOKE"
+    elif args.include_unapproved:
+        run_name += "-ESSAI-NON-RELU"
 
     # 1. Corpus et données
-    chunks = build_chunks(load_pages(args.pack), args.chunk_size, args.overlap)
-    pairs = smoke_pairs(chunks) if args.smoke else load_pairs(args.pairs)
-    examples, skipped = build_examples(pairs, chunks)
-    train, val = group_split(examples, args.val_ratio, args.seed)
-    print(f"{len(examples)} exemples ({len(skipped)} ignorés) → train {len(train)}, validation {len(val)}")
-    for s in skipped[:10]:
-        print("   ignoré :", s)
+    pairs = [] if args.smoke else [p for f in args.pairs for p in load_pairs(f)]
+    snapshot = args.snapshot or snapshot_for(args.pack, {p.get("corpus_id") for p in pairs} - {None})
+    corpus = load_corpus(args.pack, snapshot=snapshot)
+    chunks = build_chunks(corpus.pages, args.chunk_size, args.overlap)
+    if args.smoke:
+        pairs = smoke_pairs(chunks)
+    examples, skipped = build_examples(pairs, chunks, include_unapproved=args.include_unapproved)
+    train, val, split_method = split_examples(examples, args.val_ratio, args.seed)
+    unapproved_used = args.include_unapproved and any(p.get("approved_for_training") is False for p in pairs)
+    print(f"Corpus {corpus.corpus_id} ({len(chunks)} chunks) | {len(examples)} exemples "
+          f"({len(skipped)} ignorés) → train {len(train)}, validation {len(val)} [{split_method}]")
+    if unapproved_used:
+        print("ESSAI TECHNIQUE : paires non relues incluses, résultats non publiables.")
+    for s_ in skipped[:10]:
+        print("   ignoré :", s_)
     if not train:
-        raise SystemExit("Aucun exemple d'entraînement.")
+        raise SystemExit("Aucun exemple d'entraînement. Si les paires ne sont pas encore relues "
+                         "(approved_for_training=false), attendre la relecture ou ajouter "
+                         "--include-unapproved pour un essai technique.")
+
+    # Questions DEV : évaluées sur leur propre corpus (core), comparable à la baseline
+    dev = load_dev_questions(args.pack)
+    dev_snapshot = snapshot_for(args.pack, {q.get("corpus_id") for q in dev} - {None})
+    dev_chunks = build_chunks(load_corpus(args.pack, snapshot=dev_snapshot).pages,
+                              args.chunk_size, args.overlap) if dev_snapshot != snapshot else chunks
 
     # 2. Modèle de base
     base = SentenceTransformerEmbedder(args.base, model_path=args.base_path)
     base.model.max_seq_length = args.max_seq_length
     spec = base.spec
 
-    dev = load_dev_questions(args.pack)
     before = {"validation": score(base, chunks, as_eval_questions(val), use_context) if val else None,
-              "dev": score(base, chunks, dev, use_context)}
+              "dev": score(base, dev_chunks, dev, use_context)}
     print("Avant — validation :", (before["validation"] or {}).get("all"), "| DEV :", before["dev"].get("all"))
 
     # 3. Négatifs difficiles extraits avec le modèle de base
@@ -166,14 +190,19 @@ def main() -> None:
     # 5. Évaluation après
     tuned = SentenceTransformerEmbedder(args.base, model=model)
     after = {"validation": score(tuned, chunks, as_eval_questions(val), use_context) if val else None,
-             "dev": score(tuned, chunks, dev, use_context)}
+             "dev": score(tuned, dev_chunks, dev, use_context)}
     print("Après — validation :", (after["validation"] or {}).get("all"), "| DEV :", after["dev"].get("all"))
 
     report = {
         "run": run_name,
         "smoke_test": args.smoke,
+        "unapproved_data_used": unapproved_used,
+        "publishable": not args.smoke and not unapproved_used,
+        "train_corpus": {"snapshot": snapshot, "corpus_id": corpus.corpus_id, "n_chunks": len(chunks)},
+        "dev_corpus": {"snapshot": dev_snapshot, "n_chunks": len(dev_chunks)},
+        "split_method": split_method,
         "base_model": spec.hf_id if not args.base_path else args.base_path,
-        "config": {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(args).items()},
+        "config": json.loads(json.dumps(vars(args), default=str)),
         "data": {"pairs": len(pairs), "examples": len(examples), "skipped": skipped,
                  "train": len(train), "validation": len(val),
                  "train_groups": len({e.group for e in train}), "negatives": mining},

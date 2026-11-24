@@ -79,7 +79,8 @@ def test_context_header_has_family_and_page_title():
     meta = {"family": "PFE"}
     page = Page("DOC3", 3, HEADER + "FICHE DE PROPOSITION DE SUJET\nTitre du sujet ………", meta=meta)
     other = Page("DOC3", 1, HEADER + "Objet : Demande de stage PFE\nTexte.", meta=meta)
-    chunks = build_chunks([page, other], chunk_size=50, overlap=0)
+    third = Page("DOC3", 2, HEADER + "Fiche d’accord\nNom de l’entreprise …", meta=meta)
+    chunks = build_chunks([page, other, third], chunk_size=50, overlap=0)
     assert chunks[0].context == "Projet de fin d'études (PFE) — FICHE DE PROPOSITION DE SUJET"
     assert chunks[1].context.endswith("Demande de stage PFE")
     assert "PFE" not in chunks[0].text.split("\n")[1]  # le texte affiché n'est pas modifié
