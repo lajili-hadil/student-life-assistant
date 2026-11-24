@@ -10,304 +10,134 @@ def normalize(t):
     return re.sub(r"\s+", " ", t).casefold()
 
 
-# Curated by the assistant from the five original brochures, never from reserved test documents.
-# A fact is not a certification offer, syllabus version, or promise of professional eligibility.
+# Questions are authored independently of the document titles. Evidence stays verbatim.
+REWRITES = json.loads(
+    Path(__file__).with_name("synthetic_rewrites.json").read_text(encoding="utf-8")
+)
 FACTS = {
-    "DOC009": [
-        (
-            "JAVA",
-            (
-                "Quel langage orienté objet est cité ?",
-                "Which object oriented programming language is named?",
-                "ما لغة البرمجة كائنية التوجه المذكورة؟",
-            ),
-        ),
-        (
-            "UML",
-            (
-                "Quel langage de modélisation est mentionné ?",
-                "Which modelling language is mentioned?",
-                "ما لغة النمذجة المذكورة؟",
-            ),
-        ),
-        (
-            "BDNoSQL",
-            (
-                "Quelle technologie de données NoSQL est citée ?",
-                "Which NoSQL data technology is named?",
-                "ما تقنية بيانات NoSQL المذكورة؟",
-            ),
-        ),
-        (
-            "Devops",
-            (
-                "Quelle pratique DevOps apparaît dans les domaines enseignés ?",
-                "Which DevOps practice appears among the teaching domains?",
-                "ما ممارسة DevOps الواردة ضمن مجالات التدريس؟",
-            ),
-        ),
-        (
-            "Deep learning",
-            (
-                "Quel domaine de deep learning est mentionné ?",
-                "Which deep learning field is mentioned?",
-                "ما مجال التعلم العميق المذكور؟",
-            ),
-        ),
-    ],
-    "DOC010": [
-        (
-            "VHDL",
-            (
-                "Quel langage de description des circuits numériques est cité ?",
-                "Which hardware description language is named?",
-                "ما لغة وصف الدارات الرقمية المذكورة؟",
-            ),
-        ),
-        (
-            "Robotique",
-            (
-                "La robotique fait-elle partie des domaines présentés ?",
-                "Is robotics among the fields presented?",
-                "هل الروبوتات ضمن المجالات المعروضة؟",
-            ),
-        ),
-        (
-            "CATIA et ABACUS",
-            (
-                "Quels outils sont cités pour la modélisation et le calcul par éléments finis ?",
-                "Which tools are named for modelling and finite element analysis?",
-                "ما الأدوات المذكورة للنمذجة وحساب العناصر المحدودة؟",
-            ),
-        ),
-        (
-            "Linux",
-            (
-                "Quel système d’exploitation est nommé ?",
-                "Which operating system is named?",
-                "ما نظام التشغيل المذكور؟",
-            ),
-        ),
-        (
-            "TOEIC",
-            (
-                "Quel test de langue est cité dans l’approche professionnelle ?",
-                "Which language test is named in the professional approach?",
-                "ما اختبار اللغة المذكور ضمن المقاربة المهنية؟",
-            ),
-        ),
-    ],
-    "DOC011": [
-        (
-            "C Embarqué",
-            (
-                "Quel langage C spécialisé est mentionné ?",
-                "Which specialised C programming area is named?",
-                "ما مجال برمجة C المتخصص المذكور؟",
-            ),
-        ),
-        (
-            "RTOS",
-            (
-                "Quel type de système d’exploitation temps réel est cité ?",
-                "Which type of real time operating system is named?",
-                "ما نوع نظام التشغيل الآني المذكور؟",
-            ),
-        ),
-        (
-            "UART",
-            (
-                "Quel protocole UART apparaît parmi les communications standards ?",
-                "Which UART protocol appears among standard communications?",
-                "ما بروتوكول UART المذكور ضمن الاتصالات القياسية؟",
-            ),
-        ),
-        (
-            "machine learning",
-            (
-                "Quel apprentissage automatique est mentionné ?",
-                "Which machine learning field is mentioned?",
-                "ما مجال تعلم الآلة المذكور؟",
-            ),
-        ),
-        (
-            "TOEIC",
-            (
-                "Quel test de langue figure dans l’approche professionnelle ?",
-                "Which language test appears in the professional approach?",
-                "ما اختبار اللغة الوارد ضمن المقاربة المهنية؟",
-            ),
-        ),
-    ],
-    "DOC012": [
-        (
-            "Step 7 et WinCC",
-            (
-                "Quels outils d’automatisation sont cités avec les outils numériques ?",
-                "Which automation tools are listed with numerical tools?",
-                "ما أدوات الأتمتة الواردة مع الأدوات الرقمية؟",
-            ),
-        ),
-        (
-            "Robotique",
-            (
-                "La robotique est-elle mentionnée parmi les systèmes automatisés ?",
-                "Is robotics mentioned among automated systems?",
-                "هل الروبوتات مذكورة ضمن الأنظمة المؤتمتة؟",
-            ),
-        ),
-        (
-            "Maintenance Industrielle",
-            (
-                "Quel domaine de maintenance est présenté ?",
-                "Which maintenance field is presented?",
-                "ما مجال الصيانة المعروض؟",
-            ),
-        ),
-        (
-            "TOEIC",
-            (
-                "Quel test de langue apparaît dans l’approche professionnelle ?",
-                "Which language test appears in the professional approach?",
-                "ما اختبار اللغة الوارد ضمن المقاربة المهنية؟",
-            ),
-        ),
-        (
-            "JAVA",
-            (
-                "Quel langage orienté objet est cité ?",
-                "Which object oriented programming language is named?",
-                "ما لغة البرمجة كائنية التوجه المذكورة؟",
-            ),
-        ),
-    ],
-    "DOC013": [
-        (
-            "thermodynamique",
-            (
-                "Quelle discipline thermodynamique est citée ?",
-                "Which thermodynamics discipline is named?",
-                "ما تخصص الديناميكا الحرارية المذكور؟",
-            ),
-        ),
-        (
-            "énergies renouvelables",
-            (
-                "Quel domaine des énergies renouvelables apparaît ?",
-                "Which renewable energy field appears?",
-                "ما مجال الطاقات المتجددة الوارد؟",
-            ),
-        ),
-        (
-            "froid à sorption et solaire",
-            (
-                "Quels procédés de froid à sorption et solaire sont cités ?",
-                "Which sorption and solar cooling processes are named?",
-                "ما تقنيات التبريد بالامتزاز والطاقة الشمسية المذكورة؟",
-            ),
-        ),
-        (
-            "thermique du bâtiment",
-            (
-                "Quel domaine thermique lié au bâtiment est mentionné ?",
-                "Which building related thermal field is mentioned?",
-                "ما المجال الحراري المتعلق بالمباني المذكور؟",
-            ),
-        ),
-        (
-            "projet de création d’entreprise",
-            (
-                "Quel projet entrepreneurial est cité ?",
-                "Which entrepreneurship project is named?",
-                "ما المشروع المتعلق بإنشاء مؤسسة المذكور؟",
-            ),
-        ),
-    ],
+    sid: [(item["term"], item["questions"]) for item in items]
+    for sid, items in REWRITES.items()
 }
 
 
 def synthetic():
+    from synthetic_quality import contains_term, surface_issues
+
     pages = {(p["doc_id"], p["page"]): p for p in readl(DATA / "corpus/pages.jsonl")}
-    sources = {
-        s["doc_id"]: s
-        for s in json.loads((DATA / "corpus/manifest.json").read_text(encoding="utf-8"))
-    }
     split = json.loads(
         (DATA / "evaluation/split_manifest.json").read_text(encoding="utf-8")
     )
     rows = []
-    for sid, facts in FACTS.items():
-        source = pages[sid, 1]
-        text = source["text"]
-        flat = normalize(text)
-        for n, (term, questions) in enumerate(facts, 1):
-            start = flat.find(normalize(term))
-            assert start >= 0, (sid, term)
-            # Preserve a literal contiguous proof from the normalized page.
-            plain = re.sub(r"\s+", " ", text)
-            span_start = max(0, start - 85)
-            span_end = min(len(plain), start + len(term) + 110)
-            proof = plain[span_start:span_end]
-            for lang, q in zip(["fr", "en", "ar"], questions):
-                title = sources[sid]["title"]
-                question = (
-                    f"Selon la {title.lower()}, {q[0].lower() + q[1:]}"
-                    if lang == "fr"
-                    else f"In the brochure « {title} », {q[0].lower() + q[1:]}"
-                    if lang == "en"
-                    else f"حسب المطوية « {title} »، {q}"
+
+    def proof(sid, term):
+        plain = re.sub(r"\s+", " ", pages[sid, 1]["text"])
+        start = normalize(plain).find(normalize(term))
+        assert start >= 0, (sid, term)
+        return plain[max(0, start - 85) : min(len(plain), start + len(term) + 110)]
+
+    for sid, items in REWRITES.items():
+        partition = "train" if sid in split["train"] else "validation"
+        for n, item in enumerate(items, 1):
+            term = item["term"]
+            # Equivalent positive pages inside the split must never become hard negatives.
+            supporting = [
+                other
+                for other in REWRITES
+                if contains_term(pages[other, 1]["text"], term)
+            ]
+            positive_ids = [sid] + sorted(
+                other
+                for other in supporting
+                if other != sid and other in split[partition]
+            )
+            alternative = [
+                {"doc_id": other, "page": 1}
+                for other in supporting
+                if other not in positive_ids
+            ]
+            evidence = [
+                {"doc_id": other, "page": 1, "quote": proof(other, term)}
+                for other in positive_ids
+            ]
+            concept = hashlib.sha256(normalize(term).encode()).hexdigest()[:12]
+            for index, language in enumerate(("fr", "en", "ar")):
+                row = dict(
+                    qid=f"SYN-{sid}-{n:02}-{language.upper()}",
+                    question=item["questions"][index],
+                    language=language,
+                    answerable=True,
+                    gold_pages=[{"doc_id": other, "page": 1} for other in positive_ids],
+                    reference_answer=item["answers"][index],
+                    evidence=evidence,
+                    expected_term=term,
+                    answer_aliases=item["answer_aliases"],
+                    intent_group="concept-" + concept,
+                    primary_doc_id=sid,
+                    source_doc_ids=positive_ids,
+                    generation_source_doc_id=sid,
+                    alternative_supporting_pages=alternative,
+                    split=partition,
+                    origin="ai_assisted_student_question_rewrite",
+                    synthetic=True,
+                    human_review_status="pending",
+                    approved_for_training=False,
+                    corpus_id=pages[sid, 1]["corpus_id"],
+                    dataset_version="2026-11-24-v2",
+                    evidence_scope_note="The source names the subject or tool; the question paraphrases its usual meaning, not additional teaching or certification conditions.",
+                    filter_checks={
+                        "literal_term_present": True,
+                        "literal_evidence_present": all(
+                            normalize(e["quote"])
+                            in normalize(pages[e["doc_id"], e["page"]]["text"])
+                            for e in evidence
+                        ),
+                        "test_source_disjoint": not set(positive_ids).intersection(
+                            split["test_reserved"]
+                        ),
+                    },
                 )
-                answer = (
-                    f"La brochure mentionne « {term} »."
-                    if lang == "fr"
-                    else f"The brochure mentions “{term}”."
-                    if lang == "en"
-                    else f"تذكر المطوية « {term} »."
+                issues = surface_issues(row)
+                if issues:
+                    raise ValueError((row["qid"], issues))
+                row["filter_checks"].update(
+                    no_document_hint=True,
+                    no_answer_alias_in_question=True,
+                    arabic_latin_free=True,
                 )
-                rows.append(
-                    dict(
-                        qid=f"SYN-{sid}-{n:02}-{lang.upper()}",
-                        question=question,
-                        language=lang,
-                        answerable=True,
-                        gold_pages=[{"doc_id": sid, "page": 1}],
-                        reference_answer=answer,
-                        evidence=[{"doc_id": sid, "page": 1, "quote": proof}],
-                        expected_term=term,
-                        intent_group=f"{sid}-fact-{n:02}",
-                        source_doc_ids=[sid],
-                        split="train" if sid in split["train"] else "validation",
-                        origin="llm_assisted_curated_template",
-                        synthetic=True,
-                        human_review_status="pending",
-                        approved_for_training=False,
-                        corpus_id=source["corpus_id"],
-                        filter_checks={
-                            "literal_term_present": True,
-                            "literal_evidence_present": normalize(proof) in flat,
-                            "test_source_disjoint": sid not in split["test_reserved"],
-                        },
-                    )
-                )
+                rows.append(row)
     assert len(rows) == 75
-    for name in ["train", "validation"]:
+    for name in ("train", "validation"):
         selected = [r for r in rows if r["split"] == name]
         jsonl(DATA / f"training/{name}_synthetic_DRAFT.jsonl", selected)
         csvout(DATA / f"training/{name}_synthetic_A_RELIRE.csv", selected)
+    digest = hashlib.sha256(
+        json.dumps(rows, ensure_ascii=False, sort_keys=True).encode()
+    ).hexdigest()
     dump(
         DATA / "training/generation_protocol.json",
         {
-            "created_on": DATE,
-            "generation": "assistant selected five source-supported facts per brochure; multilingual templates; no external API used",
+            "created_on": "2026-11-23",
+            "revised_on": "2026-11-24",
+            "dataset_version": "2026-11-24-v2",
+            "dataset_id": "SYN-v2-" + digest[:16],
+            "generation": "75 assistant-authored student-style questions; no document-title prefix, no named answer alias, Arabic questions and answers without Latin letters; evidence is verbatim French",
             "counts": {"train": 60, "validation": 15},
+            "surface_checks": {
+                "document_hints": 0,
+                "named_answer_leaks": 0,
+                "arabic_questions_with_latin": 0,
+                "arabic_answers_with_latin": 0,
+            },
+            "positive_label_policy": "All explicit occurrences of the expected term in the same split are accepted positive pages. Other-split equivalents are recorded separately for diagnostic retrieval, never used as training negatives.",
             "limitations": [
-                "Only 20 train fact groups, three languages per group; small and templated, not a sufficient learning corpus by itself.",
-                "Some questions contain the expected technical term and are easy; diversify after human review.",
-                "Arabic wording and semantic sufficiency require a human reviewer.",
-                "All examples remain quarantined, approved_for_training=false.",
-                "No synthetic questions generated from reserved test documents.",
+                "Only 25 source-fact slots and fewer independent concepts because some tools occur in several sources; three translations per slot.",
+                "Validation uses five fact slots from one held-out document; this is too small to establish robust generalisation.",
+                "A source often lists only a subject name. Conceptual paraphrases, translations, alternative gold pages and semantic adequacy still need human review.",
+                "All 75 examples remain approved_for_training=false. No training was run.",
+                "No question, proof or negative comes from reserved final-test documents.",
+                "BM25 on French sources cannot understand Arabic without a shared lexical bridge; zero-score ties are not semantic retrieval.",
             ],
-            "no_test_overlap_claim": "Source-disjoint by manifest; semantic overlap still requires human review when test questions are written.",
+            "no_test_overlap_claim": "Generation and positive-source split checked against the unchanged split manifest; semantic review is still required. No test question was used for rewriting.",
         },
     )
     return rows
@@ -317,41 +147,24 @@ def mapped_pairs(rows):
     repo = (
         ROOT
         if (ROOT / "src").is_dir()
+        else ROOT / "github_student_life_assistant"
+        if (ROOT / "github_student_life_assistant/src").is_dir()
         else ROOT / "repo_review/student-life-assistant-main"
     )
     sys.path.insert(0, str(repo))
-    from src.ingestion.loader import Page
+    from src.ingestion.loader import load_corpus
     from src.ingestion.chunking import build_chunks
     from src.retrieval.bm25 import BM25
     from src.common.schemas import TrainingPair
 
-    allpages = readl(DATA / "corpus/pages.jsonl")
-    chunks = []
-    for sid in FACTS:
-        pp = [
-            Page(
-                p["doc_id"],
-                p["page"],
-                p["text"],
-                p["language"],
-                {
-                    "version": p["version"],
-                    "family": p["family"],
-                    "source_url": p["source_url"],
-                    "file": p["file"],
-                    "verification_status": p["verification_status"],
-                    "warning": p["warning"],
-                },
-            )
-            for p in allpages
-            if p["doc_id"] == sid
-        ]
-        chunks.extend(build_chunks(pp, chunk_size=300, overlap=50))
+    corpus = load_corpus(DATA, source_ids=list(FACTS))
+    chunks = build_chunks(corpus.pages, chunk_size=300, overlap=50)
     jsonl(DATA / "training/chunks_snapshot.jsonl", [c.model_dump() for c in chunks])
     mapped = []
     unmapped = []
     for row in rows:
-        sid = row["source_doc_ids"][0]
+        sid = row["primary_doc_id"]
+        positives = {(g["doc_id"], g["page"]) for g in row["gold_pages"]}
         positive = [
             c
             for c in chunks
@@ -372,7 +185,7 @@ def mapped_pairs(rows):
             c
             for c in chunks
             if c.doc_id in allowed_docs
-            and c.doc_id != sid
+            and (c.doc_id, c.page) not in positives
             and normalize(row["expected_term"]) not in normalize(c.text)
         ]
         if candidates:
@@ -413,7 +226,8 @@ def mapped_pairs(rows):
             "unmapped": unmapped,
             "chunk_count": len(chunks),
             "schema_check": "All pair payloads validated with the supplied local TrainingPair model. No shared schema modified.",
-            "source_code_snapshot": "develop cb5d5464f7a4c426a0046546d481d6dee608ecf3, inspected on 2026-11-23",
+            "source_code_snapshot": "develop 676e1a1 integrated on 2026-11-24; M1 loader/chunking with titles and locators",
+            "multiple_positive_pages_excluded_from_negatives": True,
             "train_negatives_source_disjoint_from_validation_and_test": True,
         },
     )
@@ -732,8 +546,22 @@ def calibration_notes():
 
 
 def main():
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--synthetic-only",
+        action="store_true",
+        help="Rebuild only train/validation and chunk mapping; leave approved content and calibration unchanged.",
+    )
+    args = parser.parse_args()
     rows = synthetic()
     mapped_pairs(rows)
+    if args.synthetic_only:
+        print(
+            "75 rewritten synthetic questions and mapped pairs regenerated; approval remains false."
+        )
+        return
     content()
     calibration_notes()
     print(

@@ -4,6 +4,8 @@ Academic and Student-Life Assistant — ESPRIM — 23 novembre 2026
 
 Mise à jour du 23 novembre : Achref confirme que l'école a validé les sources, procédures et clubs, y compris le périmètre des documents ESPRIT. Cette confirmation est enregistrée avec les empreintes dans `data/provenance/validation_ecole_2026-11-23.json`. Les 90 candidats ont été revus par l'assistant sur les sources, les réponses et les traductions, avec corrections de formulation consignées dans `revue_assistant_90.json`. Leur validation humaine reste distincte. Le corpus effectivement indexé et le seuil de refus restent à figer avec Wiem.
 
+Mise à jour du 24 novembre après le retour de Hadil : les 75 questions synthétiques sont reformulées sans nom de brochure ni terme-réponse nommé. Les questions et réponses arabes ne contiennent pas de lettres latines. Les pages positives équivalentes sont protégées contre les faux négatifs ; les groupes de concepts communs restent dans le même split. Le rapport reproductible est dans `docs/results/synthetic_hadil_2026-11-24/REVUE_SYNTHETIQUE.md`. Aucun exemple n'est approuvé pour l'entraînement. La branche develop au commit `676e1a1` est intégrée, avec conservation de `data/index/` dans gitignore et des sources originales dans Git.
+
 Le dossier est organisé et le corpus est extrait. Les jeux de développement, de calibration et de données synthétiques sont livrés avec leur état de relecture. La clôture du membre 4 exige encore les validations humaines, les 90 questions humaines et un audit de sorties réelles du chatbot. Aucun de ces résultats n’a été simulé.
 
 ## Ce qui est livré
@@ -91,7 +93,7 @@ Une traduction ou une paraphrase doit rester dans le même groupe d’intention 
 1. La validation métier de l'école est confirmée par Achref. Conserver l'édition et les traces de cette confirmation ; aucune pièce écrite ni identité de signataire non fournie n'est inventée. Choisir avec M1/Wiem les sources effectivement indexées avant le réglage du seuil.
 2. Achref et Wiem relisent les 30 annotations de calibration sur le snapshot choisi et renseignent leurs identités. Revoir les refus à chaque ajout de source. Ne régler aucun seuil sur le test.
 3. Deux personnes rédigent et relisent les 90 questions humaines dans le CSV fourni : 30 FR, 30 EN, 30 AR ; 24 positives et 6 sans réponse par langue selon le plan proposé. `target_answerable` est une consigne, pas un label établi. Remplir `answerable`, preuves, raison, auteur et relecteur.
-4. Relire le synthétique et les négatifs ; ne passer `approved_for_training` à true que pour les exemples acceptés. Diversifier les questions faciles contenant déjà la réponse.
+4. Relire le synthétique révisé et les négatifs ; ne passer `approved_for_training` à true que pour les exemples acceptés. Les indices documentaires et réponses nommées ont été retirés, mais la suffisance des preuves et des paraphrases doit encore être revue.
 5. Exécuter les configurations de l’équipe : baseline, embeddings affinés seuls, reranker seul, combinaison, et LLM retenu. Conserver corpus/modeles/configurations, seed d’entraînement et matériel dans le rapport. Les cibles du cahier sont proposées, pas des résultats acquis.
 6. Auditer au moins 30 réponses réelles et comparer le LLM-juge à l’humain ; corriger l’analyse d’erreurs. Vérifier le refus et les citations dans les trois langues avant la démonstration.
 

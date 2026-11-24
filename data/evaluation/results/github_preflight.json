@@ -1,12 +1,15 @@
 {
-  "date": "2026-11-23",
-  "base_develop_commit": "cb5d5464f7a4c426a0046546d481d6dee608ecf3",
-  "pytest_passed": 33,
+  "date": "2026-11-24",
+  "base_develop_commit": "676e1a1",
+  "pytest_passed": 60,
   "ruff_src_tests": "passed",
   "data_quality_check": "passed",
   "raw_sources_included_in_git": 23,
   "shared_schemas_modified": false,
   "final_human_test_ready": false,
   "school_source_confirmation_recorded": true,
-  "assistant_reviewed_candidates": 90
+  "assistant_reviewed_candidates": 90,
+  "synthetic_surface_audit": "0 document hints, 0 answer aliases in questions, 0 Latin letters in Arabic questions or answers",
+  "synthetic_hadil_loader_preview": 75,
+  "synthetic_approved_for_training": 0
 }

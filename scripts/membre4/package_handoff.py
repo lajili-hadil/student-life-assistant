@@ -58,8 +58,14 @@ def main():
         "src/ingestion/loader.py",
         "src/ingestion/cleaning.py",
         "src/ingestion/chunking.py",
+        "src/ingestion/tables.py",
         "src/retrieval/__init__.py",
         "src/retrieval/bm25.py",
+        "src/retrieval/retriever.py",
+        "src/retrieval/embedders.py",
+        "training/__init__.py",
+        "training/embeddings/__init__.py",
+        "training/embeddings/data.py",
     ]:
         file = local / rel
         if file.is_file():
