@@ -20,8 +20,10 @@ from src.retrieval.embedders import Embedder, load_embedder
 from src.retrieval.retriever import DenseRetriever
 
 DEFAULT_MODEL = "bge-m3"
-DEFAULT_CHUNK_SIZE = 120
-DEFAULT_OVERLAP = 30
+DEFAULT_CHUNK_SIZE = 300
+DEFAULT_OVERLAP = 50
+# Corpus de production choisi par l'équipe : les 20 sources du membre 4
+DEFAULT_SNAPSHOT = "review"
 
 
 def fingerprint(corpus_dir: Path, model: str, chunk_size: int, overlap: int, use_context: bool,

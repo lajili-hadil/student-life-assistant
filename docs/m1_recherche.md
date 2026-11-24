@@ -51,6 +51,16 @@ Vérifications sur les données de la PR #6 : 195 chunks (taille 120) sur le sna
 
 Limites : les 24 DEV ne couvrent que `core`. Sur `review`, le seul jeu disponible pour M1 est la validation synthétique (15 questions, DOC013), non relue. Les 30 questions de calibration servent au seuil de Wiem et les 90 au test final : ni l'un ni l'autre ne doit servir à régler la recherche.
 
+## Configuration retenue (24 novembre)
+
+| Choix | Valeur | Justification |
+|---|---|---|
+| Corpus de production | `review` (20 sources du membre 4) | Décision d'équipe : l'assistant doit répondre au-delà du stage et du PFE |
+| Modèle | bge-m3 | Seul modèle à retrouver toutes les questions arabes du DEV en première position (Recall@1 AR 1,000 ; BM25 0,000) |
+| Taille des passages | 300 mots, chevauchement 50 | Meilleur résultat sur DEV (Recall@1 0,778, MRR 0,889 ; 0,611 et 0,782 avec 120 mots) |
+
+Limites : ces choix reposent sur 18 questions du corpus `core`. Aucun jeu fiable n'existe encore sur `review` (la validation synthétique est trop facile, la calibration sert au seuil du membre 2, les 90 questions au test final). À confirmer sur le test humain.
+
 ## Utiliser la vraie recherche dans le pipeline et l'API
 
 Par défaut (`RETRIEVER=mock`), tout reste simulé : la CI et l'interface marchent sans modèle.
@@ -59,13 +69,13 @@ Pour la vraie recherche, dans `.env` :
 ```
 RETRIEVER=dense
 CORPUS_DIR=data
-CORPUS_SNAPSHOT=core
+CORPUS_SNAPSHOT=review
 EMBEDDING_MODEL=bge-m3
-INDEX_DIR=data/index/bge-m3
+INDEX_DIR=data/index/bge-m3-review
 ```
 
 - `src/retrieval/service.py` : `build_retriever()` construit l'index une fois, le sauvegarde dans `INDEX_DIR` et le recharge aux démarrages suivants ; il est reconstruit automatiquement si le corpus, le modèle ou le découpage changent.
-- `python -m scripts.build_index --corpus ... --out data/index/bge-m3 --question "..."` : préconstruire l'index et tester une question.
+- `python -m scripts.build_index --corpus data --out data/index/bge-m3-review --question "..."` : préconstruire l'index (snapshot `review` par défaut) et tester une question.
 - `POST /api/chat` renvoie alors de vrais passages, avec titre, page et URL du PDF dans `sources`.
 - Reranker et générateur restent simulés (membres 2 et 3) ; le refus du reranker simulé est désactivé (`RERANK_THRESHOLD=0`), car le score de recherche ne sépare pas les questions sans réponse.
 - Modèle affiné : `EMBEDDING_MODEL_PATH=models/<run>` (préfixes de `EMBEDDING_MODEL` conservés).

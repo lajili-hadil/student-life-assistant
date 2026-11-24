@@ -50,7 +50,7 @@ def build_pipeline() -> RAGPipeline:
 
     RETRIEVER=mock (défaut) : tout simulé, aucun modèle à télécharger (CI, développement UI).
     RETRIEVER=dense : vraie recherche du membre 1 sur CORPUS_DIR (snapshot CORPUS_SNAPSHOT :
-    core ou review ; vide = sources index_default), avec EMBEDDING_MODEL
+    review par défaut, choix de l'équipe ; core ; vide = sources index_default), avec EMBEDDING_MODEL
     (défaut bge-m3) ; index mis en cache dans INDEX_DIR. Reranker et générateur restent
     simulés tant que les membres 2 et 3 n'ont pas branché les leurs ; le refus du reranker
     simulé est désactivé (RERANK_THRESHOLD=0) car un seuil sur le score de recherche
@@ -59,7 +59,7 @@ def build_pipeline() -> RAGPipeline:
     if os.getenv("RETRIEVER", "mock") != "dense":
         return build_demo_pipeline()
 
-    from src.retrieval.service import build_retriever
+    from src.retrieval.service import DEFAULT_SNAPSHOT, build_retriever
 
     corpus = os.getenv("CORPUS_DIR")
     if not corpus:
@@ -69,7 +69,7 @@ def build_pipeline() -> RAGPipeline:
         model=os.getenv("EMBEDDING_MODEL") or "bge-m3",
         index_dir=os.getenv("INDEX_DIR") or None,
         model_path=os.getenv("EMBEDDING_MODEL_PATH") or None,
-        snapshot=os.getenv("CORPUS_SNAPSHOT") or None,
+        snapshot=os.getenv("CORPUS_SNAPSHOT", DEFAULT_SNAPSHOT) or None,
     )
     threshold = float(os.getenv("RERANK_THRESHOLD", "0"))
     return RAGPipeline(retriever, MockReranker(threshold), MockGenerator())
