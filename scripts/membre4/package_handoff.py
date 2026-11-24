@@ -38,7 +38,7 @@ def main():
     req.write_text(
         "".join(
             f"{name}=={importlib.metadata.version(name)}\n"
-            for name in ["pypdf", "openpyxl", "pydantic"]
+            for name in ["pypdf", "openpyxl", "pydantic", "numpy"]
         ),
         encoding="utf-8",
     )
