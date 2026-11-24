@@ -46,21 +46,34 @@ class Chunk(BaseModel):
     verification_status: str | None = None
     warning: str | None = None
     context: str | None = None  # titre ajouté devant le texte pour l'indexation (pas affiché)
+    title: str | None = None  # titre du document (manifest)
+    locator_kind: str | None = None  # pdf_page, xlsx_sheet_ordinal, image, web_text_snapshot
+    locator: dict | None = None  # ex. {"sheet": "3A", "range": "A1:H26"} : à afficher dans la citation
 
 
 class Passage(BaseModel):
-    """Chunk retrouvé pour une question, avec son score et l'étage qui l'a produit."""
+    """Chunk retrouvé pour une question, avec son score et l'étage qui l'a produit.
+
+    `dense_score` conserve le score de la recherche dense quand un étage suivant
+    (reranker) remplace `score` par le sien, pour comparer les deux en aval.
+    """
 
     chunk: Chunk
     score: float
     stage: Stage
+    dense_score: float | None = None
 
 
 class Citation(BaseModel):
+    """Source citée. Pour un classeur Excel, `page` est l'ordinal de feuille :
+    afficher `locator` (feuille, plage), jamais une « page » du classeur."""
+
     doc_id: str
     title: str
     page: int
     source_url: str
+    locator_kind: str | None = None
+    locator: dict | None = None
 
 
 class Turn(BaseModel):
