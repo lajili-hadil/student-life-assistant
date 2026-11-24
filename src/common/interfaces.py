@@ -60,8 +60,9 @@ class MockGenerator:
         self, query: str, language: Lang, passages: list[Passage], history: list[Turn]
     ) -> Answer:
         sources = [
-            Citation(doc_id=p.chunk.doc_id, title=p.chunk.context or p.chunk.doc_id,
-                     page=p.chunk.page, source_url=p.chunk.source_url or "")
+            Citation(doc_id=p.chunk.doc_id, title=p.chunk.title or p.chunk.context or p.chunk.doc_id,
+                     page=p.chunk.page, source_url=p.chunk.source_url or "",
+                     locator_kind=p.chunk.locator_kind, locator=p.chunk.locator)
             for p in passages
         ]
         return Answer(answer=f"[démo] {passages[0].chunk.text}", language=language,
