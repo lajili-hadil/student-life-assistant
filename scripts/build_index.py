@@ -26,13 +26,15 @@ def main() -> None:
     ap.add_argument("--chunk-size", type=int, default=DEFAULT_CHUNK_SIZE)
     ap.add_argument("--overlap", type=int, default=DEFAULT_OVERLAP)
     ap.add_argument("--device", default=None)
+    ap.add_argument("--snapshot", default=None, help="core, review (défaut : sources index_default)")
     ap.add_argument("--question", default=None)
     args = ap.parse_args()
 
     t0 = time.perf_counter()
     retriever = build_retriever(args.corpus, args.model, args.chunk_size, args.overlap,
-                                index_dir=args.out, device=args.device, model_path=args.model_path)
-    print(f"Index prêt : {len(retriever.chunks)} chunks, {time.perf_counter() - t0:.1f} s → {args.out}")
+                                index_dir=args.out, device=args.device, model_path=args.model_path,
+                                snapshot=args.snapshot)
+    print(f"Index prêt ({retriever.corpus_id}) : {len(retriever.chunks)} chunks, {time.perf_counter() - t0:.1f} s → {args.out}")
     if args.question:
         for p in retriever.retrieve(args.question, k=3):
             print(f"  {p.score:.3f}  {p.chunk.chunk_id}  {p.chunk.text[:90]!r}")
