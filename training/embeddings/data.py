@@ -12,8 +12,11 @@ En v2, seuls les exemples `approved_for_training: true` sont gardés, sauf deman
 2. séparer train / validation PAR intent_group (les traductions d'une même question
    restent du même côté) ;
 3. extraire des négatifs difficiles avec le modèle de base, en écartant les faux négatifs :
-   chunks de la même page et quasi-doublons du positif (ex. procédure stage d'été vs PFE,
-   qui ont presque le même texte : ce ne sont pas de vraies erreurs).
+   chunks de la même page, quasi-doublons du positif (ex. procédure stage d'été vs PFE,
+   qui ont presque le même texte : ce ne sont pas de vraies erreurs), et tout passage qui
+   contient le terme-réponse (`expected_term`) : par exemple « Java » figure à la fois dans
+   la brochure génie informatique et dans le plan d'études Excel (DOC005), qui répond aussi
+   à la question.
 """
 
 from __future__ import annotations
@@ -41,6 +44,7 @@ class Example:
     page: int = 0
     split: str | None = None
     gold_pages: list[tuple[str, int]] = field(default_factory=list)
+    answer_terms: list[str] = field(default_factory=list)
 
 
 def normalize_pair(p: dict) -> dict:
@@ -62,6 +66,7 @@ def normalize_pair(p: dict) -> dict:
         "split": p.get("split"),
         "approved": p.get("approved_for_training"),
         "corpus_id": p.get("corpus_id"),
+        "answer_terms": [t for t in [p.get("expected_term")] if isinstance(t, str) and t.strip()],
     }
 
 
@@ -121,6 +126,7 @@ def build_examples(pairs: list[dict], chunks: list[Chunk],
         examples.append(Example(
             id=p["id"], question=p["question"], language=p["language"], group=p["group"],
             positive=pos, source_id=pos.doc_id, page=pos.page, split=p["split"], gold_pages=p["gold"],
+            answer_terms=p["answer_terms"],
         ))
     return examples, skipped
 
@@ -136,15 +142,30 @@ def group_split(examples: list[Example], val_ratio: float = 0.2,
     return train, val
 
 
+def contains_term(text: str, term: str) -> bool:
+    """Le terme apparaît-il comme mot(s) entier(s) ? Insensible à la casse et aux accents :
+    « UML » est trouvé dans « Langage UML », pas dans « cumulé »."""
+    t = _norm(term)
+    if len(t) < 2:
+        return False
+    return re.search(rf"(?<!\w){re.escape(t)}(?!\w)", _norm(text)) is not None
+
+
 def is_false_negative(candidate: Chunk, positive: Chunk, dup_threshold: float,
-                      gold_pages: list[tuple[str, int]] | None = None) -> bool:
+                      gold_pages: list[tuple[str, int]] | None = None,
+                      answer_terms: list[str] | None = None) -> str | None:
+    """Raison pour laquelle `candidate` ne peut pas servir de négatif, ou None s'il le peut."""
     if candidate.chunk_id == positive.chunk_id:
-        return True
+        return "positif"
     if (candidate.doc_id, candidate.page) == (positive.doc_id, positive.page):
-        return True
+        return "meme_page"
     if gold_pages and (candidate.doc_id, candidate.page) in set(gold_pages):
-        return True
-    return jaccard(candidate.text, positive.text) >= dup_threshold
+        return "page_gold"
+    if any(contains_term(candidate.text, t) for t in answer_terms or []):
+        return "contient_reponse"
+    if jaccard(candidate.text, positive.text) >= dup_threshold:
+        return "doublon"
+    return None
 
 
 def mine_hard_negatives(examples: list[Example], retriever, n: int = 1, top_k: int = 10,
@@ -152,23 +173,29 @@ def mine_hard_negatives(examples: list[Example], retriever, n: int = 1, top_k: i
     """Remplit `negatives` avec les chunks les mieux classés qui ne sont pas de faux négatifs.
 
     `retriever` : objet avec retrieve(query, language, k). Complète au hasard si besoin.
-    Retourne des statistiques (négatifs difficiles / aléatoires / écartés comme doublons).
+    Retourne des statistiques : négatifs difficiles / aléatoires, candidats écartés parce
+    qu'ils sont des doublons du positif (`rejected_duplicates`) ou qu'ils contiennent la
+    réponse (`rejected_contains_answer`).
     """
     rng = random.Random(seed)
-    stats = {"hard": 0, "random": 0, "rejected_duplicates": 0}
+    stats = {"hard": 0, "random": 0, "rejected_duplicates": 0, "rejected_contains_answer": 0}
     all_chunks = retriever.chunks
     for ex in examples:
         ex.negatives = []
         for p in retriever.retrieve(ex.question, ex.language, top_k):
             if len(ex.negatives) >= n:
                 break
-            if is_false_negative(p.chunk, ex.positive, dup_threshold, ex.gold_pages):
-                if p.chunk.chunk_id != ex.positive.chunk_id:
+            reason = is_false_negative(p.chunk, ex.positive, dup_threshold, ex.gold_pages, ex.answer_terms)
+            if reason:
+                if reason == "contient_reponse":
+                    stats["rejected_contains_answer"] += 1
+                elif reason in ("doublon", "meme_page", "page_gold"):
                     stats["rejected_duplicates"] += 1
                 continue
             ex.negatives.append(p.chunk)
             stats["hard"] += 1
-        pool = [c for c in all_chunks if not is_false_negative(c, ex.positive, dup_threshold, ex.gold_pages)
+        pool = [c for c in all_chunks
+                if not is_false_negative(c, ex.positive, dup_threshold, ex.gold_pages, ex.answer_terms)
                 and c not in ex.negatives]
         while len(ex.negatives) < n and pool:
             ex.negatives.append(pool.pop(rng.randrange(len(pool))))

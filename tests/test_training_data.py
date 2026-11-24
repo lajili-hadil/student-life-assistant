@@ -62,3 +62,28 @@ def test_stage_and_pfe_duplicates_are_not_used_as_negatives():
     stats = mine_hard_negatives(examples, DenseRetriever(HashingEmbedder(), chunks), n=2)
     assert all(n.doc_id not in ("STAGE", "PFE") for n in examples[0].negatives)
     assert len(examples[0].negatives) == 2 and stats["rejected_duplicates"] >= 1
+
+
+def test_passage_containing_the_answer_is_never_a_negative():
+    from training.embeddings.data import contains_term
+
+    assert contains_term("UE : Programmation ; Module : Conception par Objet et Prog. JAVA", "Java")
+    assert contains_term("Machine learning et Deep Learning", "deep learning")
+    assert not contains_term("Taux cumulé des absences", "UML")  # mot entier uniquement
+
+    chunks = build_chunks([
+        Page("BROCHURE", 1, "Génie informatique : on y apprend le langage Java et UML."),
+        Page("PLAN", 3, "UE : Programmation ; Module : Conception par Objet et Prog. JAVA ; ECTS : 3"),
+        Page("CLUB", 1, "Le club organise des hackathons et des sorties."),
+    ], chunk_size=200, overlap=0)
+    pair = {"qid": "Q-FR", "question": "Quel langage objet apprend-on ?", "language": "fr",
+            "gold_pages": [{"doc_id": "BROCHURE", "page": 1}],
+            "evidence": [{"doc_id": "BROCHURE", "page": 1, "quote": "le langage Java"}],
+            "expected_term": "Java", "intent_group": "g", "approved_for_training": True}
+    examples, _ = build_examples([pair], chunks)
+    plan = next(c for c in chunks if c.doc_id == "PLAN")
+    assert is_false_negative(plan, examples[0].positive, 0.5, examples[0].gold_pages,
+                             examples[0].answer_terms) == "contient_reponse"
+    stats = mine_hard_negatives(examples, DenseRetriever(HashingEmbedder(), chunks), n=1)
+    assert [c.doc_id for c in examples[0].negatives] == ["CLUB"]
+    assert stats["rejected_contains_answer"] >= 0
