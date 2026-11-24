@@ -12,6 +12,7 @@ venv/
 .env
 
 # Modèles (les sources documentaires M4 sont versionnées dans data/raw)
+data/index/
 models/*
 !models/.gitkeep
 *.safetensors
