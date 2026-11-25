@@ -62,3 +62,51 @@ def test_stage_and_pfe_duplicates_are_not_used_as_negatives():
     stats = mine_hard_negatives(examples, DenseRetriever(HashingEmbedder(), chunks), n=2)
     assert all(n.doc_id not in ("STAGE", "PFE") for n in examples[0].negatives)
     assert len(examples[0].negatives) == 2 and stats["rejected_duplicates"] >= 1
+
+
+def test_passage_containing_the_answer_is_never_a_negative():
+    from training.embeddings.data import contains_term
+
+    assert contains_term("UE : Programmation ; Module : Conception par Objet et Prog. JAVA", "Java")
+    assert contains_term("Machine learning et Deep Learning", "deep learning")
+    assert not contains_term("Taux cumulé des absences", "UML")  # mot entier uniquement
+
+    chunks = build_chunks([
+        Page("BROCHURE", 1, "Génie informatique : on y apprend le langage Java et UML."),
+        Page("PLAN", 3, "UE : Programmation ; Module : Conception par Objet et Prog. JAVA ; ECTS : 3"),
+        Page("CLUB", 1, "Le club organise des hackathons et des sorties."),
+    ], chunk_size=200, overlap=0)
+    pair = {"qid": "Q-FR", "question": "Quel langage objet apprend-on ?", "language": "fr",
+            "gold_pages": [{"doc_id": "BROCHURE", "page": 1}],
+            "evidence": [{"doc_id": "BROCHURE", "page": 1, "quote": "le langage Java"}],
+            "expected_term": "Java", "intent_group": "g", "approved_for_training": True}
+    examples, _ = build_examples([pair], chunks)
+    plan = next(c for c in chunks if c.doc_id == "PLAN")
+    assert is_false_negative(plan, examples[0].positive, 0.5, examples[0].gold_pages,
+                             examples[0].answer_terms) == "contient_reponse"
+    stats = mine_hard_negatives(examples, DenseRetriever(HashingEmbedder(), chunks), n=1)
+    assert [c.doc_id for c in examples[0].negatives] == ["CLUB"]
+    assert stats["rejected_contains_answer"] >= 0
+
+
+def test_answer_aliases_also_exclude_negatives():
+    """Régression signalée par le membre 4 : « machine learning » a pour alias
+    « apprentissage automatique », présent dans le plan d'études (DOC005)."""
+    chunks = build_chunks([
+        Page("DOC011", 1, "Spécialité : modules de machine learning et de vision."),
+        Page("DOC005", 4, "UE : Apprentissage Automatique ; Module : Méthodes d'apprentissage ; ECTS : 4"),
+        Page("CLUB", 1, "Le club organise des hackathons et des sorties."),
+    ], chunk_size=200, overlap=0)
+    pair = {"qid": "SYN-DOC011-04-FR", "question": "Apprend-on à faire apprendre les machines ?",
+            "language": "fr", "gold_pages": [{"doc_id": "DOC011", "page": 1}],
+            "evidence": [{"doc_id": "DOC011", "page": 1, "quote": "machine learning"}],
+            "expected_term": "machine learning",
+            "answer_aliases": ["machine learning", "apprentissage automatique", "تعلم الآلة"],
+            "intent_group": "g", "approved_for_training": True}
+    examples, _ = build_examples([pair], chunks)
+    assert examples[0].answer_terms == ["machine learning", "apprentissage automatique", "تعلم الآلة"]
+    plan = next(c for c in chunks if c.doc_id == "DOC005")
+    assert is_false_negative(plan, examples[0].positive, 0.5, examples[0].gold_pages,
+                             examples[0].answer_terms) == "contient_reponse"
+    mine_hard_negatives(examples, DenseRetriever(HashingEmbedder(), chunks), n=1)
+    assert [c.doc_id for c in examples[0].negatives] == ["CLUB"]
