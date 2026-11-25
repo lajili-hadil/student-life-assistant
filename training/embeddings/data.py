@@ -14,7 +14,8 @@ En v2, seuls les exemples `approved_for_training: true` sont gardés, sauf deman
 3. extraire des négatifs difficiles avec le modèle de base, en écartant les faux négatifs :
    chunks de la même page, quasi-doublons du positif (ex. procédure stage d'été vs PFE,
    qui ont presque le même texte : ce ne sont pas de vraies erreurs), et tout passage qui
-   contient le terme-réponse (`expected_term`) : par exemple « Java » figure à la fois dans
+   contient le terme-réponse (`expected_term`) ou l'un de ses alias (`answer_aliases`) :
+   par exemple « Java » figure à la fois dans
    la brochure génie informatique et dans le plan d'études Excel (DOC005), qui répond aussi
    à la question.
 """
@@ -66,7 +67,7 @@ def normalize_pair(p: dict) -> dict:
         "split": p.get("split"),
         "approved": p.get("approved_for_training"),
         "corpus_id": p.get("corpus_id"),
-        "answer_terms": [t for t in [p.get("expected_term")] if isinstance(t, str) and t.strip()],
+        "answer_terms": _answer_terms(p),
     }
 
 
@@ -86,6 +87,18 @@ def _norm(text: str) -> str:
 def jaccard(a: str, b: str) -> float:
     ta, tb = set(tokenize(a)), set(tokenize(b))
     return len(ta & tb) / len(ta | tb) if ta and tb else 0.0
+
+
+def _answer_terms(p: dict) -> list[str]:
+    """Terme-réponse et ses alias (`expected_term` + `answer_aliases`), sans doublon :
+    « machine learning » doit aussi exclure « apprentissage automatique »."""
+    raw = [p.get("expected_term"), *(p.get("answer_aliases") or [])]
+    out, seen = [], set()
+    for t in raw:
+        if isinstance(t, str) and t.strip() and _norm(t) not in seen:
+            seen.add(_norm(t))
+            out.append(t.strip())
+    return out
 
 
 def match_positive(pair: dict, chunks: list[Chunk]) -> Chunk | None:
