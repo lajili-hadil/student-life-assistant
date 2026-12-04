@@ -1,0 +1,152 @@
+{
+  "date": "2026-11-24",
+  "dataset_version": "2026-11-24-v2",
+  "after_surface": {
+    "document_hint": 0,
+    "answer_named_in_question": 0,
+    "latin_in_arabic_question": 0,
+    "latin_in_arabic_answer": 0
+  },
+  "count": 75,
+  "by_split_language": {
+    "train/fr": 20,
+    "train/en": 20,
+    "train/ar": 20,
+    "validation/fr": 5,
+    "validation/en": 5,
+    "validation/ar": 5
+  },
+  "all_approval_flags_false": true,
+  "arabic_questions_and_answers_latin_free": true,
+  "retrieval_collection": {
+    "doc_ids": [
+      "DOC009",
+      "DOC010",
+      "DOC011",
+      "DOC012",
+      "DOC013"
+    ],
+    "pages": 5,
+    "chunks": 10,
+    "chunk_size_words": 300,
+    "overlap_words": 50,
+    "context_in_index": true,
+    "validation_only_single_document_index": false
+  },
+  "after_bm25": {
+    "train/all": {
+      "n": 60,
+      "hit@1": 0.5333333333333333,
+      "mrr@10": 0.692936507936508,
+      "zero_top_score_count": 25
+    },
+    "train/fr": {
+      "n": 20,
+      "hit@1": 0.6,
+      "mrr@10": 0.7625,
+      "zero_top_score_count": 0
+    },
+    "train/en": {
+      "n": 20,
+      "hit@1": 0.65,
+      "mrr@10": 0.7725,
+      "zero_top_score_count": 5
+    },
+    "train/ar": {
+      "n": 20,
+      "hit@1": 0.35,
+      "mrr@10": 0.5438095238095239,
+      "zero_top_score_count": 20
+    },
+    "validation/all": {
+      "n": 15,
+      "hit@1": 0.4,
+      "mrr@10": 0.4962962962962963,
+      "zero_top_score_count": 7
+    },
+    "validation/fr": {
+      "n": 5,
+      "hit@1": 1.0,
+      "mrr@10": 1.0,
+      "zero_top_score_count": 0
+    },
+    "validation/en": {
+      "n": 5,
+      "hit@1": 0.2,
+      "mrr@10": 0.3333333333333333,
+      "zero_top_score_count": 2
+    },
+    "validation/ar": {
+      "n": 5,
+      "hit@1": 0.0,
+      "mrr@10": 0.15555555555555556,
+      "zero_top_score_count": 5
+    }
+  },
+  "benchmark_gold_policy": "Same equivalence-aware gold pages for before/after; additional explicit occurrences outside the row's split are accepted only in this diagnostic, not added to train pairs.",
+  "interpretation": "Fixed lexical sanity check, not a model-selection result. Arabic zero-score ties are not semantic success. Fifteen validation questions cover only five fact slots from one source. No goal of reaching a chosen lower score; no fine-tuning executed.",
+  "before_git_ref": "205d523",
+  "before_surface": {
+    "document_hint": 75,
+    "answer_named_in_question": 30,
+    "latin_in_arabic_question": 25,
+    "latin_in_arabic_answer": 25
+  },
+  "before_bm25": {
+    "train/all": {
+      "n": 60,
+      "hit@1": 0.9333333333333333,
+      "mrr@10": 0.9666666666666667,
+      "zero_top_score_count": 0
+    },
+    "train/fr": {
+      "n": 20,
+      "hit@1": 0.8,
+      "mrr@10": 0.9,
+      "zero_top_score_count": 0
+    },
+    "train/en": {
+      "n": 20,
+      "hit@1": 1.0,
+      "mrr@10": 1.0,
+      "zero_top_score_count": 0
+    },
+    "train/ar": {
+      "n": 20,
+      "hit@1": 1.0,
+      "mrr@10": 1.0,
+      "zero_top_score_count": 0
+    },
+    "validation/all": {
+      "n": 15,
+      "hit@1": 1.0,
+      "mrr@10": 1.0,
+      "zero_top_score_count": 0
+    },
+    "validation/fr": {
+      "n": 5,
+      "hit@1": 1.0,
+      "mrr@10": 1.0,
+      "zero_top_score_count": 0
+    },
+    "validation/en": {
+      "n": 5,
+      "hit@1": 1.0,
+      "mrr@10": 1.0,
+      "zero_top_score_count": 0
+    },
+    "validation/ar": {
+      "n": 5,
+      "hit@1": 1.0,
+      "mrr@10": 1.0,
+      "zero_top_score_count": 0
+    }
+  },
+  "hadil_loader_smoke": {
+    "default_accepted": 0,
+    "default_skipped_unapproved": 75,
+    "explicit_preview_mapped": 75,
+    "training_executed": false
+  },
+  "hard_negatives_exclude_known_positives": true
+}

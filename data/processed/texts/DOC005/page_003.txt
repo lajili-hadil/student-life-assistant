@@ -1,0 +1,27 @@
+Feuille 3EET
+B2=UE | C2=Module | D2=ECTS | F2=Vol. Hor. | G2=P1 | H2=P2
+B3=S1
+B4=Systèmes électroniques et Instrumentation | C4=Electronique  | D4=5 | E4=8 | F4=63 | G4=42 | H4=21
+C5=Capteurs et Instrumentations | D5=3 | F5=30 | H5=30
+B6=Programmation | C6=Algo et Prog. C | D6=2 | E6=4 | F6=30 | G6=30
+C7=POO  C++ | D7=2 | F7=30 | H7=30
+B8=Mathématiques appliquées | C8=Maths pour l'ingénieur | D8=3 | E8=8 | F8=42 | G8=21 | H8=21
+C9=Probabilité et statiqtique | D9=3 | F9=42 | G9=21 | H9=21
+C10=Python pour calcul scientifique | D10=2 | F10=30 | G10=30
+B11=Comunication, culture, citoyenneté Anglais | C11=CCC A3 | D11=3 | E11=3 | F11=42 | G11=21 | H11=21
+B12=Teélécommunication et Réseaux  | C12=Signaux, ondes et propagation pour les télécommunications embarquées | D12=4 | E12=4 | F12=42 | G12=21 | H12=21
+C13=Réseau IP et routage | D13=3 | E13=3 | F13=30 | H13=30
+B14=Total | D14=30 | E14=30 | F14=381 | G14=186 | H14=195
+B15=Architectures matérielles et développement des systèmes embarqués  | C15=Microcontrolleurs et Systèmes Embarqués | D15=2 | E15=6 | F15=30 | G15=30
+C16=Circuits Programmables et conception FPGA | D16=2 | F16=30 | G16=30
+C17=Atelier C embarqué | D17=2 | F17=30 | H17=30
+B18=Systèmes cyberphysiques et intelligence artificielle | C18=Introduction à l'intelligence artificielle | D18=2 | E18=4 | F18=30 | H18=30
+C19=Sytèmes Cyberphysiques | D19=2 | F19=30 | H19=30
+B20=Énergie électrique et électronique de puissance | C20=Electrotechnique et Convertisseurs Electriques | D20=4 | E20=6 | F20=63 | G20=31.5 | H20=31.5
+C21=Automatique | D21=2 | F21=30 | G21=30
+B22=Comunication, culture, citoyenneté Français | C22=CCC F3 | D22=3 | E22=3 | F22=42 | G22=21 | H22=21
+B23=Projet d'intégration | C23=Projet Intégré | D23=6 | E23=6 | F23=21 | G23=10.5 | H23=10.5
+B24=Ingénierie logicielle et modélisation des systèmes | C24=Génie logiciel et modélisation UML | D24=2 | E24=2 | F24=42 | G24=21 | H24=21
+B25=Management et environnement de l'entreprise | C25=Environnement de l'entreprise | D25=1.5 | E25=3 | F25=21 | G25=21
+C26=Analyse et décision financière | D26=1.5 | F26=21 | H26=21
+B27=Total | D27=30 | E27=30 | F27=390 | G27=195 | H27=195

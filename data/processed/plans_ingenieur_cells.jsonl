@@ -1,0 +1,1366 @@
+{"doc_id": "DOC005", "sheet": "3A", "cell": "B1", "value": "3A", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "B2", "value": "UE", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "C2", "value": "Module", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D2", "value": "ECTS", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "F2", "value": "Vol. Hor.", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "G2", "value": "P1", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "H2", "value": "P2", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "B3", "value": "S1", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "B4", "value": "Modélisation et  Programmation Objet", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "C4", "value": "Langage de Modélisation (UML) ", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D4", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "E4", "value": 7, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "F4", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "G4", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "H4", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "C5", "value": "Conception par Objet et Prog. Java", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D5", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "F5", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "G5", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "H5", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "B6", "value": "Administration & sécurité des SE (Unix)", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "C6", "value": "Administration & sécurité des SE (Unix)", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D6", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "E6", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "F6", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "G6", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "H6", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "B7", "value": "Comm. Anglais", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "C7", "value": "CCC A3", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D7", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "E7", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "F7", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "G7", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "H7", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "B8", "value": "Théorie des langages", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "C8", "value": "Théorie des langages", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D8", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "E8", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "F8", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "G8", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "H8", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "B9", "value": "Architecutre orienté service", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "C9", "value": "SOA", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D9", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "E9", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "F9", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "G9", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "B10", "value": "Développement web et mobile", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "C10", "value": "Technologies Web 2.0 (Django)", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D10", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "E10", "value": 5, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "F10", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "H10", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "C11", "value": "Programmation des terminaux mobiles", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D11", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "F11", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "G11", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "B12", "value": "Réseau IP et routage", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "C12", "value": "Infrastructure des réseaux IP", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D12", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "E12", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "F12", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "G12", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "H12", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "C13", "value": "CCNA", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D13", "value": 1, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "B14", "value": "Projet Intégré : Système et Réseau", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "C14", "value": "Projet Intégré Système et Réseau", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D14", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "E14", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "F14", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "H14", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "B15", "value": "Total", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D15", "value": 31, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "E15", "value": 31, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "F15", "value": 336, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "G15", "value": 168, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "H15", "value": 168, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "B16", "value": "S2", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "B17", "value": "Génie Logiciel", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "C17", "value": "Génie logiciel  et atelier GL", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D17", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "E17", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "F17", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "G17", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "H17", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "B18", "value": "Développement web et mobile", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "C18", "value": "Système de gestion de base de données", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D18", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "E18", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "F18", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "G18", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "H18", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "B19", "value": "PI web ", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "C19", "value": "Projet développement Web Java", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D19", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "E19", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "F19", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "G19", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "H19", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "B20", "value": "Techniques d'éstimation pour l'ingénieur ", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "C20", "value": "Techniques d'éstimation pour l'ingénieur ", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D20", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "E20", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "F20", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "G20", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "H20", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "B21", "value": "Méthodes numériques pour l'ingénieur", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "C21", "value": "Analyse numérique", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D21", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "E21", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "F21", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "G21", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "H21", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "C22", "value": "Machine Learning Fondamentale", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D22", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "F22", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "G22", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "B23", "value": "Comm. Français", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "C23", "value": "CCC F3", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D23", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "E23", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "F23", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "G23", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "H23", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "B24", "value": "Management de l'entreprise", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "C24", "value": "Analyse et Décisions Financières", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D24", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "E24", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "F24", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "H24", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "C25", "value": "Environnement de l'entreprise", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D25", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "F25", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "G25", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "B26", "value": "Total", "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "D26", "value": 29, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "E26", "value": 29, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "F26", "value": 315, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "G26", "value": 168, "formula": null}
+{"doc_id": "DOC005", "sheet": "3A", "cell": "H26", "value": 147, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "B2", "value": "UE", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C2", "value": "Module", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D2", "value": "ECTS", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F2", "value": "Vol. Hor.", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "G2", "value": "P1", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "H2", "value": "P2", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "B3", "value": "S1", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "B4", "value": "Systèmes électroniques et Instrumentation", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C4", "value": "Electronique ", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D4", "value": 5, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "E4", "value": 8, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F4", "value": 63, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "G4", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "H4", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C5", "value": "Capteurs et Instrumentations", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D5", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F5", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "H5", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "B6", "value": "Programmation", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C6", "value": "Algo et Prog. C", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D6", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "E6", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F6", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "G6", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C7", "value": "POO  C++", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D7", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F7", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "H7", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "B8", "value": "Mathématiques appliquées", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C8", "value": "Maths pour l'ingénieur", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D8", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "E8", "value": 8, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F8", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "G8", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "H8", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C9", "value": "Probabilité et statiqtique", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D9", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F9", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "G9", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "H9", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C10", "value": "Python pour calcul scientifique", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D10", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F10", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "G10", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "B11", "value": "Comunication, culture, citoyenneté Anglais", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C11", "value": "CCC A3", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D11", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "E11", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F11", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "G11", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "H11", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "B12", "value": "Conception mécanique et dimensionnement", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C12", "value": "Résistance des Matériaux", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D12", "value": 2.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "E12", "value": 7, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F12", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "G12", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C13", "value": "CAO Mécanique avancé", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D13", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F13", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "H13", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C14", "value": "Mécanique des Milieux Continus", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D14", "value": 2.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F14", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "H14", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "B15", "value": "Total", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D15", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "E15", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F15", "value": 372, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "G15", "value": 186, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "H15", "value": 186, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "B16", "value": "Architectures matérielles et développement des systèmes embarqués ", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C16", "value": "Microcontrolleurs et Systèmes Embarqués", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D16", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "E16", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F16", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "G16", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C17", "value": "Circuits Programmables et conception FPGA", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D17", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F17", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "G17", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C18", "value": "Atelier C embarqué", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D18", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F18", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "H18", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "B19", "value": "Systèmes cyberphysiques et intelligence artificielle", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C19", "value": "Introduction à l'intelligence artificielle", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D19", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "E19", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F19", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "H19", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C20", "value": "Sytèmes Cyberphysiques", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D20", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F20", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "H20", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "B21", "value": "Énergie électrique et électronique de puissance", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C21", "value": "Electrotechnique et Convertisseurs Electriques", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D21", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "E21", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F21", "value": 63, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "G21", "value": 31.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "H21", "value": 31.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C22", "value": "Automatique", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D22", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F22", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "G22", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "B23", "value": "Comunication, culture, citoyenneté Français", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C23", "value": "CCC F3", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D23", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "E23", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F23", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "G23", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "H23", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "B24", "value": "Projet d'intégration", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C24", "value": "Projet Intégré", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D24", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "E24", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F24", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "G24", "value": 10.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "H24", "value": 10.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "B25", "value": "Mécanique des systèmes et fluides", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C25", "value": "Mécanique des fluides et systèmes hydrauliques et pneumatiques", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D25", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "E25", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F25", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "G25", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "H25", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "B26", "value": "Management et environnement de l'entreprise", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C26", "value": "Environnement de l'entreprise", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D26", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "E26", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F26", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "G26", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "C27", "value": "Analyse et décision financière", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D27", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F27", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "H27", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "B28", "value": "Total", "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "D28", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "E28", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "F28", "value": 390, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "G28", "value": 195, "formula": null}
+{"doc_id": "DOC005", "sheet": "3MECA", "cell": "H28", "value": 195, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "B2", "value": "UE", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C2", "value": "Module", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D2", "value": "ECTS", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F2", "value": "Vol. Hor.", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "G2", "value": "P1", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "H2", "value": "P2", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "B3", "value": "S1", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "B4", "value": "Systèmes électroniques et Instrumentation", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C4", "value": "Electronique ", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D4", "value": 5, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "E4", "value": 8, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F4", "value": 63, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "G4", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "H4", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C5", "value": "Capteurs et Instrumentations", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D5", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F5", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "H5", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "B6", "value": "Programmation", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C6", "value": "Algo et Prog. C", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D6", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "E6", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F6", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "G6", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C7", "value": "POO  C++", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D7", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F7", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "H7", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "B8", "value": "Mathématiques appliquées", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C8", "value": "Maths pour l'ingénieur", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D8", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "E8", "value": 8, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F8", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "G8", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "H8", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C9", "value": "Probabilité et statiqtique", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D9", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F9", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "G9", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "H9", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C10", "value": "Python pour calcul scientifique", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D10", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F10", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "G10", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "B11", "value": "Comunication, culture, citoyenneté Anglais", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C11", "value": "CCC A3", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D11", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "E11", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F11", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "G11", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "H11", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "B12", "value": "Teélécommunication et Réseaux ", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C12", "value": "Signaux, ondes et propagation pour les télécommunications embarquées", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D12", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "E12", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F12", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "G12", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "H12", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C13", "value": "Réseau IP et routage", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D13", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "E13", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F13", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "H13", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "B14", "value": "Total", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D14", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "E14", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F14", "value": 381, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "G14", "value": 186, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "H14", "value": 195, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "B15", "value": "Architectures matérielles et développement des systèmes embarqués ", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C15", "value": "Microcontrolleurs et Systèmes Embarqués", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D15", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "E15", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F15", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "G15", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C16", "value": "Circuits Programmables et conception FPGA", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D16", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F16", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "G16", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C17", "value": "Atelier C embarqué", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D17", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F17", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "H17", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "B18", "value": "Systèmes cyberphysiques et intelligence artificielle", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C18", "value": "Introduction à l'intelligence artificielle", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D18", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "E18", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F18", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "H18", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C19", "value": "Sytèmes Cyberphysiques", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D19", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F19", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "H19", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "B20", "value": "Énergie électrique et électronique de puissance", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C20", "value": "Electrotechnique et Convertisseurs Electriques", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D20", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "E20", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F20", "value": 63, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "G20", "value": 31.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "H20", "value": 31.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C21", "value": "Automatique", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D21", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F21", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "G21", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "B22", "value": "Comunication, culture, citoyenneté Français", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C22", "value": "CCC F3", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D22", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "E22", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F22", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "G22", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "H22", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "B23", "value": "Projet d'intégration", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C23", "value": "Projet Intégré", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D23", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "E23", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F23", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "G23", "value": 10.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "H23", "value": 10.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "B24", "value": "Ingénierie logicielle et modélisation des systèmes", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C24", "value": "Génie logiciel et modélisation UML", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D24", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "E24", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F24", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "G24", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "H24", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "B25", "value": "Management et environnement de l'entreprise", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C25", "value": "Environnement de l'entreprise", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D25", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "E25", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F25", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "G25", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "C26", "value": "Analyse et décision financière", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D26", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F26", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "H26", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "B27", "value": "Total", "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "D27", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "E27", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "F27", "value": 390, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "G27", "value": 195, "formula": null}
+{"doc_id": "DOC005", "sheet": "3EET", "cell": "H27", "value": 195, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "B2", "value": "4DS", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "B3", "value": "UE", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C3", "value": "Module", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D3", "value": "ECTS", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F3", "value": "Vol. Hor.", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "G3", "value": "P1", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "H3", "value": "P2", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "B4", "value": "S1", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "B5", "value": "Apprentissage automatique et développement d’applications I", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C5", "value": "Machine learning avancé", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D5", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "E5", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F5", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "G5", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "H5", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "B6", "value": "Administration Systèmes et Réseaux ", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C6", "value": "Sys exploi avancés", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D6", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "E6", "value": 8, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F6", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "G6", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C7", "value": "Services et administration réseaux", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D7", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F7", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "G7", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C8", "value": "Sécurité informatique", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D8", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F8", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "G8", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C9", "value": "Virtualisation et Cloud", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D9", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F9", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "G9", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "B10", "value": "Architecture n tiers I", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C10", "value": "Architecture des SI ", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D10", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "E10", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F10", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "G10", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "H10", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "B11", "value": "Management et Pilotage des projets", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C11", "value": "Gestion de Projet", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D11", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "E11", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F11", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "H11", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C12", "value": "Design & Ingénierie de l'innovation", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D12", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F12", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "G12", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "H12", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "B13", "value": "Comunication, culture, citoyenneté Français", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C13", "value": "CCC F4", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D13", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "E13", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F13", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "H13", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "B14", "value": "Stage", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C14", "value": "Stage d'immersion en entreprise", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D14", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "E14", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "B15", "value": "Modélisation pour la data science I", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C15", "value": "Probabilités", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D15", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "E15", "value": 5, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F15", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "G15", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "H15", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C16", "value": "Statistiques", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D16", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F16", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "H16", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "B17", "value": "Intelligence des données I", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C17", "value": "Informatique décisionelle", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D17", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "E17", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F17", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "G17", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "H17", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "B18", "value": "Total", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D18", "value": 28.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "E18", "value": 29, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F18", "value": 375, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "G18", "value": 198, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "H18", "value": 177, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "B19", "value": "S2", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "B20", "value": "Apprentissage automatique et développement d’applications II", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C20", "value": "Deep learning", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D20", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "E20", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F20", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "G20", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C21", "value": "Application coté client", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D21", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F21", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "H21", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "B22", "value": "Architecture n tiers II", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C22", "value": "MLOPS", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D22", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "E22", "value": 5, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F22", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "H22", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C23", "value": "Archi web distribué", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D23", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F23", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "G23", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "B24", "value": "Recherche Opérationnelle", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C24", "value": "Programmation Linéaire", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D24", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "E24", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F24", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "G24", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C25", "value": "Graphes et appli", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D25", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F25", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "H25", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "B26", "value": "Comunication, culture, citoyenneté Anglais", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C26", "value": "CCC A3", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D26", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "E26", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F26", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "G26", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "H26", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "B27", "value": "Gestion des Données", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C27", "value": "Administration des bases de données", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D27", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "E27", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F27", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "G27", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C28", "value": "Big Data", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D28", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F28", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "H28", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "B29", "value": "Projet d'intégration", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C29", "value": "Projet d'intégration", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D29", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "E29", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F29", "value": 84, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "G29", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "H29", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "B30", "value": "Modélisation pour la data science II", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C30", "value": "Série Temporelle", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D30", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "E30", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F30", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "G30", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "B31", "value": "Intelligence des données II", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "C31", "value": "Advance Deep Learning", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D31", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "E31", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F31", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "H31", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "B32", "value": "Total", "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "D32", "value": 31, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "E32", "value": 31, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "F32", "value": 354, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "G32", "value": 186, "formula": null}
+{"doc_id": "DOC005", "sheet": "4DS", "cell": "H32", "value": 168, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B2", "value": "4CC", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B3", "value": "UE", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C3", "value": "Module", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D3", "value": "ECTS", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F3", "value": "Vol. Hor.", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "G3", "value": "P1", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "H3", "value": "P2", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B4", "value": "S1", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B5", "value": "Apprentissage automatique et développement d’applications I", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C5", "value": "Machine learning avancé", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D5", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "E5", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F5", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "G5", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "H5", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B6", "value": "Administration Systèmes et Réseaux ", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C6", "value": "Sys exploi avancés", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D6", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "E6", "value": 8, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F6", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "G6", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C7", "value": "Services et administration réseaux", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D7", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F7", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "G7", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C8", "value": "Sécurité informatique", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D8", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F8", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "G8", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C9", "value": "Virtualisation et Cloud", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D9", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F9", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "G9", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B10", "value": "Architecture n tiers I", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C10", "value": "Architecture des SI ", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D10", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "E10", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F10", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "G10", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "H10", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B11", "value": "Management et Pilotage des projets", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C11", "value": "Gestion de Projet", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D11", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "E11", "value": 3.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F11", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "H11", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C12", "value": "Design & Ingénierie de l'innovation", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D12", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F12", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "G12", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "H12", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B13", "value": "Comunication, culture, citoyenneté Français", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C13", "value": "CCC F4", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D13", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "E13", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F13", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "H13", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B14", "value": "Stage", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C14", "value": "Stage d'immersion en entreprise", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D14", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "E14", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B15", "value": "Securing Systems", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C15", "value": "Access Control & Identity Managment", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D15", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "E15", "value": 5, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F15", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "H15", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B16", "value": "and Infrastructures I", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C16", "value": "Cyber defense - systems & Net", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D16", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F16", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "H16", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C17", "value": "Certification CCNA security", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D17", "value": 1, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F17", "value": 9, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "H17", "value": 9, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B18", "value": "Administration et automatisation desinfrastructures Cloud I", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C18", "value": "Administration des serveurs Unix", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D18", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "E18", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F18", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "G18", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C19", "value": "Advanced cloud infrastructure", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D19", "value": 1, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F19", "value": 12, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "H19", "value": 12, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B20", "value": "Total", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D20", "value": 28.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "E20", "value": 28.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F20", "value": 363, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "G20", "value": 186, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "H20", "value": 177, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B21", "value": "S2", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B22", "value": "Apprentissage automatique et développement", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C22", "value": "Deep learning", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D22", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "E22", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F22", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "G22", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B23", "value": "d’applications II", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C23", "value": "Application coté client", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D23", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F23", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "H23", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B24", "value": "Architecture n tiers II", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C24", "value": "DEVOPS", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D24", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "E24", "value": 5, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F24", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "H24", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C25", "value": "Archi web distribué", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D25", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F25", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "G25", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B26", "value": "Recherche Opérationnelle", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C26", "value": "Programmation Linéaire", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D26", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "E26", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F26", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "G26", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C27", "value": "Graphes et appli", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D27", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F27", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "H27", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B28", "value": "Comunication, culture, citoyenneté Anglais", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C28", "value": "CCC A3", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D28", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "E28", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F28", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "G28", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "H28", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B29", "value": "Gestion des Données", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C29", "value": "Administration des bases de données", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D29", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "E29", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F29", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "G29", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C30", "value": "Big Data", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D30", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F30", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "H30", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B31", "value": "Projet d'intégration", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C31", "value": "Projet d'intégration", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D31", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "E31", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F31", "value": 84, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "G31", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "H31", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B32", "value": "Securing Systems and Infrastructures II", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C32", "value": "Sécurité opérationnelle avancée", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D32", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "E32", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F32", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "G32", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B33", "value": "Administration et automatisation des infrastructures Cloud II", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C33", "value": "Orchestration of Containerized", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D33", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "E33", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F33", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "H33", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "C34", "value": "Initiation à l'automatisation", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D34", "value": 1, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F34", "value": 12, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "G34", "value": 12, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "B35", "value": "Total", "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "D35", "value": 31, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "E35", "value": 31, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "F35", "value": 375, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "G35", "value": 198, "formula": null}
+{"doc_id": "DOC005", "sheet": "4CC", "cell": "H35", "value": 177, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "B2", "value": "UE", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C2", "value": "Module", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D2", "value": "ECTS", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F2", "value": "Vol. Hor.", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "G2", "value": "P1", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "H2", "value": "P2", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "B3", "value": "S1", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "B4", "value": "IoT et gestion des données", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C4", "value": "Péréphériques et techniques d'interfaçage", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D4", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "E4", "value": 8, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F4", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "G4", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C5", "value": "Machine Learning", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D5", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F5", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "G5", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "H5", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C6", "value": "Projet IOT Industriel", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D6", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F6", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "G6", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "H6", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "B7", "value": "Innovation, entrepreneuriat et gestion de projet", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C7", "value": "Gestion projet ", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D7", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "E7", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F7", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "H7", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C8", "value": "Design et ingénierie de l'innovation ", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D8", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F8", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "G8", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "H8", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "B9", "value": "Comunication, culture, citoyenneté Français", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C9", "value": "CCC F4", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D9", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "E9", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F9", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "H9", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "B10", "value": "Expérience professionnelle", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C10", "value": "Stage d'immersion en entreprise", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D10", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "E10", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "B11", "value": "Modélisation et comportement des systèmes mécaniques", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C11", "value": "Mécanique vibratoire", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D11", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "E11", "value": 8, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F11", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "H11", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C12", "value": "Modélisation par Eléments Finis", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D12", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F12", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "H12", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C13", "value": "Transmission de puissance", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D13", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F13", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "G13", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "B14", "value": "Systèmes Automatisés", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C14", "value": "Systèmes industriels Automatisés", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D14", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "E14", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F14", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "G14", "value": 33, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "H14", "value": 9, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C15", "value": "Supervision des Systèmes Industriels", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D15", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F15", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "G15", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "H15", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "B16", "value": "Total", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D16", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "E16", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F16", "value": 363, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "G16", "value": 168, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "H16", "value": 195, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "B17", "value": "Systèmes temps réel embarqués", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C17", "value": "Conception des systèmes embarqués temps réel", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D17", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "E17", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F17", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "G17", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "H17", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "B18", "value": "Traitement d'image", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C18", "value": "Computer Vision", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D18", "value": 3.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "E18", "value": 3.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F18", "value": 51, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "G18", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "H18", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "B19", "value": "Méthodes Numériques pour l'ingénieur", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C19", "value": "Optimisation et méthodes numériques", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D19", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "E19", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F19", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "G19", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "H19", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "B20", "value": "Comunication, culture, citoyenneté Anglais", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C20", "value": "CCC A4", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D20", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "E20", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F20", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "G20", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "H20", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "B21", "value": "Projet d'intégration", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C21", "value": "Projet integré", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D21", "value": 7, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "E21", "value": 7, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F21", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "G21", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "H21", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "B22", "value": "Fabrication mécanique et industrialisation", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C22", "value": "Techniques de Fabrication ", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D22", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "E22", "value": 4.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F22", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "G22", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C23", "value": "Technologie des machines Numériques et CFAO", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D23", "value": 2.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F23", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "G23", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "H23", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "B24", "value": "Robotique et systèmes mécatroniques", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C24", "value": "Robotique", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D24", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "E24", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F24", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "G24", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "H24", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C25", "value": "Commande des Systèmes Mécatroniques", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D25", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F25", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "G25", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "H25", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "C26", "value": "Machine Electrique 2", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D26", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F26", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "H26", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "B27", "value": "Total", "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "D27", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "E27", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "F27", "value": 384, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "G27", "value": 192, "formula": null}
+{"doc_id": "DOC005", "sheet": "4MECA", "cell": "H27", "value": 192, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "B2", "value": "UE", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "C2", "value": "Module", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D2", "value": "ECTS", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "F2", "value": "Vol. Hor.", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "G2", "value": "P1", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "H2", "value": "P2", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "B3", "value": "S1", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "B4", "value": "IoT et gestion des données", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "C4", "value": "Péréphériques et techniques d'interfaçage", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D4", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "E4", "value": 8, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "F4", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "G4", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "C5", "value": "Machine Learning", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D5", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "F5", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "G5", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "H5", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "C6", "value": "Projet IOT Industriel", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D6", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "F6", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "G6", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "H6", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "B7", "value": "Innovation, entrepreneuriat et gestion de projet", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "C7", "value": "Gestion projet ", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D7", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "E7", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "F7", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "H7", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "C8", "value": "Design et ingénierie de l'innovation ", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D8", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "F8", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "G8", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "H8", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "B9", "value": "Comunication, culture, citoyenneté Français", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "C9", "value": "CCC F4", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D9", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "E9", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "F9", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "H9", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "B10", "value": "Expérience professionnelle", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "C10", "value": "Stage d'immersion en entreprise", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D10", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "E10", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "B11", "value": "Transmission et cryptographie", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "C11", "value": "Théorie de l’information, codage et communications numériques", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D11", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "E11", "value": 8, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "F11", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "G11", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "H11", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "C12", "value": "Systèmes de transmission optiques, RF et micro-ondes", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D12", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "F12", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "G12", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "H12", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "B13", "value": "Systèmes et sécurité", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "C13", "value": "Système d’exploitation Linux", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D13", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "E13", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "F13", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "G13", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "C14", "value": "Cybersécurité", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D14", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "F14", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "G14", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "H14", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "B15", "value": "Total", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D15", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "E15", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "F15", "value": 345, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "G15", "value": 168, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "H15", "value": 177, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "B16", "value": "Systèmes temps réel embarqués", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "C16", "value": "Conception des systèmes embarqués temps réel", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D16", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "E16", "value": 7.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "F16", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "G16", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "H16", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "C17", "value": "Développement pour systèmes embarqués", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D17", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "F17", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "G17", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "H17", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "C18", "value": "Machine Learning pour systèmes embarqués", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D18", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "F18", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "G18", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "B19", "value": "Traitement d'image", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "C19", "value": "Computer Vision", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D19", "value": 3.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "E19", "value": 3.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "F19", "value": 52, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "G19", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "H19", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "B20", "value": "Méthodes Numériques pour l'ingénieur", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "C20", "value": "Optimisation et méthodes numériques", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D20", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "E20", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "F20", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "G20", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "H20", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "B21", "value": "Comunication, culture, citoyenneté Anglais", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "C21", "value": "CCC A4", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D21", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "E21", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "F21", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "G21", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "H21", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "B22", "value": "Projet d'intégration", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "C22", "value": "Projet integré", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D22", "value": 7, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "E22", "value": 7, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "F22", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "G22", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "H22", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "B23", "value": "Réseaux", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "C23", "value": "Réseaux mobiles et softwarisation des réseaux", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D23", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "E23", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "F23", "value": 51, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "G23", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "H23", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "C24", "value": "Technologies avancés sans fil", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D24", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "F24", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "G24", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "H24", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "B25", "value": "Total", "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "D25", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "E25", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "F25", "value": 364, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "G25", "value": 201, "formula": null}
+{"doc_id": "DOC005", "sheet": "4EET", "cell": "H25", "value": 162, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "B2", "value": "UE", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "C2", "value": "Module", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "D2", "value": "ECTS", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "F2", "value": "Vol. Hor.", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "G2", "value": "P1", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "H2", "value": "P2", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "B3", "value": "S1", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "B4", "value": "Analyse des données", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "C4", "value": "Projet IA & congition", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "D4", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "E4", "value": 7, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "F4", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "G4", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "H4", "value": 9, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "C5", "value": "Deep Learning Avancé", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "D5", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "F5", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "G5", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "C6", "value": "Big Data Analytics", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "D6", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "F6", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "G6", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "B7", "value": "Optimisation pour l'IA", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "C7", "value": "Optimisation pour la  ML", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "D7", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "E7", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "F7", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "G7", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "H7", "value": 9, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "C8", "value": "Probabilité 2", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "D8", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "F8", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "G8", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "H8", "value": 9, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "B9", "value": "IA avancé", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "C9", "value": "NLP et spécialisation", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "D9", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "E9", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "F9", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "G9", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "H9", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "C10", "value": "M-vision", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "D10", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "F10", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "G10", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "B11", "value": "Cloud et Sécurité", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "C11", "value": "Initiation au cloud", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "D11", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "E11", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "F11", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "G11", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "C12", "value": "Blockchain", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "D12", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "F12", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "G12", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "H12", "value": 9, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "B13", "value": "Préparation à la vie professionnelle", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "C13", "value": "Préparation à la vie professionnelle F", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "D13", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "E13", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "F13", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "H13", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "C14", "value": "Préparation à la vie professionnelle A", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "D14", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "F14", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "H14", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "C15", "value": "Déveloopement durable et responsabilité sociétale", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "D15", "value": 1, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "F15", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "H15", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "B16", "value": "Stage et professionnalisation", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "C16", "value": "Stage ingénieur", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "D16", "value": 5, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "E16", "value": 5, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "B17", "value": "PFE", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "C17", "value": "Stage PFE", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "D17", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "E17", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "B18", "value": "Total", "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "D18", "value": 60, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "E18", "value": 60, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "F18", "value": 291, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "G18", "value": 189, "formula": null}
+{"doc_id": "DOC005", "sheet": "5DS", "cell": "H18", "value": 102, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "B2", "value": "UE", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "C2", "value": "Modules", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "D2", "value": "Vol. Hor.", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "E2", "value": "ECTS", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "G2", "value": "P1", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "H2", "value": "P2", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "B3", "value": "Gestion des données", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "C3", "value": "DEVops", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "D3", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "E3", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "F3", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "G3", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "H3", "value": 9, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "C4", "value": "Big DATA", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "D4", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "E4", "value": 1, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "G4", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "C5", "value": "Deep learning", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "D5", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "E5", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "G5", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "B6", "value": "Projet DATA CENTER", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "C6", "value": "Projet DATA CENTER", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "D6", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "E6", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "F6", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "G6", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "H6", "value": 9, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "B7", "value": "Cloud et Virtualisation", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "C7", "value": "Sécurité du cloud computing", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "D7", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "E7", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "F7", "value": 5, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "H7", "value": 9, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "C8", "value": "Labs: Cybersecurity and coding", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "D8", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "E8", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "G8", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "H8", "value": 9, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "C9", "value": "Digital Forensics", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "D9", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "E9", "value": 1, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "G9", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "B10", "value": "Préparations aux certifications professionnelles", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "C10", "value": "Préparations aux certifications opérationnelles CEH", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "D10", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "E10", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "F10", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "G10", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "H10", "value": 9, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "C11", "value": "Préparations aux certifications d'audit et management ISO", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "D11", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "E11", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "G11", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "H11", "value": 9, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "B12", "value": "AWS", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "C12", "value": "AWS Fundamentals", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "D12", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "E12", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "G12", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "H12", "value": 9, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "B13", "value": "Préparation à la vie professionnelle", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "C13", "value": "Préparation à la vie professionnelle F", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "D13", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "E13", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "F13", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "H13", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "C14", "value": "Préparation à la vie professionnelle A", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "D14", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "E14", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "H14", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "C15", "value": "Déveloopement durable et responsabilité sociétale", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "D15", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "E15", "value": 1, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "H15", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "B16", "value": "Stage et professionnalisation", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "C16", "value": "Stage ingénieur", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "E16", "value": 5, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "F16", "value": 5, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "B17", "value": "PFE", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "C17", "value": "Stage PFE", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "E17", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "F17", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "B18", "value": "Total", "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "D18", "value": 306, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "E18", "value": 60, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "F18", "value": 60, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "G18", "value": 186, "formula": null}
+{"doc_id": "DOC005", "sheet": "5CC", "cell": "H18", "value": 108, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "B2", "value": "UE", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "C2", "value": "Module", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "D2", "value": "ECTS", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "F2", "value": "Vol. Hor.", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "G2", "value": "P1", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "H2", "value": "P2", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "B3", "value": "S1", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "B4", "value": "Maintenance Industrielle ", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "C4", "value": "Fiabilité et Sureté de Fonctionnement", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "D4", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "E4", "value": 7, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "F4", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "G4", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "C5", "value": "Techniques de Maintenance Industrielle", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "D5", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "F5", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "G5", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "H5", "value": 9, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "C6", "value": "Surveillance et Diagnostic", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "D6", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "F6", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "G6", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "B7", "value": "Commande Des Systèmes Mécatroniques", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "C7", "value": "RTOS", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "D7", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "E7", "value": 5, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "F7", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "G7", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "H7", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "C8", "value": "Techniques avancées de Commande des Systèmes Mécatroniques", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "D8", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "F8", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "G8", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "B9", "value": "Flux indutriel ", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "C9", "value": "LEAN manufactiruing", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "D9", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "E9", "value": 5, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "F9", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "G9", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "H9", "value": 9, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "C10", "value": "Gestion de la qualité", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "D10", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "F10", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "G10", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "B11", "value": "Gestion de production", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "C11", "value": "Supply chain", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "D11", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "E11", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "F11", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "G11", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "C12", "value": "Gestion de la Production", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "D12", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "F12", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "G12", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "B13", "value": "Préaparation à la vie professionnelles", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "C13", "value": "Déveloopement durable et responsabilité sociétale", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "D13", "value": 1, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "E13", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "F13", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "H13", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "C14", "value": "Préparation à la vie Professionnel F", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "D14", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "F14", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "H14", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "C15", "value": "Préparation à la vie Professionnel A", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "D15", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "F15", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "H15", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "B16", "value": "Stage et professionnalisation", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "C16", "value": "Stage Ingénieur", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "D16", "value": 5, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "E16", "value": 5, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "B17", "value": "PFE", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "C17", "value": "Stage PFE", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "D17", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "E17", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "B18", "value": "Total", "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "D18", "value": 60, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "E18", "value": 60, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "F18", "value": 282, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "G18", "value": 189, "formula": null}
+{"doc_id": "DOC005", "sheet": "5MECA", "cell": "H18", "value": 84, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "B2", "value": "UE", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "C2", "value": "Module", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "D2", "value": "ECTS", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "F2", "value": "Vol. Hor.", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "G2", "value": "P1", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "H2", "value": "P2", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "B3", "value": "S1", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "B4", "value": "Réseaux avancés", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "C4", "value": "Service et administration réseaux", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "D4", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "E4", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "F4", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "G4", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "C5", "value": "BlockCHain et Cybersécurité", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "D5", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "F5", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "G5", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "H5", "value": 9, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "B6", "value": "Réseaux avancés", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "C6", "value": "Réseaux intelligents et NGN", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "D6", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "E6", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "F6", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "G6", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "C7", "value": "NoC et réseaux à haut débit", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "D7", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "F7", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "G7", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "B8", "value": "Objets connectés et services", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "C8", "value": "Projet IA embarqué ", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "D8", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "E8", "value": 5, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "F8", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "G8", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "H8", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "C9", "value": "Wearable technologies", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "D9", "value": 2, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "F9", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "G9", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "B10", "value": "Conception et developpements des système cyberphysique", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "C10", "value": "RTOS", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "D10", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "E10", "value": 6, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "F10", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "G10", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "H10", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "C11", "value": "Devops et test et validation ", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "D11", "value": 3, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "F11", "value": 42, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "G11", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "H11", "value": 21, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "B12", "value": "Préaparation à la vie professionnelles", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "C12", "value": "Déveloopement durable et responsabilité sociétale", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "D12", "value": 1, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "E12", "value": 4, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "F12", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "H12", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "C13", "value": "Préparation à la vie professionnelle Français", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "D13", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "F13", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "H13", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "C14", "value": "Préparation à la vie professionnell Anglais", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "D14", "value": 1.5, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "F14", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "H14", "value": 15, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "B15", "value": "Stage et professionnalisation", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "C15", "value": "Stage  Ingénieur", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "D15", "value": 5, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "E15", "value": 5, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "B16", "value": "PFE", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "C16", "value": "Stage PFE", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "D16", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "E16", "value": 30, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "B17", "value": "Total", "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "D17", "value": 60, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "E17", "value": 60, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "F17", "value": 285, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "G17", "value": 168, "formula": null}
+{"doc_id": "DOC005", "sheet": "5EET", "cell": "H17", "value": 117, "formula": null}

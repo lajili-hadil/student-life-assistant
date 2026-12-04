@@ -1,0 +1,17 @@
+Feuille 5EET
+B2=UE | C2=Module | D2=ECTS | F2=Vol. Hor. | G2=P1 | H2=P2
+B3=S1
+B4=Réseaux avancés | C4=Service et administration réseaux | D4=3 | E4=6 | F4=21 | G4=21
+C5=BlockCHain et Cybersécurité | D5=3 | F5=30 | G5=21 | H5=9
+B6=Réseaux avancés | C6=Réseaux intelligents et NGN | D6=2 | E6=4 | F6=21 | G6=21
+C7=NoC et réseaux à haut débit | D7=2 | F7=21 | G7=21
+B8=Objets connectés et services | C8=Projet IA embarqué  | D8=3 | E8=5 | F8=42 | G8=21 | H8=21
+C9=Wearable technologies | D9=2 | F9=21 | G9=21
+B10=Conception et developpements des système cyberphysique | C10=RTOS | D10=3 | E10=6 | F10=42 | G10=21 | H10=21
+C11=Devops et test et validation  | D11=3 | F11=42 | G11=21 | H11=21
+B12=Préaparation à la vie professionnelles | C12=Déveloopement durable et responsabilité sociétale | D12=1 | E12=4 | F12=15 | H12=15
+C13=Préparation à la vie professionnelle Français | D13=1.5 | F13=15 | H13=15
+C14=Préparation à la vie professionnell Anglais | D14=1.5 | F14=15 | H14=15
+B15=Stage et professionnalisation | C15=Stage  Ingénieur | D15=5 | E15=5
+B16=PFE | C16=Stage PFE | D16=30 | E16=30
+B17=Total | D17=60 | E17=60 | F17=285 | G17=168 | H17=117

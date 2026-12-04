@@ -1,0 +1,18 @@
+Feuille 5CC
+B2=UE | C2=Modules | D2=Vol. Hor. | E2=ECTS | G2=P1 | H2=P2
+B3=Gestion des données | C3=DEVops | D3=30 | E3=3 | F3=6 | G3=21 | H3=9
+C4=Big DATA | D4=15 | E4=1 | G4=15
+C5=Deep learning | D5=21 | E5=2 | G5=21
+B6=Projet DATA CENTER | C6=Projet DATA CENTER | D6=30 | E6=4 | F6=4 | G6=30 | H6=9
+B7=Cloud et Virtualisation | C7=Sécurité du cloud computing | D7=30 | E7=2 | F7=5 | H7=9
+C8=Labs: Cybersecurity and coding | D8=30 | E8=2 | G8=21 | H8=9
+C9=Digital Forensics | D9=15 | E9=1 | G9=15
+B10=Préparations aux certifications professionnelles | C10=Préparations aux certifications opérationnelles CEH | D10=30 | E10=2 | F10=6 | G10=21 | H10=9
+C11=Préparations aux certifications d'audit et management ISO | D11=30 | E11=2 | G11=21 | H11=9
+B12=AWS | C12=AWS Fundamentals | D12=30 | E12=2 | G12=21 | H12=9
+B13=Préparation à la vie professionnelle | C13=Préparation à la vie professionnelle F | D13=15 | E13=1.5 | F13=4 | H13=15
+C14=Préparation à la vie professionnelle A | D14=15 | E14=1.5 | H14=15
+C15=Déveloopement durable et responsabilité sociétale | D15=15 | E15=1 | H15=15
+B16=Stage et professionnalisation | C16=Stage ingénieur | E16=5 | F16=5
+B17=PFE | C17=Stage PFE | E17=30 | F17=30
+B18=Total | D18=306 | E18=60 | F18=60 | G18=186 | H18=108

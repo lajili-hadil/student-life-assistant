@@ -1,0 +1,26 @@
+CALIBRATION V1 — TRANSMISSION À WIEM
+
+Corpus : DOC002 et DOC003 uniquement, fichiers exacts du pack initial. Les empreintes SHA256 figurent dans corpus_snapshot.json. L’équipe indique la branche develop ; son commit n’a pas été fourni ni vérifié. Comparer les empreintes aux PDF effectivement indexés avant exécution. Les captures et DOC001 sont exclus.
+
+Fichiers :
+- calibration_annotations.jsonl : annotations enrichies, preuves, motif du refus, pages proches et statut de relecture.
+- calibration_core_gold_pages.jsonl : format minimal proposé EvalQuestion avec gold_pages ; la PR du contrat doit être intégrée avant utilisation avec ce modèle. Aucune modification de schemas.py ni de develop n’a été effectuée ici.
+- ANNOTATIONS_A_RELIRE.txt : lecture simple et emplacement pour avis.
+- corpus_snapshot.json : version exacte du corpus et métadonnées.
+
+30 intentions distinctes : 10 questions/langue, 5 avec réponse et 5 sans réponse dans chaque langue. Toutes les questions négatives sont des refus proches ; aucun hors-sujet facile. Le classement reste à valider humainement sur l’ensemble des six pages, notamment l’arabe et les réponses partielles. Les extraits positifs ont été vérifiés automatiquement comme présents dans la page citée. Cette vérification ne remplace pas la validation sémantique.
+
+gold_pages contient des preuves positives, jamais les pages seulement liées au sujet. related_pages sert à l’audit des refus, pas à calculer une réussite de retrieval. reference_answer=null pour les refus ; le générateur doit signaler l’absence de preuve et orienter vers un contact confirmé, sans inventer une procédure.
+
+La vérité terrain utilise le même format FR/EN/AR. Un qid est unique ; les pages sont numérotées à partir de 1. Une liste peut contenir plusieurs preuves. Le présent lot n’invente pas de cas multi-page si une seule page suffit ; prévoir de tels cas lors de l’extension du corpus.
+
+Relations aux DEV : plusieurs questions reprennent des intentions déjà vues dans DEV, explicitement signalées. C’est acceptable pour un lot de développement/calibration, pas pour revendiquer un test indépendant. Ne pas mesurer de performance finale sur ce lot ni sur ses traductions/paraphrases. Les 90 questions finales restent à rédiger humainement et à isoler ; l’indépendance n’a pas pu être contrôlée face à un test non fourni.
+
+Avant réglage : membre 4 et Wiem relisent les labels et preuves ; corriger puis figer le fichier, consigner son empreinte et la version du reranker/retriever, définir la règle de décision et le compromis précision/rappel visé. Utiliser exclusivement ce lot de calibration pour choisir le seuil. 15 refus et le petit corpus limitent la stabilité du seuil : documenter cette limite. Les six anciens refus seuls ne suffisent pas à établir une performance fiable.
+
+À l’arrivée de nouveaux documents : créer v2 sans écraser v1. Réexaminer d’abord chacun des 15 refus ; si une preuve arrive, remplir gold_pages et reference_answer, conserver le qid et documenter le changement de label. Vérifier aussi les réponses positives si un document est remplacé, contredit ou si la pagination change. Les pages sont stables pour un PDF/version donné, pas entre toutes les versions. Recalibrer si le corpus, le modèle ou la distribution des scores changent. Une ancienne conclusion de calibration ne se transfère pas automatiquement.
+
+Point à ne pas confondre : DEV006 décrit la délivrance unique (answerable). DEV022 demande le remplacement (non documenté). Aucune interdiction absolue de remplacement ne doit être déduite de la règle de délivrance unique.
+
+MESSAGE À WIEM
+Salut Wiem, voici une première version des annotations : 30 questions FR/EN/AR, 15 avec réponse et 15 refus proches, sur DOC002/DOC003. Les preuves, motifs et empreintes du corpus sont inclus. C’est un brouillon assisté par IA à relire ensemble avant de calibrer. Les gold_pages suivent le contrat proposé ; plusieurs intentions DEV restent volontairement côté développement. Le commit develop reste à renseigner côté équipe après vérification. À réception des nouveaux documents, on versionnera le lot et revalidera les refus en priorité. Merci de me signaler les annotations à corriger.

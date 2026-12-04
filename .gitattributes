@@ -1,0 +1,2 @@
+# Preserve the original source bytes, including the archived web text snapshot.
+data/raw/** -text -whitespace

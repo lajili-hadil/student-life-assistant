@@ -1,0 +1,10 @@
+{
+  "repository": "lajili-hadil/student-life-assistant",
+  "base_branch": "develop",
+  "base_commit": "cb5d5464f7a4c426a0046546d481d6dee608ecf3",
+  "inspected_on": "2026-11-23",
+  "shared_schema_change": false,
+  "raw_sources_tracked": true,
+  "core_corpus_id": "ESPRIM-core-6470bd3da9b7a6a6",
+  "review_corpus_id": "ESPRIM-review-d02ed655afad22b4"
+}

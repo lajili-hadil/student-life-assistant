@@ -1,0 +1,462 @@
+{
+  "DOC009": [
+    {
+      "term": "JAVA",
+      "questions": [
+        "Je voudrais développer des applications avec des classes et des objets. Quel langage est prévu pour ça ?",
+        "I want to build applications using classes and objects. Which language is included for that?",
+        "أريد تطوير تطبيقات باستعمال الأصناف والكائنات. ما اللغة الموجودة في البرنامج لهذا الغرض؟"
+      ],
+      "answers": [
+        "La programmation orientée objet en JAVA est mentionnée.",
+        "Object-oriented programming in Java is listed.",
+        "يذكر البرنامج البرمجة كائنية التوجه بلغة جافا."
+      ],
+      "answer_aliases": [
+        "java",
+        "جافا"
+      ]
+    },
+    {
+      "term": "UML",
+      "questions": [
+        "Avant de coder une application, est-ce qu'on apprend un langage pour représenter sa structure avec des diagrammes ?",
+        "Before coding an application, do we learn a language for describing its structure with diagrams?",
+        "قبل كتابة التطبيق، هل نتعلم لغة لتمثيل بنيته بواسطة مخططات؟"
+      ],
+      "answers": [
+        "La modélisation UML figure dans la formation.",
+        "UML modelling is included.",
+        "ترد لغة النمذجة الموحدة ضمن البرنامج."
+      ],
+      "answer_aliases": [
+        "uml",
+        "لغة النمذجة الموحدة"
+      ]
+    },
+    {
+      "term": "BDNoSQL",
+      "questions": [
+        "Est-ce qu'on étudie aussi des façons de stocker les données sans se limiter aux tables relationnelles ?",
+        "Do we also study ways of storing data beyond relational tables?",
+        "هل ندرس طرقًا لتخزين البيانات لا تقتصر على الجداول العلائقية؟"
+      ],
+      "answers": [
+        "Oui, les bases de données NoSQL sont mentionnées sous l'intitulé BDNoSQL.",
+        "Yes. NoSQL databases are listed under the label BDNoSQL.",
+        "نعم، يذكر البرنامج قواعد البيانات غير العلائقية."
+      ],
+      "answer_aliases": [
+        "bdnosql",
+        "nosql",
+        "قواعد البيانات غير العلائقية"
+      ]
+    },
+    {
+      "term": "Devops",
+      "questions": [
+        "Je m'intéresse à l'automatisation des tests et de la mise en production des applications. Quelle démarche du programme s'en rapproche ?",
+        "I am interested in automating application testing and deployment. Which approach in the programme relates to that?",
+        "أهتم بأتمتة اختبار التطبيقات وإصدارها للاستخدام الفعلي. ما المقاربة المذكورة في البرنامج التي تتصل بهذا المجال؟"
+      ],
+      "answers": [
+        "La formation mentionne Devops. La fiche ne détaille pas les outils utilisés.",
+        "DevOps is listed. The source does not specify the tools used.",
+        "تذكر الخطة مقاربة ديف أوبس، دون تحديد الأدوات المستعملة."
+      ],
+      "answer_aliases": [
+        "devops",
+        "dev ops",
+        "ديف أوبس"
+      ]
+    },
+    {
+      "term": "Deep learning",
+      "questions": [
+        "Est-ce que je pourrai découvrir des modèles fondés sur plusieurs couches de réseaux de neurones ?",
+        "Will I get to study models based on multiple layers of neural networks?",
+        "هل يتضمن البرنامج دراسة نماذج مبنية على عدة طبقات من الشبكات العصبية؟"
+      ],
+      "answers": [
+        "Oui, Deep learning est mentionné parmi les domaines d'intelligence artificielle.",
+        "Yes. Deep learning is listed among the artificial intelligence topics.",
+        "نعم، يرد التعلم العميق ضمن مجالات الذكاء الاصطناعي."
+      ],
+      "answer_aliases": [
+        "deep learning",
+        "apprentissage profond",
+        "التعلم العميق"
+      ]
+    }
+  ],
+  "DOC010": [
+    {
+      "term": "VHDL",
+      "questions": [
+        "Quel langage est proposé pour décrire le fonctionnement d'un circuit numérique avant sa réalisation ?",
+        "Which language is offered for describing how a digital circuit works before it is built?",
+        "ما اللغة المقترحة لوصف عمل دارة رقمية قبل إنجازها؟"
+      ],
+      "answers": [
+        "Le langage VHDL est mentionné pour la description des circuits numériques.",
+        "VHDL is listed for describing digital circuits.",
+        "تذكر الخطة لغة وصف العتاد المسماة في إتش دي إل."
+      ],
+      "answer_aliases": [
+        "vhdl",
+        "في إتش دي إل"
+      ]
+    },
+    {
+      "term": "Robotique",
+      "questions": [
+        "J'aimerais travailler sur des bras mécaniques programmables. Y a-t-il un enseignement qui va dans ce sens ?",
+        "I would like to work with programmable mechanical arms. Is there a related subject in the programme?",
+        "أرغب في العمل على أذرع ميكانيكية قابلة للبرمجة. هل توجد مادة مرتبطة بهذا المجال؟"
+      ],
+      "answers": [
+        "Oui, la robotique figure parmi les enseignements mentionnés.",
+        "Yes. Robotics is among the listed subjects.",
+        "نعم، يرد علم الروبوتات ضمن المواد المذكورة."
+      ],
+      "answer_aliases": [
+        "robotique",
+        "robotics",
+        "الروبوتات"
+      ]
+    },
+    {
+      "term": "CATIA et ABACUS",
+      "questions": [
+        "Quels logiciels sont cités pour modéliser une pièce et faire un calcul par éléments finis ?",
+        "Which software tools are listed for modelling a part and performing finite element calculations?",
+        "ما البرمجيات المذكورة لنمذجة قطعة وإجراء حسابات بالعناصر المحدودة؟"
+      ],
+      "answers": [
+        "La fiche cite CATIA et ABACUS, avec cette orthographe.",
+        "The source names CATIA and ABACUS, using that spelling.",
+        "تذكر الخطة كاتيا وأباكوس، كما ورد الاسمان في المصدر."
+      ],
+      "answer_aliases": [
+        "catia",
+        "abacus",
+        "abaqus",
+        "كاتيا",
+        "أباكوس"
+      ]
+    },
+    {
+      "term": "Linux",
+      "questions": [
+        "Quel environnement libre est cité pour apprendre à utiliser et administrer un système d'exploitation ?",
+        "Which open-source environment is named for learning to use and administer an operating system?",
+        "ما البيئة الحرة المذكورة لتعلم استخدام نظام تشغيل وإدارته؟"
+      ],
+      "answers": [
+        "Linux est mentionné dans les systèmes d'exploitation.",
+        "Linux is listed under operating systems.",
+        "يُذكر لينكس ضمن أنظمة التشغيل."
+      ],
+      "answer_aliases": [
+        "linux",
+        "لينكس"
+      ]
+    },
+    {
+      "term": "TOEIC",
+      "questions": [
+        "Y a-t-il un test pour évaluer mon anglais professionnel dans la partie préparation au monde du travail ?",
+        "Is there a test of professional English in the preparation for working life?",
+        "هل يوجد اختبار لتقييم مستواي في الإنجليزية المهنية ضمن الإعداد للحياة العملية؟"
+      ],
+      "answers": [
+        "Le TOEIC est mentionné. Les modalités et tarifs ne sont pas indiqués.",
+        "TOEIC is mentioned. Registration conditions and fees are not specified.",
+        "يُذكر اختبار تويك، دون بيان شروط التسجيل أو الرسوم."
+      ],
+      "answer_aliases": [
+        "toeic",
+        "تويك"
+      ]
+    }
+  ],
+  "DOC011": [
+    {
+      "term": "C Embarqué",
+      "questions": [
+        "Je veux programmer les petites cartes intégrées à un appareil. Quelle variante de langage est mentionnée pour ce travail ?",
+        "I want to program the small boards inside a device. Which language variant is mentioned for that work?",
+        "أريد برمجة اللوحات الصغيرة الموجودة داخل الأجهزة. ما النسخة المتخصصة من لغة البرمجة المذكورة لهذا العمل؟"
+      ],
+      "answers": [
+        "Le C Embarqué figure dans les enseignements mentionnés.",
+        "Embedded C is listed among the subjects.",
+        "ترد لغة سي الموجهة للأنظمة المضمنة ضمن البرنامج."
+      ],
+      "answer_aliases": [
+        "c embarqué",
+        "embedded c",
+        "سي المضمنة",
+        "لغة سي"
+      ]
+    },
+    {
+      "term": "RTOS",
+      "questions": [
+        "Quel type de système d'exploitation est étudié pour les traitements qui doivent respecter des délais stricts dans un appareil ?",
+        "What kind of operating system is studied for device tasks that must meet strict deadlines?",
+        "ما نوع نظام التشغيل المدروس للمهام التي يجب أن تنفذ ضمن آجال زمنية صارمة داخل جهاز؟"
+      ],
+      "answers": [
+        "Les systèmes d'exploitation embarqués temps réel, ou RTOS, sont mentionnés.",
+        "Real-time embedded operating systems, or RTOS, are listed.",
+        "تُذكر أنظمة التشغيل المضمنة ذات الزمن الحقيقي."
+      ],
+      "answer_aliases": [
+        "rtos",
+        "real-time operating system",
+        "système d'exploitation temps réel",
+        "أنظمة التشغيل المضمنة ذات الزمن الحقيقي"
+      ]
+    },
+    {
+      "term": "UART",
+      "questions": [
+        "Pour une liaison série asynchrone entre composants, quelle interface de communication est citée ?",
+        "Which communication interface is named for an asynchronous serial link between components?",
+        "ما واجهة الاتصال المذكورة لربط المكونات تسلسليًا دون تزامن؟"
+      ],
+      "answers": [
+        "UART est citée parmi les communications standards.",
+        "UART is named among the standard communication interfaces.",
+        "تُذكر واجهة الإرسال والاستقبال التسلسلي غير المتزامن."
+      ],
+      "answer_aliases": [
+        "uart",
+        "واجهة الإرسال والاستقبال التسلسلي غير المتزامن"
+      ]
+    },
+    {
+      "term": "machine learning",
+      "questions": [
+        "Est-ce que je peux étudier des méthodes où l'ordinateur apprend à partir d'exemples plutôt que de programmer chaque règle à la main ?",
+        "Can I study methods where a computer learns from examples instead of having every rule coded by hand?",
+        "هل يمكنني دراسة طرق يتعلم فيها الحاسوب من أمثلة بدل كتابة كل قاعدة يدويًا؟"
+      ],
+      "answers": [
+        "Oui, le machine learning est mentionné dans la formation.",
+        "Yes. Machine learning is listed in the programme.",
+        "نعم، يرد تعلم الآلة ضمن البرنامج."
+      ],
+      "answer_aliases": [
+        "machine learning",
+        "apprentissage automatique",
+        "تعلم الآلة"
+      ]
+    },
+    {
+      "term": "TOEIC",
+      "questions": [
+        "Quel examen d'anglais lié à l'usage en entreprise est mentionné pour préparer mon insertion professionnelle ?",
+        "Which English examination associated with workplace use is mentioned for preparing for employment?",
+        "ما اختبار الإنجليزية المرتبط باستعمالها في المؤسسة والمذكور للاستعداد للعمل؟"
+      ],
+      "answers": [
+        "Le TOEIC est mentionné, sans précisions sur l'inscription ou le prix.",
+        "TOEIC is mentioned, without registration or price details.",
+        "يُذكر اختبار تويك، دون تفاصيل عن التسجيل أو السعر."
+      ],
+      "answer_aliases": [
+        "toeic",
+        "تويك"
+      ]
+    }
+  ],
+  "DOC012": [
+    {
+      "term": "Step 7 et WinCC",
+      "questions": [
+        "Quels logiciels sont cités pour programmer les automatismes et superviser une installation de production ?",
+        "Which software tools are listed for programming automation and supervising a production installation?",
+        "ما البرمجيات المذكورة لبرمجة الأتمتة والإشراف على منشأة إنتاج؟"
+      ],
+      "answers": [
+        "La fiche mentionne Step 7 et WinCC.",
+        "The source lists Step 7 and WinCC.",
+        "تذكر الخطة برنامجي ستيب سبعة ووين سي سي."
+      ],
+      "answer_aliases": [
+        "step 7",
+        "step7",
+        "wincc",
+        "ستيب سبعة",
+        "وين سي سي"
+      ]
+    },
+    {
+      "term": "Robotique",
+      "questions": [
+        "Est-ce qu'on aborde les machines programmables à bras articulés utilisées sur les chaînes de production ?",
+        "Do we cover programmable articulated-arm machines used on production lines?",
+        "هل ندرس الآلات القابلة للبرمجة ذات الأذرع المفصلية المستعملة في خطوط الإنتاج؟"
+      ],
+      "answers": [
+        "Oui, la robotique est mentionnée parmi les systèmes automatisés.",
+        "Yes. Robotics is listed among the automated-systems topics.",
+        "نعم، يرد علم الروبوتات ضمن موضوعات الأنظمة المؤتمتة."
+      ],
+      "answer_aliases": [
+        "robotique",
+        "robotics",
+        "الروبوتات"
+      ]
+    },
+    {
+      "term": "Maintenance Industrielle",
+      "questions": [
+        "Est-ce que la formation prévoit d'apprendre à entretenir les équipements d'usine et à diagnostiquer leurs pannes ?",
+        "Does the programme include learning to service factory equipment and diagnose its faults?",
+        "هل يشمل البرنامج تعلم العناية بتجهيزات المصنع وتشخيص أعطالها؟"
+      ],
+      "answers": [
+        "Oui, la maintenance industrielle et les techniques de diagnostic sont mentionnées.",
+        "Yes. Industrial maintenance and diagnostic techniques are mentioned.",
+        "نعم، تُذكر الصيانة الصناعية وتقنيات تشخيص الأعطال."
+      ],
+      "answer_aliases": [
+        "maintenance industrielle",
+        "industrial maintenance",
+        "الصيانة الصناعية"
+      ]
+    },
+    {
+      "term": "TOEIC",
+      "questions": [
+        "Pour montrer mon niveau d'anglais à un futur employeur, quel test est cité dans la formation ?",
+        "Which test listed in the programme could be used to demonstrate my English level to a future employer?",
+        "ما الاختبار المذكور في البرنامج لإظهار مستواي في الإنجليزية لمشغّل محتمل؟"
+      ],
+      "answers": [
+        "La fiche cite le TOEIC ; elle ne précise ni tarif ni conditions d'inscription.",
+        "The source lists TOEIC but gives neither fees nor registration conditions.",
+        "تذكر الخطة اختبار تويك، دون تحديد رسومه أو شروط التسجيل فيه."
+      ],
+      "answer_aliases": [
+        "toeic",
+        "تويك"
+      ]
+    },
+    {
+      "term": "JAVA",
+      "questions": [
+        "Quel langage est prévu pour apprendre à organiser un programme en classes et en objets ?",
+        "Which language is provided for learning to organise a program into classes and objects?",
+        "ما اللغة المقررة لتعلم تنظيم البرنامج إلى أصناف وكائنات؟"
+      ],
+      "answers": [
+        "JAVA est mentionné pour la programmation orientée objet.",
+        "Java is listed for object-oriented programming.",
+        "تُذكر جافا لتعلم البرمجة كائنية التوجه."
+      ],
+      "answer_aliases": [
+        "java",
+        "جافا"
+      ]
+    }
+  ],
+  "DOC013": [
+    {
+      "term": "thermodynamique",
+      "questions": [
+        "Je veux comprendre les liens entre chaleur, travail et énergie. Quelle matière du programme correspond à cela ?",
+        "I want to understand the relationship between heat, work and energy. Which subject covers that area?",
+        "أريد فهم العلاقة بين الحرارة والشغل والطاقة. ما المادة الموجودة في البرنامج التي تتصل بذلك؟"
+      ],
+      "answers": [
+        "La thermodynamique figure parmi les sciences de l'ingénieur mentionnées.",
+        "Thermodynamics is listed among the engineering-science subjects.",
+        "ترد الديناميكا الحرارية ضمن العلوم الهندسية المذكورة."
+      ],
+      "answer_aliases": [
+        "thermodynamique",
+        "thermodynamics",
+        "الديناميكا الحرارية"
+      ]
+    },
+    {
+      "term": "énergies renouvelables",
+      "questions": [
+        "Est-ce que la formation aborde des sources d'énergie qui se reconstituent naturellement plutôt que des ressources épuisables ?",
+        "Does the programme cover energy sources that replenish naturally rather than finite resources?",
+        "هل يتناول البرنامج مصادر للطاقة تتجدد طبيعيًا بدل الموارد القابلة للنفاد؟"
+      ],
+      "answers": [
+        "Oui, les énergies renouvelables sont mentionnées.",
+        "Yes. Renewable energy is mentioned.",
+        "نعم، تُذكر الطاقات المتجددة."
+      ],
+      "answer_aliases": [
+        "énergies renouvelables",
+        "renewable energy",
+        "الطاقات المتجددة"
+      ]
+    },
+    {
+      "term": "froid à sorption et solaire",
+      "questions": [
+        "Quelles autres façons de produire du froid sont citées en complément des installations classiques à compresseur ?",
+        "Which other ways of producing cooling are listed alongside conventional compressor-based installations?",
+        "ما الطرق الأخرى المذكورة لإنتاج التبريد إلى جانب المنشآت التقليدية المعتمدة على الضواغط؟"
+      ],
+      "answers": [
+        "La fiche mentionne le froid à sorption et solaire, sans détailler les installations.",
+        "The source mentions sorption and solar cooling, without specifying installation details.",
+        "تذكر الخطة التبريد القائم على الامتصاص أو الامتزاز والتبريد بالطاقة الشمسية، دون تفصيل المنشآت."
+      ],
+      "answer_aliases": [
+        "froid à sorption et solaire",
+        "sorption",
+        "solar cooling",
+        "solaire",
+        "الامتزاز",
+        "الطاقة الشمسية"
+      ]
+    },
+    {
+      "term": "thermique du bâtiment",
+      "questions": [
+        "Je m'intéresse au confort de température à l'intérieur des logements. Quel enseignement aborde ce sujet ?",
+        "I am interested in indoor temperature comfort in homes. Which subject addresses this?",
+        "أهتم براحة السكان من ناحية درجات الحرارة داخل المساكن. ما المادة التي تتناول هذا الموضوع؟"
+      ],
+      "answers": [
+        "La thermique du bâtiment est mentionnée.",
+        "Building thermal science is listed.",
+        "تُذكر مادة حراريات المباني."
+      ],
+      "answer_aliases": [
+        "thermique du bâtiment",
+        "building thermal science",
+        "حراريات المباني"
+      ]
+    },
+    {
+      "term": "projet de création d’entreprise",
+      "questions": [
+        "Est-ce que la formation prévoit un travail pour préparer le lancement de ma propre activité professionnelle ?",
+        "Does the programme include a project to prepare for launching my own business?",
+        "هل يتضمن البرنامج عملًا يساعدني على الاستعداد لإطلاق نشاط مهني خاص بي؟"
+      ],
+      "answers": [
+        "Oui, un projet de création d'entreprise est mentionné.",
+        "Yes. A business-creation project is listed.",
+        "نعم، يُذكر مشروع لإنشاء مؤسسة."
+      ],
+      "answer_aliases": [
+        "projet de création d’entreprise",
+        "business-creation project",
+        "مشروع لإنشاء مؤسسة"
+      ]
+    }
+  ]
+}
