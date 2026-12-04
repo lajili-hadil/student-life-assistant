@@ -7,6 +7,7 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
+from pilot40_usage_review import apply_review
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -48,6 +49,19 @@ def frozen_data():
 
 
 def main():
+    existing_table = LOT / "TABLEAU_RELECTURE_40.csv"
+    if existing_table.exists():
+        with existing_table.open(encoding="utf-8-sig", newline="") as f:
+            existing_reviews = list(csv.DictReader(f, delimiter=";"))
+        if any(
+            r.get("avis_reponse_humain")
+            or r.get("relecteur_reponse")
+            or r.get("date_relecture_reponse")
+            for r in existing_reviews
+        ):
+            raise RuntimeError(
+                "Archiver et intégrer la nouvelle relecture des réponses avant de régénérer le tableau."
+            )
     unchanged = frozen_data()
     parents = {q["qid"]: q for q in read_rows(LOT / "parent_questions_40.jsonl")}
     decisions = read_rows(LOT / "annotation_decisions_40.jsonl")
@@ -167,6 +181,15 @@ def main():
                 ],
             }
         )
+    usage_policy, training_candidates = apply_review(LOT, rows, splits)
+    if usage_policy:
+        (LOT / "training_candidates_12_A_RELIRE.jsonl").write_text(
+            "".join(
+                json.dumps(q, ensure_ascii=False) + "\n" for q in training_candidates
+            ),
+            encoding="utf-8",
+            newline="\n",
+        )
     assert Counter(q["language"] for q in rows) == {"fr": 14, "en": 13, "ar": 13}
     assert all(q["question"] == parents[q["qid"]]["question"] for q in rows)
     assert all(
@@ -203,6 +226,10 @@ def main():
             "avis_humain",
             "relecteur",
             "date_relecture",
+            "portee_avis",
+            "avis_reponse_humain",
+            "relecteur_reponse",
+            "date_relecture_reponse",
         ]
         writer = csv.DictWriter(f, fields, delimiter=";", lineterminator="\n")
         writer.writeheader()
@@ -214,6 +241,14 @@ def main():
                 f"{e['doc_id']} emplacement {e['page']} ({e['locator_kind']}) : {e['quote']}"
                 for e in q["evidence"]
             )
+            if q.get("usage_review"):
+                review = q["usage_review"]
+                row.update(
+                    avis_humain=review["comment"],
+                    relecteur=review["reviewer"],
+                    date_relecture=review["date"],
+                    portee_avis=review["scope"],
+                )
             writer.writerow(row)
     reader = [
         "# Relecture des 40 questions annotées",
@@ -246,9 +281,25 @@ def main():
                     "",
                 ]
             )
+        if q.get("usage_review"):
+            review = q["usage_review"]
+            reader.extend(
+                [
+                    f"**Avis Wiem — recoupements/usages ({review['date']}) :** "
+                    + review["comment"],
+                    "",
+                ]
+            )
+        if q.get("source_applicability_review_status"):
+            reader.extend(
+                [
+                    "**À confirmer :** l’application de l’article 14 du règlement général au cycle préparatoire (question 8).",
+                    "",
+                ]
+            )
         reader.extend(
             [
-                "**Avis humain / nom / date :** à compléter dans TABLEAU_RELECTURE_40.csv.",
+                "**Relecture des réponses/langues :** à compléter dans les colonnes avis_reponse_humain / relecteur_reponse / date_relecture_reponse du CSV ; l’avis Wiem porte sur les recoupements et usages.",
                 "",
             ]
         )
@@ -281,6 +332,27 @@ def main():
         "all_labels_positive_with_document_evidence": True,
         "all_approvals_false": True,
         "human_review_complete": False,
+        "usage_review_complete": bool(usage_policy),
+        "usage_review_source": usage_policy["review_source"] if usage_policy else None,
+        "training_brochure_groups": usage_policy["training_source_groups"]
+        if usage_policy
+        else None,
+        "dev_calibration_overlap_counts": {
+            k: len(v) for k, v in usage_policy["dev_calibration_overlaps"].items()
+        }
+        if usage_policy
+        else None,
+        "test_overlap_pilot_numbers": sorted(
+            int(n) for n in usage_policy["test_overlaps"]
+        )
+        if usage_policy
+        else [],
+        "source_applicability_review_pending": usage_policy[
+            "applicability_review_required"
+        ]
+        if usage_policy
+        else [],
+        "negative_guard_available_but_m1_integration_pending": bool(usage_policy),
         "corpus_snapshot": snapshot["review_corpus_id"],
         "core_calibration_not_used_as_evaluation": True,
         "protected_file_sha256": unchanged,

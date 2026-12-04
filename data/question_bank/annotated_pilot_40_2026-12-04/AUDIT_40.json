@@ -13,7 +13,7 @@
     "Vie étudiante et clubs": 2,
     "Services et informations pratiques": 2
   },
-  "intent_groups": 31,
+  "intent_groups": 29,
   "by_route": {
     "training_candidate_after_human_review_and_intent_group_check": 12,
     "reserved_source_exploratory_only_no_training_or_calibration": 16,
@@ -82,6 +82,64 @@
   "all_labels_positive_with_document_evidence": true,
   "all_approvals_false": true,
   "human_review_complete": false,
+  "usage_review_complete": true,
+  "usage_review_source": {
+    "file": "reviews/TABLEAU_RELECTURE_40_avis_Wiem.csv",
+    "sha256": "852583d89fce7895f3863b1d2889a1e6d452469806de728e380eea0aac9980b6",
+    "reviewer": "Wiem (recoupements et restrictions d’usage)",
+    "date_as_supplied": "2026-12-04",
+    "received_on": "2026-12-05",
+    "scope": "overlaps_and_usage_restrictions_only_not_final_answer_or_training_approval"
+  },
+  "training_brochure_groups": {
+    "GI": {
+      "doc_id": "DOC009",
+      "pilot_numbers": [
+        1,
+        15,
+        28
+      ]
+    },
+    "Meca": {
+      "doc_id": "DOC010",
+      "pilot_numbers": [
+        2,
+        16,
+        29
+      ]
+    },
+    "SAMI": {
+      "doc_id": "DOC012",
+      "pilot_numbers": [
+        3,
+        17,
+        30
+      ]
+    },
+    "Embarque": {
+      "doc_id": "DOC011",
+      "pilot_numbers": [
+        4,
+        18,
+        31
+      ]
+    }
+  },
+  "dev_calibration_overlap_counts": {
+    "quasi_duplicate": 5,
+    "partial": 4,
+    "new_intent": 3
+  },
+  "test_overlap_pilot_numbers": [
+    8,
+    13,
+    20,
+    27
+  ],
+  "source_applicability_review_pending": [
+    8
+  ],
+  "negative_guard_available_but_m1_integration_pending": true,
   "corpus_snapshot": "ESPRIM-review-d02ed655afad22b4",
   "core_calibration_not_used_as_evaluation": true,
   "protected_file_sha256": {
@@ -130,7 +188,7 @@
     "data/training/validation_synthetic_A_RELIRE.csv": "7af548ace5fb5e1d1ea4707249ff4cb99828555fca1222d7a34151bebbf65aa8",
     "data/training/validation_synthetic_DRAFT.jsonl": "9a4241f668cb0200564189de23bd80e1cd8282d6609de4c0b60ea32599b77bce"
   },
-  "annotations_sha256": "fe7e6d1d9f20c0b18ae4a54fb6c8ddfd2d3769e5b5f3450fa58955e75e54e919",
+  "annotations_sha256": "1a80123be10979018e1709f12355edd567781fa56e1c9364ef01704a1a99ca10",
   "limitations": [
     "Purposive documented selection, not a balanced benchmark or a refusal-calibration set",
     "No claim that all 40 are eligible for training; reserved-source and DEV/calibration routes are excluded",
