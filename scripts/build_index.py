@@ -1,6 +1,6 @@
 """Construit (ou vérifie) l'index de recherche et pose une question de test.
 
-    python -m scripts.build_index --corpus data/raw/handoff_membre1 --out data/index/bge-m3 \
+    python -m scripts.build_index --corpus data --out data/index/bge-m3-review \
         --question "Quels documents remettre après le stage ?"
 """
 
@@ -13,6 +13,7 @@ from src.retrieval.service import (
     DEFAULT_CHUNK_SIZE,
     DEFAULT_MODEL,
     DEFAULT_OVERLAP,
+    DEFAULT_SNAPSHOT,
     build_retriever,
 )
 
@@ -26,7 +27,7 @@ def main() -> None:
     ap.add_argument("--chunk-size", type=int, default=DEFAULT_CHUNK_SIZE)
     ap.add_argument("--overlap", type=int, default=DEFAULT_OVERLAP)
     ap.add_argument("--device", default=None)
-    ap.add_argument("--snapshot", default=None, help="core, review (défaut : sources index_default)")
+    ap.add_argument("--snapshot", default=DEFAULT_SNAPSHOT, help="review (défaut), core")
     ap.add_argument("--question", default=None)
     args = ap.parse_args()
 
