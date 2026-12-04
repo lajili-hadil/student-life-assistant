@@ -2,7 +2,7 @@
   "calibration_version": "v1-r2",
   "created_on": "2026-12-04",
   "corpus_id": "ESPRIM-DOC002-DOC003-7c315cfaca3a",
-  "corpus_id_note": "Identifiant historique du lot conservé ; indexed_corpus_id désigne le snapshot core du pipeline. La correspondance est établie par les deux empreintes PDF ; ne pas remplacer silencieusement un identifiant lors de l’évaluation.",
+  "corpus_id_note": "Identifiant historique du lot conservé ; planned_corpus_id désigne le snapshot core prévu. Correspondance établie par les deux empreintes PDF ; aucun index déjà construit n’est attesté.",
   "documents": [
     {
       "source_id": "DOC002",
@@ -28,10 +28,10 @@
     "per_language": 10
   },
   "parent_archive_sha256": "994b3024992547db263460e4bec32e9e9d4fcce741cd2cb66c64dd85cb3eea23",
-  "dataset_annotations_sha256": "dc6635a90db94028644d91f7e5aee88ef696754fac7efa8f7acc6894dc7bc0aa",
+  "dataset_annotations_sha256": "d96534ce74c47bba2a7d5c421e7fdee1017460ce197c3f893607f93da21e1761",
   "branch_reported_by_team": "develop",
   "git_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd",
-  "git_commit_note": "Commit du corpus core indexé confirmé par Wiem dans son message ; PDF vérifiés indépendamment contre les blobs de ce commit.",
+  "git_commit_note": "Commit de référence confirmé par Wiem. Son index de calibration sera construit sur ce commit avec CORPUS_SNAPSHOT=core ; construction non déclarée réalisée. PDF vérifiés contre les blobs de ce commit.",
   "local_pdf_verification": {
     "commit": "6fd83aa234e1469e0bdb352d4f0bebc59c798d34",
     "meaning": "PDF locaux et blobs de ce commit strictement identiques aux empreintes R1 ; ne prouve pas le commit du pipeline de Wiem."
@@ -51,13 +51,10 @@
     "DOC001",
     "autres PDF, Excel, règlement, mobilité et captures du projet"
   ],
-  "dataset_revision": "v1-r2-wiem-review-2026-12-04",
-  "indexed_corpus_id": "ESPRIM-core-6470bd3da9b7a6a6",
-  "indexed_snapshot": "core",
-  "indexed_commit_confirmed_by": "Wiem SAAFI",
+  "dataset_revision": "v1-r2-wiem-review2-2026-12-04",
   "review_provenance": {
     "achref": "Relecture et accord déclarés sur la R2 envoyée, avant les présentes reformulations.",
-    "wiem": "Commit core et empreintes confirmés, 18 citations retrouvées et forme des questions AR vérifiée, selon le message fourni par Achref.",
+    "wiem": "Dernier message : commit de référence et construction future de l’index core confirmés, empreintes et 18 citations vérifiées, dix reformulations demandées.",
     "final_joint_human_review": "pending",
     "changes_not_yet_approved_by_both_reviewers": [
       "CAL-FR-006",
@@ -70,8 +67,18 @@
       "CAL-EN-008",
       "CAL-AR-008",
       "CAL-AR-009",
-      "CAL-AR-010",
       "CAL-AR-013"
     ]
+  },
+  "planned_corpus_id": "ESPRIM-core-6470bd3da9b7a6a6",
+  "planned_snapshot": "core",
+  "reference_commit_confirmed_by": "Wiem SAAFI",
+  "calibration_index": {
+    "status": "planned_not_built",
+    "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd",
+    "configuration": {
+      "CORPUS_SNAPSHOT": "core"
+    },
+    "reported_by": "Wiem SAAFI"
   }
 }

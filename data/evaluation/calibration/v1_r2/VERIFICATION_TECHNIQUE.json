@@ -3,7 +3,7 @@
   "total": 30,
   "positive": 15,
   "negative": 15,
-  "question_text_rewrites": 11,
+  "question_text_rewrites": 10,
   "summer_mentions_before_per_language_and_label": {
     "fr": {
       "true": 5,
@@ -29,13 +29,12 @@
     },
     "ar": {
       "true": 3,
-      "false": 3
+      "false": 2
     }
   },
   "matching_rule": "whole tokens only; société does not count as été",
   "qid_labels_answers_gold_and_quotes_unchanged": true,
   "verified_quotes": 18,
-  "source_pdf_hashes_and_indexed_commit_blobs_match": true,
   "dev006_link_added_to_cal_ar_013": true,
   "protected_existing_file_count": 44,
   "protected_sha256": {
@@ -86,5 +85,7 @@
   },
   "existing_corpus_test_dev_train_and_calibration_v1_v2_unchanged": true,
   "joint_human_review_complete": false,
-  "threshold_calibrated": false
+  "threshold_calibrated": false,
+  "source_pdf_hashes_and_reference_commit_blobs_match": true,
+  "calibration_index_status": "planned_not_built"
 }

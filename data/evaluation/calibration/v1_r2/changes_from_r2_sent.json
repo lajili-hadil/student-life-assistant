@@ -2,180 +2,178 @@
   {
     "qid": "CAL-FR-001",
     "changes": {
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
+      },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
-      },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
       }
     }
   },
   {
     "qid": "CAL-FR-002",
     "changes": {
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
+      },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
-      },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
       }
     }
   },
   {
     "qid": "CAL-FR-003",
     "changes": {
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
+      },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
-      },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
       }
     }
   },
   {
     "qid": "CAL-FR-004",
     "changes": {
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
+      },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
-      },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
       }
     }
   },
   {
     "qid": "CAL-FR-005",
     "changes": {
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
+      },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
-      },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
       }
     }
   },
   {
     "qid": "CAL-EN-001",
     "changes": {
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
+      },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
-      },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
       }
     }
   },
   {
     "qid": "CAL-EN-002",
     "changes": {
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
+      },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
-      },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
       }
     }
   },
   {
     "qid": "CAL-EN-003",
     "changes": {
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
+      },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
-      },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
       }
     }
   },
   {
     "qid": "CAL-EN-004",
     "changes": {
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
+      },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
-      },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
       }
     }
   },
   {
     "qid": "CAL-EN-005",
     "changes": {
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
+      },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
-      },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
       }
     }
   },
   {
     "qid": "CAL-AR-011",
     "changes": {
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
+      },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
-      },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
       }
     }
   },
   {
     "qid": "CAL-AR-002",
     "changes": {
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
+      },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
-      },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
       }
     }
   },
   {
     "qid": "CAL-AR-012",
     "changes": {
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
+      },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
-      },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
       }
     }
   },
   {
     "qid": "CAL-AR-013",
     "changes": {
-      "related_dev_ids": {
-        "before": [],
-        "after": [
-          "DEV006"
-        ]
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
       },
       "dev_link_note": {
         "before": null,
@@ -185,261 +183,259 @@
         "before": null,
         "after": "pending_achref_and_wiem"
       },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
+      "related_dev_ids": {
+        "before": [],
+        "after": [
+          "DEV006"
+        ]
       }
     }
   },
   {
     "qid": "CAL-AR-005",
     "changes": {
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
+      },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
-      },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
       }
     }
   },
   {
     "qid": "CAL-FR-006",
     "changes": {
-      "question": {
-        "before": "Après dépôt de la fiche d’accord, dans combien de jours la lettre d’affectation est-elle délivrée ?",
-        "after": "Après dépôt de la fiche d’accord de stage d’été, dans combien de jours la lettre d’affectation est-elle délivrée ?"
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
       },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
       },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
+      "question": {
+        "before": "Après dépôt de la fiche d’accord, dans combien de jours la lettre d’affectation est-elle délivrée ?",
+        "after": "Après dépôt de la fiche d’accord de stage d’été, dans combien de jours la lettre d’affectation est-elle délivrée ?"
       }
     }
   },
   {
     "qid": "CAL-FR-007",
     "changes": {
-      "question": {
-        "before": "Quelle est la durée minimale obligatoire du stage technicien ?",
-        "after": "Quelle est la durée minimale obligatoire du stage d’été de type technicien ?"
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
       },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
       },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
+      "question": {
+        "before": "Quelle est la durée minimale obligatoire du stage technicien ?",
+        "after": "Quelle est la durée minimale obligatoire du stage d’été de type technicien ?"
       }
     }
   },
   {
     "qid": "CAL-FR-008",
     "changes": {
-      "question": {
-        "before": "Quelle démarche permet de remplacer une lettre d’affectation perdue ?",
-        "after": "Quelle démarche permet de remplacer une lettre d’affectation de stage d’été perdue ?"
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
       },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
       },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
+      "question": {
+        "before": "Quelle démarche permet de remplacer une lettre d’affectation perdue ?",
+        "after": "Quelle démarche permet de remplacer une lettre d’affectation de stage d’été perdue ?"
       }
     }
   },
   {
     "qid": "CAL-FR-009",
     "changes": {
-      "question": {
-        "before": "Comment corriger le nom de la société après émission de l’affectation ?",
-        "after": "Comment corriger le nom de la société après émission de l’affectation de stage d’été ?"
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
       },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
       },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
+      "question": {
+        "before": "Comment corriger le nom de la société après émission de l’affectation ?",
+        "after": "Comment corriger le nom de la société après émission de l’affectation de stage d’été ?"
       }
     }
   },
   {
     "qid": "CAL-FR-010",
     "changes": {
-      "question": {
-        "before": "Peut-on déposer la fiche d’accord de stage uniquement par email ?",
-        "after": "Peut-on déposer la fiche d’accord de stage d’été uniquement par email ?"
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
       },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
       },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
+      "question": {
+        "before": "Peut-on déposer la fiche d’accord de stage uniquement par email ?",
+        "after": "Peut-on déposer la fiche d’accord de stage d’été uniquement par email ?"
       }
     }
   },
   {
     "qid": "CAL-EN-006",
     "changes": {
-      "question": {
-        "before": "What is the maximum allowed length of the internship report?",
-        "after": "What is the maximum allowed length of the summer internship report?"
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
       },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
       },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
+      "question": {
+        "before": "What is the maximum allowed length of the internship report?",
+        "after": "What is the maximum allowed length of the summer internship report?"
       }
     }
   },
   {
     "qid": "CAL-EN-007",
     "changes": {
-      "question": {
-        "before": "Is there a required template for the internship journal?",
-        "after": "Is there a required template for the summer internship journal?"
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
       },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
       },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
+      "question": {
+        "before": "Is there a required template for the internship journal?",
+        "after": "Is there a required template for the summer internship journal?"
       }
     }
   },
   {
     "qid": "CAL-EN-008",
     "changes": {
-      "question": {
-        "before": "Are electronic signatures accepted on the internship agreement?",
-        "after": "Are electronic signatures accepted on the summer internship agreement?"
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
       },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
       },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
+      "question": {
+        "before": "Are electronic signatures accepted on the internship agreement?",
+        "after": "Are electronic signatures accepted on the summer internship agreement?"
       }
     }
   },
   {
     "qid": "CAL-EN-009",
     "changes": {
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
+      },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
-      },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
       }
     }
   },
   {
     "qid": "CAL-EN-010",
     "changes": {
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
+      },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
-      },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
       }
     }
   },
   {
     "qid": "CAL-AR-006",
     "changes": {
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
+      },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
-      },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
       }
     }
   },
   {
     "qid": "CAL-AR-007",
     "changes": {
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
+      },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
-      },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
       }
     }
   },
   {
     "qid": "CAL-AR-008",
     "changes": {
-      "question": {
-        "before": "هل تغطي المدرسة تأمين الطالب أثناء التربص؟",
-        "after": "هل تغطي المدرسة تأمين الطالب أثناء التربص الصيفي؟"
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
       },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
       },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
+      "question": {
+        "before": "هل تغطي المدرسة تأمين الطالب أثناء التربص؟",
+        "after": "هل تغطي المدرسة تأمين الطالب أثناء التربص الصيفي؟"
       }
     }
   },
   {
     "qid": "CAL-AR-009",
     "changes": {
-      "question": {
-        "before": "ما هو آخر أجل لإيداع تقرير التربص بعد انتهائه؟",
-        "after": "ما هو آخر أجل لإيداع تقرير التربص الصيفي بعد انتهائه؟"
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
       },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
       },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
+      "question": {
+        "before": "ما هو آخر أجل لإيداع تقرير التربص بعد انتهائه؟",
+        "after": "ما هو آخر أجل لإيداع تقرير التربص الصيفي بعد انتهائه؟"
       }
     }
   },
   {
     "qid": "CAL-AR-010",
     "changes": {
-      "question": {
-        "before": "هل تفرض المدرسة مبلغًا أدنى لمنحة التربص التي تدفعها المؤسسة؟",
-        "after": "هل تفرض المدرسة مبلغًا أدنى لمنحة التربص الصيفي التي تدفعها المؤسسة؟"
+      "dataset_revision": {
+        "before": "v1-r2-2026-12-04",
+        "after": "v1-r2-wiem-review2-2026-12-04"
       },
       "joint_review_status": {
         "before": null,
         "after": "pending_achref_and_wiem"
-      },
-      "dataset_revision": {
-        "before": "v1-r2-2026-12-04",
-        "after": "v1-r2-wiem-review-2026-12-04"
       }
     }
   }

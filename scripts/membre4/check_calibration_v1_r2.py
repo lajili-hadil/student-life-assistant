@@ -94,8 +94,27 @@ def main():
             )
             count += 1
     assert count == 18
-    for language, expected in (("fr", 5), ("en", 4), ("ar", 3)):
+    rewritten = {
+        q["qid"]
+        for previous, q in zip(old, rows)
+        if previous["question"] != q["question"]
+    }
+    assert rewritten == {
+        "CAL-FR-006",
+        "CAL-FR-007",
+        "CAL-FR-008",
+        "CAL-FR-009",
+        "CAL-FR-010",
+        "CAL-EN-006",
+        "CAL-EN-007",
+        "CAL-EN-008",
+        "CAL-AR-008",
+        "CAL-AR-009",
+    }
+    assert snapshot["calibration_index"]["status"] == "planned_not_built"
+    for language, positive, negative in (("fr", 5, 5), ("en", 4, 4), ("ar", 3, 2)):
         for answerable in (True, False):
+            expected = positive if answerable else negative
             assert (
                 sum(
                     q["language"] == language
@@ -120,7 +139,7 @@ def main():
         == snapshot["dataset_annotations_sha256"]
     )
     print(
-        "R2 checked: 30 questions, 18 verified quotes, summer 12/12, DEV006 linked; final human review pending."
+        "R2 checked: 10 requested rewrites, 30 questions, 18 quotes, summer 12/11, DEV006 linked; index planned and final human review pending."
     )
 
 

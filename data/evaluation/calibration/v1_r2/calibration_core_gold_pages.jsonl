@@ -27,4 +27,4 @@
 {"qid": "CAL-AR-007", "question": "ما هي آخر مهلة لإيداع موضوع مشروع ختم الدراسة لسنة 2027؟", "language": "ar", "answerable": false, "gold_pages": [], "reference_answer": null}
 {"qid": "CAL-AR-008", "question": "هل تغطي المدرسة تأمين الطالب أثناء التربص الصيفي؟", "language": "ar", "answerable": false, "gold_pages": [], "reference_answer": null}
 {"qid": "CAL-AR-009", "question": "ما هو آخر أجل لإيداع تقرير التربص الصيفي بعد انتهائه؟", "language": "ar", "answerable": false, "gold_pages": [], "reference_answer": null}
-{"qid": "CAL-AR-010", "question": "هل تفرض المدرسة مبلغًا أدنى لمنحة التربص الصيفي التي تدفعها المؤسسة؟", "language": "ar", "answerable": false, "gold_pages": [], "reference_answer": null}
+{"qid": "CAL-AR-010", "question": "هل تفرض المدرسة مبلغًا أدنى لمنحة التربص التي تدفعها المؤسسة؟", "language": "ar", "answerable": false, "gold_pages": [], "reference_answer": null}
