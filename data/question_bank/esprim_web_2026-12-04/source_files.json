@@ -1,0 +1,119 @@
+{
+  "files": [
+    {
+      "file": "data/raw/question_bank/esprim_web_2026-12-04/ESPRIM_Questions_Dataset.xlsx",
+      "sha256": "0574f06af6cc650c61be331ac30b0fde7e7f27c0fee296cb771fa10e8afd2bd5",
+      "rows_imported": 300,
+      "sheet_imported": "All_Questions",
+      "sheet_rows_including_headers": {
+        "French": 101,
+        "Arabic": 101,
+        "English": 101,
+        "All_Questions": 301,
+        "Summary_Language": 4,
+        "Summary_Category": 31,
+        "Summary_Answerability": 10,
+        "Quality_Checks": 9
+      },
+      "languages": {
+        "FR": 100,
+        "AR": 100,
+        "EN": 100
+      }
+    },
+    {
+      "file": "data/raw/question_bank/esprim_web_2026-12-04/ESPRIM_Questions_Dataset.csv",
+      "sha256": "5249a20e1f8d7c311219855e06ded007d951b2fd30709b80b6e838032da4a691",
+      "rows_imported": 300,
+      "sheet_imported": null,
+      "sheet_rows_including_headers": null,
+      "languages": {
+        "FR": 100,
+        "AR": 100,
+        "EN": 100
+      }
+    },
+    {
+      "file": "data/raw/question_bank/esprim_web_2026-12-04/ESPRIM_Questions_Dataset (1).xlsx",
+      "sha256": "0c493935c200b66067f28ee71971150e741ebe3a7e9ceccbb6aff730c4f9cffd",
+      "rows_imported": 300,
+      "sheet_imported": "All_Questions",
+      "sheet_rows_including_headers": {
+        "French": 101,
+        "Arabic": 101,
+        "English": 101,
+        "All_Questions": 301,
+        "Summary": 50
+      },
+      "languages": {
+        "FR": 100,
+        "AR": 100,
+        "EN": 100
+      }
+    },
+    {
+      "file": "data/raw/question_bank/esprim_web_2026-12-04/ESPRIM_Questions_Dataset (1).csv",
+      "sha256": "25abb1f9d1a90d822a65a63a0a42ca4ef668c8dedfa7724fc1f682818d5b8b01",
+      "rows_imported": 300,
+      "sheet_imported": null,
+      "sheet_rows_including_headers": null,
+      "languages": {
+        "FR": 100,
+        "AR": 100,
+        "EN": 100
+      }
+    },
+    {
+      "file": "data/raw/question_bank/esprim_web_2026-12-04/ESPRIM_Questions_Dataset_Part2.xlsx",
+      "sha256": "5785c1c57890d902593daed10677b9c544fc72c931b79b74fc12b6b5791d1103",
+      "rows_imported": 300,
+      "sheet_imported": "All_Questions",
+      "sheet_rows_including_headers": {
+        "French": 101,
+        "Arabic": 101,
+        "English": 101,
+        "All_Questions": 301,
+        "Summary_Language": 4,
+        "Summary_Category": 31,
+        "Summary_Answerability": 10,
+        "Quality_Checks": 10
+      },
+      "languages": {
+        "FR": 100,
+        "AR": 100,
+        "EN": 100
+      }
+    },
+    {
+      "file": "data/raw/question_bank/esprim_web_2026-12-04/ESPRIM_Questions_Dataset_Lot2.xlsx",
+      "sha256": "b1d8c8205eee59717e926d5966bc7e511eab50ffa123328bb4c95acb9f9f4f79",
+      "rows_imported": 300,
+      "sheet_imported": "All_Questions",
+      "sheet_rows_including_headers": {
+        "French": 101,
+        "Arabic": 101,
+        "English": 101,
+        "All_Questions": 301,
+        "Summary": 51
+      },
+      "languages": {
+        "FR": 100,
+        "AR": 100,
+        "EN": 100
+      }
+    },
+    {
+      "file": "data/raw/question_bank/esprim_web_2026-12-04/ESPRIM_Questions_Dataset_600.csv",
+      "sha256": "39fc5d69c13a22a25db93fb821905cd5dd55a64268cb8b50b85c8be3fed429ed",
+      "rows_imported": 600,
+      "sheet_imported": null,
+      "sheet_rows_including_headers": null,
+      "languages": {
+        "FR": 200,
+        "AR": 200,
+        "EN": 200
+      }
+    }
+  ],
+  "rules": "Read All_Questions once; language tabs reconciled, not counted again; normalize question + language, preserve provenance and original bytes."
+}

@@ -141,4 +141,8 @@ Sur le DEV assisté par IA et le corpus historique minuscule, la baseline lexica
 
 ## Clôture
 
+### Banque de questions supplémentaire — 4 décembre 2026
+
+Le lot [ESPRIM inspiré du site](../../data/question_bank/esprim_web_2026-12-04/README.md) ajoute 1 200 formulations distinctes FR/EN/AR, dédupliquées depuis sept fichiers fournis par Achref. Il est isolé du corpus et des splits actifs : pas de réponse de référence ni de preuve fournie, labels d’origine non vérifiés, `answerable=null` et approbations à `false`. Commencer par le guide du lot avant de sélectionner des questions pour la recherche, la génération, une future calibration ou les parcours applicatifs. Les paraphrases/traductions d’intentions déjà utilisées doivent rester dans le même split.
+
 La préparation technique est livrée et vérifiée. Le membre 4 n’est pas déclaré terminé au sens du cahier tant que les trois procédures ESPRIM ne sont pas validées, les questions humaines non rédigées, le seuil non évalué avec Wiem, les sorties réelles non mesurées et l’audit humain non réalisé. Aucun entraînement GPU ni message à un membre de l’équipe n’a été exécuté. Les données non validées restent explicitement en brouillon dans la contribution GitHub.
