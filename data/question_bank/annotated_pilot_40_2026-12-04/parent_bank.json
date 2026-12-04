@@ -1,0 +1,9 @@
+{
+  "release": "esprim_web_2026-12-04",
+  "commit": "9a0a78416a013b8c1da245a790fe78fac95f656c",
+  "pull_request": "https://github.com/lajili-hadil/student-life-assistant/pull/12",
+  "selection_rule": "40 questions with documented answers; original formulations unchanged; no claim of representative sampling",
+  "full_bank_working_copy_sha256": "c19029fb4c598c683a700595c96cad5b118d2a8c5bf861bf90fce72d6e864efe",
+  "full_bank_git_blob_sha256": "ec40958a0db74e42787e39cc6bcab78780db0b3db7d388ffffd44db1bc6b2b5f",
+  "line_ending_note": "Empreintes distinctes des octets de travail Windows et du blob Git ; les fiches sélectionnées conservent les champs originaux."
+}
