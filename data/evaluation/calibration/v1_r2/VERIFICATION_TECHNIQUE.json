@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-04",
+  "total": 30,
+  "positive": 15,
+  "negative": 15,
+  "question_text_rewrites": 11,
+  "summer_mentions_before_per_language_and_label": {
+    "fr": {
+      "true": 5,
+      "false": 0
+    },
+    "en": {
+      "true": 4,
+      "false": 1
+    },
+    "ar": {
+      "true": 3,
+      "false": 0
+    }
+  },
+  "summer_mentions_after_per_language_and_label": {
+    "fr": {
+      "true": 5,
+      "false": 5
+    },
+    "en": {
+      "true": 4,
+      "false": 4
+    },
+    "ar": {
+      "true": 3,
+      "false": 3
+    }
+  },
+  "matching_rule": "whole tokens only; société does not count as été",
+  "qid_labels_answers_gold_and_quotes_unchanged": true,
+  "verified_quotes": 18,
+  "source_pdf_hashes_and_indexed_commit_blobs_match": true,
+  "dev006_link_added_to_cal_ar_013": true,
+  "protected_existing_file_count": 44,
+  "protected_sha256": {
+    "data/evaluation/eval_question_v2.schema.json": "0452570e1cc586c12c84de28ebc9ac66e59e2b838b31632e6ce97809458c394a",
+    "data/evaluation/split_manifest.json": "a53d284c15be1da184c1150bf30d2f023ebd148abeb749247788c977832f5022",
+    "data/evaluation/audit/audit_humain_30_A_COMPLETER.csv": "5642e0e5c84b3a0dd6b600ae5df64432e74d6943011c5616df74d06d5b5ce643",
+    "data/evaluation/besoins/questions_etudiants_releve_initial.csv": "25fb1fa90793cd5b7ec192cab698e94507aaec98663e2540f3ee6ffe4141790b",
+    "data/evaluation/dev/questions_dev.jsonl": "269b8b10efd1858f58d1082ba76bea37584fee5c65d25090f70c03611e460ff4",
+    "data/evaluation/dev/questions_dev_a_relire.csv": "368b3c0c802c8339dc4e8212788bc6fb5ae8a50c933df2c43c741df1504025f0",
+    "data/evaluation/dev/questions_dev_v1_original.jsonl": "db24ee238ca581fdaf7b367dd7441b8e0c1e887567161582b8ad33d66cd17fa0",
+    "data/evaluation/results/analyse_erreurs_DEV.md": "416306a8e07f0e0e41dd86a1d3ec6a60de39a923987f16068f2004cdae62a77b",
+    "data/evaluation/results/bm25_dev_predictions.jsonl": "202d7662c56584c7dce7f7d971d41384dbdea41fe2f1df1a50c0ef995655c3a5",
+    "data/evaluation/results/bm25_dev_report.json": "9370b50d03c89141fca626aabb64f286de033539e28ad1dbd93593906136f3fd",
+    "data/evaluation/results/bm25_dev_top1_errors.jsonl": "6b639eb500cfe937a07bd0360c12cd3da197cd1e08f1b1b08c9164bc178b8fb8",
+    "data/evaluation/results/data_quality_check.json": "34563ac09b2adbd2822e0c2255494d93f7805c3c83def86d2ae37a3d0236e10e",
+    "data/evaluation/results/evaluator_tests.json": "69cc843591b7534f6456cbddbe52ac56adad38ea420e4996c9d9522cee2da413",
+    "data/evaluation/results/github_preflight.json": "769489beb978d0a88782304a88b57ead1f5d6fdc3b091a9a53776daa613aae15",
+    "data/evaluation/results/status.json": "4dfb9e5d3852a9c08d82d0ce4adc8d7f77c071023d624d5ce3dc5aa8a7e8f0b4",
+    "data/evaluation/test/questions_test.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/evaluation/test/test_humain_90_A_COMPLETER.csv": "b6780c6a74c3e6d3abe675dc983a4d7499d64d0152dfd96fdf361c8244e85198",
+    "data/evaluation/calibration/v1/calibration_annotations.jsonl": "0fd8d852c8997bdd7eb76b351e54812a722de172bf1a3f015fcf4a11e6b6bbe5",
+    "data/evaluation/calibration/v1/calibration_core_gold_pages.jsonl": "dc0522e7ac4933f029e9c3b626ecaba6f5ce7f61bebfbe87969a1495b1362c2d",
+    "data/evaluation/calibration/v1/corpus_snapshot.json": "2e3fc6145a18e5c99a88345095ca261e25dbc277a87c8ffb9ed94f698100e5e6",
+    "data/evaluation/calibration/v1/LIRE_AVANT_CALIBRATION.txt": "3d83815072a94de9233c1117694540650e6873cc6e3a6caac73c729c1b91f4e7",
+    "data/evaluation/calibration/v2/calibration_a_revalider.csv": "6fd5e50d2cd9c37777e0afafebf4e5340ea50ab3d0ebb16d065174ec6668b7ce",
+    "data/evaluation/calibration/v2/calibration_a_revalider.jsonl": "afa5cdd4fc9d2f4e4bdeb184c44c56b4aa2acf06ed2f4dc974828704824196e4",
+    "data/evaluation/calibration/v2/revue_refus_proches.jsonl": "0de9621227870a42bff47adfd637e641213dc6b5c3cc196526dc98d02e63dcf7",
+    "data/evaluation/test/candidats_90_validation_humaine/controle_qualite.json": "833cfffab888ac12927735cb04c04d5223454660a6852f12e6fe8ce75a625bd0",
+    "data/evaluation/test/candidats_90_validation_humaine/QUESTIONS_90_A_RELIRE.md": "4fe320f31a1214bb027d1f952bfe5a8b031321e745e4407db92b2693b5562219",
+    "data/evaluation/test/candidats_90_validation_humaine/questions_90_A_VALIDER.csv": "b2cb00866e387fa86f62fb9291ce17f0930256eb84fb44b55d39a562363b8823",
+    "data/evaluation/test/candidats_90_validation_humaine/questions_90_A_VALIDER.jsonl": "58a6800093d138a37ccbaf16cba98d4aa2fb1ae00519a336d4974f8db785157b",
+    "data/evaluation/test/candidats_90_validation_humaine/revue_assistant_90.json": "e62fd491809d6e7670deb969d860d1c7106c7d44f3a41eaab16b85b0794f66e9",
+    "data/corpus/build_summary.json": "50f94140d71e16189555fe65cb101a4d4df45864386c4d67030fb6f345157177",
+    "data/corpus/corpus_snapshot.json": "c36c4d49f8c8bc462e09c3f5853b94bfb41e46c66c3e445d220964cc83eb1407",
+    "data/corpus/manifest.json": "11eece01dcf1d906efff3736d135f1affb73c27d4bb2580f2eb76af1d4585d54",
+    "data/corpus/pages.jsonl": "d0755995f1a2b6b43836ab34b22f2c9ed013471ddae62e3ba2a79437bde7a065",
+    "data/corpus/pages_core.jsonl": "2cafb0ff4c7856cd91ec032112e4cefa2fc19d97afe02d3d47b6f38a5f5e635e",
+    "data/corpus/pages_review.jsonl": "a01ff77c8e90ff0ebe6722a95eb5904af59474b4ac60604707073c7afe385d45",
+    "data/training/chunks_snapshot.jsonl": "a77ae973e3901add198b6fe2b64281e750653ee08d1fd24e000aee253bfbc82a",
+    "data/training/chunk_mapping_report.json": "66903c32f57de6e41ef61131b3e4eef87a07c79aafb6107e0a446e5c16cc4365",
+    "data/training/generation_protocol.json": "c9c40f53f1f85e93981447821a73f7e37ff84cfaf5e1471accc6fb9365c5b7fe",
+    "data/training/train_pairs_mapped_DRAFT.jsonl": "aa4d63d2e9d337ed60fc2390922975cc397c2a0152f9f876993a3ee7f551f58d",
+    "data/training/train_synthetic_A_RELIRE.csv": "fbf4330ff1f28253599905b6d1b8d4d7c9e4d6d21b6a568197afe4301299e8ba",
+    "data/training/train_synthetic_DRAFT.jsonl": "660013694beee43ed2cda94c1d8a1a32add7f37aece68793c5a9c7016f9150df",
+    "data/training/validation_pairs_mapped_DRAFT.jsonl": "bb9a06caede1a11bcd3bf8df8cfe316da0a87ab658bb07a68e53803827b2efe2",
+    "data/training/validation_synthetic_A_RELIRE.csv": "7af548ace5fb5e1d1ea4707249ff4cb99828555fca1222d7a34151bebbf65aa8",
+    "data/training/validation_synthetic_DRAFT.jsonl": "9a4241f668cb0200564189de23bd80e1cd8282d6609de4c0b60ea32599b77bce"
+  },
+  "existing_corpus_test_dev_train_and_calibration_v1_v2_unchanged": true,
+  "joint_human_review_complete": false,
+  "threshold_calibrated": false
+}

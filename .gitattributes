@@ -1,2 +1,4 @@
 # Preserve the original source bytes, including the archived web text snapshot.
 data/raw/** -text -whitespace
+# Keep the frozen calibration revision and its SHA256 manifest byte-exact.
+data/evaluation/calibration/v1_r2/** -text
