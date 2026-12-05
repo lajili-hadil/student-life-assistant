@@ -8,6 +8,7 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
+from calibration_integrity import digest_bytes, verify_joint_approval
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -47,7 +48,8 @@ def main():
         for language in ("fr", "en", "ar")
         for answerable in (True, False)
     }
-    assert snapshot["approved_for_calibration"] is False
+    assert snapshot["approved_for_calibration"] is True
+    decision = verify_joint_approval(ROOT, rows, snapshot)
     texts = {}
     for entry in snapshot["documents"]:
         path = ROOT / entry["file"]
@@ -73,9 +75,12 @@ def main():
         ):
             assert previous[key] == q[key], (q["qid"], key)
         assert q["corpus_id"] == snapshot["corpus_id"]
+        assert q["reviewers"] == decision["approved_by"]
+        assert q["review_date"] == decision["decision_date"]
         assert (
-            q["approved_for_calibration"] is False
-            and q["human_review_status"] == "pending"
+            q["approved_for_calibration"] is True
+            and q["human_review_status"] == "approved"
+            and q["joint_review_status"] == "approved"
         )
         if q["answerable"]:
             assert q["reference_answer"] and q["gold_pages"]
@@ -132,14 +137,17 @@ def main():
     report = json.loads(
         (LOT / "VERIFICATION_TECHNIQUE.json").read_text(encoding="utf-8")
     )
-    for name, expected in report["protected_sha256"].items():
-        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == expected, name
+    for name, spec in report["protected_integrity"].items():
+        assert (
+            digest_bytes((ROOT / name).read_bytes(), spec["algorithm"])
+            == spec["sha256"]
+        ), name
     assert (
         hashlib.sha256((LOT / "calibration_annotations.jsonl").read_bytes()).hexdigest()
         == snapshot["dataset_annotations_sha256"]
     )
     print(
-        "R2 checked: 10 requested rewrites, 30 questions, 18 quotes, summer 12/11, DEV006 linked; index planned and final human review pending."
+        "R2 approved: 30 questions, 18 quotes, joint decision 2026-12-05; portable protected-text checks passed, PDF/source bytes exact. Index still planned."
     )
 
 
