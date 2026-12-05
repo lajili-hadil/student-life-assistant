@@ -6,18 +6,29 @@
   "near_refusals": 15,
   "verified_positive_citations": 18,
   "physical_pages_reviewed": 6,
-  "annotation_file_sha256": "d96534ce74c47bba2a7d5c421e7fdee1017460ce197c3f893607f93da21e1761",
+  "annotation_file_sha256": "02465cd1aec3adb0000811fae4e7af56ddd7bffef3ffc5dedb735f05991688ec",
   "source_reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd",
   "review_basis_develop_commit": "54ed1746f6fdd2967442646cc0e6105ee25f95a1",
   "labels_changed": 0,
-  "canonical_files_changed": 0,
-  "approved_for_calibration": false,
-  "joint_human_review_complete": false,
+  "canonical_files_changed": "Review/approval metadata only; questions, labels, answers, gold pages and quotes unchanged",
+  "approved_for_calibration": true,
+  "joint_human_review_complete": true,
   "achref_individual_approval_recorded": true,
   "achref_approval_date": "2026-12-05",
-  "wiem_final_approval_recorded": false,
+  "wiem_final_approval_recorded": true,
   "index_status": "planned_not_built",
-  "protected_file_sha256": {
+  "points_to_confirm_with_humans": [
+    "Absence d’information ne signifie pas interdiction (perte, signature électronique, e-mail, télétravail, assurance).",
+    "Délais et durée minimale non documentés : DEV019/DEV020 restent prioritaires si le corpus change.",
+    "Conserver la distinction entre l’autorité académique validant un sujet et le responsable entreprise / jury de soutenance.",
+    "DOC003 p1 nomme fiche d’accord ce que la p3 intitule fiche de proposition ; ne pas déduire une procédure non écrite."
+  ],
+  "limitations": [
+    "Corpus limité à DOC002/DOC003, indépendamment du reste des documents du projet.",
+    "12 mentions été dans les positives et 11 dans les refus ; intentions non appariées entre langues.",
+    "Cette relecture IA ne remplace pas la validation commune Achref/Wiem."
+  ],
+  "historical_preapproval_file_sha256": {
     "data/corpus/build_summary.json": "50f94140d71e16189555fe65cb101a4d4df45864386c4d67030fb6f345157177",
     "data/corpus/corpus_snapshot.json": "c36c4d49f8c8bc462e09c3f5853b94bfb41e46c66c3e445d220964cc83eb1407",
     "data/corpus/manifest.json": "11eece01dcf1d906efff3736d135f1affb73c27d4bb2580f2eb76af1d4585d54",
@@ -73,15 +84,229 @@
     "data/training/validation_synthetic_A_RELIRE.csv": "7af548ace5fb5e1d1ea4707249ff4cb99828555fca1222d7a34151bebbf65aa8",
     "data/training/validation_synthetic_DRAFT.jsonl": "9a4241f668cb0200564189de23bd80e1cd8282d6609de4c0b60ea32599b77bce"
   },
-  "points_to_confirm_with_humans": [
-    "Absence d’information ne signifie pas interdiction (perte, signature électronique, e-mail, télétravail, assurance).",
-    "Délais et durée minimale non documentés : DEV019/DEV020 restent prioritaires si le corpus change.",
-    "Conserver la distinction entre l’autorité académique validant un sujet et le responsable entreprise / jury de soutenance.",
-    "DOC003 p1 nomme fiche d’accord ce que la p3 intitule fiche de proposition ; ne pas déduire une procédure non écrite."
-  ],
-  "limitations": [
-    "Corpus limité à DOC002/DOC003, indépendamment du reste des documents du projet.",
-    "12 mentions été dans les positives et 11 dans les refus ; intentions non appariées entre langues.",
-    "Cette relecture IA ne remplace pas la validation commune Achref/Wiem."
-  ]
+  "joint_approval_date": "2026-12-05",
+  "annotation_content_sha256": "bbeb7dccb06ba8c393fe597be0e8e57ef40ef4a56aa07ffaf31a809522f66370",
+  "approval_record": "docs/membre4/calibration_review_2026-12-05/DECISION_COMMUNE_2026-12-05.json",
+  "protected_integrity": {
+    "data/evaluation/eval_question_v2.schema.json": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "0452570e1cc586c12c84de28ebc9ac66e59e2b838b31632e6ce97809458c394a",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/split_manifest.json": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "d59b61c6abca784bb73b23bccf1c8aaa091ed5eb12bfa63782d913ac108df9ec",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/audit/audit_humain_30_A_COMPLETER.csv": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "2d6145ba824a16870deefdf470acdf1d56d05d340061a78c93c7559f96c18da4",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/besoins/questions_etudiants_releve_initial.csv": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "dcfff46820df9fe7c73a5e130cff1f4c553b8fdc95a4bcc74b83fb27b9cb3fd3",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/dev/questions_dev.jsonl": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "8a5ebaae6f87a304f845a7f82e9e5d5514a24748e85a74f9f083c3edd0d84bfe",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/dev/questions_dev_a_relire.csv": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "762987caf44160651da0ab0be6c7aec9b22e2014bb2de3420ccbfd7652d271c5",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/dev/questions_dev_v1_original.jsonl": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "ba7c4ec8912301bde6501fbbddf9053b09871fbe79f7afa81556971826de27cf",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/results/analyse_erreurs_DEV.md": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "4b785a5a9ea0c49a6e67be3e85c40a0714fedb99baa4b4ecd5fbf99662e3c586",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/results/bm25_dev_predictions.jsonl": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "d6307ff73269ce0d4b0e212db08be94d5c339d2422470cadde13b5a4c0ca27a4",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/results/bm25_dev_report.json": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "018bbca536687ff73a0487cbfbe4bc9928c58a75da99a027e491845d0bd95f59",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/results/bm25_dev_top1_errors.jsonl": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "b46ce2d8c05bff03007b810f2d83ba378b94993ef8f96c7a970734e65db3ab89",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/results/data_quality_check.json": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "0dff1f9abe29a2fbbe3c6951bd34ffe6475319b9e719405c8542150de6b7a836",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/results/evaluator_tests.json": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "c4159e72400154a00891180b71c0233021813315544fc28d90cf80cf2ef70b11",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/results/github_preflight.json": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "76dde96d5ac90da78b18c74fbabcca769ba23544cd695f7c767a4a53e157783c",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/results/status.json": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "79a3bb83dfa25393fa57c7757e844916825f3ff51800b92f2bef1195cf5cfe15",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/test/questions_test.jsonl": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/test/test_humain_90_A_COMPLETER.csv": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "fa00823e0c557e6d1f86a5a95ca9e5d140379442d29e61b687382e91e1f34cbe",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/calibration/v1/calibration_annotations.jsonl": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "c8c3345c817d6989aa13a0a6caf09ffd2c1016bbe9fcd159cc6b5621924f9425",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/calibration/v1/calibration_core_gold_pages.jsonl": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "f35c93a4ebf755250ad1aaae8a2b5bd0e4b613d094fbe49f3a192c3066fa884a",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/calibration/v1/corpus_snapshot.json": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "e285d7051b714210b5af7696cc76e16ac2036ad9195a5b824daaaa2311cc1c68",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/calibration/v1/LIRE_AVANT_CALIBRATION.txt": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "7e7d48bf0dd07de2f0662449ee1b31cb08ab620b93221b22ed92921735904b43",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/calibration/v2/calibration_a_revalider.csv": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "8efbfe8c9c6fd5a8e82ae48a065b43be4367fc031545774fa310efeaa6910ced",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/calibration/v2/calibration_a_revalider.jsonl": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "51f7ae3e5ce7ba9b8ff6c2256cd0e4eba22d7b8410f17f9eba023458a6c38482",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/calibration/v2/revue_refus_proches.jsonl": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "b5ddce960c34341e5b73d686a7f9e5710be1e9f5781f64c7efb916d62a22b037",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/test/candidats_90_validation_humaine/controle_qualite.json": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "17030b318b63150ec188758ff66792d73e81f79e7e550da27946cc75129553ef",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/test/candidats_90_validation_humaine/QUESTIONS_90_A_RELIRE.md": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "3a0ecfc627f793a81e965e614efa16e89dded97622b01c09d0d5279ac87ba59a",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/test/candidats_90_validation_humaine/questions_90_A_VALIDER.csv": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "03bb842976a2158e7deb2f9f907104dca2749e5f01ebc10a3b930732101a3906",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/test/candidats_90_validation_humaine/questions_90_A_VALIDER.jsonl": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "c472ce1049804a7eb27608dd5c8fd0b09d4144556ceb1de9585865779b6213e3",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/evaluation/test/candidats_90_validation_humaine/revue_assistant_90.json": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "8a999858cbdafba2e83cba8cc2bbf67a11f2101f1fef88e1e49cb8c010f79903",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/corpus/build_summary.json": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "6523baf80fa4c8f3ff3155a9052ce23d7dac3d17b6095bab06928f6223e0cecf",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/corpus/corpus_snapshot.json": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "9af0b43e7fae83d48c3db6d18a6aa9c672850cba6129106558e0f68a10c574fe",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/corpus/manifest.json": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "f0562333972a7dd1aef22949b0275230829a4755dd6135d66244eba32a02738e",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/corpus/pages.jsonl": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "de63cc712285372e93cdc43070e02da855c0712ca113ae60a86bd6c7d36a1bc0",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/corpus/pages_core.jsonl": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "7956e7314682ec4eef9adb957a120bab09fff3940cdba4f28d4325c13b288df7",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/corpus/pages_review.jsonl": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "46007fae708e4c49e4d8c151cd33d4e80ad4b9cf34ca9c6f8f6e6a04fc74ffab",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/training/chunks_snapshot.jsonl": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "5f8605480c7f5031f7f56351b330c34044f84b643b00856b5d4dee578eaf6f1e",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/training/chunk_mapping_report.json": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "6b2ab1682940af4f31236b3cf32e14d3763c7c47dba4e211a0d138aa1d4b2097",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/training/generation_protocol.json": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "0dc8989c277118b41c4bb0919cf54d66bfad5026548c9431ba455c3028184660",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/training/train_pairs_mapped_DRAFT.jsonl": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "f70411bcfdf75747437717041d4688cebb0214b1eb465d8089e61b98c3d1f1ba",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/training/train_synthetic_A_RELIRE.csv": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "3f550c9d6834080522061dffbaac4e9e4ccb19e37acc712747407aed92b721c0",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/training/train_synthetic_DRAFT.jsonl": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "b8ed958b4cd259ad6a898092f6a90297f13bccb4704214324d9f0087a732dafb",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/training/validation_pairs_mapped_DRAFT.jsonl": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "32f9fccb746da9e06af2da8e6e2902c31777abf5e5f3941473c40c0597b3a64b",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/training/validation_synthetic_A_RELIRE.csv": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "4e81d13f59ec91a51b0b3af11d8f0ad73756724deb152a0d8890301cf8117754",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    },
+    "data/training/validation_synthetic_DRAFT.jsonl": {
+      "algorithm": "sha256_utf8_lf",
+      "sha256": "c90dc8cf5f94e5587ea80cd880754a79e5c3bc1f3fa0f52313cbe55ecc573c8b",
+      "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd"
+    }
+  }
 }

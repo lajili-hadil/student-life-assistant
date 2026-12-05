@@ -9,6 +9,7 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
+from calibration_integrity import verify_joint_approval
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -88,6 +89,33 @@ def frozen_files():
 
 
 def main():
+    snapshot_path = LOT / "corpus_snapshot.json"
+    current_snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+    if current_snapshot.get("approved_for_calibration") is True:
+        approved_rows = [
+            json.loads(s)
+            for s in (LOT / "calibration_annotations.jsonl")
+            .read_text(encoding="utf-8")
+            .splitlines()
+            if s.strip()
+        ]
+        verify_joint_approval(ROOT, approved_rows, current_snapshot)
+        with (OUT / "PV_RELECTURE_COMMUNE_A_COMPLETER.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as f:
+            signed_rows = list(csv.DictReader(f, delimiter=";"))
+        assert len(signed_rows) == 30
+        assert all(
+            r["avis_achref"] == "Approuvé par Achref"
+            and r["avis_wiem"] == "Approuvé par Wiem"
+            and r["decision_commune"] == "Approuvé pour calibration"
+            and r["date_validation"] == "2026-12-05"
+            for r in signed_rows
+        )
+        print(
+            "Joint approval and completed PV verified; approved review artifacts preserved without regeneration."
+        )
+        return
     before = frozen_files()
     OUT.mkdir(parents=True, exist_ok=True)
     approval_path = OUT / "APPROBATION_ACHREF.json"
