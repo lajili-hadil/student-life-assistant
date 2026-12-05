@@ -2,7 +2,7 @@
 
 class Reranker:
     def __init__(self, model_name="BAAI/bge-reranker-v2-m3"):
-        self.model = CrossEncoder(model_name, max_length=512)
+        self.model = CrossEncoder(model_name, max_length=256)
 
     def rerank(self, question, passages):
         pairs = []
