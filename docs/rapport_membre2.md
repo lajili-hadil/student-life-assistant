@@ -22,7 +22,7 @@ Script reproductible scripts/finetune_reranker.py (seed 42, 1 époque). Pilote s
 |---|---|---|
 | 6 | 5,6 s | 6,4 s |
 | 20 | 19,2 s | 21,0 s |
-| 6, max_length 256 | non enregistré | 3,6 s |
+| 6, max_length 256 | 3,3 s | 3,6 s |
 
 **Analyse.** Le coût croît à peu près linéairement avec le nombre de passages (environ 1 s par passage sur CPU). Reranker 20 passages (p95 21 s) n'est pas acceptable pour un assistant interactif. Avec 6 passages et 256 tokens (p95 3,6 s), le coût reste raisonnable, et c'est aussi la meilleure configuration en qualité. Sur GPU, ces temps seraient nettement plus courts (non mesuré).
 
