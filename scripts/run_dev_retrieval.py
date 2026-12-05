@@ -41,6 +41,12 @@ from src.retrieval.retriever import (
 )
 
 
+def questions_label(path: Path | None, n: int) -> str:
+    """Titre du tableau : nom du jeu de questions réellement utilisé (pas toujours le DEV)."""
+    name = "questions de développement (DEV)" if path is None else f"questions : {path.name}"
+    return f"{name}, {n} questions — pas un test final"
+
+
 def pick_snapshot(pack: Path, questions: list[dict], requested: str | None) -> str | None:
     """Snapshot demandé, sinon celui dont le corpus_id correspond aux questions (DEV → core)."""
     if requested:
@@ -163,7 +169,7 @@ def main() -> None:
                 runs.append(r)
     table = comparison_table(runs, args.k)
     (args.out / "comparaison.md").write_text(
-        "# Recherche — questions de développement (24 DEV, pas un test final)\n\n" + table + "\n",
+        f"# Recherche — {questions_label(args.questions, len(questions))}\n\n" + table + "\n",
         encoding="utf-8")
     print("\n" + table)
 

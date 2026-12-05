@@ -17,7 +17,10 @@ En v2, seuls les exemples `approved_for_training: true` sont gardés, sauf deman
    contient le terme-réponse (`expected_term`) ou l'un de ses alias (`answer_aliases`) :
    par exemple « Java » figure à la fois dans
    la brochure génie informatique et dans le plan d'études Excel (DOC005), qui répond aussi
-   à la question.
+   à la question ;
+4. ne prendre les négatifs que dans les sources de la partition d'entraînement
+   (split_manifest.json : jamais test, validation ou DEV), et respecter la politique
+   `negative_source_policy` d'une paire quand elle est fournie.
 """
 
 from __future__ import annotations
@@ -46,6 +49,7 @@ class Example:
     split: str | None = None
     gold_pages: list[tuple[str, int]] = field(default_factory=list)
     answer_terms: list[str] = field(default_factory=list)
+    negative_policy: dict | None = None
 
 
 def normalize_pair(p: dict) -> dict:
@@ -68,6 +72,7 @@ def normalize_pair(p: dict) -> dict:
         "approved": p.get("approved_for_training"),
         "corpus_id": p.get("corpus_id"),
         "answer_terms": _answer_terms(p),
+        "negative_policy": p.get("negative_source_policy"),
     }
 
 
@@ -139,7 +144,7 @@ def build_examples(pairs: list[dict], chunks: list[Chunk],
         examples.append(Example(
             id=p["id"], question=p["question"], language=p["language"], group=p["group"],
             positive=pos, source_id=pos.doc_id, page=pos.page, split=p["split"], gold_pages=p["gold"],
-            answer_terms=p["answer_terms"],
+            answer_terms=p["answer_terms"], negative_policy=p["negative_policy"],
         ))
     return examples, skipped
 
@@ -155,6 +160,36 @@ def group_split(examples: list[Example], val_ratio: float = 0.2,
     return train, val
 
 
+def load_partitions(pack_dir: str | Path) -> dict[str, list[str]] | None:
+    """Partition des sources du membre 4 (data/evaluation/split_manifest.json) :
+    train, validation, dev_calibration, test_reserved, excluded. None si absente."""
+    path = Path(pack_dir) / "evaluation" / "split_manifest.json"
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {k: list(v) for k, v in data.items() if isinstance(v, list)}
+
+
+def source_allowed(doc_id: str, allowed_doc_ids: set[str] | None = None,
+                   negative_policy: dict | None = None,
+                   positive_doc_ids: set[str] | None = None) -> bool:
+    """Un document peut-il fournir des négatifs ?
+
+    - `allowed_doc_ids` : sources de la partition d'entraînement (jamais test, validation ou DEV) ;
+    - `negative_policy` : politique propre à la paire (`negative_source_policy` du membre 4) :
+      liste fermée `allowed_doc_ids`, `exclude_positive_source`.
+    """
+    if allowed_doc_ids is not None and doc_id not in allowed_doc_ids:
+        return False
+    if negative_policy:
+        allowed = negative_policy.get("allowed_doc_ids")
+        if allowed is not None and doc_id not in set(allowed):
+            return False
+        if negative_policy.get("exclude_positive_source") and doc_id in (positive_doc_ids or set()):
+            return False
+    return True
+
+
 def contains_term(text: str, term: str) -> bool:
     """Le terme apparaît-il comme mot(s) entier(s) ? Insensible à la casse et aux accents :
     « UML » est trouvé dans « Langage UML », pas dans « cumulé »."""
@@ -166,10 +201,15 @@ def contains_term(text: str, term: str) -> bool:
 
 def is_false_negative(candidate: Chunk, positive: Chunk, dup_threshold: float,
                       gold_pages: list[tuple[str, int]] | None = None,
-                      answer_terms: list[str] | None = None) -> str | None:
+                      answer_terms: list[str] | None = None,
+                      allowed_doc_ids: set[str] | None = None,
+                      negative_policy: dict | None = None) -> str | None:
     """Raison pour laquelle `candidate` ne peut pas servir de négatif, ou None s'il le peut."""
     if candidate.chunk_id == positive.chunk_id:
         return "positif"
+    positive_docs = {positive.doc_id} | {d for d, _ in gold_pages or []}
+    if not source_allowed(candidate.doc_id, allowed_doc_ids, negative_policy, positive_docs):
+        return "source_interdite"
     if (candidate.doc_id, candidate.page) == (positive.doc_id, positive.page):
         return "meme_page"
     if gold_pages and (candidate.doc_id, candidate.page) in set(gold_pages):
@@ -182,33 +222,47 @@ def is_false_negative(candidate: Chunk, positive: Chunk, dup_threshold: float,
 
 
 def mine_hard_negatives(examples: list[Example], retriever, n: int = 1, top_k: int = 10,
-                        dup_threshold: float = 0.5, seed: int = 42) -> dict[str, int]:
+                        dup_threshold: float = 0.5, seed: int = 42,
+                        allowed_doc_ids: set[str] | None = None) -> dict[str, int]:
     """Remplit `negatives` avec les chunks les mieux classés qui ne sont pas de faux négatifs.
 
     `retriever` : objet avec retrieve(query, language, k). Complète au hasard si besoin.
     Retourne des statistiques : négatifs difficiles / aléatoires, candidats écartés parce
     qu'ils sont des doublons du positif (`rejected_duplicates`) ou qu'ils contiennent la
-    réponse (`rejected_contains_answer`).
+    réponse (`rejected_contains_answer`) ou qu'ils viennent d'une source interdite
+    (`rejected_source_policy` : hors partition d'entraînement ou hors politique de la paire).
+    `examples_without_answer_terms` compte les paires sans terme-réponse ni alias, pour
+    lesquelles le contrôle par la réponse ne peut pas s'appliquer.
+    `top_k` est élargi automatiquement si les sources autorisées sont peu nombreuses.
     """
     rng = random.Random(seed)
-    stats = {"hard": 0, "random": 0, "rejected_duplicates": 0, "rejected_contains_answer": 0}
+    stats = {"hard": 0, "random": 0, "rejected_duplicates": 0, "rejected_contains_answer": 0,
+             "rejected_source_policy": 0, "examples_without_answer_terms": 0}
     all_chunks = retriever.chunks
+    if allowed_doc_ids is not None:  # chercher assez loin pour trouver des sources autorisées
+        top_k = max(top_k, len(all_chunks))
     for ex in examples:
         ex.negatives = []
+        if not ex.answer_terms:
+            stats["examples_without_answer_terms"] += 1
         for p in retriever.retrieve(ex.question, ex.language, top_k):
             if len(ex.negatives) >= n:
                 break
-            reason = is_false_negative(p.chunk, ex.positive, dup_threshold, ex.gold_pages, ex.answer_terms)
+            reason = is_false_negative(p.chunk, ex.positive, dup_threshold, ex.gold_pages, ex.answer_terms,
+                                       allowed_doc_ids, ex.negative_policy)
             if reason:
                 if reason == "contient_reponse":
                     stats["rejected_contains_answer"] += 1
+                elif reason == "source_interdite":
+                    stats["rejected_source_policy"] += 1
                 elif reason in ("doublon", "meme_page", "page_gold"):
                     stats["rejected_duplicates"] += 1
                 continue
             ex.negatives.append(p.chunk)
             stats["hard"] += 1
         pool = [c for c in all_chunks
-                if not is_false_negative(c, ex.positive, dup_threshold, ex.gold_pages, ex.answer_terms)
+                if not is_false_negative(c, ex.positive, dup_threshold, ex.gold_pages, ex.answer_terms,
+                                         allowed_doc_ids, ex.negative_policy)
                 and c not in ex.negatives]
         while len(ex.negatives) < n and pool:
             ex.negatives.append(pool.pop(rng.randrange(len(pool))))
