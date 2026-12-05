@@ -28,7 +28,7 @@
     "per_language": 10
   },
   "parent_archive_sha256": "994b3024992547db263460e4bec32e9e9d4fcce741cd2cb66c64dd85cb3eea23",
-  "dataset_annotations_sha256": "d96534ce74c47bba2a7d5c421e7fdee1017460ce197c3f893607f93da21e1761",
+  "dataset_annotations_sha256": "02465cd1aec3adb0000811fae4e7af56ddd7bffef3ffc5dedb735f05991688ec",
   "branch_reported_by_team": "develop",
   "git_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd",
   "git_commit_note": "Commit de référence confirmé par Wiem. Son index de calibration sera construit sur ce commit avec CORPUS_SNAPSHOT=core ; construction non déclarée réalisée. PDF vérifiés contre les blobs de ce commit.",
@@ -37,9 +37,9 @@
     "meaning": "PDF locaux et blobs de ce commit strictement identiques aux empreintes R1 ; ne prouve pas le commit du pipeline de Wiem."
   },
   "origin": "ai_assisted_requires_human_review",
-  "human_review_status": "pending",
-  "status": "revision_prepared_pending_final_joint_human_review",
-  "approved_for_calibration": false,
+  "human_review_status": "approved",
+  "status": "approved_for_calibration_on_frozen_core",
+  "approved_for_calibration": true,
   "intended_use": "calibrate_refusal_only_not_final_test",
   "revalidate_on_corpus_change": true,
   "priority_qids": [
@@ -51,24 +51,12 @@
     "DOC001",
     "autres PDF, Excel, règlement, mobilité et captures du projet"
   ],
-  "dataset_revision": "v1-r2-wiem-review2-2026-12-04",
+  "dataset_revision": "v1-r2-approved-2026-12-05",
   "review_provenance": {
     "achref": "Relecture et accord déclarés sur la R2 envoyée, avant les présentes reformulations.",
-    "wiem": "Dernier message : commit de référence et construction future de l’index core confirmés, empreintes et 18 citations vérifiées, dix reformulations demandées.",
-    "final_joint_human_review": "pending",
-    "changes_not_yet_approved_by_both_reviewers": [
-      "CAL-FR-006",
-      "CAL-FR-007",
-      "CAL-FR-008",
-      "CAL-FR-009",
-      "CAL-FR-010",
-      "CAL-EN-006",
-      "CAL-EN-007",
-      "CAL-EN-008",
-      "CAL-AR-008",
-      "CAL-AR-009",
-      "CAL-AR-013"
-    ]
+    "wiem": "Accord final explicite sur les 30 annotations et décision commune du 5 décembre, communiqué par Achref.",
+    "final_joint_human_review": "approved_2026-12-05",
+    "changes_not_yet_approved_by_both_reviewers": []
   },
   "planned_corpus_id": "ESPRIM-core-6470bd3da9b7a6a6",
   "planned_snapshot": "core",
@@ -80,5 +68,12 @@
       "CORPUS_SNAPSHOT": "core"
     },
     "reported_by": "Wiem SAAFI"
-  }
+  },
+  "approval_date": "2026-12-05",
+  "approved_by": [
+    "Achref CHABENE",
+    "Wiem SAAFI"
+  ],
+  "approval_record": "docs/membre4/calibration_review_2026-12-05/DECISION_COMMUNE_2026-12-05.json",
+  "annotation_content_sha256": "bbeb7dccb06ba8c393fe597be0e8e57ef40ef4a56aa07ffaf31a809522f66370"
 }

@@ -1,0 +1,14 @@
+[
+  {
+    "checkout": "windows_crlf",
+    "schema_has_crlf": true,
+    "checker_passed": true
+  },
+  {
+    "checkout": "lf",
+    "schema_has_crlf": false,
+    "checker_passed": true,
+    "substantive_schema_mutation_rejected": true,
+    "pdf_byte_mutation_rejected": true
+  }
+]
