@@ -1,0 +1,52 @@
+﻿# Membre 2 : Reranking et vérification de fidélité
+
+## 1. Reranker cross-encoder
+Reranker multilingue intégré après la recherche bge-m3 (chunks 300:50). Configuration retenue : modèle de base, max_length 256.
+
+| Config | Hit@1 | MRR | nDCG@5 tout | nDCG@5 FR | nDCG@5 AR |
+|---|---|---|---|---|---|
+| Sans reranker | 0,778 | 0,889 | 0,918 | 0,877 | 1,000 |
+| Base 512 | 0,722 | 0,852 | 0,890 | 0,866 | 0,877 |
+| Base 256 | 0,833 | 0,917 | 0,938 | 0,938 | 0,877 |
+| Affiné (pilote) | 0,722 | 0,843 | 0,883 | 0,886 | 0,754 |
+
+EN : nDCG@5 = 1 partout ; R@5 = 1 partout. DEV = 18 questions : l'écart de 256 sur la recherche seule tient à 2 questions, à confirmer.
+
+## 2. Fine-tuning
+Script reproductible scripts/finetune_reranker.py (seed 42, 1 époque). Pilote sur 60 paires provisoires : pas de gain (val Hit@1 0,4 → 0,4 ; MRR 0,625 → 0,586), et l'arabe régresse. Fine-tuning final en attente des données validées.
+
+## 3. Latence (CPU, après chauffe)
+| Passages | p50 | p95 |
+|---|---|---|
+| 6 | 5,6 s | 6,4 s |
+| 20 | 19,2 s | 21,0 s |
+| 6, max_length 256 | | 3,6 s |
+
+## 4. Seuil de refus (calibration PROVISOIRE, lot v1_r2, 30 questions)
+Objectif : rappel des refus ≥ 80 %, meilleure précision.
+
+| Variante | Seuil global | Précision | Rappel |
+|---|---|---|---|
+| Sans traduction | 0,062 | 0,59 | 0,87 |
+| Traduction opus-mt vers FR | | 0,75 | 0,80 |
+| Traduction NLLB vers FR | 0,042 | 0,71 | 0,80 |
+
+- FR : seuil 0,564, précision 0,83, rappel 1,00.
+- EN : sans traduction, les scores s'effondrent (≈ 0,001). La traduction vers le français règle le problème.
+- AR : même avec traduction, les bonnes questions restent très basses (≤ 0,026), à cause de la traduction du vocabulaire universitaire (PFE traduit par « projet de scellé »).
+- Limites : 5 + 5 questions par langue ; le lot n'est pas encore approuvé (approved_for_calibration=false).
+
+## 5. Vérificateur de fidélité (NLI)
+mDeBERTa NLI, phrase par phrase, sur le top-3 reranké. Sur les réponses de référence DEV, taux de phrases soutenues :
+
+| Contexte | FR | EN | AR |
+|---|---|---|---|
+| Passage entier | 0,563 | 0,631 | 0,359 |
+| Fenêtres de 80 mots | 0,652 | 0,686 | 0,465 |
+
+Taux sur les réponses générées : en attente des sorties du membre 3.
+
+## 6. Limites et suite
+- Calibration à rendre officielle après approbation du lot.
+- Fine-tuning final et latence sur le vrai top-20 : en attente des données.
+- Arabe : meilleure traduction ou seuil dédié à étudier.
