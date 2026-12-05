@@ -48,6 +48,8 @@ mDeBERTa NLI, phrase par phrase, sur le top-3 reranké. Sur les réponses de ré
 | Passage entier | 0,563 | 0,631 | 0,359 |
 | Fenêtres de 80 mots | 0,652 | 0,686 | 0,465 |
 
+**Analyse.** Le test de contrôle sépare nettement une phrase soutenue (0,996) d'une phrase non soutenue (0,0005). Découper les passages en fenêtres de 80 mots aide dans les trois langues (+0,06 à +0,11), car le modèle NLI gère mal les textes longs. L'arabe reste le plus faible (0,465), comme pour le reranker. On reste loin de la cible de 90 %, même sur des réponses de référence. Une partie de l'écart vient probablement de phrases qui reformulent ou combinent plusieurs passages, ce qu'une vérification phrase contre fenêtre ne capte pas.
+
 Taux sur les réponses générées : en attente des sorties du membre 3.
 
 ## 6. Limites et suite
