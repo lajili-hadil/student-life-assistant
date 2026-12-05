@@ -26,7 +26,7 @@ Script reproductible scripts/finetune_reranker.py (seed 42, 1 époque). Pilote s
 
 **Analyse.** Le coût croît à peu près linéairement avec le nombre de passages (environ 1 s par passage sur CPU). Reranker 20 passages (p95 21 s) n'est pas acceptable pour un assistant interactif. Avec 6 passages et 256 tokens (p95 3,6 s), le coût reste raisonnable, et c'est aussi la meilleure configuration en qualité. Sur GPU, ces temps seraient nettement plus courts (non mesuré).
 
-## 4. Seuil de refus (calibration PROVISOIRE, lot v1_r2, 30 questions)
+## 4. Seuil de refus (lot v1_r2 approuvé le 5 décembre 2026, 30 questions)
 Objectif : rappel des refus ≥ 80 %, meilleure précision.
 
 | Variante | Seuil global | Précision | Rappel |
@@ -41,7 +41,7 @@ Objectif : rappel des refus ≥ 80 %, meilleure précision.
 - FR : seuil 0,564, précision 0,83, rappel 1,00.
 - EN : sans traduction, les scores s'effondrent (≈ 0,001). La traduction vers le français règle le problème.
 - AR : même avec traduction, les bonnes questions restent très basses (≤ 0,026), à cause de la traduction du vocabulaire universitaire (PFE traduit par « projet de scellé »).
-- Limites : 5 + 5 questions par langue ; le lot n'est pas encore approuvé (approved_for_calibration=false).
+- Limites : 5 + 5 questions par langue ; lot approuvé (décision commune Achref et Wiem, PR #15). Les dossiers de résultats gardent le suffixe _PROVISOIRE, mais la relance sur le lot approuvé donne des résultats identiques.
 
 ## 5. Vérificateur de fidélité (NLI)
 mDeBERTa NLI, phrase par phrase, sur le top-3 reranké. Sur les réponses de référence DEV, taux de phrases soutenues :
@@ -58,6 +58,5 @@ mDeBERTa NLI, phrase par phrase, sur le top-3 reranké. Sur les réponses de ré
 Taux sur les réponses générées : en attente des sorties du membre 3.
 
 ## 6. Limites et suite
-- Calibration à rendre officielle après approbation du lot.
 - Fine-tuning final et latence sur le vrai top-20 : en attente des données.
 - Arabe : meilleure traduction ou seuil dédié à étudier.
