@@ -56,6 +56,7 @@ def test_api_returns_real_sources_with_dense_retriever(tmp_path, monkeypatch):
     pack = make_pack(tmp_path / "pack")
     monkeypatch.setenv("RETRIEVER", "dense")
     monkeypatch.setenv("CORPUS_DIR", str(pack))
+    monkeypatch.setenv("CORPUS_SNAPSHOT", "")  # pack de test sans snapshots : sources index_default
     monkeypatch.setenv("EMBEDDING_MODEL", "hashing-test")
     monkeypatch.setenv("INDEX_DIR", str(tmp_path / "index"))
     import src.api.main as api
@@ -68,3 +69,13 @@ def test_api_returns_real_sources_with_dense_retriever(tmp_path, monkeypatch):
     assert (top["doc_id"], top["page"]) == ("DOC2", 3)
     assert top["source_url"] == "https://esprim.tn/doc2.pdf"
     assert top["title"].startswith("Stage d'été")
+
+
+def test_production_defaults_follow_team_choice():
+    from src.retrieval.service import (
+        DEFAULT_CHUNK_SIZE,
+        DEFAULT_OVERLAP,
+        DEFAULT_SNAPSHOT,
+    )
+
+    assert (DEFAULT_SNAPSHOT, DEFAULT_CHUNK_SIZE, DEFAULT_OVERLAP) == ("review", 300, 50)
