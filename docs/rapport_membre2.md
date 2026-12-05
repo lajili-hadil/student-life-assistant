@@ -53,6 +53,8 @@ mDeBERTa NLI, phrase par phrase, sur le top-3 reranké. Sur les réponses de ré
 
 **Analyse.** Le test de contrôle sépare nettement une phrase soutenue (0,996) d'une phrase non soutenue (0,0005). Découper les passages en fenêtres de 80 mots aide dans les trois langues (+0,06 à +0,11), car le modèle NLI gère mal les textes longs. L'arabe reste le plus faible (0,465), comme pour le reranker. On reste loin de la cible de 90 %, même sur des réponses de référence. Une partie de l'écart vient probablement de phrases qui reformulent ou combinent plusieurs passages, ce qu'une vérification phrase contre fenêtre ne capte pas.
 
+**Cas faibles (5 questions DEV).** Deux causes : (1) DEV006 et DEV010 : la première phrase est soutenue (0,97), mais une phrase méta-documentaire (« le document ne décrit pas… », « dates préimprimées 2025 ») ne peut pas être impliquée par le texte, et la confiance, qui prend le minimum des phrases, s'effondre. Piste : exclure ou traiter à part les phrases d'absence. (2) DEV009, DEV014, DEV017 (même question en FR/EN/AR) : la liste « attestation, journal, rapport » n'est pas dans le top-3 ; le vérificateur refuse à juste titre, l'erreur vient de la recherche. Détails : docs/results/reranking/fidelite_faibles.json.
+
 Taux sur les réponses générées : en attente des sorties du membre 3.
 
 ## 6. Limites et suite
