@@ -90,6 +90,17 @@ def frozen_files():
 def main():
     before = frozen_files()
     OUT.mkdir(parents=True, exist_ok=True)
+    approval_path = OUT / "APPROBATION_ACHREF.json"
+    approval = (
+        json.loads(approval_path.read_text(encoding="utf-8"))
+        if approval_path.exists()
+        else None
+    )
+    if approval:
+        assert approval["status"] == "approved_individually"
+        assert approval["annotation_sha256"] == sha(
+            LOT / "calibration_annotations.jsonl"
+        )
     worksheet = OUT / "PV_RELECTURE_COMMUNE_A_COMPLETER.csv"
     if worksheet.exists():
         with worksheet.open(encoding="utf-8-sig", newline="") as f:
@@ -97,10 +108,27 @@ def main():
         if any(
             r.get(k)
             for r in existing
-            for k in ("avis_achref", "avis_wiem", "date_validation", "decision_commune")
+            for k in (
+                "avis_wiem",
+                "date_avis_wiem",
+                "date_validation",
+                "decision_commune",
+            )
         ):
             raise RuntimeError(
                 "Le procès-verbal a été rempli : archiver la version avant régénération."
+            )
+        if any(
+            r.get("avis_achref")
+            and (
+                not approval
+                or r["avis_achref"] != "Approuvé par Achref"
+                or r.get("date_avis_achref") != approval["approved_on"]
+            )
+            for r in existing
+        ):
+            raise RuntimeError(
+                "Avis Achref différent du registre signé par instruction : archiver avant régénération."
             )
     rows = [
         json.loads(s)
@@ -110,6 +138,8 @@ def main():
     ]
     snapshot = json.loads((LOT / "corpus_snapshot.json").read_text(encoding="utf-8"))
     assert len(rows) == len({q["qid"] for q in rows}) == 30
+    if approval:
+        assert approval["qids"] == [q["qid"] for q in rows]
     assert Counter((q["language"], q["answerable"]) for q in rows) == {
         (l, a): 5 for l in ("fr", "en", "ar") for a in (True, False)
     }
@@ -179,6 +209,13 @@ def main():
                 "technical_reviewer": "Codex (IA)",
                 "technical_review_date": "2026-12-05",
                 "human_joint_review_status": "pending",
+                "achref_individual_approval": {
+                    "status": "approved_individually",
+                    "date": approval["approved_on"],
+                    "record": "APPROBATION_ACHREF.json",
+                }
+                if approval
+                else None,
                 "changes_to_canonical_annotation": False,
             }
         )
@@ -199,7 +236,9 @@ def main():
         "motif",
         "avis_technique_IA",
         "avis_achref",
+        "date_avis_achref",
         "avis_wiem",
+        "date_avis_wiem",
         "decision_commune",
         "date_validation",
     ]
@@ -223,12 +262,14 @@ def main():
                     ),
                     "motif": q["annotation_reason"],
                     "avis_technique_IA": q["technical_conclusion"],
+                    "avis_achref": "Approuvé par Achref" if approval else "",
+                    "date_avis_achref": approval["approved_on"] if approval else "",
                 }
             )
     lines = [
         "# Les 30 questions : réponses, preuves et refus proposés",
         "",
-        "Relecture technique par Codex (IA), 5 décembre 2026. Aucun label, réponse, citation ou statut du lot canonique n’a été modifié. Les avis Achref/Wiem restent à consigner dans le CSV.",
+        "Relecture technique par Codex (IA), 5 décembre 2026. Aucun label, réponse, citation ou statut du lot canonique n’a été modifié. La décision commune reste à consigner dans le CSV.",
         "",
         "Les 15 réponses positives reprennent la référence. Pour les 15 refus, le texte ci-dessous est seulement une proposition de formulation pour la discussion : reference_answer reste null, gold_pages et evidence restent vides dans le lot canonique. Un extrait de contexte n’est pas une preuve positive de réponse.",
         "",
@@ -264,7 +305,11 @@ def main():
             )
         lines.extend(
             [
-                "**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.",
+                (
+                    f"**Avis Achref :** approuvé sur instruction explicite le {approval['approved_on']}. Avis final Wiem et décision commune à compléter."
+                    if approval
+                    else "**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal."
+                ),
                 "",
             ]
         )
@@ -289,6 +334,9 @@ def main():
         "canonical_files_changed": 0,
         "approved_for_calibration": False,
         "joint_human_review_complete": False,
+        "achref_individual_approval_recorded": bool(approval),
+        "achref_approval_date": approval["approved_on"] if approval else None,
+        "wiem_final_approval_recorded": False,
         "index_status": snapshot["calibration_index"]["status"],
         "protected_file_sha256": before,
         "points_to_confirm_with_humans": [
@@ -313,10 +361,15 @@ def main():
     assert len(exported) == 30 and all(
         not r[k]
         for r in exported
-        for k in ("avis_achref", "avis_wiem", "decision_commune", "date_validation")
+        for k in ("avis_wiem", "date_avis_wiem", "decision_commune", "date_validation")
+    )
+    assert all(
+        r["avis_achref"] == ("Approuvé par Achref" if approval else "")
+        and r["date_avis_achref"] == (approval["approved_on"] if approval else "")
+        for r in exported
     )
     print(
-        "Reviewed 30 questions, 18 positive citations, all six source pages; no label or canonical annotation changed. Blank human sign-off worksheet prepared."
+        f"Reviewed 30 questions and 18 citations; canonical annotations unchanged. Achref approval recorded: {bool(approval)}; Wiem final sign-off pending."
     )
 
 

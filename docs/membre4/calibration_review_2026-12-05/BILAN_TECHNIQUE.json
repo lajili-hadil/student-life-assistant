@@ -13,6 +13,9 @@
   "canonical_files_changed": 0,
   "approved_for_calibration": false,
   "joint_human_review_complete": false,
+  "achref_individual_approval_recorded": true,
+  "achref_approval_date": "2026-12-05",
+  "wiem_final_approval_recorded": false,
   "index_status": "planned_not_built",
   "protected_file_sha256": {
     "data/corpus/build_summary.json": "50f94140d71e16189555fe65cb101a4d4df45864386c4d67030fb6f345157177",

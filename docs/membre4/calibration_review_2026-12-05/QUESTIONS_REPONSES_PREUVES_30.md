@@ -1,6 +1,6 @@
 # Les 30 questions : réponses, preuves et refus proposés
 
-Relecture technique par Codex (IA), 5 décembre 2026. Aucun label, réponse, citation ou statut du lot canonique n’a été modifié. Les avis Achref/Wiem restent à consigner dans le CSV.
+Relecture technique par Codex (IA), 5 décembre 2026. Aucun label, réponse, citation ou statut du lot canonique n’a été modifié. La décision commune reste à consigner dans le CSV.
 
 Les 15 réponses positives reprennent la référence. Pour les 15 refus, le texte ci-dessous est seulement une proposition de formulation pour la discussion : reference_answer reste null, gold_pages et evidence restent vides dans le lot canonique. Un extrait de contexte n’est pas une preuve positive de réponse.
 
@@ -22,7 +22,7 @@ Pour mon stage d’été, quel document dois-je remplir dans sa partie identific
 
 > Identification Etudiant : (à remplir par l’étudiant avant de présenter la demande à l’entreprise)
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 02 — CAL-FR-002 — FR
 
@@ -38,7 +38,7 @@ Quels sont les deux documents à transmettre à l’entreprise pour demander un 
 
 > Transmettre la Demande de Stage et la Fiche d’Accord à l’entreprise d’accueil.
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 03 — CAL-FR-003 — FR
 
@@ -54,7 +54,7 @@ Qui doit remplir et signer la fiche d’accord de mon stage d’été pour l’e
 
 > Le responsable de l’entreprise d’accueil doit remplir et signer cette fiche.
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 04 — CAL-FR-004 — FR
 
@@ -70,7 +70,7 @@ Pour un stage d’été, la lettre d’affectation est-elle délivrée plusieurs
 
 > Noter que cette lettre n’est délivrée qu’une seule fois.
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 05 — CAL-FR-005 — FR
 
@@ -86,7 +86,7 @@ Quels documents rendre à l’administration après mon stage d’été ?
 
 > A la fin du stage, l’étudiant doit remettre à l’administration de l’ESPRIM une Attestation de stage, un journal et un rapport de stage.
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 06 — CAL-EN-001 — EN
 
@@ -106,7 +106,7 @@ Which types of summer internship are covered by these instructions?
 
 > stages de perfectionnement (Ouvrier ou technicien).
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 07 — CAL-EN-002 — EN
 
@@ -122,7 +122,7 @@ Where should I submit the completed summer internship agreement?
 
 > Présenter la Fiche d’Accord de Stage l’ESPRIM
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 08 — CAL-EN-003 — EN
 
@@ -138,7 +138,7 @@ When must the summer internship assignment document reach the host company?
 
 > Retourner la Fiche d’Affectation de stage à l’entreprise avant le début du stage.
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 09 — CAL-EN-004 — EN
 
@@ -154,7 +154,7 @@ For a summer internship, do the instructions recommend keeping a photocopy of th
 
 > Il est recommandé de garder une photocopie de la lettre d’affectation avant de rendre l’originale à l’entreprise d’accueil.
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 10 — CAL-EN-005 — EN
 
@@ -170,7 +170,7 @@ When should the PFE assignment document be returned to the company?
 
 > Retourner la Fiche d’Affectation de PFE à l’entreprise avant le début du stage.
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 11 — CAL-AR-011 — AR
 
@@ -186,7 +186,7 @@ When should the PFE assignment document be returned to the company?
 
 > Remplir soigneusement la partie « Identification Etudiant » de la Fiche d’accord.
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 12 — CAL-AR-002 — AR
 
@@ -206,7 +206,7 @@ When should the PFE assignment document be returned to the company?
 
 > Date de fin prévue
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 13 — CAL-AR-012 — AR
 
@@ -222,7 +222,7 @@ When should the PFE assignment document be returned to the company?
 
 > A la fin du stage, l’étudiant doit remettre à l’administration de l’ESPRIM une Attestation de stage, un journal et un rapport de stage.
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 14 — CAL-AR-013 — AR
 
@@ -238,7 +238,7 @@ When should the PFE assignment document be returned to the company?
 
 > Récupérer, une « Fiche d’Affectation de PFE». Noter que cette lettre n’est délivrée qu’une seule fois.
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 15 — CAL-AR-005 — AR
 
@@ -254,7 +254,7 @@ When should the PFE assignment document be returned to the company?
 
 > Période du stage Du ……… / ……… / 2025 au ……… / ……… /2025
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 16 — CAL-FR-006 — FR
 
@@ -270,7 +270,7 @@ Après dépôt de la fiche d’accord de stage d’été, dans combien de jours 
 
 > Présenter la Fiche d’Accord de Stage l’ESPRIM
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 17 — CAL-FR-007 — FR
 
@@ -290,7 +290,7 @@ Quelle est la durée minimale obligatoire du stage d’été de type technicien 
 
 > stages de perfectionnement (Ouvrier ou technicien).
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 18 — CAL-FR-008 — FR
 
@@ -306,7 +306,7 @@ Quelle démarche permet de remplacer une lettre d’affectation de stage d’ét
 
 > Noter que cette lettre n’est délivrée qu’une seule fois.
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 19 — CAL-FR-009 — FR
 
@@ -322,7 +322,7 @@ Comment corriger le nom de la société après émission de l’affectation de s
 
 > Nom de l’entreprise
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 20 — CAL-FR-010 — FR
 
@@ -338,7 +338,7 @@ Peut-on déposer la fiche d’accord de stage d’été uniquement par email ?
 
 > Présenter la Fiche d’Accord de Stage l’ESPRIM
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 21 — CAL-EN-006 — EN
 
@@ -354,7 +354,7 @@ What is the maximum allowed length of the summer internship report?
 
 > une Attestation de stage, un journal et un rapport de stage.
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 22 — CAL-EN-007 — EN
 
@@ -370,7 +370,7 @@ Is there a required template for the summer internship journal?
 
 > une Attestation de stage, un journal et un rapport de stage.
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 23 — CAL-EN-008 — EN
 
@@ -386,7 +386,7 @@ Are electronic signatures accepted on the summer internship agreement?
 
 > Date, Signature et cachet de l’entreprise
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 24 — CAL-EN-009 — EN
 
@@ -402,7 +402,7 @@ Can a student complete the entire summer internship remotely?
 
 > INSTRUCTIONS POUR LES STAGES D’ETE
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 25 — CAL-EN-010 — EN
 
@@ -418,7 +418,7 @@ Who gives the final academic approval for a proposed PFE topic?
 
 > FICHE DE PROPOSITION DE SUJET DE PROJET DE FIN D’ETUDES
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 26 — CAL-AR-006 — AR
 
@@ -434,7 +434,7 @@ Who gives the final academic approval for a proposed PFE topic?
 
 > INSTRUCTIONS POUR LES PROJETS DE FIN D’ETUDES
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 27 — CAL-AR-007 — AR
 
@@ -454,7 +454,7 @@ Who gives the final academic approval for a proposed PFE topic?
 
 > Date de fin prévue
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 28 — CAL-AR-008 — AR
 
@@ -470,7 +470,7 @@ Who gives the final academic approval for a proposed PFE topic?
 
 > INSTRUCTIONS POUR LES STAGES D’ETE
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 29 — CAL-AR-009 — AR
 
@@ -486,7 +486,7 @@ Who gives the final academic approval for a proposed PFE topic?
 
 > une Attestation de stage, un journal et un rapport de stage.
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
 
 ## 30 — CAL-AR-010 — AR
 
@@ -502,4 +502,4 @@ Who gives the final academic approval for a proposed PFE topic?
 
 > Période du stage Du
 
-**Avis Achref / Wiem et décision commune :** à compléter dans le procès-verbal.
+**Avis Achref :** approuvé sur instruction explicite le 2026-12-05. Avis final Wiem et décision commune à compléter.
