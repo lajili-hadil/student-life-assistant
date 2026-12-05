@@ -20,7 +20,7 @@ Script reproductible scripts/finetune_reranker.py (seed 42, 1 époque). Pilote s
 |---|---|---|
 | 6 | 5,6 s | 6,4 s |
 | 20 | 19,2 s | 21,0 s |
-| 6, max_length 256 | | 3,6 s |
+| 6, max_length 256 | non enregistré | 3,6 s |
 
 ## 4. Seuil de refus (calibration PROVISOIRE, lot v1_r2, 30 questions)
 Objectif : rappel des refus ≥ 80 %, meilleure précision.
@@ -28,7 +28,7 @@ Objectif : rappel des refus ≥ 80 %, meilleure précision.
 | Variante | Seuil global | Précision | Rappel |
 |---|---|---|---|
 | Sans traduction | 0,062 | 0,59 | 0,87 |
-| Traduction opus-mt vers FR | | 0,75 | 0,80 |
+| Traduction opus-mt vers FR | 0,062 | 0,75 | 0,80 |
 | Traduction NLLB vers FR | 0,042 | 0,71 | 0,80 |
 
 - FR : seuil 0,564, précision 0,83, rappel 1,00.
