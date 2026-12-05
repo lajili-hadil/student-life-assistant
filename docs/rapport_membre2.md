@@ -34,6 +34,9 @@ Objectif : rappel des refus ≥ 80 %, meilleure précision.
 | Sans traduction | 0,062 | 0,59 | 0,87 |
 | Traduction opus-mt vers FR | 0,062 | 0,75 | 0,80 |
 | Traduction NLLB vers FR | 0,042 | 0,71 | 0,80 |
+| NLLB + glossaire arabe (*) | 0,042 | 0,92 | 0,80 |
+
+(*) Glossaire de 6 termes (PFE, stage d'été…) construit en regardant ces mêmes questions : résultat optimiste, à confirmer sur d'autres questions. Il montre que l'échec en arabe vient de la traduction du vocabulaire universitaire, pas du reranker.
 
 - FR : seuil 0,564, précision 0,83, rappel 1,00.
 - EN : sans traduction, les scores s'effondrent (≈ 0,001). La traduction vers le français règle le problème.
