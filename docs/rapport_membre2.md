@@ -10,7 +10,9 @@ Reranker multilingue intégré après la recherche bge-m3 (chunks 300:50). Confi
 | Base 256 | 0,833 | 0,917 | 0,938 | 0,938 | 0,877 |
 | Affiné (pilote) | 0,722 | 0,843 | 0,883 | 0,886 | 0,754 |
 
-EN : nDCG@5 = 1 partout ; R@5 = 1 partout. DEV = 18 questions : l'écart de 256 sur la recherche seule tient à 2 questions, à confirmer.
+EN : nDCG@5 = 1 partout ; R@5 = 1 partout.
+
+**Analyse.** Avec 512 tokens, le reranker dégrade légèrement la recherche seule (nDCG@5 0,918 → 0,890). Avec 256 tokens, il l'améliore (0,938), surtout en français (0,877 → 0,938), et il est plus rapide. Une explication possible : avec des passages plus courts, le modèle se concentre sur le début du passage, où se trouve souvent l'information utile. L'arabe recule (1,000 → 0,877) : le reranker déplace parfois un bon passage déjà en tête. Le fine-tuning pilote n'aide pas, faute de données validées (60 paires provisoires). DEV = 18 questions : l'écart de 256 sur la recherche seule tient à 2 questions, à confirmer.
 
 ## 2. Fine-tuning
 Script reproductible scripts/finetune_reranker.py (seed 42, 1 époque). Pilote sur 60 paires provisoires : pas de gain (val Hit@1 0,4 → 0,4 ; MRR 0,625 → 0,586), et l'arabe régresse. Fine-tuning final en attente des données validées.
@@ -21,6 +23,8 @@ Script reproductible scripts/finetune_reranker.py (seed 42, 1 époque). Pilote s
 | 6 | 5,6 s | 6,4 s |
 | 20 | 19,2 s | 21,0 s |
 | 6, max_length 256 | non enregistré | 3,6 s |
+
+**Analyse.** Le coût croît à peu près linéairement avec le nombre de passages (environ 1 s par passage sur CPU). Reranker 20 passages (p95 21 s) n'est pas acceptable pour un assistant interactif. Avec 6 passages et 256 tokens (p95 3,6 s), le coût reste raisonnable, et c'est aussi la meilleure configuration en qualité. Sur GPU, ces temps seraient nettement plus courts (non mesuré).
 
 ## 4. Seuil de refus (calibration PROVISOIRE, lot v1_r2, 30 questions)
 Objectif : rappel des refus ≥ 80 %, meilleure précision.
