@@ -36,6 +36,7 @@ from training.embeddings.data import (
     as_eval_questions,
     build_examples,
     load_pairs,
+    load_partitions,
     mine_hard_negatives,
     smoke_pairs,
     split_examples,
@@ -78,6 +79,9 @@ def main() -> None:
     ap.add_argument("--overlap", type=int, default=50)
     ap.add_argument("--no-context", action="store_true", help="indexer sans titre de contexte")
     ap.add_argument("--hard-negatives", type=int, default=1)
+    ap.add_argument("--negative-partition", choices=["train", "all"], default="train",
+                    help="sources autorisées pour les négatifs : partition train du membre 4 "
+                         "(défaut : jamais test, validation ou DEV) ou tout le corpus (déconseillé)")
     ap.add_argument("--dup-threshold", type=float, default=0.5,
                     help="Jaccard au-delà duquel un négatif est considéré comme doublon du positif")
     ap.add_argument("--val-ratio", type=float, default=0.2)
@@ -153,10 +157,22 @@ def main() -> None:
               "dev": score(base, dev_chunks, dev, use_context)}
     print("Avant — validation :", (before["validation"] or {}).get("all"), "| DEV :", before["dev"].get("all"))
 
-    # 3. Négatifs difficiles extraits avec le modèle de base
+    # 3. Négatifs difficiles extraits avec le modèle de base, dans la partition d'entraînement
+    partitions = load_partitions(args.pack)
+    allowed_docs = None
+    if args.negative_partition == "train":
+        if partitions and partitions.get("train"):
+            allowed_docs = set(partitions["train"])
+        else:
+            print("ATTENTION : split_manifest.json introuvable, négatifs pris dans tout le corpus.")
+    print("Sources autorisées pour les négatifs :", sorted(allowed_docs) if allowed_docs else "toutes")
     mining = mine_hard_negatives(train, DenseRetriever(base, chunks, use_context),
-                                 n=args.hard_negatives, dup_threshold=args.dup_threshold, seed=args.seed)
+                                 n=args.hard_negatives, dup_threshold=args.dup_threshold, seed=args.seed,
+                                 allowed_doc_ids=allowed_docs)
     print("Négatifs :", mining)
+    if mining["examples_without_answer_terms"]:
+        print(f"ATTENTION : {mining['examples_without_answer_terms']} paire(s) sans terme-réponse ni alias : "
+              "le contrôle des faux négatifs par la réponse ne s'applique pas à elles.")
     train = [e for e in train if len(e.negatives) == args.hard_negatives]
 
     # 4. Entraînement
@@ -201,6 +217,8 @@ def main() -> None:
         "train_corpus": {"snapshot": snapshot, "corpus_id": corpus.corpus_id, "n_chunks": len(chunks)},
         "dev_corpus": {"snapshot": dev_snapshot, "n_chunks": len(dev_chunks)},
         "split_method": split_method,
+        "negative_sources": {"partition": args.negative_partition,
+                             "allowed_doc_ids": sorted(allowed_docs) if allowed_docs else None},
         "base_model": spec.hf_id if not args.base_path else args.base_path,
         "config": json.loads(json.dumps(vars(args), default=str)),
         "data": {"pairs": len(pairs), "examples": len(examples), "skipped": skipped,

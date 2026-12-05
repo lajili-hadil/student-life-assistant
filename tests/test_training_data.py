@@ -110,3 +110,40 @@ def test_answer_aliases_also_exclude_negatives():
                              examples[0].answer_terms) == "contient_reponse"
     mine_hard_negatives(examples, DenseRetriever(HashingEmbedder(), chunks), n=1)
     assert [c.doc_id for c in examples[0].negatives] == ["CLUB"]
+
+
+def test_negatives_only_from_train_partition_and_pair_policy(tmp_path):
+    """Jamais de négatif tiré d'un document de test, de validation ou de DEV ;
+    politique `negative_source_policy` du membre 4 respectée (liste fermée, source positive exclue)."""
+    import json as _json
+
+    from training.embeddings.data import load_partitions, source_allowed
+
+    (tmp_path / "evaluation").mkdir()
+    (tmp_path / "evaluation" / "split_manifest.json").write_text(_json.dumps(
+        {"train": ["GI", "MECA"], "validation": ["VAL"], "test_reserved": ["TEST"], "status": "x"}),
+        encoding="utf-8")
+    parts = load_partitions(tmp_path)
+    assert parts["train"] == ["GI", "MECA"] and "status" not in parts
+    assert load_partitions(tmp_path / "absent") is None
+
+    chunks = build_chunks([
+        Page("GI", 1, "Génie informatique : intelligence artificielle et réseaux."),
+        Page("GI", 2, "Génie informatique : stages en entreprise et projets."),
+        Page("MECA", 1, "Génie mécanique : conception et fabrication."),
+        Page("TEST", 1, "Règlement : intelligence artificielle, examens et passage."),
+        Page("VAL", 1, "Brochure de validation : intelligence artificielle appliquée."),
+    ], chunk_size=200, overlap=0)
+    policy = {"allowed_doc_ids": ["GI", "MECA"], "exclude_positive_source": True}
+    pair = {"qid": "P1", "question": "Y a-t-il de l'intelligence artificielle en GI ?", "language": "fr",
+            "gold_pages": [{"doc_id": "GI", "page": 1}],
+            "evidence": [{"doc_id": "GI", "page": 1, "quote": "intelligence artificielle"}],
+            "intent_group": "g", "approved_for_training": True, "negative_source_policy": policy}
+    examples, _ = build_examples([pair], chunks)
+    stats = mine_hard_negatives(examples, DenseRetriever(HashingEmbedder(), chunks), n=1,
+                                allowed_doc_ids=set(parts["train"]))
+    assert [c.doc_id for c in examples[0].negatives] == ["MECA"]  # ni TEST, ni VAL, ni GI (source positive)
+    assert stats["rejected_source_policy"] >= 2 and stats["examples_without_answer_terms"] == 1
+    assert not source_allowed("TEST", set(parts["train"]))
+    assert not source_allowed("GI", None, policy, {"GI"})
+    assert source_allowed("MECA", None, policy, {"GI"})
