@@ -40,3 +40,5 @@ python scripts/membre4/review_calibration30.py
 Après approbation, le second script vérifie la décision commune, les empreintes, le contenu lié aux accords et le PV complété, puis conserve les supports sans les régénérer. Toute différence de contenu ou d’approbation provoque un échec. Aucun entraînement, index ni seuil n’est calculé.
 
 Le problème Windows sur `eval_question_v2.schema.json` était une différence LF/CRLF. Le vérificateur normalise uniquement ces fins de ligne pour les textes protégés, sans ignorer leurs caractères ou espaces. Les fichiers du lot approuvé et les PDF restent contrôlés sur leurs octets exacts.
+
+`VALIDATION_WINDOWS_LF_CRLF.json` consigne deux vrais checkouts Git avec `core.autocrlf=true` et `false` : vérificateur réussi dans les deux cas ; mutation d’une clé du schema et altération d’un PDF rejetées. Les 65 tests unitaires passent. Récupérer ensemble le nouveau vérificateur, son helper `calibration_integrity.py`, le rapport d’intégrité et le lot approuvé ; ne pas mélanger un ancien script avec les nouveaux fichiers d’approbation.
