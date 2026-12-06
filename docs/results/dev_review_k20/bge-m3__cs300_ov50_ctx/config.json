@@ -1,0 +1,33 @@
+{
+  "model": "BAAI/bge-m3",
+  "chunk_size": 300,
+  "overlap": 50,
+  "token_unit": "mot",
+  "n_chunks": 115,
+  "k": 20,
+  "context_header": true,
+  "corpus_id": "ESPRIM-review-d02ed655afad22b4",
+  "sources": [
+    "CAP001",
+    "CAP002",
+    "DOC002",
+    "DOC003",
+    "DOC004",
+    "DOC005",
+    "DOC006",
+    "DOC008",
+    "DOC009",
+    "DOC010",
+    "DOC011",
+    "DOC012",
+    "DOC013",
+    "DOC014",
+    "IMG001",
+    "IMG002",
+    "IMG003",
+    "IMG004",
+    "IMG005",
+    "IMG006"
+  ],
+  "n_pages": 83
+}
