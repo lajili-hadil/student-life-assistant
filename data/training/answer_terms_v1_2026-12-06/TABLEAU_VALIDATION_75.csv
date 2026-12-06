@@ -69,7 +69,7 @@ www.esprim.tn
 L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
-+216 94 840 200Monastir , Tunisie";;;
++216 94 840 200Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC009-01-EN;train;en;I want to build applications using classes and objects. Which language is included for that?;Object-oriented programming in Java is listed.;JAVA;"[""java"", ""جافا""]";"[{""doc_id"": ""DOC009"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}, {""doc_id"": ""DOC012"", ""page"": 1}]";"[{""doc_id"": ""DOC009"", ""page"": 1, ""quote"": ""n et développement : Programmation et Algorithmique , Programmation Orientée objet ( JAVA) , Modélisation UML , Technologies Web, Techniques Dev Mobile , Compilation , Informatique Décisionnelle , De""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": "" Et Microcontrôleurs, Systèmes D’exploitation Embarqués Temps Réel (RTOS Embarqués), Java Embarqué Temps Réel, Filtrage Numérique Traitement D’images, Hyperfréquences Et Antennes, Réseaux De Télécomm""}, {""doc_id"": ""DOC012"", ""page"": 1, ""quote"": ""iques : Mathématiques, Algorithmes et Programmation C, Programmation Orientée Objet (JAVA) , Recherche Opérationnelle , Soft Computing , Step 7 et WinCC . Sciences De l’Ingénieur : Résistance Des Mat""}]";DOC009:p1:c01;DOC010:p1:c01 | DOC010:p1:c02;"Utilisation simultanée et en étroite symbiose des
 techniques du génie mécanique , de l’électronique , de
 l’automatisme et de la micro-informatique afin
@@ -140,7 +140,7 @@ www.esprim.tn
 L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
-+216 94 840 200Monastir , Tunisie";;;
++216 94 840 200Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC009-01-AR;train;ar;أريد تطوير تطبيقات باستعمال الأصناف والكائنات. ما اللغة الموجودة في البرنامج لهذا الغرض؟;يذكر البرنامج البرمجة كائنية التوجه بلغة جافا.;JAVA;"[""java"", ""جافا""]";"[{""doc_id"": ""DOC009"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}, {""doc_id"": ""DOC012"", ""page"": 1}]";"[{""doc_id"": ""DOC009"", ""page"": 1, ""quote"": ""n et développement : Programmation et Algorithmique , Programmation Orientée objet ( JAVA) , Modélisation UML , Technologies Web, Techniques Dev Mobile , Compilation , Informatique Décisionnelle , De""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": "" Et Microcontrôleurs, Systèmes D’exploitation Embarqués Temps Réel (RTOS Embarqués), Java Embarqué Temps Réel, Filtrage Numérique Traitement D’images, Hyperfréquences Et Antennes, Réseaux De Télécomm""}, {""doc_id"": ""DOC012"", ""page"": 1, ""quote"": ""iques : Mathématiques, Algorithmes et Programmation C, Programmation Orientée Objet (JAVA) , Recherche Opérationnelle , Soft Computing , Step 7 et WinCC . Sciences De l’Ingénieur : Résistance Des Mat""}]";DOC009:p1:c01;DOC010:p1:c01 | DOC010:p1:c02;"Utilisation simultanée et en étroite symbiose des
 techniques du génie mécanique , de l’électronique , de
 l’automatisme et de la micro-informatique afin
@@ -211,7 +211,7 @@ www.esprim.tn
 L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
-+216 94 840 200Monastir , Tunisie";;;
++216 94 840 200Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC009-02-FR;train;fr;Avant de coder une application, est-ce qu'on apprend un langage pour représenter sa structure avec des diagrammes ?;La modélisation UML figure dans la formation.;UML;"[""uml"", ""لغة النمذجة الموحدة""]";"[{""doc_id"": ""DOC009"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC009"", ""page"": 1, ""quote"": ""Programmation et Algorithmique , Programmation Orientée objet ( JAVA) , Modélisation UML , Technologies Web, Techniques Dev Mobile , Compilation , Informatique Décisionnelle , Devops Traitement de D""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": ""ogrammation C, Analyse Numérique , Recherche Opérationnelle, Langage De Modélisation UML, Systèmes D’exploitation (Linux), Réseaux Informatiques, Soft Computing, C Embarqué, machine learning, deep l""}]";DOC009:p1:c01;DOC010:p1:c01 | DOC012:p1:c02;"Utilisation simultanée et en étroite symbiose des
 techniques du génie mécanique , de l’électronique , de
 l’automatisme et de la micro-informatique afin
@@ -274,7 +274,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200Monastir , Tunisie
-GÉNIE ÉLÉCTRIQUE";;;
+GÉNIE ÉLÉCTRIQUE";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC009-02-EN;train;en;Before coding an application, do we learn a language for describing its structure with diagrams?;UML modelling is included.;UML;"[""uml"", ""لغة النمذجة الموحدة""]";"[{""doc_id"": ""DOC009"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC009"", ""page"": 1, ""quote"": ""Programmation et Algorithmique , Programmation Orientée objet ( JAVA) , Modélisation UML , Technologies Web, Techniques Dev Mobile , Compilation , Informatique Décisionnelle , Devops Traitement de D""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": ""ogrammation C, Analyse Numérique , Recherche Opérationnelle, Langage De Modélisation UML, Systèmes D’exploitation (Linux), Réseaux Informatiques, Soft Computing, C Embarqué, machine learning, deep l""}]";DOC009:p1:c01;DOC010:p1:c01 | DOC010:p1:c02;"Utilisation simultanée et en étroite symbiose des
 techniques du génie mécanique , de l’électronique , de
 l’automatisme et de la micro-informatique afin
@@ -345,7 +345,7 @@ www.esprim.tn
 L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
-+216 94 840 200Monastir , Tunisie";;;
++216 94 840 200Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC009-02-AR;train;ar;قبل كتابة التطبيق، هل نتعلم لغة لتمثيل بنيته بواسطة مخططات؟;ترد لغة النمذجة الموحدة ضمن البرنامج.;UML;"[""uml"", ""لغة النمذجة الموحدة""]";"[{""doc_id"": ""DOC009"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC009"", ""page"": 1, ""quote"": ""Programmation et Algorithmique , Programmation Orientée objet ( JAVA) , Modélisation UML , Technologies Web, Techniques Dev Mobile , Compilation , Informatique Décisionnelle , Devops Traitement de D""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": ""ogrammation C, Analyse Numérique , Recherche Opérationnelle, Langage De Modélisation UML, Systèmes D’exploitation (Linux), Réseaux Informatiques, Soft Computing, C Embarqué, machine learning, deep l""}]";DOC009:p1:c01;DOC010:p1:c01 | DOC010:p1:c02;"Utilisation simultanée et en étroite symbiose des
 techniques du génie mécanique , de l’électronique , de
 l’automatisme et de la micro-informatique afin
@@ -416,7 +416,7 @@ www.esprim.tn
 L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
-+216 94 840 200Monastir , Tunisie";;;
++216 94 840 200Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC009-03-FR;train;fr;Est-ce qu'on étudie aussi des façons de stocker les données sans se limiter aux tables relationnelles ?;Oui, les bases de données NoSQL sont mentionnées sous l'intitulé BDNoSQL.;BDNoSQL;"[""bdnosql"", ""nosql"", ""قواعد البيانات غير العلائقية""]";"[{""doc_id"": ""DOC009"", ""page"": 1}]";"[{""doc_id"": ""DOC009"", ""page"": 1, ""quote"": ""nées, Systèmes de Gestion des bases de données, Administration des Bases de Données, BDNoSQL, Big data, Data Mining Systèmes Informatiques: Architecture des Systèmes Informatiques, Administration des Sy""}]";DOC009:p1:c01;DOC011:p1:c02 | DOC012:p1:c02;"Approche Professionnelle :
 Création Et Gestion D’entreprise, Conduite Des Projets,
 TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) ,
@@ -471,7 +471,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200Monastir , Tunisie
-GÉNIE ÉLÉCTRIQUE";;;
+GÉNIE ÉLÉCTRIQUE";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC009-03-EN;train;en;Do we also study ways of storing data beyond relational tables?;Yes. NoSQL databases are listed under the label BDNoSQL.;BDNoSQL;"[""bdnosql"", ""nosql"", ""قواعد البيانات غير العلائقية""]";"[{""doc_id"": ""DOC009"", ""page"": 1}]";"[{""doc_id"": ""DOC009"", ""page"": 1, ""quote"": ""nées, Systèmes de Gestion des bases de données, Administration des Bases de Données, BDNoSQL, Big data, Data Mining Systèmes Informatiques: Architecture des Systèmes Informatiques, Administration des Sy""}]";DOC009:p1:c01;DOC010:p1:c01 | DOC010:p1:c02;"Utilisation simultanée et en étroite symbiose des
 techniques du génie mécanique , de l’électronique , de
 l’automatisme et de la micro-informatique afin
@@ -542,7 +542,7 @@ www.esprim.tn
 L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
-+216 94 840 200Monastir , Tunisie";;;
++216 94 840 200Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC009-03-AR;train;ar;هل ندرس طرقًا لتخزين البيانات لا تقتصر على الجداول العلائقية؟;نعم، يذكر البرنامج قواعد البيانات غير العلائقية.;BDNoSQL;"[""bdnosql"", ""nosql"", ""قواعد البيانات غير العلائقية""]";"[{""doc_id"": ""DOC009"", ""page"": 1}]";"[{""doc_id"": ""DOC009"", ""page"": 1, ""quote"": ""nées, Systèmes de Gestion des bases de données, Administration des Bases de Données, BDNoSQL, Big data, Data Mining Systèmes Informatiques: Architecture des Systèmes Informatiques, Administration des Sy""}]";DOC009:p1:c01;DOC010:p1:c01 | DOC010:p1:c02;"Utilisation simultanée et en étroite symbiose des
 techniques du génie mécanique , de l’électronique , de
 l’automatisme et de la micro-informatique afin
@@ -613,7 +613,7 @@ www.esprim.tn
 L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
-+216 94 840 200Monastir , Tunisie";;;
++216 94 840 200Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC009-04-FR;train;fr;Je m'intéresse à l'automatisation des tests et de la mise en production des applications. Quelle démarche du programme s'en rapproche ?;La formation mentionne Devops. La fiche ne détaille pas les outils utilisés.;Devops;"[""devops"", ""dev ops"", ""ديف أوبس""]";"[{""doc_id"": ""DOC009"", ""page"": 1}]";"[{""doc_id"": ""DOC009"", ""page"": 1, ""quote"": ""Technologies Web, Techniques Dev Mobile , Compilation , Informatique Décisionnelle , Devops Traitement de Données : Bases de données, Systèmes de Gestion des bases de données, Administration des Bases ""}]";DOC009:p1:c01;DOC011:p1:c01 | DOC012:p1:c01;"Ingénieur systèmes embarqués, Ingénieur en
 conception de circuits imprimés (PCB), ingénieur
 en système de contrôle, ingénieur de test et
@@ -705,7 +705,7 @@ Informatiques , Sureté De Fonctionnement , Surveillance
 Et Diagnostic , Techniques Et Méthodes De Maintenance
 Industrielle , Supervision Des Systèmes Industriels ,
 Ordonnancement Et Gestion De La Production , Gestion
-De La Qualité .";;;
+De La Qualité .";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC009-04-EN;train;en;I am interested in automating application testing and deployment. Which approach in the programme relates to that?;DevOps is listed. The source does not specify the tools used.;Devops;"[""devops"", ""dev ops"", ""ديف أوبس""]";"[{""doc_id"": ""DOC009"", ""page"": 1}]";"[{""doc_id"": ""DOC009"", ""page"": 1, ""quote"": ""Technologies Web, Techniques Dev Mobile , Compilation , Informatique Décisionnelle , Devops Traitement de Données : Bases de données, Systèmes de Gestion des bases de données, Administration des Bases ""}]";DOC009:p1:c01;DOC010:p1:c01 | DOC010:p1:c02;"Utilisation simultanée et en étroite symbiose des
 techniques du génie mécanique , de l’électronique , de
 l’automatisme et de la micro-informatique afin
@@ -776,7 +776,7 @@ www.esprim.tn
 L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
-+216 94 840 200Monastir , Tunisie";;;
++216 94 840 200Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC009-04-AR;train;ar;أهتم بأتمتة اختبار التطبيقات وإصدارها للاستخدام الفعلي. ما المقاربة المذكورة في البرنامج التي تتصل بهذا المجال؟;تذكر الخطة مقاربة ديف أوبس، دون تحديد الأدوات المستعملة.;Devops;"[""devops"", ""dev ops"", ""ديف أوبس""]";"[{""doc_id"": ""DOC009"", ""page"": 1}]";"[{""doc_id"": ""DOC009"", ""page"": 1, ""quote"": ""Technologies Web, Techniques Dev Mobile , Compilation , Informatique Décisionnelle , Devops Traitement de Données : Bases de données, Systèmes de Gestion des bases de données, Administration des Bases ""}]";DOC009:p1:c01;DOC010:p1:c01 | DOC010:p1:c02;"Utilisation simultanée et en étroite symbiose des
 techniques du génie mécanique , de l’électronique , de
 l’automatisme et de la micro-informatique afin
@@ -847,7 +847,7 @@ www.esprim.tn
 L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
-+216 94 840 200Monastir , Tunisie";;;
++216 94 840 200Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC009-05-FR;train;fr;Est-ce que je pourrai découvrir des modèles fondés sur plusieurs couches de réseaux de neurones ?;Oui, Deep learning est mentionné parmi les domaines d'intelligence artificielle.;Deep learning;"[""deep learning"", ""apprentissage profond"", ""التعلم العميق""]";"[{""doc_id"": ""DOC009"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC009"", ""page"": 1, ""quote"": ""tration Réseaux, Sécurité Informatique Intelligence Artificielle: Machine Learning , Deep learning , BlockChain, Natural Language Understanding and Processing Approche Professionnelle : Stages , Projets pédag""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": ""tation (Linux), Réseaux Informatiques, Soft Computing, C Embarqué, machine learning, deep learning, flutter Sciences De l’Ingénieur : Physique Des Semi-Conducteurs, Ondes Électromagnétiques, Transfert Thermiq""}]";DOC009:p1:c01;DOC010:p1:c02 | DOC010:p1:c01;"Mécatronique :
 Elément de systèmes Mécatronique , Langage de
 description des Circuit Numériques ( VHDL ) ,
@@ -918,7 +918,7 @@ Mécanique des Fluides , Mécanique vibratoire , CFAO ,
 Turbomachines , électronique , automatique , Mesures
 et Instrumentation , Automates , Programmables
 Industriels, Machines Electriques , Commande des
-Machines Electriques , Traitement du Signal";;;
+Machines Electriques , Traitement du Signal";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC009-05-EN;train;en;Will I get to study models based on multiple layers of neural networks?;Yes. Deep learning is listed among the artificial intelligence topics.;Deep learning;"[""deep learning"", ""apprentissage profond"", ""التعلم العميق""]";"[{""doc_id"": ""DOC009"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC009"", ""page"": 1, ""quote"": ""tration Réseaux, Sécurité Informatique Intelligence Artificielle: Machine Learning , Deep learning , BlockChain, Natural Language Understanding and Processing Approche Professionnelle : Stages , Projets pédag""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": ""tation (Linux), Réseaux Informatiques, Soft Computing, C Embarqué, machine learning, deep learning, flutter Sciences De l’Ingénieur : Physique Des Semi-Conducteurs, Ondes Électromagnétiques, Transfert Thermiq""}]";DOC009:p1:c01;DOC010:p1:c01 | DOC010:p1:c02;"Utilisation simultanée et en étroite symbiose des
 techniques du génie mécanique , de l’électronique , de
 l’automatisme et de la micro-informatique afin
@@ -989,7 +989,7 @@ www.esprim.tn
 L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
-+216 94 840 200Monastir , Tunisie";;;
++216 94 840 200Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC009-05-AR;train;ar;هل يتضمن البرنامج دراسة نماذج مبنية على عدة طبقات من الشبكات العصبية؟;نعم، يرد التعلم العميق ضمن مجالات الذكاء الاصطناعي.;Deep learning;"[""deep learning"", ""apprentissage profond"", ""التعلم العميق""]";"[{""doc_id"": ""DOC009"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC009"", ""page"": 1, ""quote"": ""tration Réseaux, Sécurité Informatique Intelligence Artificielle: Machine Learning , Deep learning , BlockChain, Natural Language Understanding and Processing Approche Professionnelle : Stages , Projets pédag""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": ""tation (Linux), Réseaux Informatiques, Soft Computing, C Embarqué, machine learning, deep learning, flutter Sciences De l’Ingénieur : Physique Des Semi-Conducteurs, Ondes Électromagnétiques, Transfert Thermiq""}]";DOC009:p1:c01;DOC010:p1:c01 | DOC010:p1:c02;"Utilisation simultanée et en étroite symbiose des
 techniques du génie mécanique , de l’électronique , de
 l’automatisme et de la micro-informatique afin
@@ -1060,7 +1060,7 @@ www.esprim.tn
 L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
-+216 94 840 200Monastir , Tunisie";;;
++216 94 840 200Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC010-01-FR;train;fr;Quel langage est proposé pour décrire le fonctionnement d'un circuit numérique avant sa réalisation ?;Le langage VHDL est mentionné pour la description des circuits numériques.;VHDL;"[""vhdl"", ""في إتش دي إل""]";"[{""doc_id"": ""DOC010"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC010"", ""page"": 1, ""quote"": "": Elément de systèmes Mécatronique , Langage de description des Circuit Numériques ( VHDL ) , Microprocesseurs et Microcontrôleurs , Convertisseurs statiques , Capteurs Industriels et actionneurs , M""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": ""xpertise en traitement du signal et maîtrise des langages tels que C, C++, Python et VHDL. *Concevoir et valider des systèmes électroniques, maîtriser les protocoles de communication standards (UART,""}]";DOC010:p1:c02;DOC009:p1:c01 | DOC012:p1:c01;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -1165,7 +1165,7 @@ Informatiques , Sureté De Fonctionnement , Surveillance
 Et Diagnostic , Techniques Et Méthodes De Maintenance
 Industrielle , Supervision Des Systèmes Industriels ,
 Ordonnancement Et Gestion De La Production , Gestion
-De La Qualité .";;;
+De La Qualité .";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC010-01-EN;train;en;Which language is offered for describing how a digital circuit works before it is built?;VHDL is listed for describing digital circuits.;VHDL;"[""vhdl"", ""في إتش دي إل""]";"[{""doc_id"": ""DOC010"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC010"", ""page"": 1, ""quote"": "": Elément de systèmes Mécatronique , Langage de description des Circuit Numériques ( VHDL ) , Microprocesseurs et Microcontrôleurs , Convertisseurs statiques , Capteurs Industriels et actionneurs , M""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": ""xpertise en traitement du signal et maîtrise des langages tels que C, C++, Python et VHDL. *Concevoir et valider des systèmes électroniques, maîtriser les protocoles de communication standards (UART,""}]";DOC010:p1:c02;DOC012:p1:c01 | DOC009:p1:c01;"Conduite des systèmes automatisés de production
 Maitrise des différents outils de maintenance
 industrielle
@@ -1270,7 +1270,7 @@ déploiement d’applications, sécurité,
 bases de données, , data science, IA..
 www.esprim.tn
 L E S M I S S I O N S
-L E S P O I N T S F O R T S";;;
+L E S P O I N T S F O R T S";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC010-01-AR;train;ar;ما اللغة المقترحة لوصف عمل دارة رقمية قبل إنجازها؟;تذكر الخطة لغة وصف العتاد المسماة في إتش دي إل.;VHDL;"[""vhdl"", ""في إتش دي إل""]";"[{""doc_id"": ""DOC010"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC010"", ""page"": 1, ""quote"": "": Elément de systèmes Mécatronique , Langage de description des Circuit Numériques ( VHDL ) , Microprocesseurs et Microcontrôleurs , Convertisseurs statiques , Capteurs Industriels et actionneurs , M""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": ""xpertise en traitement du signal et maîtrise des langages tels que C, C++, Python et VHDL. *Concevoir et valider des systèmes électroniques, maîtriser les protocoles de communication standards (UART,""}]";DOC010:p1:c02;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -1335,7 +1335,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC010-02-FR;train;fr;J'aimerais travailler sur des bras mécaniques programmables. Y a-t-il un enseignement qui va dans ce sens ?;Oui, la robotique figure parmi les enseignements mentionnés.;Robotique;"[""robotique"", ""robotics"", ""الروبوتات""]";"[{""doc_id"": ""DOC010"", ""page"": 1}, {""doc_id"": ""DOC012"", ""page"": 1}]";"[{""doc_id"": ""DOC010"", ""page"": 1, ""quote"": ""ation et calcul par élément Finis ( CATIA et ABACUS ) , Réseaux locaux industriels , Robotique , Périphériques et Techniques d’interfaçage , Filtrage numérique et traitement d’images , commande numérique ""}, {""doc_id"": ""DOC012"", ""page"": 1, ""quote"": ""ontrôleurs, Périphériques Et Techniques D’interfaçage , Réseaux Locaux Industriels , Robotique , Modélisation Et Commande Des Machines Electriques , Hacheurs Et Onduleurs , Variateurs Electrique , Disposi""}]";DOC010:p1:c02;DOC009:p1:c01 | DOC011:p1:c01;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -1442,7 +1442,7 @@ TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) ,
 Mini Projet, Techniques De Communication, Stages,
 Projets Pédagogiques, Conférences Et Visites, Projet
 Professionnel (PFE), Certification .
-.";;;
+.";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC010-02-EN;train;en;I would like to work with programmable mechanical arms. Is there a related subject in the programme?;Yes. Robotics is among the listed subjects.;Robotique;"[""robotique"", ""robotics"", ""الروبوتات""]";"[{""doc_id"": ""DOC010"", ""page"": 1}, {""doc_id"": ""DOC012"", ""page"": 1}]";"[{""doc_id"": ""DOC010"", ""page"": 1, ""quote"": ""ation et calcul par élément Finis ( CATIA et ABACUS ) , Réseaux locaux industriels , Robotique , Périphériques et Techniques d’interfaçage , Filtrage numérique et traitement d’images , commande numérique ""}, {""doc_id"": ""DOC012"", ""page"": 1, ""quote"": ""ontrôleurs, Périphériques Et Techniques D’interfaçage , Réseaux Locaux Industriels , Robotique , Modélisation Et Commande Des Machines Electriques , Hacheurs Et Onduleurs , Variateurs Electrique , Disposi""}]";DOC010:p1:c02;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -1507,7 +1507,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC010-02-AR;train;ar;أرغب في العمل على أذرع ميكانيكية قابلة للبرمجة. هل توجد مادة مرتبطة بهذا المجال؟;نعم، يرد علم الروبوتات ضمن المواد المذكورة.;Robotique;"[""robotique"", ""robotics"", ""الروبوتات""]";"[{""doc_id"": ""DOC010"", ""page"": 1}, {""doc_id"": ""DOC012"", ""page"": 1}]";"[{""doc_id"": ""DOC010"", ""page"": 1, ""quote"": ""ation et calcul par élément Finis ( CATIA et ABACUS ) , Réseaux locaux industriels , Robotique , Périphériques et Techniques d’interfaçage , Filtrage numérique et traitement d’images , commande numérique ""}, {""doc_id"": ""DOC012"", ""page"": 1, ""quote"": ""ontrôleurs, Périphériques Et Techniques D’interfaçage , Réseaux Locaux Industriels , Robotique , Modélisation Et Commande Des Machines Electriques , Hacheurs Et Onduleurs , Variateurs Electrique , Disposi""}]";DOC010:p1:c02;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -1572,7 +1572,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC010-03-FR;train;fr;Quels logiciels sont cités pour modéliser une pièce et faire un calcul par éléments finis ?;La fiche cite CATIA et ABACUS, avec cette orthographe.;CATIA et ABACUS;"[""catia"", ""abacus"", ""abaqus"", ""كاتيا"", ""أباكوس""]";"[{""doc_id"": ""DOC010"", ""page"": 1}]";"[{""doc_id"": ""DOC010"", ""page"": 1, ""quote"": ""Mécanismes de transmission de puissance , Modélisation et calcul par élément Finis ( CATIA et ABACUS ) , Réseaux locaux industriels , Robotique , Périphériques et Techniques d’interfaçage , Filtrage numérique e""}]";DOC010:p1:c02;DOC011:p1:c02 | DOC009:p1:c01;"Approche Professionnelle :
 Création Et Gestion D’entreprise, Conduite Des Projets,
 TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) ,
@@ -1665,7 +1665,7 @@ déploiement d’applications, sécurité,
 bases de données, , data science, IA..
 www.esprim.tn
 L E S M I S S I O N S
-L E S P O I N T S F O R T S";;;
+L E S P O I N T S F O R T S";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC010-03-EN;train;en;Which software tools are listed for modelling a part and performing finite element calculations?;The source names CATIA and ABACUS, using that spelling.;CATIA et ABACUS;"[""catia"", ""abacus"", ""abaqus"", ""كاتيا"", ""أباكوس""]";"[{""doc_id"": ""DOC010"", ""page"": 1}]";"[{""doc_id"": ""DOC010"", ""page"": 1, ""quote"": ""Mécanismes de transmission de puissance , Modélisation et calcul par élément Finis ( CATIA et ABACUS ) , Réseaux locaux industriels , Robotique , Périphériques et Techniques d’interfaçage , Filtrage numérique e""}]";DOC010:p1:c02;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -1730,7 +1730,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC010-03-AR;train;ar;ما البرمجيات المذكورة لنمذجة قطعة وإجراء حسابات بالعناصر المحدودة؟;تذكر الخطة كاتيا وأباكوس، كما ورد الاسمان في المصدر.;CATIA et ABACUS;"[""catia"", ""abacus"", ""abaqus"", ""كاتيا"", ""أباكوس""]";"[{""doc_id"": ""DOC010"", ""page"": 1}]";"[{""doc_id"": ""DOC010"", ""page"": 1, ""quote"": ""Mécanismes de transmission de puissance , Modélisation et calcul par élément Finis ( CATIA et ABACUS ) , Réseaux locaux industriels , Robotique , Périphériques et Techniques d’interfaçage , Filtrage numérique e""}]";DOC010:p1:c02;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -1795,7 +1795,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC010-04-FR;train;fr;Quel environnement libre est cité pour apprendre à utiliser et administrer un système d'exploitation ?;Linux est mentionné dans les systèmes d'exploitation.;Linux;"[""linux"", ""لينكس""]";"[{""doc_id"": ""DOC010"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC010"", ""page"": 1, ""quote"": ""tistiques , analyse numérique , recherche opérationnelle , systèmes d’exploitation ( Linux) , Soft computing , C Embarqué . Sciences de l’ingénieur : Matériaux et RDM , Thermodynamique , Thermique , c""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": ""ue , Recherche Opérationnelle, Langage De Modélisation UML, Systèmes D’exploitation (Linux), Réseaux Informatiques, Soft Computing, C Embarqué, machine learning, deep learning, flutter Sciences De l’I""}]";DOC010:p1:c01;DOC009:p1:c01 | DOC012:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -1877,7 +1877,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200Monastir , Tunisie
-GÉNIE ÉLÉCTRIQUE";;;
+GÉNIE ÉLÉCTRIQUE";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC010-04-EN;train;en;Which open-source environment is named for learning to use and administer an operating system?;Linux is listed under operating systems.;Linux;"[""linux"", ""لينكس""]";"[{""doc_id"": ""DOC010"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC010"", ""page"": 1, ""quote"": ""tistiques , analyse numérique , recherche opérationnelle , systèmes d’exploitation ( Linux) , Soft computing , C Embarqué . Sciences de l’ingénieur : Matériaux et RDM , Thermodynamique , Thermique , c""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": ""ue , Recherche Opérationnelle, Langage De Modélisation UML, Systèmes D’exploitation (Linux), Réseaux Informatiques, Soft Computing, C Embarqué, machine learning, deep learning, flutter Sciences De l’I""}]";DOC010:p1:c01;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -1942,7 +1942,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC010-04-AR;train;ar;ما البيئة الحرة المذكورة لتعلم استخدام نظام تشغيل وإدارته؟;يُذكر لينكس ضمن أنظمة التشغيل.;Linux;"[""linux"", ""لينكس""]";"[{""doc_id"": ""DOC010"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC010"", ""page"": 1, ""quote"": ""tistiques , analyse numérique , recherche opérationnelle , systèmes d’exploitation ( Linux) , Soft computing , C Embarqué . Sciences de l’ingénieur : Matériaux et RDM , Thermodynamique , Thermique , c""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": ""ue , Recherche Opérationnelle, Langage De Modélisation UML, Systèmes D’exploitation (Linux), Réseaux Informatiques, Soft Computing, C Embarqué, machine learning, deep learning, flutter Sciences De l’I""}]";DOC010:p1:c01;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -2007,7 +2007,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC010-05-FR;train;fr;Y a-t-il un test pour évaluer mon anglais professionnel dans la partie préparation au monde du travail ?;Le TOEIC est mentionné. Les modalités et tarifs ne sont pas indiqués.;TOEIC;"[""toeic"", ""تويك""]";"[{""doc_id"": ""DOC010"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}, {""doc_id"": ""DOC012"", ""page"": 1}]";"[{""doc_id"": ""DOC010"", ""page"": 1, ""quote"": "" Approche professionnelle : Stages , Projets pédagogiques , conférences et visites , TOEIC , langues ( Anglais , allemand , italien , Espagnol ) , Mini projet , projet professionnel ( PFE ) , certific""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": "". Approche Professionnelle : Création Et Gestion D’entreprise, Conduite Des Projets, TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) , Mini Projet, Techniques De Communication, Stages, Proje""}, {""doc_id"": ""DOC012"", ""page"": 1, ""quote"": "" Approche Professionnelle : Stages , Projets Pédagogiques , Conférences Et Visites , TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) , Mini Projet , Projet Professionnel (PFE) , Certificatio""}]";DOC010:p1:c02;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -2072,7 +2072,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC010-05-EN;train;en;Is there a test of professional English in the preparation for working life?;TOEIC is mentioned. Registration conditions and fees are not specified.;TOEIC;"[""toeic"", ""تويك""]";"[{""doc_id"": ""DOC010"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}, {""doc_id"": ""DOC012"", ""page"": 1}]";"[{""doc_id"": ""DOC010"", ""page"": 1, ""quote"": "" Approche professionnelle : Stages , Projets pédagogiques , conférences et visites , TOEIC , langues ( Anglais , allemand , italien , Espagnol ) , Mini projet , projet professionnel ( PFE ) , certific""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": "". Approche Professionnelle : Création Et Gestion D’entreprise, Conduite Des Projets, TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) , Mini Projet, Techniques De Communication, Stages, Proje""}, {""doc_id"": ""DOC012"", ""page"": 1, ""quote"": "" Approche Professionnelle : Stages , Projets Pédagogiques , Conférences Et Visites , TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) , Mini Projet , Projet Professionnel (PFE) , Certificatio""}]";DOC010:p1:c02;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -2137,7 +2137,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC010-05-AR;train;ar;هل يوجد اختبار لتقييم مستواي في الإنجليزية المهنية ضمن الإعداد للحياة العملية؟;يُذكر اختبار تويك، دون بيان شروط التسجيل أو الرسوم.;TOEIC;"[""toeic"", ""تويك""]";"[{""doc_id"": ""DOC010"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}, {""doc_id"": ""DOC012"", ""page"": 1}]";"[{""doc_id"": ""DOC010"", ""page"": 1, ""quote"": "" Approche professionnelle : Stages , Projets pédagogiques , conférences et visites , TOEIC , langues ( Anglais , allemand , italien , Espagnol ) , Mini projet , projet professionnel ( PFE ) , certific""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": "". Approche Professionnelle : Création Et Gestion D’entreprise, Conduite Des Projets, TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) , Mini Projet, Techniques De Communication, Stages, Proje""}, {""doc_id"": ""DOC012"", ""page"": 1, ""quote"": "" Approche Professionnelle : Stages , Projets Pédagogiques , Conférences Et Visites , TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) , Mini Projet , Projet Professionnel (PFE) , Certificatio""}]";DOC010:p1:c02;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -2202,7 +2202,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC011-01-FR;train;fr;Je veux programmer les petites cartes intégrées à un appareil. Quelle variante de langage est mentionnée pour ce travail ?;Le C Embarqué figure dans les enseignements mentionnés.;C Embarqué;"[""c embarqué"", ""embedded c"", ""سي المضمنة"", ""لغة سي""]";"[{""doc_id"": ""DOC011"", ""page"": 1}, {""doc_id"": ""DOC010"", ""page"": 1}]";"[{""doc_id"": ""DOC011"", ""page"": 1, ""quote"": ""isation UML, Systèmes D’exploitation (Linux), Réseaux Informatiques, Soft Computing, C Embarqué, machine learning, deep learning, flutter Sciences De l’Ingénieur : Physique Des Semi-Conducteurs, Ondes Élec""}, {""doc_id"": ""DOC010"", ""page"": 1, ""quote"": ""que , recherche opérationnelle , systèmes d’exploitation ( Linux) , Soft computing , C Embarqué . Sciences de l’ingénieur : Matériaux et RDM , Thermodynamique , Thermique , conception , Mécanique , Technol""}]";DOC011:p1:c01;DOC009:p1:c01 | DOC012:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -2284,7 +2284,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200Monastir , Tunisie
-GÉNIE ÉLÉCTRIQUE";;;
+GÉNIE ÉLÉCTRIQUE";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC011-01-EN;train;en;I want to program the small boards inside a device. Which language variant is mentioned for that work?;Embedded C is listed among the subjects.;C Embarqué;"[""c embarqué"", ""embedded c"", ""سي المضمنة"", ""لغة سي""]";"[{""doc_id"": ""DOC011"", ""page"": 1}, {""doc_id"": ""DOC010"", ""page"": 1}]";"[{""doc_id"": ""DOC011"", ""page"": 1, ""quote"": ""isation UML, Systèmes D’exploitation (Linux), Réseaux Informatiques, Soft Computing, C Embarqué, machine learning, deep learning, flutter Sciences De l’Ingénieur : Physique Des Semi-Conducteurs, Ondes Élec""}, {""doc_id"": ""DOC010"", ""page"": 1, ""quote"": ""que , recherche opérationnelle , systèmes d’exploitation ( Linux) , Soft computing , C Embarqué . Sciences de l’ingénieur : Matériaux et RDM , Thermodynamique , Thermique , conception , Mécanique , Technol""}]";DOC011:p1:c01;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -2349,7 +2349,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC011-01-AR;train;ar;أريد برمجة اللوحات الصغيرة الموجودة داخل الأجهزة. ما النسخة المتخصصة من لغة البرمجة المذكورة لهذا العمل؟;ترد لغة سي الموجهة للأنظمة المضمنة ضمن البرنامج.;C Embarqué;"[""c embarqué"", ""embedded c"", ""سي المضمنة"", ""لغة سي""]";"[{""doc_id"": ""DOC011"", ""page"": 1}, {""doc_id"": ""DOC010"", ""page"": 1}]";"[{""doc_id"": ""DOC011"", ""page"": 1, ""quote"": ""isation UML, Systèmes D’exploitation (Linux), Réseaux Informatiques, Soft Computing, C Embarqué, machine learning, deep learning, flutter Sciences De l’Ingénieur : Physique Des Semi-Conducteurs, Ondes Élec""}, {""doc_id"": ""DOC010"", ""page"": 1, ""quote"": ""que , recherche opérationnelle , systèmes d’exploitation ( Linux) , Soft computing , C Embarqué . Sciences de l’ingénieur : Matériaux et RDM , Thermodynamique , Thermique , conception , Mécanique , Technol""}]";DOC011:p1:c01;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -2414,7 +2414,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC011-02-FR;train;fr;Quel type de système d'exploitation est étudié pour les traitements qui doivent respecter des délais stricts dans un appareil ?;Les systèmes d'exploitation embarqués temps réel, ou RTOS, sont mentionnés.;RTOS;"[""rtos"", ""real-time operating system"", ""système d'exploitation temps réel"", ""أنظمة التشغيل المضمنة ذات الزمن الحقيقي""]";"[{""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC011"", ""page"": 1, ""quote"": "" Microprocesseurs Et Microcontrôleurs, Systèmes D’exploitation Embarqués Temps Réel (RTOS Embarqués), Java Embarqué Temps Réel, Filtrage Numérique Traitement D’images, Hyperfréquences Et Antennes, Ré""}]";DOC011:p1:c01;DOC010:p1:c01 | DOC009:p1:c01;"Utilisation simultanée et en étroite symbiose des
 techniques du génie mécanique , de l’électronique , de
 l’automatisme et de la micro-informatique afin
@@ -2515,7 +2515,7 @@ déploiement d’applications, sécurité,
 bases de données, , data science, IA..
 www.esprim.tn
 L E S M I S S I O N S
-L E S P O I N T S F O R T S";;;
+L E S P O I N T S F O R T S";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC011-02-EN;train;en;What kind of operating system is studied for device tasks that must meet strict deadlines?;Real-time embedded operating systems, or RTOS, are listed.;RTOS;"[""rtos"", ""real-time operating system"", ""système d'exploitation temps réel"", ""أنظمة التشغيل المضمنة ذات الزمن الحقيقي""]";"[{""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC011"", ""page"": 1, ""quote"": "" Microprocesseurs Et Microcontrôleurs, Systèmes D’exploitation Embarqués Temps Réel (RTOS Embarqués), Java Embarqué Temps Réel, Filtrage Numérique Traitement D’images, Hyperfréquences Et Antennes, Ré""}]";DOC011:p1:c01;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -2580,7 +2580,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC011-02-AR;train;ar;ما نوع نظام التشغيل المدروس للمهام التي يجب أن تنفذ ضمن آجال زمنية صارمة داخل جهاز؟;تُذكر أنظمة التشغيل المضمنة ذات الزمن الحقيقي.;RTOS;"[""rtos"", ""real-time operating system"", ""système d'exploitation temps réel"", ""أنظمة التشغيل المضمنة ذات الزمن الحقيقي""]";"[{""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC011"", ""page"": 1, ""quote"": "" Microprocesseurs Et Microcontrôleurs, Systèmes D’exploitation Embarqués Temps Réel (RTOS Embarqués), Java Embarqué Temps Réel, Filtrage Numérique Traitement D’images, Hyperfréquences Et Antennes, Ré""}]";DOC011:p1:c01;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -2645,7 +2645,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC011-03-FR;train;fr;Pour une liaison série asynchrone entre composants, quelle interface de communication est citée ?;UART est citée parmi les communications standards.;UART;"[""uart"", ""واجهة الإرسال والاستقبال التسلسلي غير المتزامن""]";"[{""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC011"", ""page"": 1, ""quote"": ""der des systèmes électroniques, maîtriser les protocoles de communication standards (UART, SPI, I2C, etc.) et utiliser efficacement les outils de test et de débogage. *Gérer et coordonner des projets""}]";DOC011:p1:c02;DOC010:p1:c01 | DOC009:p1:c01;"Utilisation simultanée et en étroite symbiose des
 techniques du génie mécanique , de l’électronique , de
 l’automatisme et de la micro-informatique afin
@@ -2746,7 +2746,7 @@ déploiement d’applications, sécurité,
 bases de données, , data science, IA..
 www.esprim.tn
 L E S M I S S I O N S
-L E S P O I N T S F O R T S";;;
+L E S P O I N T S F O R T S";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC011-03-EN;train;en;Which communication interface is named for an asynchronous serial link between components?;UART is named among the standard communication interfaces.;UART;"[""uart"", ""واجهة الإرسال والاستقبال التسلسلي غير المتزامن""]";"[{""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC011"", ""page"": 1, ""quote"": ""der des systèmes électroniques, maîtriser les protocoles de communication standards (UART, SPI, I2C, etc.) et utiliser efficacement les outils de test et de débogage. *Gérer et coordonner des projets""}]";DOC011:p1:c02;DOC010:p1:c01 | DOC009:p1:c01;"Utilisation simultanée et en étroite symbiose des
 techniques du génie mécanique , de l’électronique , de
 l’automatisme et de la micro-informatique afin
@@ -2847,7 +2847,7 @@ déploiement d’applications, sécurité,
 bases de données, , data science, IA..
 www.esprim.tn
 L E S M I S S I O N S
-L E S P O I N T S F O R T S";;;
+L E S P O I N T S F O R T S";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC011-03-AR;train;ar;ما واجهة الاتصال المذكورة لربط المكونات تسلسليًا دون تزامن؟;تُذكر واجهة الإرسال والاستقبال التسلسلي غير المتزامن.;UART;"[""uart"", ""واجهة الإرسال والاستقبال التسلسلي غير المتزامن""]";"[{""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC011"", ""page"": 1, ""quote"": ""der des systèmes électroniques, maîtriser les protocoles de communication standards (UART, SPI, I2C, etc.) et utiliser efficacement les outils de test et de débogage. *Gérer et coordonner des projets""}]";DOC011:p1:c02;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -2912,7 +2912,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC011-04-FR;train;fr;Est-ce que je peux étudier des méthodes où l'ordinateur apprend à partir d'exemples plutôt que de programmer chaque règle à la main ?;Oui, le machine learning est mentionné dans la formation.;machine learning;"[""machine learning"", ""apprentissage automatique"", ""تعلم الآلة""]";"[{""doc_id"": ""DOC011"", ""page"": 1}, {""doc_id"": ""DOC009"", ""page"": 1}]";"[{""doc_id"": ""DOC011"", ""page"": 1, ""quote"": "" Systèmes D’exploitation (Linux), Réseaux Informatiques, Soft Computing, C Embarqué, machine learning, deep learning, flutter Sciences De l’Ingénieur : Physique Des Semi-Conducteurs, Ondes Électromagnétiques, Tr""}, {""doc_id"": ""DOC009"", ""page"": 1, ""quote"": "" Service et Administration Réseaux, Sécurité Informatique Intelligence Artificielle: Machine Learning , Deep learning , BlockChain, Natural Language Understanding and Processing Approche Professionnelle : Stages""}]";DOC011:p1:c01;DOC012:p1:c01 | DOC010:p1:c01;"Conduite des systèmes automatisés de production
 Maitrise des différents outils de maintenance
 industrielle
@@ -2998,7 +2998,7 @@ Mécanique des Fluides , Mécanique vibratoire , CFAO ,
 Turbomachines , électronique , automatique , Mesures
 et Instrumentation , Automates , Programmables
 Industriels, Machines Electriques , Commande des
-Machines Electriques , Traitement du Signal";;;
+Machines Electriques , Traitement du Signal";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC011-04-EN;train;en;Can I study methods where a computer learns from examples instead of having every rule coded by hand?;Yes. Machine learning is listed in the programme.;machine learning;"[""machine learning"", ""apprentissage automatique"", ""تعلم الآلة""]";"[{""doc_id"": ""DOC011"", ""page"": 1}, {""doc_id"": ""DOC009"", ""page"": 1}]";"[{""doc_id"": ""DOC011"", ""page"": 1, ""quote"": "" Systèmes D’exploitation (Linux), Réseaux Informatiques, Soft Computing, C Embarqué, machine learning, deep learning, flutter Sciences De l’Ingénieur : Physique Des Semi-Conducteurs, Ondes Électromagnétiques, Tr""}, {""doc_id"": ""DOC009"", ""page"": 1, ""quote"": "" Service et Administration Réseaux, Sécurité Informatique Intelligence Artificielle: Machine Learning , Deep learning , BlockChain, Natural Language Understanding and Processing Approche Professionnelle : Stages""}]";DOC011:p1:c01;DOC010:p1:c01 | DOC010:p1:c02;"Utilisation simultanée et en étroite symbiose des
 techniques du génie mécanique , de l’électronique , de
 l’automatisme et de la micro-informatique afin
@@ -3069,7 +3069,7 @@ www.esprim.tn
 L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
-+216 94 840 200Monastir , Tunisie";;;
++216 94 840 200Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC011-04-AR;train;ar;هل يمكنني دراسة طرق يتعلم فيها الحاسوب من أمثلة بدل كتابة كل قاعدة يدويًا؟;نعم، يرد تعلم الآلة ضمن البرنامج.;machine learning;"[""machine learning"", ""apprentissage automatique"", ""تعلم الآلة""]";"[{""doc_id"": ""DOC011"", ""page"": 1}, {""doc_id"": ""DOC009"", ""page"": 1}]";"[{""doc_id"": ""DOC011"", ""page"": 1, ""quote"": "" Systèmes D’exploitation (Linux), Réseaux Informatiques, Soft Computing, C Embarqué, machine learning, deep learning, flutter Sciences De l’Ingénieur : Physique Des Semi-Conducteurs, Ondes Électromagnétiques, Tr""}, {""doc_id"": ""DOC009"", ""page"": 1, ""quote"": "" Service et Administration Réseaux, Sécurité Informatique Intelligence Artificielle: Machine Learning , Deep learning , BlockChain, Natural Language Understanding and Processing Approche Professionnelle : Stages""}]";DOC011:p1:c01;DOC010:p1:c01 | DOC010:p1:c02;"Utilisation simultanée et en étroite symbiose des
 techniques du génie mécanique , de l’électronique , de
 l’automatisme et de la micro-informatique afin
@@ -3140,7 +3140,7 @@ www.esprim.tn
 L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
-+216 94 840 200Monastir , Tunisie";;;
++216 94 840 200Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC011-05-FR;train;fr;Quel examen d'anglais lié à l'usage en entreprise est mentionné pour préparer mon insertion professionnelle ?;Le TOEIC est mentionné, sans précisions sur l'inscription ou le prix.;TOEIC;"[""toeic"", ""تويك""]";"[{""doc_id"": ""DOC011"", ""page"": 1}, {""doc_id"": ""DOC010"", ""page"": 1}, {""doc_id"": ""DOC012"", ""page"": 1}]";"[{""doc_id"": ""DOC011"", ""page"": 1, ""quote"": "". Approche Professionnelle : Création Et Gestion D’entreprise, Conduite Des Projets, TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) , Mini Projet, Techniques De Communication, Stages, Proje""}, {""doc_id"": ""DOC010"", ""page"": 1, ""quote"": "" Approche professionnelle : Stages , Projets pédagogiques , conférences et visites , TOEIC , langues ( Anglais , allemand , italien , Espagnol ) , Mini projet , projet professionnel ( PFE ) , certific""}, {""doc_id"": ""DOC012"", ""page"": 1, ""quote"": "" Approche Professionnelle : Stages , Projets Pédagogiques , Conférences Et Visites , TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) , Mini Projet , Projet Professionnel (PFE) , Certificatio""}]";DOC011:p1:c01;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -3205,7 +3205,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC011-05-EN;train;en;Which English examination associated with workplace use is mentioned for preparing for employment?;TOEIC is mentioned, without registration or price details.;TOEIC;"[""toeic"", ""تويك""]";"[{""doc_id"": ""DOC011"", ""page"": 1}, {""doc_id"": ""DOC010"", ""page"": 1}, {""doc_id"": ""DOC012"", ""page"": 1}]";"[{""doc_id"": ""DOC011"", ""page"": 1, ""quote"": "". Approche Professionnelle : Création Et Gestion D’entreprise, Conduite Des Projets, TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) , Mini Projet, Techniques De Communication, Stages, Proje""}, {""doc_id"": ""DOC010"", ""page"": 1, ""quote"": "" Approche professionnelle : Stages , Projets pédagogiques , conférences et visites , TOEIC , langues ( Anglais , allemand , italien , Espagnol ) , Mini projet , projet professionnel ( PFE ) , certific""}, {""doc_id"": ""DOC012"", ""page"": 1, ""quote"": "" Approche Professionnelle : Stages , Projets Pédagogiques , Conférences Et Visites , TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) , Mini Projet , Projet Professionnel (PFE) , Certificatio""}]";DOC011:p1:c01;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -3270,7 +3270,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC011-05-AR;train;ar;ما اختبار الإنجليزية المرتبط باستعمالها في المؤسسة والمذكور للاستعداد للعمل؟;يُذكر اختبار تويك، دون تفاصيل عن التسجيل أو السعر.;TOEIC;"[""toeic"", ""تويك""]";"[{""doc_id"": ""DOC011"", ""page"": 1}, {""doc_id"": ""DOC010"", ""page"": 1}, {""doc_id"": ""DOC012"", ""page"": 1}]";"[{""doc_id"": ""DOC011"", ""page"": 1, ""quote"": "". Approche Professionnelle : Création Et Gestion D’entreprise, Conduite Des Projets, TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) , Mini Projet, Techniques De Communication, Stages, Proje""}, {""doc_id"": ""DOC010"", ""page"": 1, ""quote"": "" Approche professionnelle : Stages , Projets pédagogiques , conférences et visites , TOEIC , langues ( Anglais , allemand , italien , Espagnol ) , Mini projet , projet professionnel ( PFE ) , certific""}, {""doc_id"": ""DOC012"", ""page"": 1, ""quote"": "" Approche Professionnelle : Stages , Projets Pédagogiques , Conférences Et Visites , TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) , Mini Projet , Projet Professionnel (PFE) , Certificatio""}]";DOC011:p1:c01;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -3335,7 +3335,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC012-01-FR;train;fr;Quels logiciels sont cités pour programmer les automatismes et superviser une installation de production ?;La fiche mentionne Step 7 et WinCC.;Step 7 et WinCC;"[""step 7"", ""step7"", ""wincc"", ""ستيب سبعة"", ""وين سي سي""]";"[{""doc_id"": ""DOC012"", ""page"": 1}]";"[{""doc_id"": ""DOC012"", ""page"": 1, ""quote"": ""C, Programmation Orientée Objet (JAVA) , Recherche Opérationnelle , Soft Computing , Step 7 et WinCC . Sciences De l’Ingénieur : Résistance Des Matériaux , Transfert Thermique , Conception Mécanique , Mécanique""}]";DOC012:p1:c01;DOC011:p1:c02 | DOC010:p1:c01;"Approche Professionnelle :
 Création Et Gestion D’entreprise, Conduite Des Projets,
 TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) ,
@@ -3409,7 +3409,7 @@ Mécanique des Fluides , Mécanique vibratoire , CFAO ,
 Turbomachines , électronique , automatique , Mesures
 et Instrumentation , Automates , Programmables
 Industriels, Machines Electriques , Commande des
-Machines Electriques , Traitement du Signal";;;
+Machines Electriques , Traitement du Signal";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC012-01-EN;train;en;Which software tools are listed for programming automation and supervising a production installation?;The source lists Step 7 and WinCC.;Step 7 et WinCC;"[""step 7"", ""step7"", ""wincc"", ""ستيب سبعة"", ""وين سي سي""]";"[{""doc_id"": ""DOC012"", ""page"": 1}]";"[{""doc_id"": ""DOC012"", ""page"": 1, ""quote"": ""C, Programmation Orientée Objet (JAVA) , Recherche Opérationnelle , Soft Computing , Step 7 et WinCC . Sciences De l’Ingénieur : Résistance Des Matériaux , Transfert Thermique , Conception Mécanique , Mécanique""}]";DOC012:p1:c01;DOC010:p1:c02 | DOC009:p1:c01;"Mécatronique :
 Elément de systèmes Mécatronique , Langage de
 description des Circuit Numériques ( VHDL ) ,
@@ -3499,7 +3499,7 @@ déploiement d’applications, sécurité,
 bases de données, , data science, IA..
 www.esprim.tn
 L E S M I S S I O N S
-L E S P O I N T S F O R T S";;;
+L E S P O I N T S F O R T S";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC012-01-AR;train;ar;ما البرمجيات المذكورة لبرمجة الأتمتة والإشراف على منشأة إنتاج؟;تذكر الخطة برنامجي ستيب سبعة ووين سي سي.;Step 7 et WinCC;"[""step 7"", ""step7"", ""wincc"", ""ستيب سبعة"", ""وين سي سي""]";"[{""doc_id"": ""DOC012"", ""page"": 1}]";"[{""doc_id"": ""DOC012"", ""page"": 1, ""quote"": ""C, Programmation Orientée Objet (JAVA) , Recherche Opérationnelle , Soft Computing , Step 7 et WinCC . Sciences De l’Ingénieur : Résistance Des Matériaux , Transfert Thermique , Conception Mécanique , Mécanique""}]";DOC012:p1:c01;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -3564,7 +3564,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC012-02-FR;train;fr;Est-ce qu'on aborde les machines programmables à bras articulés utilisées sur les chaînes de production ?;Oui, la robotique est mentionnée parmi les systèmes automatisés.;Robotique;"[""robotique"", ""robotics"", ""الروبوتات""]";"[{""doc_id"": ""DOC012"", ""page"": 1}, {""doc_id"": ""DOC010"", ""page"": 1}]";"[{""doc_id"": ""DOC012"", ""page"": 1, ""quote"": ""ontrôleurs, Périphériques Et Techniques D’interfaçage , Réseaux Locaux Industriels , Robotique , Modélisation Et Commande Des Machines Electriques , Hacheurs Et Onduleurs , Variateurs Electrique , Disposi""}, {""doc_id"": ""DOC010"", ""page"": 1, ""quote"": ""ation et calcul par élément Finis ( CATIA et ABACUS ) , Réseaux locaux industriels , Robotique , Périphériques et Techniques d’interfaçage , Filtrage numérique et traitement d’images , commande numérique ""}]";DOC012:p1:c01;DOC011:p1:c02 | DOC009:p1:c01;"Approche Professionnelle :
 Création Et Gestion D’entreprise, Conduite Des Projets,
 TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) ,
@@ -3657,7 +3657,7 @@ déploiement d’applications, sécurité,
 bases de données, , data science, IA..
 www.esprim.tn
 L E S M I S S I O N S
-L E S P O I N T S F O R T S";;;
+L E S P O I N T S F O R T S";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC012-02-EN;train;en;Do we cover programmable articulated-arm machines used on production lines?;Yes. Robotics is listed among the automated-systems topics.;Robotique;"[""robotique"", ""robotics"", ""الروبوتات""]";"[{""doc_id"": ""DOC012"", ""page"": 1}, {""doc_id"": ""DOC010"", ""page"": 1}]";"[{""doc_id"": ""DOC012"", ""page"": 1, ""quote"": ""ontrôleurs, Périphériques Et Techniques D’interfaçage , Réseaux Locaux Industriels , Robotique , Modélisation Et Commande Des Machines Electriques , Hacheurs Et Onduleurs , Variateurs Electrique , Disposi""}, {""doc_id"": ""DOC010"", ""page"": 1, ""quote"": ""ation et calcul par élément Finis ( CATIA et ABACUS ) , Réseaux locaux industriels , Robotique , Périphériques et Techniques d’interfaçage , Filtrage numérique et traitement d’images , commande numérique ""}]";DOC012:p1:c01;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -3722,7 +3722,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC012-02-AR;train;ar;هل ندرس الآلات القابلة للبرمجة ذات الأذرع المفصلية المستعملة في خطوط الإنتاج؟;نعم، يرد علم الروبوتات ضمن موضوعات الأنظمة المؤتمتة.;Robotique;"[""robotique"", ""robotics"", ""الروبوتات""]";"[{""doc_id"": ""DOC012"", ""page"": 1}, {""doc_id"": ""DOC010"", ""page"": 1}]";"[{""doc_id"": ""DOC012"", ""page"": 1, ""quote"": ""ontrôleurs, Périphériques Et Techniques D’interfaçage , Réseaux Locaux Industriels , Robotique , Modélisation Et Commande Des Machines Electriques , Hacheurs Et Onduleurs , Variateurs Electrique , Disposi""}, {""doc_id"": ""DOC010"", ""page"": 1, ""quote"": ""ation et calcul par élément Finis ( CATIA et ABACUS ) , Réseaux locaux industriels , Robotique , Périphériques et Techniques d’interfaçage , Filtrage numérique et traitement d’images , commande numérique ""}]";DOC012:p1:c01;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -3787,7 +3787,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC012-03-FR;train;fr;Est-ce que la formation prévoit d'apprendre à entretenir les équipements d'usine et à diagnostiquer leurs pannes ?;Oui, la maintenance industrielle et les techniques de diagnostic sont mentionnées.;Maintenance Industrielle;"[""maintenance industrielle"", ""industrial maintenance"", ""الصيانة الصناعية""]";"[{""doc_id"": ""DOC012"", ""page"": 1}, {""doc_id"": ""DOC010"", ""page"": 1}]";"[{""doc_id"": ""DOC012"", ""page"": 1, ""quote"": ""Conduite des systèmes automatisés de production Maitrise des différents outils de maintenance industrielle Société de services (SSII, sociétés éditrices de progiciels et d’applications de supervision ou d’automatisat""}, {""doc_id"": ""DOC010"", ""page"": 1, ""quote"": ""echnologie de capteurs intelligents , Avionique Embarqué , techniques et méthodes de maintenance industrielle . Approche professionnelle : Stages , Projets pédagogiques , conférences et visites , TOEIC , langues ( Angla""}]";DOC012:p1:c01;DOC011:p1:c02 | DOC009:p1:c01;"Approche Professionnelle :
 Création Et Gestion D’entreprise, Conduite Des Projets,
 TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) ,
@@ -3880,7 +3880,7 @@ déploiement d’applications, sécurité,
 bases de données, , data science, IA..
 www.esprim.tn
 L E S M I S S I O N S
-L E S P O I N T S F O R T S";;;
+L E S P O I N T S F O R T S";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC012-03-EN;train;en;Does the programme include learning to service factory equipment and diagnose its faults?;Yes. Industrial maintenance and diagnostic techniques are mentioned.;Maintenance Industrielle;"[""maintenance industrielle"", ""industrial maintenance"", ""الصيانة الصناعية""]";"[{""doc_id"": ""DOC012"", ""page"": 1}, {""doc_id"": ""DOC010"", ""page"": 1}]";"[{""doc_id"": ""DOC012"", ""page"": 1, ""quote"": ""Conduite des systèmes automatisés de production Maitrise des différents outils de maintenance industrielle Société de services (SSII, sociétés éditrices de progiciels et d’applications de supervision ou d’automatisat""}, {""doc_id"": ""DOC010"", ""page"": 1, ""quote"": ""echnologie de capteurs intelligents , Avionique Embarqué , techniques et méthodes de maintenance industrielle . Approche professionnelle : Stages , Projets pédagogiques , conférences et visites , TOEIC , langues ( Angla""}]";DOC012:p1:c01;DOC009:p1:c01 | DOC011:p1:c01;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -3987,7 +3987,7 @@ TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) ,
 Mini Projet, Techniques De Communication, Stages,
 Projets Pédagogiques, Conférences Et Visites, Projet
 Professionnel (PFE), Certification .
-.";;;
+.";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC012-03-AR;train;ar;هل يشمل البرنامج تعلم العناية بتجهيزات المصنع وتشخيص أعطالها؟;نعم، تُذكر الصيانة الصناعية وتقنيات تشخيص الأعطال.;Maintenance Industrielle;"[""maintenance industrielle"", ""industrial maintenance"", ""الصيانة الصناعية""]";"[{""doc_id"": ""DOC012"", ""page"": 1}, {""doc_id"": ""DOC010"", ""page"": 1}]";"[{""doc_id"": ""DOC012"", ""page"": 1, ""quote"": ""Conduite des systèmes automatisés de production Maitrise des différents outils de maintenance industrielle Société de services (SSII, sociétés éditrices de progiciels et d’applications de supervision ou d’automatisat""}, {""doc_id"": ""DOC010"", ""page"": 1, ""quote"": ""echnologie de capteurs intelligents , Avionique Embarqué , techniques et méthodes de maintenance industrielle . Approche professionnelle : Stages , Projets pédagogiques , conférences et visites , TOEIC , langues ( Angla""}]";DOC012:p1:c01;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -4052,7 +4052,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC012-04-FR;train;fr;Pour montrer mon niveau d'anglais à un futur employeur, quel test est cité dans la formation ?;"La fiche cite le TOEIC ; elle ne précise ni tarif ni conditions d'inscription.";TOEIC;"[""toeic"", ""تويك""]";"[{""doc_id"": ""DOC012"", ""page"": 1}, {""doc_id"": ""DOC010"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC012"", ""page"": 1, ""quote"": "" Approche Professionnelle : Stages , Projets Pédagogiques , Conférences Et Visites , TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) , Mini Projet , Projet Professionnel (PFE) , Certificatio""}, {""doc_id"": ""DOC010"", ""page"": 1, ""quote"": "" Approche professionnelle : Stages , Projets pédagogiques , conférences et visites , TOEIC , langues ( Anglais , allemand , italien , Espagnol ) , Mini projet , projet professionnel ( PFE ) , certific""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": "". Approche Professionnelle : Création Et Gestion D’entreprise, Conduite Des Projets, TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) , Mini Projet, Techniques De Communication, Stages, Proje""}]";DOC012:p1:c02;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -4117,7 +4117,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC012-04-EN;train;en;Which test listed in the programme could be used to demonstrate my English level to a future employer?;The source lists TOEIC but gives neither fees nor registration conditions.;TOEIC;"[""toeic"", ""تويك""]";"[{""doc_id"": ""DOC012"", ""page"": 1}, {""doc_id"": ""DOC010"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC012"", ""page"": 1, ""quote"": "" Approche Professionnelle : Stages , Projets Pédagogiques , Conférences Et Visites , TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) , Mini Projet , Projet Professionnel (PFE) , Certificatio""}, {""doc_id"": ""DOC010"", ""page"": 1, ""quote"": "" Approche professionnelle : Stages , Projets pédagogiques , conférences et visites , TOEIC , langues ( Anglais , allemand , italien , Espagnol ) , Mini projet , projet professionnel ( PFE ) , certific""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": "". Approche Professionnelle : Création Et Gestion D’entreprise, Conduite Des Projets, TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) , Mini Projet, Techniques De Communication, Stages, Proje""}]";DOC012:p1:c02;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -4182,7 +4182,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC012-04-AR;train;ar;ما الاختبار المذكور في البرنامج لإظهار مستواي في الإنجليزية لمشغّل محتمل؟;تذكر الخطة اختبار تويك، دون تحديد رسومه أو شروط التسجيل فيه.;TOEIC;"[""toeic"", ""تويك""]";"[{""doc_id"": ""DOC012"", ""page"": 1}, {""doc_id"": ""DOC010"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC012"", ""page"": 1, ""quote"": "" Approche Professionnelle : Stages , Projets Pédagogiques , Conférences Et Visites , TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) , Mini Projet , Projet Professionnel (PFE) , Certificatio""}, {""doc_id"": ""DOC010"", ""page"": 1, ""quote"": "" Approche professionnelle : Stages , Projets pédagogiques , conférences et visites , TOEIC , langues ( Anglais , allemand , italien , Espagnol ) , Mini projet , projet professionnel ( PFE ) , certific""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": "". Approche Professionnelle : Création Et Gestion D’entreprise, Conduite Des Projets, TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) , Mini Projet, Techniques De Communication, Stages, Proje""}]";DOC012:p1:c02;DOC009:p1:c01 | DOC009:p1:c02;"Maitrise, conception et réalisation des
 systèmes d’informations pour
 l’entreprise et l’industrie
@@ -4247,7 +4247,7 @@ L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
 +216 94 840 200
-Monastir , Tunisie";;;
+Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC012-05-FR;train;fr;Quel langage est prévu pour apprendre à organiser un programme en classes et en objets ?;JAVA est mentionné pour la programmation orientée objet.;JAVA;"[""java"", ""جافا""]";"[{""doc_id"": ""DOC012"", ""page"": 1}, {""doc_id"": ""DOC009"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC012"", ""page"": 1, ""quote"": ""iques : Mathématiques, Algorithmes et Programmation C, Programmation Orientée Objet (JAVA) , Recherche Opérationnelle , Soft Computing , Step 7 et WinCC . Sciences De l’Ingénieur : Résistance Des Mat""}, {""doc_id"": ""DOC009"", ""page"": 1, ""quote"": ""n et développement : Programmation et Algorithmique , Programmation Orientée objet ( JAVA) , Modélisation UML , Technologies Web, Techniques Dev Mobile , Compilation , Informatique Décisionnelle , De""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": "" Et Microcontrôleurs, Systèmes D’exploitation Embarqués Temps Réel (RTOS Embarqués), Java Embarqué Temps Réel, Filtrage Numérique Traitement D’images, Hyperfréquences Et Antennes, Réseaux De Télécomm""}]";DOC012:p1:c01;DOC010:p1:c01 | DOC010:p1:c02;"Utilisation simultanée et en étroite symbiose des
 techniques du génie mécanique , de l’électronique , de
 l’automatisme et de la micro-informatique afin
@@ -4318,7 +4318,7 @@ www.esprim.tn
 L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
-+216 94 840 200Monastir , Tunisie";;;
++216 94 840 200Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC012-05-EN;train;en;Which language is provided for learning to organise a program into classes and objects?;Java is listed for object-oriented programming.;JAVA;"[""java"", ""جافا""]";"[{""doc_id"": ""DOC012"", ""page"": 1}, {""doc_id"": ""DOC009"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC012"", ""page"": 1, ""quote"": ""iques : Mathématiques, Algorithmes et Programmation C, Programmation Orientée Objet (JAVA) , Recherche Opérationnelle , Soft Computing , Step 7 et WinCC . Sciences De l’Ingénieur : Résistance Des Mat""}, {""doc_id"": ""DOC009"", ""page"": 1, ""quote"": ""n et développement : Programmation et Algorithmique , Programmation Orientée objet ( JAVA) , Modélisation UML , Technologies Web, Techniques Dev Mobile , Compilation , Informatique Décisionnelle , De""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": "" Et Microcontrôleurs, Systèmes D’exploitation Embarqués Temps Réel (RTOS Embarqués), Java Embarqué Temps Réel, Filtrage Numérique Traitement D’images, Hyperfréquences Et Antennes, Réseaux De Télécomm""}]";DOC012:p1:c01;DOC010:p1:c01 | DOC010:p1:c02;"Utilisation simultanée et en étroite symbiose des
 techniques du génie mécanique , de l’électronique , de
 l’automatisme et de la micro-informatique afin
@@ -4389,7 +4389,7 @@ www.esprim.tn
 L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
-+216 94 840 200Monastir , Tunisie";;;
++216 94 840 200Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
 SYN-DOC012-05-AR;train;ar;ما اللغة المقررة لتعلم تنظيم البرنامج إلى أصناف وكائنات؟;تُذكر جافا لتعلم البرمجة كائنية التوجه.;JAVA;"[""java"", ""جافا""]";"[{""doc_id"": ""DOC012"", ""page"": 1}, {""doc_id"": ""DOC009"", ""page"": 1}, {""doc_id"": ""DOC011"", ""page"": 1}]";"[{""doc_id"": ""DOC012"", ""page"": 1, ""quote"": ""iques : Mathématiques, Algorithmes et Programmation C, Programmation Orientée Objet (JAVA) , Recherche Opérationnelle , Soft Computing , Step 7 et WinCC . Sciences De l’Ingénieur : Résistance Des Mat""}, {""doc_id"": ""DOC009"", ""page"": 1, ""quote"": ""n et développement : Programmation et Algorithmique , Programmation Orientée objet ( JAVA) , Modélisation UML , Technologies Web, Techniques Dev Mobile , Compilation , Informatique Décisionnelle , De""}, {""doc_id"": ""DOC011"", ""page"": 1, ""quote"": "" Et Microcontrôleurs, Systèmes D’exploitation Embarqués Temps Réel (RTOS Embarqués), Java Embarqué Temps Réel, Filtrage Numérique Traitement D’images, Hyperfréquences Et Antennes, Réseaux De Télécomm""}]";DOC012:p1:c01;DOC010:p1:c01 | DOC010:p1:c02;"Utilisation simultanée et en étroite symbiose des
 techniques du génie mécanique , de l’électronique , de
 l’automatisme et de la micro-informatique afin
@@ -4460,19 +4460,19 @@ www.esprim.tn
 L E S M I S S I O N S
 L E S P O I N T S F O R T S
 L E S D É B O U C H É S
-+216 94 840 200Monastir , Tunisie";;;
-SYN-DOC013-01-FR;validation;fr;Je veux comprendre les liens entre chaleur, travail et énergie. Quelle matière du programme correspond à cela ?;La thermodynamique figure parmi les sciences de l'ingénieur mentionnées.;thermodynamique;"[""thermodynamique"", ""thermodynamics"", ""الديناميكا الحرارية""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""llations électrique , métrologie , machines et turbomachines , transfert thermique , thermodynamique , mécaniques des fluides , régulation , énergies renouvelables Technologie de froid et climatisation technolo""}]";DOC013:p1:c01;;;;;
-SYN-DOC013-01-EN;validation;en;I want to understand the relationship between heat, work and energy. Which subject covers that area?;Thermodynamics is listed among the engineering-science subjects.;thermodynamique;"[""thermodynamique"", ""thermodynamics"", ""الديناميكا الحرارية""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""llations électrique , métrologie , machines et turbomachines , transfert thermique , thermodynamique , mécaniques des fluides , régulation , énergies renouvelables Technologie de froid et climatisation technolo""}]";DOC013:p1:c01;;;;;
-SYN-DOC013-01-AR;validation;ar;أريد فهم العلاقة بين الحرارة والشغل والطاقة. ما المادة الموجودة في البرنامج التي تتصل بذلك؟;ترد الديناميكا الحرارية ضمن العلوم الهندسية المذكورة.;thermodynamique;"[""thermodynamique"", ""thermodynamics"", ""الديناميكا الحرارية""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""llations électrique , métrologie , machines et turbomachines , transfert thermique , thermodynamique , mécaniques des fluides , régulation , énergies renouvelables Technologie de froid et climatisation technolo""}]";DOC013:p1:c01;;;;;
-SYN-DOC013-02-FR;validation;fr;Est-ce que la formation aborde des sources d'énergie qui se reconstituent naturellement plutôt que des ressources épuisables ?;Oui, les énergies renouvelables sont mentionnées.;énergies renouvelables;"[""énergies renouvelables"", ""renewable energy"", ""الطاقات المتجددة""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""sement au milieu professionnel Techniques innovants telles que les systèmes à base d’énergies renouvelables ( froid et climatisation solaire ou à gaz ) Contribution au programmes nationaux de maitrise de l’énergie dan""}]";DOC013:p1:c01;;;;;
-SYN-DOC013-02-EN;validation;en;Does the programme cover energy sources that replenish naturally rather than finite resources?;Yes. Renewable energy is mentioned.;énergies renouvelables;"[""énergies renouvelables"", ""renewable energy"", ""الطاقات المتجددة""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""sement au milieu professionnel Techniques innovants telles que les systèmes à base d’énergies renouvelables ( froid et climatisation solaire ou à gaz ) Contribution au programmes nationaux de maitrise de l’énergie dan""}]";DOC013:p1:c01;;;;;
-SYN-DOC013-02-AR;validation;ar;هل يتناول البرنامج مصادر للطاقة تتجدد طبيعيًا بدل الموارد القابلة للنفاد؟;نعم، تُذكر الطاقات المتجددة.;énergies renouvelables;"[""énergies renouvelables"", ""renewable energy"", ""الطاقات المتجددة""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""sement au milieu professionnel Techniques innovants telles que les systèmes à base d’énergies renouvelables ( froid et climatisation solaire ou à gaz ) Contribution au programmes nationaux de maitrise de l’énergie dan""}]";DOC013:p1:c01;;;;;
-SYN-DOC013-03-FR;validation;fr;Quelles autres façons de produire du froid sont citées en complément des installations classiques à compresseur ?;La fiche mentionne le froid à sorption et solaire, sans détailler les installations.;froid à sorption et solaire;"[""froid à sorption et solaire"", ""sorption"", ""solar cooling"", ""solaire"", ""الامتزاز"", ""الطاقة الشمسية""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""et rentabilité des projets , thermique du bâtiment , maintenance des installations , froid à sorption et solaire , énergie et développement durable , contrôle non destructif , eau de refroidissement , conduite automatique ""}]";DOC013:p1:c01;;;;;
-SYN-DOC013-03-EN;validation;en;Which other ways of producing cooling are listed alongside conventional compressor-based installations?;The source mentions sorption and solar cooling, without specifying installation details.;froid à sorption et solaire;"[""froid à sorption et solaire"", ""sorption"", ""solar cooling"", ""solaire"", ""الامتزاز"", ""الطاقة الشمسية""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""et rentabilité des projets , thermique du bâtiment , maintenance des installations , froid à sorption et solaire , énergie et développement durable , contrôle non destructif , eau de refroidissement , conduite automatique ""}]";DOC013:p1:c01;;;;;
-SYN-DOC013-03-AR;validation;ar;ما الطرق الأخرى المذكورة لإنتاج التبريد إلى جانب المنشآت التقليدية المعتمدة على الضواغط؟;تذكر الخطة التبريد القائم على الامتصاص أو الامتزاز والتبريد بالطاقة الشمسية، دون تفصيل المنشآت.;froid à sorption et solaire;"[""froid à sorption et solaire"", ""sorption"", ""solar cooling"", ""solaire"", ""الامتزاز"", ""الطاقة الشمسية""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""et rentabilité des projets , thermique du bâtiment , maintenance des installations , froid à sorption et solaire , énergie et développement durable , contrôle non destructif , eau de refroidissement , conduite automatique ""}]";DOC013:p1:c01;;;;;
-SYN-DOC013-04-FR;validation;fr;Je m'intéresse au confort de température à l'intérieur des logements. Quel enseignement aborde ce sujet ?;La thermique du bâtiment est mentionnée.;thermique du bâtiment;"[""thermique du bâtiment"", ""building thermal science"", ""حراريات المباني""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""hnologie , dimensionnement des installations n, gestion et rentabilité des projets , thermique du bâtiment , maintenance des installations , froid à sorption et solaire , énergie et développement durable , contrôle n""}]";DOC013:p1:c01;;;;;
-SYN-DOC013-04-EN;validation;en;I am interested in indoor temperature comfort in homes. Which subject addresses this?;Building thermal science is listed.;thermique du bâtiment;"[""thermique du bâtiment"", ""building thermal science"", ""حراريات المباني""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""hnologie , dimensionnement des installations n, gestion et rentabilité des projets , thermique du bâtiment , maintenance des installations , froid à sorption et solaire , énergie et développement durable , contrôle n""}]";DOC013:p1:c01;;;;;
-SYN-DOC013-04-AR;validation;ar;أهتم براحة السكان من ناحية درجات الحرارة داخل المساكن. ما المادة التي تتناول هذا الموضوع؟;تُذكر مادة حراريات المباني.;thermique du bâtiment;"[""thermique du bâtiment"", ""building thermal science"", ""حراريات المباني""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""hnologie , dimensionnement des installations n, gestion et rentabilité des projets , thermique du bâtiment , maintenance des installations , froid à sorption et solaire , énergie et développement durable , contrôle n""}]";DOC013:p1:c01;;;;;
-SYN-DOC013-05-FR;validation;fr;Est-ce que la formation prévoit un travail pour préparer le lancement de ma propre activité professionnelle ?;Oui, un projet de création d'entreprise est mentionné.;projet de création d’entreprise;"[""projet de création d’entreprise"", ""business-creation project"", ""مشروع لإنشاء مؤسسة""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""ormatiques Formation pour l’entreprise : Economie et gestion , cultures et métiers , projet de création d’entreprise , outils financiers , démarche qualité , analyse et résolution de problèmes , pilotage de projets innovants ,""}]";DOC013:p1:c01;;;;;
-SYN-DOC013-05-EN;validation;en;Does the programme include a project to prepare for launching my own business?;Yes. A business-creation project is listed.;projet de création d’entreprise;"[""projet de création d’entreprise"", ""business-creation project"", ""مشروع لإنشاء مؤسسة""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""ormatiques Formation pour l’entreprise : Economie et gestion , cultures et métiers , projet de création d’entreprise , outils financiers , démarche qualité , analyse et résolution de problèmes , pilotage de projets innovants ,""}]";DOC013:p1:c01;;;;;
-SYN-DOC013-05-AR;validation;ar;هل يتضمن البرنامج عملًا يساعدني على الاستعداد لإطلاق نشاط مهني خاص بي؟;نعم، يُذكر مشروع لإنشاء مؤسسة.;projet de création d’entreprise;"[""projet de création d’entreprise"", ""business-creation project"", ""مشروع لإنشاء مؤسسة""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""ormatiques Formation pour l’entreprise : Economie et gestion , cultures et métiers , projet de création d’entreprise , outils financiers , démarche qualité , analyse et résolution de problèmes , pilotage de projets innovants ,""}]";DOC013:p1:c01;;;;;
++216 94 840 200Monastir , Tunisie";Approuvé par Achref;Achref CHABENE;2026-12-06
+SYN-DOC013-01-FR;validation;fr;Je veux comprendre les liens entre chaleur, travail et énergie. Quelle matière du programme correspond à cela ?;La thermodynamique figure parmi les sciences de l'ingénieur mentionnées.;thermodynamique;"[""thermodynamique"", ""thermodynamics"", ""الديناميكا الحرارية""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""llations électrique , métrologie , machines et turbomachines , transfert thermique , thermodynamique , mécaniques des fluides , régulation , énergies renouvelables Technologie de froid et climatisation technolo""}]";DOC013:p1:c01;;;Approuvé par Achref;Achref CHABENE;2026-12-06
+SYN-DOC013-01-EN;validation;en;I want to understand the relationship between heat, work and energy. Which subject covers that area?;Thermodynamics is listed among the engineering-science subjects.;thermodynamique;"[""thermodynamique"", ""thermodynamics"", ""الديناميكا الحرارية""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""llations électrique , métrologie , machines et turbomachines , transfert thermique , thermodynamique , mécaniques des fluides , régulation , énergies renouvelables Technologie de froid et climatisation technolo""}]";DOC013:p1:c01;;;Approuvé par Achref;Achref CHABENE;2026-12-06
+SYN-DOC013-01-AR;validation;ar;أريد فهم العلاقة بين الحرارة والشغل والطاقة. ما المادة الموجودة في البرنامج التي تتصل بذلك؟;ترد الديناميكا الحرارية ضمن العلوم الهندسية المذكورة.;thermodynamique;"[""thermodynamique"", ""thermodynamics"", ""الديناميكا الحرارية""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""llations électrique , métrologie , machines et turbomachines , transfert thermique , thermodynamique , mécaniques des fluides , régulation , énergies renouvelables Technologie de froid et climatisation technolo""}]";DOC013:p1:c01;;;Approuvé par Achref;Achref CHABENE;2026-12-06
+SYN-DOC013-02-FR;validation;fr;Est-ce que la formation aborde des sources d'énergie qui se reconstituent naturellement plutôt que des ressources épuisables ?;Oui, les énergies renouvelables sont mentionnées.;énergies renouvelables;"[""énergies renouvelables"", ""renewable energy"", ""الطاقات المتجددة""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""sement au milieu professionnel Techniques innovants telles que les systèmes à base d’énergies renouvelables ( froid et climatisation solaire ou à gaz ) Contribution au programmes nationaux de maitrise de l’énergie dan""}]";DOC013:p1:c01;;;Approuvé par Achref;Achref CHABENE;2026-12-06
+SYN-DOC013-02-EN;validation;en;Does the programme cover energy sources that replenish naturally rather than finite resources?;Yes. Renewable energy is mentioned.;énergies renouvelables;"[""énergies renouvelables"", ""renewable energy"", ""الطاقات المتجددة""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""sement au milieu professionnel Techniques innovants telles que les systèmes à base d’énergies renouvelables ( froid et climatisation solaire ou à gaz ) Contribution au programmes nationaux de maitrise de l’énergie dan""}]";DOC013:p1:c01;;;Approuvé par Achref;Achref CHABENE;2026-12-06
+SYN-DOC013-02-AR;validation;ar;هل يتناول البرنامج مصادر للطاقة تتجدد طبيعيًا بدل الموارد القابلة للنفاد؟;نعم، تُذكر الطاقات المتجددة.;énergies renouvelables;"[""énergies renouvelables"", ""renewable energy"", ""الطاقات المتجددة""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""sement au milieu professionnel Techniques innovants telles que les systèmes à base d’énergies renouvelables ( froid et climatisation solaire ou à gaz ) Contribution au programmes nationaux de maitrise de l’énergie dan""}]";DOC013:p1:c01;;;Approuvé par Achref;Achref CHABENE;2026-12-06
+SYN-DOC013-03-FR;validation;fr;Quelles autres façons de produire du froid sont citées en complément des installations classiques à compresseur ?;La fiche mentionne le froid à sorption et solaire, sans détailler les installations.;froid à sorption et solaire;"[""froid à sorption et solaire"", ""sorption"", ""solar cooling"", ""solaire"", ""الامتزاز"", ""الطاقة الشمسية""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""et rentabilité des projets , thermique du bâtiment , maintenance des installations , froid à sorption et solaire , énergie et développement durable , contrôle non destructif , eau de refroidissement , conduite automatique ""}]";DOC013:p1:c01;;;Approuvé par Achref;Achref CHABENE;2026-12-06
+SYN-DOC013-03-EN;validation;en;Which other ways of producing cooling are listed alongside conventional compressor-based installations?;The source mentions sorption and solar cooling, without specifying installation details.;froid à sorption et solaire;"[""froid à sorption et solaire"", ""sorption"", ""solar cooling"", ""solaire"", ""الامتزاز"", ""الطاقة الشمسية""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""et rentabilité des projets , thermique du bâtiment , maintenance des installations , froid à sorption et solaire , énergie et développement durable , contrôle non destructif , eau de refroidissement , conduite automatique ""}]";DOC013:p1:c01;;;Approuvé par Achref;Achref CHABENE;2026-12-06
+SYN-DOC013-03-AR;validation;ar;ما الطرق الأخرى المذكورة لإنتاج التبريد إلى جانب المنشآت التقليدية المعتمدة على الضواغط؟;تذكر الخطة التبريد القائم على الامتصاص أو الامتزاز والتبريد بالطاقة الشمسية، دون تفصيل المنشآت.;froid à sorption et solaire;"[""froid à sorption et solaire"", ""sorption"", ""solar cooling"", ""solaire"", ""الامتزاز"", ""الطاقة الشمسية""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""et rentabilité des projets , thermique du bâtiment , maintenance des installations , froid à sorption et solaire , énergie et développement durable , contrôle non destructif , eau de refroidissement , conduite automatique ""}]";DOC013:p1:c01;;;Approuvé par Achref;Achref CHABENE;2026-12-06
+SYN-DOC013-04-FR;validation;fr;Je m'intéresse au confort de température à l'intérieur des logements. Quel enseignement aborde ce sujet ?;La thermique du bâtiment est mentionnée.;thermique du bâtiment;"[""thermique du bâtiment"", ""building thermal science"", ""حراريات المباني""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""hnologie , dimensionnement des installations n, gestion et rentabilité des projets , thermique du bâtiment , maintenance des installations , froid à sorption et solaire , énergie et développement durable , contrôle n""}]";DOC013:p1:c01;;;Approuvé par Achref;Achref CHABENE;2026-12-06
+SYN-DOC013-04-EN;validation;en;I am interested in indoor temperature comfort in homes. Which subject addresses this?;Building thermal science is listed.;thermique du bâtiment;"[""thermique du bâtiment"", ""building thermal science"", ""حراريات المباني""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""hnologie , dimensionnement des installations n, gestion et rentabilité des projets , thermique du bâtiment , maintenance des installations , froid à sorption et solaire , énergie et développement durable , contrôle n""}]";DOC013:p1:c01;;;Approuvé par Achref;Achref CHABENE;2026-12-06
+SYN-DOC013-04-AR;validation;ar;أهتم براحة السكان من ناحية درجات الحرارة داخل المساكن. ما المادة التي تتناول هذا الموضوع؟;تُذكر مادة حراريات المباني.;thermique du bâtiment;"[""thermique du bâtiment"", ""building thermal science"", ""حراريات المباني""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""hnologie , dimensionnement des installations n, gestion et rentabilité des projets , thermique du bâtiment , maintenance des installations , froid à sorption et solaire , énergie et développement durable , contrôle n""}]";DOC013:p1:c01;;;Approuvé par Achref;Achref CHABENE;2026-12-06
+SYN-DOC013-05-FR;validation;fr;Est-ce que la formation prévoit un travail pour préparer le lancement de ma propre activité professionnelle ?;Oui, un projet de création d'entreprise est mentionné.;projet de création d’entreprise;"[""projet de création d’entreprise"", ""business-creation project"", ""مشروع لإنشاء مؤسسة""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""ormatiques Formation pour l’entreprise : Economie et gestion , cultures et métiers , projet de création d’entreprise , outils financiers , démarche qualité , analyse et résolution de problèmes , pilotage de projets innovants ,""}]";DOC013:p1:c01;;;Approuvé par Achref;Achref CHABENE;2026-12-06
+SYN-DOC013-05-EN;validation;en;Does the programme include a project to prepare for launching my own business?;Yes. A business-creation project is listed.;projet de création d’entreprise;"[""projet de création d’entreprise"", ""business-creation project"", ""مشروع لإنشاء مؤسسة""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""ormatiques Formation pour l’entreprise : Economie et gestion , cultures et métiers , projet de création d’entreprise , outils financiers , démarche qualité , analyse et résolution de problèmes , pilotage de projets innovants ,""}]";DOC013:p1:c01;;;Approuvé par Achref;Achref CHABENE;2026-12-06
+SYN-DOC013-05-AR;validation;ar;هل يتضمن البرنامج عملًا يساعدني على الاستعداد لإطلاق نشاط مهني خاص بي؟;نعم، يُذكر مشروع لإنشاء مؤسسة.;projet de création d’entreprise;"[""projet de création d’entreprise"", ""business-creation project"", ""مشروع لإنشاء مؤسسة""]";"[{""doc_id"": ""DOC013"", ""page"": 1}]";"[{""doc_id"": ""DOC013"", ""page"": 1, ""quote"": ""ormatiques Formation pour l’entreprise : Economie et gestion , cultures et métiers , projet de création d’entreprise , outils financiers , démarche qualité , analyse et résolution de problèmes , pilotage de projets innovants ,""}]";DOC013:p1:c01;;;Approuvé par Achref;Achref CHABENE;2026-12-06

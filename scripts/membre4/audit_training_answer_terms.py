@@ -28,6 +28,21 @@ def digest(path):
 
 
 def main():
+    approval_path = OUT / "APPROBATION_TRAINING_ACHREF.json"
+    approval = (
+        json.loads(approval_path.read_text(encoding="utf-8"))
+        if approval_path.exists()
+        else None
+    )
+    if approval:
+        assert (
+            approval["status"] == "approved"
+            and approval["approved_by"] == "Achref CHABENE"
+        )
+        for name, expected in approval["approved_file_sha256"].items():
+            assert digest(OUT / name) == expected, name
+        for name, expected in approval["before_sha256"].items():
+            assert digest(OUT / "historique_avant_approbation" / name) == expected, name
     originals = {
         q["qid"]: q
         for split in ("train", "validation")
@@ -62,7 +77,16 @@ def main():
     for row in mapped:
         q = by_id[row["qid"]]
         p = row["pair"]
-        assert q == originals[q["qid"]], q["qid"]
+        review_fields = {
+            "approved_for_training",
+            "human_review_status",
+            "reviewer",
+            "review_date",
+            "approval_record",
+        }
+        assert {k: v for k, v in q.items() if k not in review_fields} == {
+            k: v for k, v in originals[q["qid"]].items() if k not in review_fields
+        }, q["qid"]
         assert not surface_issues(q), q["qid"]
         assert p["question"] == q["question"] and p["language"] == q["language"]
         assert (
@@ -72,14 +96,15 @@ def main():
         assert p["expected_term"].strip() and all(
             isinstance(t, str) and t.strip() for t in p["answer_aliases"]
         )
-        assert (
-            row["approved_for_training"] is False
-            and row["human_review_status"] == "pending"
-        )
-        assert (
-            q["approved_for_training"] is False
-            and q["human_review_status"] == "pending"
-        )
+        assert row["approved_for_training"] is bool(approval) and row[
+            "human_review_status"
+        ] == ("approved" if approval else "pending")
+        assert q["approved_for_training"] is bool(approval) and q[
+            "human_review_status"
+        ] == ("approved" if approval else "pending")
+        if approval:
+            assert q["reviewer"] == row["reviewer"] == approval["approved_by"]
+            assert q["review_date"] == row["review_date"] == approval["approved_on"]
         positive = chunks[p["positive_chunk_id"]]
         assert (
             p["positive_chunk_id"] == old_mapped[q["qid"]]["pair"]["positive_chunk_id"]
@@ -117,13 +142,17 @@ def main():
             != old_mapped[q["qid"]]["pair"]["hard_negative_chunk_ids"]
         )
     assert Counter(q["split"] for q in mapped) == {"train": 60, "validation": 15}
+    if approval:
+        assert approval["qids"] == [q["qid"] for q in source]
     csv_path = OUT / "TABLEAU_VALIDATION_75.csv"
     if csv_path.exists():
         with csv_path.open(encoding="utf-8-sig", newline="") as f:
-            assert not any(
+            assert approval or not any(
                 r.get("avis_humain") or r.get("relecteur") or r.get("date_validation")
                 for r in csv.DictReader(f, delimiter=";")
             ), "Archive the completed review before regenerating"
+        if approval:
+            assert digest(csv_path) == approval["review_table_sha256"]
     with csv_path.open("w", encoding="utf-8-sig", newline="") as f:
         fields = [
             "qid",
@@ -170,9 +199,17 @@ def main():
                     chunks[c]["text"] for c in p["hard_negative_chunk_ids"]
                 ),
             )
+            if approval:
+                r.update(
+                    avis_humain="Approuvé par Achref",
+                    relecteur=approval["approved_by"],
+                    date_validation=approval["approved_on"],
+                )
             w.writerow(r)
     with csv_path.open(encoding="utf-8-sig", newline="") as f:
         assert len(list(csv.DictReader(f, delimiter=";"))) == 75
+    if approval:
+        assert digest(csv_path) == approval["review_table_sha256"]
     report = {
         "date": "2026-12-06",
         "rows": 75,
@@ -180,7 +217,8 @@ def main():
         "validation": 15,
         "source_fact_slots": 25,
         "expected_term_and_all_aliases_inside_pair": True,
-        "source_annotations_unchanged": True,
+        "source_annotation_content_unchanged": True,
+        "review_metadata_updated": bool(approval),
         "positive_chunk_ids_unchanged": True,
         "verified_evidence_quotes": evidence_count,
         "checked_hard_negatives": negative_count,
@@ -188,8 +226,11 @@ def main():
         "answer_alias_or_gold_page_in_negatives": 0,
         "reserved_test_sources_in_negatives": 0,
         "surface_issues": 0,
-        "approved_for_training": False,
-        "human_review_complete": False,
+        "approved_for_training": bool(approval),
+        "human_review_complete": bool(approval),
+        "approval_record": approval_path.name if approval else None,
+        "approved_by": approval["approved_by"] if approval else None,
+        "approval_date": approval["approved_on"] if approval else None,
         "m2_consumer_reviewed": {
             "ref": "a3e72ad2e9164174bd815ff902daddf03a48c8dd",
             "path": "scripts/finetune_reranker.py",

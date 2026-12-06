@@ -148,6 +148,8 @@ def mapped_pairs(rows, output_dir=None):
     from synthetic_quality import contains_term
 
     output_dir = Path(output_dir) if output_dir is not None else DATA / "training"
+    if (output_dir / "APPROBATION_TRAINING_ACHREF.json").exists():
+        raise RuntimeError("Approved training release: use a new output directory instead of overwriting it")
     output_dir.mkdir(parents=True, exist_ok=True)
     repo = (
         ROOT
