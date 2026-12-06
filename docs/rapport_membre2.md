@@ -17,6 +17,8 @@ EN : nDCG@5 = 1 partout ; R@5 = 1 partout.
 ## 2. Fine-tuning
 Script reproductible scripts/finetune_reranker.py (seed 42, 1 époque). Pilote sur 60 paires provisoires : pas de gain (val Hit@1 0,4 → 0,4 ; MRR 0,625 → 0,586), et l'arabe régresse. **Biais du pilote :** d'après le membre 1, 119 négatifs sur 120 de l'ancien échantillonnage venaient de documents de test, de validation ou de DEV. Les résultats du pilote ne sont donc pas interprétables. Pour le fine-tuning final, les négatifs seront tirés uniquement de la partition train (DOC009 à DOC012, split_manifest.json), en excluant ceux qui contiennent la réponse ou un de ses alias. Fine-tuning final en attente des données validées.
 
+**Fine-tuning final (paires approuvées par Achref, PR #18, 60 train / 15 val, négatifs limités à DOC009–DOC012 sans alias de réponse).** Validation : Hit@1 0,40 → 0,40, MRR 0,625 → 0,647. DEV nDCG@5 tout/fr/ar/en : base 256 0,938/0,938/0,877/1 ; affiné 0,931/0,928/0,877/1. À 512 : base 0,890/0,866/0,877, affiné 0,903/0,917/0,754. L'affiné ne dépasse pas la base. À 512, il dégrade l'arabe comme le pilote (0,754) ; à 256, l'arabe reste à 0,877. Le gain vient donc de max_length 256, pas du fine-tuning. Config retenue : modèle de base, max_length 256.
+
 ## 3. Latence (CPU, après chauffe)
 | Passages | p50 | p95 |
 |---|---|---|
@@ -43,27 +45,6 @@ Objectif : rappel des refus ≥ 80 %, meilleure précision.
 - AR : même avec traduction, les bonnes questions restent très basses (≤ 0,026), à cause de la traduction du vocabulaire universitaire (PFE traduit par « projet de scellé »).
 - Limites : 5 + 5 questions par langue ; lot approuvé (décision commune Achref et Wiem, PR #15). Les dossiers de résultats gardent le suffixe _PROVISOIRE, mais la relance sur le lot approuvé donne des résultats identiques.
 
-## 5. Vérificateur de fidélité (NLI)
-mDeBERTa NLI, phrase par phrase, sur le top-3 reranké. Sur les réponses de référence DEV, taux de phrases soutenues :
-
-| Contexte | FR | EN | AR |
-|---|---|---|---|
-| Passage entier | 0,563 | 0,631 | 0,359 |
-| Fenêtres de 80 mots | 0,652 | 0,686 | 0,465 |
-
-**Analyse.** Le test de contrôle sépare nettement une phrase soutenue (0,996) d'une phrase non soutenue (0,0005). Découper les passages en fenêtres de 80 mots aide dans les trois langues (+0,06 à +0,11), car le modèle NLI gère mal les textes longs. L'arabe reste le plus faible (0,465), comme pour le reranker. On reste loin de la cible de 90 %, même sur des réponses de référence. Une partie de l'écart vient probablement de phrases qui reformulent ou combinent plusieurs passages, ce qu'une vérification phrase contre fenêtre ne capte pas.
-
-**Cas faibles (5 questions DEV).** Deux causes : (1) DEV006 et DEV010 : la première phrase est soutenue (0,97), mais une phrase méta-documentaire (« le document ne décrit pas… », « dates préimprimées 2025 ») ne peut pas être impliquée par le texte, et la confiance, qui prend le minimum des phrases, s'effondre. Piste : exclure ou traiter à part les phrases d'absence. (2) DEV009, DEV014, DEV017 (même question en FR/EN/AR) : la liste « attestation, journal, rapport » n'est pas dans le top-3 ; le vérificateur refuse à juste titre, l'erreur vient de la recherche. Détails : docs/results/reranking/fidelite_faibles.json.
-
-Taux sur les réponses générées : en attente des sorties du membre 3.
-
-## 6. Limites et suite
-- Fine-tuning final et latence sur le vrai top-20 : en attente des données.
-- Arabe : meilleure traduction ou seuil dédié à étudier.
-
-**Fine-tuning final (paires approuvées par Achref, PR #18, 60 train / 15 val, négatifs limités à DOC009–DOC012 sans alias de réponse).** Validation : Hit@1 0,40 → 0,40, MRR 0,625 → 0,647. DEV nDCG@5 tout/fr/ar/en : base 256 0,938/0,938/0,877/1 ; affiné 0,931/0,928/0,877/1. À 512 : base 0,890/0,866/0,877, affiné 0,903/0,917/0,754. L'affiné ne dépasse pas la base. À 512, il dégrade l'arabe comme le pilote (0,754) ; à 256, l'arabe reste à 0,877. Le gain vient donc de max_length 256, pas du fine-tuning. Config retenue : modèle de base, max_length 256.
-
-**Amélioration du vérificateur : phrases d'absence.** Les phrases qui signalent une absence (« ne précise pas », « does not mention », « لا يذكر »…) sont repérées par motif et exclues du minimum ; l'ancienne valeur reste disponible (confiance_brute). DEV006 : 0,157 → 0,973. DEV010 inchangé (0,005) : sa phrase méta (« dates préimprimées 2025 ») n'a pas de tournure d'absence. DEV009/014/017 inchangés (bon passage absent du top-3, problème de recherche). Limite : motif lexical, il peut manquer des formulations ; une piste serait un petit classifieur de phrases méta.
 
 **Courbes précision/rappel du refus (lot v1_r2, 30 questions).**
 
@@ -77,4 +58,26 @@ Sans traduction, chaque langue se sépare bien seule (EN : précision 1 jusqu'à
 ![NLLB + glossaire arabe](results/reranking/calibration_v1_r2_PROVISOIRE_nllb_glossaire/courbe_pr_refus.png)
 
 Le glossaire arabe a été construit sur ces mêmes 30 questions : sa courbe est optimiste (biais).
+
+
+## 5. Vérificateur de fidélité (NLI)
+mDeBERTa NLI, phrase par phrase, sur le top-3 reranké. Sur les réponses de référence DEV, taux de phrases soutenues :
+
+| Contexte | FR | EN | AR |
+|---|---|---|---|
+| Passage entier | 0,563 | 0,631 | 0,359 |
+| Fenêtres de 80 mots | 0,652 | 0,686 | 0,465 |
+
+**Analyse.** Le test de contrôle sépare nettement une phrase soutenue (0,996) d'une phrase non soutenue (0,0005). Découper les passages en fenêtres de 80 mots aide dans les trois langues (+0,06 à +0,11), car le modèle NLI gère mal les textes longs. L'arabe reste le plus faible (0,465), comme pour le reranker. On reste loin de la cible de 90 %, même sur des réponses de référence. Une partie de l'écart vient probablement de phrases qui reformulent ou combinent plusieurs passages, ce qu'une vérification phrase contre fenêtre ne capte pas.
+
+**Cas faibles (5 questions DEV).** Deux causes : (1) DEV006 et DEV010 : la première phrase est soutenue (0,97), mais une phrase méta-documentaire (« le document ne décrit pas… », « dates préimprimées 2025 ») ne peut pas être impliquée par le texte, et la confiance, qui prend le minimum des phrases, s'effondre. Piste : exclure ou traiter à part les phrases d'absence. (2) DEV009, DEV014, DEV017 (même question en FR/EN/AR) : la liste « attestation, journal, rapport » n'est pas dans le top-3 ; le vérificateur refuse à juste titre, l'erreur vient de la recherche. Détails : docs/results/reranking/fidelite_faibles.json.
+
+
+**Amélioration du vérificateur : phrases d'absence.** Les phrases qui signalent une absence (« ne précise pas », « does not mention », « لا يذكر »…) sont repérées par motif et exclues du minimum ; l'ancienne valeur reste disponible (confiance_brute). DEV006 : 0,157 → 0,973. DEV010 inchangé (0,005) : sa phrase méta (« dates préimprimées 2025 ») n'a pas de tournure d'absence. DEV009/014/017 inchangés (bon passage absent du top-3, problème de recherche). Limite : motif lexical, il peut manquer des formulations ; une piste serait un petit classifieur de phrases méta.
+
+Taux sur les réponses générées : en attente des sorties du membre 3.
+
+## 6. Limites et suite
+- Latence sur le vrai top-20 : en attente des données du membre 1.
+- Arabe : meilleure traduction ou seuil dédié à étudier.
 
