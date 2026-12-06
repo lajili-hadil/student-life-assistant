@@ -74,8 +74,8 @@ def main() -> None:
     ap.add_argument("--smoke", action="store_true", help="paires factices pour tester le script")
     ap.add_argument("--base", default="bge-m3", help="clé (bge-m3, e5-base…) ou id Hugging Face")
     ap.add_argument("--base-path", default=None, help="chemin local du modèle de base (optionnel)")
-    ap.add_argument("--chunk-size", type=int, default=120)
-    ap.add_argument("--overlap", type=int, default=30)
+    ap.add_argument("--chunk-size", type=int, default=300)
+    ap.add_argument("--overlap", type=int, default=50)
     ap.add_argument("--no-context", action="store_true", help="indexer sans titre de contexte")
     ap.add_argument("--hard-negatives", type=int, default=1)
     ap.add_argument("--dup-threshold", type=float, default=0.5,

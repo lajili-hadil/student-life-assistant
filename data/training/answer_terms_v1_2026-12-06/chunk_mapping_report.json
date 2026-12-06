@@ -1,0 +1,11 @@
+{
+  "mapped": 75,
+  "unmapped": [],
+  "chunk_count": 10,
+  "schema_check": "Base pair fields validated with TrainingPair; expected_term and all answer_aliases preserved as serialized extensions. No shared schema modified.",
+  "source_code_snapshot": "Current checkout M1 loader/chunking with titles and locators; remap if chunking changes.",
+  "answer_terms_inside_pair": true,
+  "all_answer_aliases_excluded_from_negatives": true,
+  "multiple_positive_pages_excluded_from_negatives": true,
+  "train_negatives_source_disjoint_from_validation_and_test": true
+}

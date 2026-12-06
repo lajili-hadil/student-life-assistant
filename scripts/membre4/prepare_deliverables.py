@@ -143,7 +143,14 @@ def synthetic():
     return rows
 
 
-def mapped_pairs(rows):
+def mapped_pairs(rows, output_dir=None):
+    """Export pair metadata without dropping answer terms used by the M2 miner."""
+    from synthetic_quality import contains_term
+
+    output_dir = Path(output_dir) if output_dir is not None else DATA / "training"
+    if (output_dir / "APPROBATION_TRAINING_ACHREF.json").exists():
+        raise RuntimeError("Approved training release: use a new output directory instead of overwriting it")
+    output_dir.mkdir(parents=True, exist_ok=True)
     repo = (
         ROOT
         if (ROOT / "src").is_dir()
@@ -159,7 +166,7 @@ def mapped_pairs(rows):
 
     corpus = load_corpus(DATA, source_ids=list(FACTS))
     chunks = build_chunks(corpus.pages, chunk_size=300, overlap=50)
-    jsonl(DATA / "training/chunks_snapshot.jsonl", [c.model_dump() for c in chunks])
+    jsonl(output_dir / "chunks_snapshot.jsonl", [c.model_dump() for c in chunks])
     mapped = []
     unmapped = []
     for row in rows:
@@ -186,7 +193,8 @@ def mapped_pairs(rows):
             for c in chunks
             if c.doc_id in allowed_docs
             and (c.doc_id, c.page) not in positives
-            and normalize(row["expected_term"]) not in normalize(c.text)
+            and not any(contains_term(f"{c.title} {c.text}", term)
+                        for term in [row["expected_term"], *row.get("answer_aliases", [])])
         ]
         if candidates:
             scores = BM25([c.text for c in candidates]).scores(row["question"])
@@ -203,30 +211,36 @@ def mapped_pairs(rows):
             hard_negative_chunk_ids=negatives,
             synthetic=True,
         )
+        pair_payload = pair.model_dump()
+        # Extra serialized metadata, deliberately outside the shared TrainingPair contract.
+        pair_payload.update(expected_term=row["expected_term"],
+                            answer_aliases=list(row.get("answer_aliases", [])))
         mapped.append(
             {
                 "qid": row["qid"],
                 "split": row["split"],
-                "pair": pair.model_dump(),
-                "human_review_status": "pending",
-                "approved_for_training": False,
+                "pair": pair_payload,
+                "human_review_status": row.get("human_review_status", "pending"),
+                "approved_for_training": row.get("approved_for_training", False),
                 "hard_negative_status": "lexical_candidates_not_human_validated",
                 "mapping": "chunk_size=300 words; overlap=50 words; local M1 snapshot; remap if chunking changes",
             }
         )
     for name in ["train", "validation"]:
         jsonl(
-            DATA / f"training/{name}_pairs_mapped_DRAFT.jsonl",
+            output_dir / f"{name}_pairs_mapped_DRAFT.jsonl",
             [r for r in mapped if r["split"] == name],
         )
     dump(
-        DATA / "training/chunk_mapping_report.json",
+        output_dir / "chunk_mapping_report.json",
         {
             "mapped": len(mapped),
             "unmapped": unmapped,
             "chunk_count": len(chunks),
-            "schema_check": "All pair payloads validated with the supplied local TrainingPair model. No shared schema modified.",
-            "source_code_snapshot": "develop 676e1a1 integrated on 2026-11-24; M1 loader/chunking with titles and locators",
+            "schema_check": "Base pair fields validated with TrainingPair; expected_term and all answer_aliases preserved as serialized extensions. No shared schema modified.",
+            "source_code_snapshot": "Current checkout M1 loader/chunking with titles and locators; remap if chunking changes.",
+            "answer_terms_inside_pair": True,
+            "all_answer_aliases_excluded_from_negatives": True,
             "multiple_positive_pages_excluded_from_negatives": True,
             "train_negatives_source_disjoint_from_validation_and_test": True,
         },
