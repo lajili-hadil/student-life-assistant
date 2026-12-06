@@ -28,6 +28,8 @@ Script reproductible scripts/finetune_reranker.py (seed 42, 1 époque). Pilote s
 
 **Analyse.** Le coût croît à peu près linéairement avec le nombre de passages (environ 1 s par passage sur CPU). Reranker 20 passages (p95 21 s) n'est pas acceptable pour un assistant interactif. Avec 6 passages et 256 tokens (p95 3,6 s), le coût reste raisonnable, et c'est aussi la meilleure configuration en qualité. Sur GPU, ces temps seraient nettement plus courts (non mesuré).
 
+**Top-20 réel (corpus review, PR #19 d'Hadil, 24 questions, 20 passages distincts, max_length 256).** p50 9,7 s, p95 17,3 s. Reranker 20 passages coûte environ 3 fois plus que 6 passages : en production, on garde un top-5/6 à reranker.
+
 ## 4. Seuil de refus (lot v1_r2 approuvé le 5 décembre 2026, 30 questions)
 Objectif : rappel des refus ≥ 80 %, meilleure précision.
 
@@ -78,6 +80,6 @@ mDeBERTa NLI, phrase par phrase, sur le top-3 reranké. Sur les réponses de ré
 Taux sur les réponses générées : en attente des sorties du membre 3.
 
 ## 6. Limites et suite
-- Latence sur le vrai top-20 : en attente des données du membre 1.
+- Latence sur le vrai top-20 : faite (section 3).
 - Arabe : meilleure traduction ou seuil dédié à étudier.
 
