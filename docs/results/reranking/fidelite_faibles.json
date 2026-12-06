@@ -1,0 +1,124 @@
+[
+ {
+  "qid": "DEV006",
+  "langue": "fr",
+  "question": "Peut-on obtenir plusieurs lettres d’affectation de stage ?",
+  "reponse": "Le document précise que cette lettre n’est délivrée qu’une seule fois. Il ne décrit pas la procédure de correction ou de remplacement.",
+  "resultat": {
+   "confiance": 0.156982421875,
+   "phrases": [
+    {
+     "phrase": "Le document précise que cette lettre n’est délivrée qu’une seule fois.",
+     "entailment": 0.97265625,
+     "contradiction": 0.002246856689453125,
+     "preuve": "l’entreprise d’accueil. Chaque étudiant doit respecter la procédure administrative suivante : 1. Remplir soigneusement la partie « Identification Etudiant » de la Fiche d’accord. 2. Transmettre la Demande de PFE et la Fiche d’Accord à l’entreprise d’accueil. Le responsable de l’entreprise d’accueil doit remplir et signer cette fiche. 3. Présenter la Fiche d’Accord de PFE à l’ESPRIM. 4. Récupérer, une « Fiche d’Affectation de PFE». Noter que cette lettre n’est délivrée qu’une seule fois. 5. Retourner la Fiche d’Affectation de"
+    },
+    {
+     "phrase": "Il ne décrit pas la procédure de correction ou de remplacement.",
+     "entailment": 0.156982421875,
+     "contradiction": 0.05987548828125,
+     "preuve": "INSTRUCTIONS POUR LES STAGES D’ETE Ce document doit être présenté par les étudiants de l’ESPRIM aux entreprises pour obtenir des stages de perfectionnement (Ouvrier ou technicien). Le document est composé par deux parties : ▪ La « Demande de Stage » (page 1) à présenter à l’entreprise d’accueil ; ▪ La « Fiche d’Accord de Stage » (page 2) qui doit être soigneusement remplie par l’étudiant et l’entreprise d’accueil. Chaque étudiant doit respecter la procédure administrative suivante : 1. Remplir"
+    }
+   ]
+  },
+  "passages": [
+   "INSTRUCTIONS POUR LES STAGES D’ETE\nCe document doit être présenté par les étudiants de l’ESPRIM aux entreprises pour obtenir\ndes stages de perfectionnement (Ouvrier ou technicien).\nLe document est composé par deux parties :\n▪ La « Demande de Stage » (page 1) à présenter à l’entreprise d’accueil ;\n▪ La « Fiche d’Accord de Stage » (page 2) qui doit être soigneusement remplie par\nl’étudiant et l’entreprise d’accueil.\nChaque étudiant doit respecter la procédure administrative suivante :\n1. Remplir soigneusement la partie « Identification Etudiant » de la Fiche d’accord.\n2. Transmettre la Demande de Stage et la Fiche d’Accord à l’entreprise d’accueil. Le\nresponsable de l’entreprise d’accueil doit remplir et signer cette fiche.\n3. Présenter la Fiche d’Accord de Stage l’ESPRIM\n4. Récupérer, une « Fiche d’Affectation de stage ». Noter que cette lettre n’est délivrée\nqu’une seule fois.\n5. Retourner la Fiche d’Affectation de stage à l’entreprise avant le début du stage. Il est\nrecommandé de garder une photocopie de la lettre d’affectation avant de rendre\nl’originale à l’entreprise d’accueil.\n6. A la fin du stage, l’étudiant doit remettre à l’administration de l’ESPRIM une Attestation\nde stage, un journal et un rapport de stage.",
+   "Adresse : ESPRIT Monastir Boulevard de l'Environnement BP 104 Monastir République\n5060, Tunisie.\nwww.esprim.tn\nINSTRUCTIONS POUR LES PROJETS DE FIN D’ETUDES\nCe document doit être présenté par les étudiants de l’ESPRIM aux entreprises\npour obtenir un projet de fin d’études (PFE). Le document est composé de :\n▪ La « Demande de PFE » (page 2) à présenter à l’entreprise d’accueil ;\n▪ La « Fiche d’Accord de PFE » (page 3) qui doit être soigneusement remplie\npar l’étudiant et l’entreprise d’accueil.\nChaque étudiant doit respecter la procédure administrative suivante :\n1. Remplir soigneusement la partie « Identification Etudiant » de la Fiche\nd’accord.\n2. Transmettre la Demande de PFE et la Fiche d’Accord à l’entreprise d’accueil.\nLe responsable de l’entreprise d’accueil doit remplir et signer cette fiche.\n3. Présenter la Fiche d’Accord de PFE à l’ESPRIM.\n4. Récupérer, une « Fiche d’Affectation de PFE». Noter que cette lettre n’est\ndélivrée qu’une seule fois.\n5. Retourner la Fiche d’Affectation de PFE à l’entreprise avant le début du stage.\nIl est recommandé de garder une photocopie de la lettre d’affectation\navant de rendre l’originale à l’entreprise d’accueil.",
+   "Monsieur le Président Directeur Général\nObjet : Demande de stage obligatoire\nCher(e) Madame, Monsieur,\nL’Ecole Supérieure Privée d’Ingénieurs de Monastir ( ESPRIM), est un établissement\nd’enseignement supérieur privé ayant pour objet principal la formation d’ingénieurs (Bac+5)\ndans plusieurs spécialités, à savoir :\n▪ Génie Informatique\n▪ Génie Mécatronique\n▪ Génie Electrique : Systèmes Automatisés et Maintenance Industrielle (SAMI)\n▪ Génie Electrique : Spécialité : Electronique Embarquée et Télécoms (EET)\n▪ Génie Industriel\nCette formation contribue à fournir aux entreprises des ingénieurs qualifiés dans les\ndifférentes spécialités. Notre objectif consiste à former des ingénieurs opérationnels dès leur\nsortie de l’école. C’est dans ce but que nous encourageons nos étudiants à mettre en pratique\nle savoir qu’ils ont acquis au cours de leurs cursus universitaire et de leur permettre une\nmeilleure intégration dans le marché du travail. A cet effet, nous comptons sur votre précieuse\ncollaboration pour accueillir :\nL’étudiant (e): …\nInscrit en (e) : …\nPour effectuer un stage obligatoire au sein de votre honorable société.\nEn vous remerciant d'avance de votre précieuse collaboration, nous vous prions d'agréer,\nMonsieur le Président Directeur Général, l'assurance de notre considération distinguée.\nDirection des études\nDOC-STG-03\nDOC-STG-03"
+  ]
+ },
+ {
+  "qid": "DEV009",
+  "langue": "fr",
+  "question": "Quels documents remettre à l’administration après le stage ?",
+  "reponse": "Une attestation de stage, un journal et un rapport de stage.",
+  "resultat": {
+   "confiance": 0.05926513671875,
+   "phrases": [
+    {
+     "phrase": "Une attestation de stage, un journal et un rapport de stage.",
+     "entailment": 0.05926513671875,
+     "contradiction": 0.419189453125,
+     "preuve": "d’accueil : (à remplir par le responsable ou l’encadreur de l’entreprise) Nom de l’entreprise … Domaine d’activité … Adresse … Téléphone … E-mail … Site Web … Encadreur Entreprise:(à remplir par l’encadreur de l’entreprise) Nom et Prénom … Fonction … Service … E-mail … Tâches à effectuer : (à remplir par le responsable ou l’encadreur de l’entreprise) Sujet du stage … Période du stage Du … / … / 2025 au … / … /2025 Date, Signature et cachet de"
+    }
+   ]
+  },
+  "passages": [
+   "INSTRUCTIONS POUR LES STAGES D’ETE\nCe document doit être présenté par les étudiants de l’ESPRIM aux entreprises pour obtenir\ndes stages de perfectionnement (Ouvrier ou technicien).\nLe document est composé par deux parties :\n▪ La « Demande de Stage » (page 1) à présenter à l’entreprise d’accueil ;\n▪ La « Fiche d’Accord de Stage » (page 2) qui doit être soigneusement remplie par\nl’étudiant et l’entreprise d’accueil.\nChaque étudiant doit respecter la procédure administrative suivante :\n1. Remplir soigneusement la partie « Identification Etudiant » de la Fiche d’accord.\n2. Transmettre la Demande de Stage et la Fiche d’Accord à l’entreprise d’accueil. Le\nresponsable de l’entreprise d’accueil doit remplir et signer cette fiche.\n3. Présenter la Fiche d’Accord de Stage l’ESPRIM\n4. Récupérer, une « Fiche d’Affectation de stage ». Noter que cette lettre n’est délivrée\nqu’une seule fois.\n5. Retourner la Fiche d’Affectation de stage à l’entreprise avant le début du stage. Il est\nrecommandé de garder une photocopie de la lettre d’affectation avant de rendre\nl’originale à l’entreprise d’accueil.\n6. A la fin du stage, l’étudiant doit remettre à l’administration de l’ESPRIM une Attestation\nde stage, un journal et un rapport de stage.",
+   "Adresse : ESPRIT Monastir Boulevard de l'Environnement BP 104 Monastir République\n5060, Tunisie.\nwww.esprim.tn\nINSTRUCTIONS POUR LES PROJETS DE FIN D’ETUDES\nCe document doit être présenté par les étudiants de l’ESPRIM aux entreprises\npour obtenir un projet de fin d’études (PFE). Le document est composé de :\n▪ La « Demande de PFE » (page 2) à présenter à l’entreprise d’accueil ;\n▪ La « Fiche d’Accord de PFE » (page 3) qui doit être soigneusement remplie\npar l’étudiant et l’entreprise d’accueil.\nChaque étudiant doit respecter la procédure administrative suivante :\n1. Remplir soigneusement la partie « Identification Etudiant » de la Fiche\nd’accord.\n2. Transmettre la Demande de PFE et la Fiche d’Accord à l’entreprise d’accueil.\nLe responsable de l’entreprise d’accueil doit remplir et signer cette fiche.\n3. Présenter la Fiche d’Accord de PFE à l’ESPRIM.\n4. Récupérer, une « Fiche d’Affectation de PFE». Noter que cette lettre n’est\ndélivrée qu’une seule fois.\n5. Retourner la Fiche d’Affectation de PFE à l’entreprise avant le début du stage.\nIl est recommandé de garder une photocopie de la lettre d’affectation\navant de rendre l’originale à l’entreprise d’accueil.",
+   "FICHE D’ACCORD POUR UN STAGE D’ETE\n2024 – 2025\nIdentification Etudiant : (à remplir par l’étudiant avant de présenter la demande à l’entreprise)\nNom et prénom … Identifiant …\nFilière … CIN …\nE-mail … Téléphone …\nAdresse …\nEntreprise d’accueil : (à remplir par le responsable ou l’encadreur de l’entreprise)\nNom de l’entreprise …\nDomaine d’activité …\nAdresse …\nTéléphone …\nE-mail …\nSite Web …\nEncadreur Entreprise:(à remplir par l’encadreur de l’entreprise)\nNom et Prénom …\nFonction …\nService …\nE-mail …\nTâches à effectuer : (à remplir par le responsable ou l’encadreur de l’entreprise)\nSujet du stage …\nPériode du stage Du … / … / 2025 au … / … /2025\nDate, Signature et cachet de l’entreprise\nFail a … le … / … /2025\nStage Ouvrier\nStage Technicien"
+  ]
+ },
+ {
+  "qid": "DEV010",
+  "langue": "fr",
+  "question": "Quelles dates faut-il indiquer dans la fiche d’accord ?",
+  "reponse": "Les dates de début et de fin du stage. Le formulaire conservé porte des dates préimprimées 2025.",
+  "resultat": {
+   "confiance": 0.004669189453125,
+   "phrases": [
+    {
+     "phrase": "Les dates de début et de fin du stage.",
+     "entailment": 0.9716796875,
+     "contradiction": 0.002197265625,
+     "preuve": "Service … E-mail … Tâches à effectuer : (à remplir par le responsable ou l’encadreur de l’entreprise) Sujet du stage … Période du stage Du … / … / 2025 au … / … /2025 Date, Signature et cachet de l’entreprise Fail a … le … / … /2025 Stage Ouvrier Stage Technicien"
+    },
+    {
+     "phrase": "Le formulaire conservé porte des dates préimprimées 2025.",
+     "entailment": 0.004669189453125,
+     "contradiction": 0.01396942138671875,
+     "preuve": "d’accueil : (à remplir par le responsable ou l’encadreur de l’entreprise) Nom de l’entreprise … Domaine d’activité … Adresse … Téléphone … E-mail … Site Web … Encadreur Entreprise:(à remplir par l’encadreur de l’entreprise) Nom et Prénom … Fonction … Service … E-mail … Tâches à effectuer : (à remplir par le responsable ou l’encadreur de l’entreprise) Sujet du stage … Période du stage Du … / … / 2025 au … / … /2025 Date, Signature et cachet de"
+    }
+   ]
+  },
+  "passages": [
+   "FICHE D’ACCORD POUR UN STAGE D’ETE\n2024 – 2025\nIdentification Etudiant : (à remplir par l’étudiant avant de présenter la demande à l’entreprise)\nNom et prénom … Identifiant …\nFilière … CIN …\nE-mail … Téléphone …\nAdresse …\nEntreprise d’accueil : (à remplir par le responsable ou l’encadreur de l’entreprise)\nNom de l’entreprise …\nDomaine d’activité …\nAdresse …\nTéléphone …\nE-mail …\nSite Web …\nEncadreur Entreprise:(à remplir par l’encadreur de l’entreprise)\nNom et Prénom …\nFonction …\nService …\nE-mail …\nTâches à effectuer : (à remplir par le responsable ou l’encadreur de l’entreprise)\nSujet du stage …\nPériode du stage Du … / … / 2025 au … / … /2025\nDate, Signature et cachet de l’entreprise\nFail a … le … / … /2025\nStage Ouvrier\nStage Technicien",
+   "INSTRUCTIONS POUR LES STAGES D’ETE\nCe document doit être présenté par les étudiants de l’ESPRIM aux entreprises pour obtenir\ndes stages de perfectionnement (Ouvrier ou technicien).\nLe document est composé par deux parties :\n▪ La « Demande de Stage » (page 1) à présenter à l’entreprise d’accueil ;\n▪ La « Fiche d’Accord de Stage » (page 2) qui doit être soigneusement remplie par\nl’étudiant et l’entreprise d’accueil.\nChaque étudiant doit respecter la procédure administrative suivante :\n1. Remplir soigneusement la partie « Identification Etudiant » de la Fiche d’accord.\n2. Transmettre la Demande de Stage et la Fiche d’Accord à l’entreprise d’accueil. Le\nresponsable de l’entreprise d’accueil doit remplir et signer cette fiche.\n3. Présenter la Fiche d’Accord de Stage l’ESPRIM\n4. Récupérer, une « Fiche d’Affectation de stage ». Noter que cette lettre n’est délivrée\nqu’une seule fois.\n5. Retourner la Fiche d’Affectation de stage à l’entreprise avant le début du stage. Il est\nrecommandé de garder une photocopie de la lettre d’affectation avant de rendre\nl’originale à l’entreprise d’accueil.\n6. A la fin du stage, l’étudiant doit remettre à l’administration de l’ESPRIM une Attestation\nde stage, un journal et un rapport de stage.",
+   "Adresse : ESPRIT Monastir Boulevard de l'Environnement BP 104 Monastir République\n5060, Tunisie.\nwww.esprim.tn\nINSTRUCTIONS POUR LES PROJETS DE FIN D’ETUDES\nCe document doit être présenté par les étudiants de l’ESPRIM aux entreprises\npour obtenir un projet de fin d’études (PFE). Le document est composé de :\n▪ La « Demande de PFE » (page 2) à présenter à l’entreprise d’accueil ;\n▪ La « Fiche d’Accord de PFE » (page 3) qui doit être soigneusement remplie\npar l’étudiant et l’entreprise d’accueil.\nChaque étudiant doit respecter la procédure administrative suivante :\n1. Remplir soigneusement la partie « Identification Etudiant » de la Fiche\nd’accord.\n2. Transmettre la Demande de PFE et la Fiche d’Accord à l’entreprise d’accueil.\nLe responsable de l’entreprise d’accueil doit remplir et signer cette fiche.\n3. Présenter la Fiche d’Accord de PFE à l’ESPRIM.\n4. Récupérer, une « Fiche d’Affectation de PFE». Noter que cette lettre n’est\ndélivrée qu’une seule fois.\n5. Retourner la Fiche d’Affectation de PFE à l’entreprise avant le début du stage.\nIl est recommandé de garder une photocopie de la lettre d’affectation\navant de rendre l’originale à l’entreprise d’accueil."
+  ]
+ },
+ {
+  "qid": "DEV014",
+  "langue": "en",
+  "question": "What must I submit to the administration after the internship?",
+  "reponse": "An internship certificate, an internship journal and an internship report.",
+  "resultat": {
+   "confiance": 0.09661865234375,
+   "phrases": [
+    {
+     "phrase": "An internship certificate, an internship journal and an internship report.",
+     "entailment": 0.09661865234375,
+     "contradiction": 0.065185546875,
+     "preuve": "d’accueil : (à remplir par le responsable ou l’encadreur de l’entreprise) Nom de l’entreprise … Domaine d’activité … Adresse … Téléphone … E-mail … Site Web … Encadreur Entreprise:(à remplir par l’encadreur de l’entreprise) Nom et Prénom … Fonction … Service … E-mail … Tâches à effectuer : (à remplir par le responsable ou l’encadreur de l’entreprise) Sujet du stage … Période du stage Du … / … / 2025 au … / … /2025 Date, Signature et cachet de"
+    }
+   ]
+  },
+  "passages": [
+   "INSTRUCTIONS POUR LES STAGES D’ETE\nCe document doit être présenté par les étudiants de l’ESPRIM aux entreprises pour obtenir\ndes stages de perfectionnement (Ouvrier ou technicien).\nLe document est composé par deux parties :\n▪ La « Demande de Stage » (page 1) à présenter à l’entreprise d’accueil ;\n▪ La « Fiche d’Accord de Stage » (page 2) qui doit être soigneusement remplie par\nl’étudiant et l’entreprise d’accueil.\nChaque étudiant doit respecter la procédure administrative suivante :\n1. Remplir soigneusement la partie « Identification Etudiant » de la Fiche d’accord.\n2. Transmettre la Demande de Stage et la Fiche d’Accord à l’entreprise d’accueil. Le\nresponsable de l’entreprise d’accueil doit remplir et signer cette fiche.\n3. Présenter la Fiche d’Accord de Stage l’ESPRIM\n4. Récupérer, une « Fiche d’Affectation de stage ». Noter que cette lettre n’est délivrée\nqu’une seule fois.\n5. Retourner la Fiche d’Affectation de stage à l’entreprise avant le début du stage. Il est\nrecommandé de garder une photocopie de la lettre d’affectation avant de rendre\nl’originale à l’entreprise d’accueil.\n6. A la fin du stage, l’étudiant doit remettre à l’administration de l’ESPRIM une Attestation\nde stage, un journal et un rapport de stage.",
+   "Adresse : ESPRIT Monastir Boulevard de l'Environnement BP 104 Monastir République\n5060, Tunisie.\nwww.esprim.tn\nINSTRUCTIONS POUR LES PROJETS DE FIN D’ETUDES\nCe document doit être présenté par les étudiants de l’ESPRIM aux entreprises\npour obtenir un projet de fin d’études (PFE). Le document est composé de :\n▪ La « Demande de PFE » (page 2) à présenter à l’entreprise d’accueil ;\n▪ La « Fiche d’Accord de PFE » (page 3) qui doit être soigneusement remplie\npar l’étudiant et l’entreprise d’accueil.\nChaque étudiant doit respecter la procédure administrative suivante :\n1. Remplir soigneusement la partie « Identification Etudiant » de la Fiche\nd’accord.\n2. Transmettre la Demande de PFE et la Fiche d’Accord à l’entreprise d’accueil.\nLe responsable de l’entreprise d’accueil doit remplir et signer cette fiche.\n3. Présenter la Fiche d’Accord de PFE à l’ESPRIM.\n4. Récupérer, une « Fiche d’Affectation de PFE». Noter que cette lettre n’est\ndélivrée qu’une seule fois.\n5. Retourner la Fiche d’Affectation de PFE à l’entreprise avant le début du stage.\nIl est recommandé de garder une photocopie de la lettre d’affectation\navant de rendre l’originale à l’entreprise d’accueil.",
+   "FICHE D’ACCORD POUR UN STAGE D’ETE\n2024 – 2025\nIdentification Etudiant : (à remplir par l’étudiant avant de présenter la demande à l’entreprise)\nNom et prénom … Identifiant …\nFilière … CIN …\nE-mail … Téléphone …\nAdresse …\nEntreprise d’accueil : (à remplir par le responsable ou l’encadreur de l’entreprise)\nNom de l’entreprise …\nDomaine d’activité …\nAdresse …\nTéléphone …\nE-mail …\nSite Web …\nEncadreur Entreprise:(à remplir par l’encadreur de l’entreprise)\nNom et Prénom …\nFonction …\nService …\nE-mail …\nTâches à effectuer : (à remplir par le responsable ou l’encadreur de l’entreprise)\nSujet du stage …\nPériode du stage Du … / … / 2025 au … / … /2025\nDate, Signature et cachet de l’entreprise\nFail a … le … / … /2025\nStage Ouvrier\nStage Technicien"
+  ]
+ },
+ {
+  "qid": "DEV017",
+  "langue": "ar",
+  "question": "ما هي الوثائق التي يجب تسليمها للإدارة بعد نهاية التربص؟",
+  "reponse": "شهادة تربص ودفتر تربص وتقرير تربص.",
+  "resultat": {
+   "confiance": 0.0908203125,
+   "phrases": [
+    {
+     "phrase": "شهادة تربص ودفتر تربص وتقرير تربص.",
+     "entailment": 0.0908203125,
+     "contradiction": 0.30859375,
+     "preuve": "(PFE). Le document est composé de : ▪ La « Demande de PFE » (page 2) à présenter à l’entreprise d’accueil ; ▪ La « Fiche d’Accord de PFE » (page 3) qui doit être soigneusement remplie par l’étudiant et l’entreprise d’accueil. Chaque étudiant doit respecter la procédure administrative suivante : 1. Remplir soigneusement la partie « Identification Etudiant » de la Fiche d’accord. 2. Transmettre la Demande de PFE et la Fiche d’Accord à l’entreprise d’accueil. Le responsable de"
+    }
+   ]
+  },
+  "passages": [
+   "INSTRUCTIONS POUR LES STAGES D’ETE\nCe document doit être présenté par les étudiants de l’ESPRIM aux entreprises pour obtenir\ndes stages de perfectionnement (Ouvrier ou technicien).\nLe document est composé par deux parties :\n▪ La « Demande de Stage » (page 1) à présenter à l’entreprise d’accueil ;\n▪ La « Fiche d’Accord de Stage » (page 2) qui doit être soigneusement remplie par\nl’étudiant et l’entreprise d’accueil.\nChaque étudiant doit respecter la procédure administrative suivante :\n1. Remplir soigneusement la partie « Identification Etudiant » de la Fiche d’accord.\n2. Transmettre la Demande de Stage et la Fiche d’Accord à l’entreprise d’accueil. Le\nresponsable de l’entreprise d’accueil doit remplir et signer cette fiche.\n3. Présenter la Fiche d’Accord de Stage l’ESPRIM\n4. Récupérer, une « Fiche d’Affectation de stage ». Noter que cette lettre n’est délivrée\nqu’une seule fois.\n5. Retourner la Fiche d’Affectation de stage à l’entreprise avant le début du stage. Il est\nrecommandé de garder une photocopie de la lettre d’affectation avant de rendre\nl’originale à l’entreprise d’accueil.\n6. A la fin du stage, l’étudiant doit remettre à l’administration de l’ESPRIM une Attestation\nde stage, un journal et un rapport de stage.",
+   "Adresse : ESPRIM Boulevard de l'Environnement BP 104 Monastir République 5060, Tunisie.\nWeb :www.esprim.tn\nFICHE DE PROPOSITION DE SUJET DE PROJET DE FIN D’ETUDES\nNom de l’étudiant …\nNom de l’entreprise …\nDomaine d’activité …\nResponsable en entreprise …\nContact entreprise …\nDate de début prévue …\nDate de fin prévue …\nTitre du sujet\nDescription du sujet\nObjectifs du projet\nCompétences requises\nDOC-STG-01",
+   "Adresse : ESPRIT Monastir Boulevard de l'Environnement BP 104 Monastir République\n5060, Tunisie.\nwww.esprim.tn\nINSTRUCTIONS POUR LES PROJETS DE FIN D’ETUDES\nCe document doit être présenté par les étudiants de l’ESPRIM aux entreprises\npour obtenir un projet de fin d’études (PFE). Le document est composé de :\n▪ La « Demande de PFE » (page 2) à présenter à l’entreprise d’accueil ;\n▪ La « Fiche d’Accord de PFE » (page 3) qui doit être soigneusement remplie\npar l’étudiant et l’entreprise d’accueil.\nChaque étudiant doit respecter la procédure administrative suivante :\n1. Remplir soigneusement la partie « Identification Etudiant » de la Fiche\nd’accord.\n2. Transmettre la Demande de PFE et la Fiche d’Accord à l’entreprise d’accueil.\nLe responsable de l’entreprise d’accueil doit remplir et signer cette fiche.\n3. Présenter la Fiche d’Accord de PFE à l’ESPRIM.\n4. Récupérer, une « Fiche d’Affectation de PFE». Noter que cette lettre n’est\ndélivrée qu’une seule fois.\n5. Retourner la Fiche d’Affectation de PFE à l’entreprise avant le début du stage.\nIl est recommandé de garder une photocopie de la lettre d’affectation\navant de rendre l’originale à l’entreprise d’accueil."
+  ]
+ }
+]

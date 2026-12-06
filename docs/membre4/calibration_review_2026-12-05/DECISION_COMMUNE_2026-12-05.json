@@ -1,0 +1,60 @@
+{
+  "decision": "approved_for_calibration",
+  "decision_date": "2026-12-05",
+  "approved_by": [
+    "Achref CHABENE",
+    "Wiem SAAFI"
+  ],
+  "recorded_by": "Codex, enregistrement des accords explicites fournis",
+  "qids": [
+    "CAL-FR-001",
+    "CAL-FR-002",
+    "CAL-FR-003",
+    "CAL-FR-004",
+    "CAL-FR-005",
+    "CAL-EN-001",
+    "CAL-EN-002",
+    "CAL-EN-003",
+    "CAL-EN-004",
+    "CAL-EN-005",
+    "CAL-AR-011",
+    "CAL-AR-002",
+    "CAL-AR-012",
+    "CAL-AR-013",
+    "CAL-AR-005",
+    "CAL-FR-006",
+    "CAL-FR-007",
+    "CAL-FR-008",
+    "CAL-FR-009",
+    "CAL-FR-010",
+    "CAL-EN-006",
+    "CAL-EN-007",
+    "CAL-EN-008",
+    "CAL-EN-009",
+    "CAL-EN-010",
+    "CAL-AR-006",
+    "CAL-AR-007",
+    "CAL-AR-008",
+    "CAL-AR-009",
+    "CAL-AR-010"
+  ],
+  "annotation_content_sha256": "bbeb7dccb06ba8c393fe597be0e8e57ef40ef4a56aa07ffaf31a809522f66370",
+  "preapproval_annotations_file": "docs/membre4/calibration_review_2026-12-05/ANNOTATIONS_AVANT_APPROBATION.jsonl",
+  "preapproval_annotations_sha256": "d96534ce74c47bba2a7d5c421e7fdee1017460ce197c3f893607f93da21e1761",
+  "approved_annotation_sha256": "02465cd1aec3adb0000811fae4e7af56ddd7bffef3ffc5dedb735f05991688ec",
+  "achref_approval": {
+    "file": "docs/membre4/calibration_review_2026-12-05/APPROBATION_ACHREF.json",
+    "sha256": "a8b83e3c1ce5f207df3ab0b68fb6d517fe418cf9e537f43c1a3cd0107315aa08"
+  },
+  "wiem_approval": {
+    "file": "docs/membre4/calibration_review_2026-12-05/APPROBATION_WIEM.json",
+    "sha256": "bad8d2d8ccfc12645aa745faaf152a7dc46500f888155feae28c72420ab9abe7"
+  },
+  "scope": "30 annotations, corpus core DOC002/DOC003 au commit 2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd",
+  "does_not_authorize": [
+    "training",
+    "final_test_usage"
+  ],
+  "index_execution_status": "planned_not_built",
+  "threshold_calibrated": false
+}

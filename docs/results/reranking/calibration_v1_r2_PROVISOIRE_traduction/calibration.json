@@ -1,0 +1,235 @@
+{
+ "statut": "PROVISOIRE, questions EN/AR traduites en FR",
+ "points": [
+  {
+   "qid": "CAL-FR-001",
+   "lang": "fr",
+   "refus": false,
+   "score": 0.94046550989151,
+   "question_fr": "Pour mon stage d’été, quel document dois-je remplir dans sa partie identification avant de contacter l’entreprise ?"
+  },
+  {
+   "qid": "CAL-FR-002",
+   "lang": "fr",
+   "refus": false,
+   "score": 0.9865690469741821,
+   "question_fr": "Quels sont les deux documents à transmettre à l’entreprise pour demander un stage d’été ?"
+  },
+  {
+   "qid": "CAL-FR-003",
+   "lang": "fr",
+   "refus": false,
+   "score": 0.993118405342102,
+   "question_fr": "Qui doit remplir et signer la fiche d’accord de mon stage d’été pour l’entreprise ?"
+  },
+  {
+   "qid": "CAL-FR-004",
+   "lang": "fr",
+   "refus": false,
+   "score": 0.062401168048381805,
+   "question_fr": "Pour un stage d’été, la lettre d’affectation est-elle délivrée plusieurs fois ?"
+  },
+  {
+   "qid": "CAL-FR-005",
+   "lang": "fr",
+   "refus": false,
+   "score": 0.5639981627464294,
+   "question_fr": "Quels documents rendre à l’administration après mon stage d’été ?"
+  },
+  {
+   "qid": "CAL-EN-001",
+   "lang": "en",
+   "refus": false,
+   "score": 0.06626202911138535,
+   "question_fr": "Quels types de stages d'été sont couverts par ces instructions?"
+  },
+  {
+   "qid": "CAL-EN-002",
+   "lang": "en",
+   "refus": false,
+   "score": 0.1588618904352188,
+   "question_fr": "Où dois-je soumettre l'entente de stage d'été complétée?"
+  },
+  {
+   "qid": "CAL-EN-003",
+   "lang": "en",
+   "refus": false,
+   "score": 0.7438157200813293,
+   "question_fr": "Quand le document d'affectation de stage d'été doit-il parvenir à l'entreprise hôte?"
+  },
+  {
+   "qid": "CAL-EN-004",
+   "lang": "en",
+   "refus": false,
+   "score": 0.23134909570217133,
+   "question_fr": "Pour un stage d'été, les instructions recommandent-elles de conserver une photocopie de la lettre d'affectation?"
+  },
+  {
+   "qid": "CAL-EN-005",
+   "lang": "en",
+   "refus": false,
+   "score": 0.3067430257797241,
+   "question_fr": "Quand le document d'affectation PFE doit-il être retourné à l'entreprise?"
+  },
+  {
+   "qid": "CAL-AR-011",
+   "lang": "ar",
+   "refus": false,
+   "score": 0.014695766381919384,
+   "question_fr": "Quelle est la première étape que je devrais faire dans le formulaire d'approbation de l'été avant de l'envoyer à l'institution ?"
+  },
+  {
+   "qid": "CAL-AR-002",
+   "lang": "ar",
+   "refus": false,
+   "score": 0.36617934703826904,
+   "question_fr": "Quelles sont les dates à insérer dans le formulaire de proposition sur l &apos; objet du projet de clôture de l &apos; étude?"
+  },
+  {
+   "qid": "CAL-AR-012",
+   "lang": "ar",
+   "refus": false,
+   "score": 0.0010914499871432781,
+   "question_fr": "J'en ai fini avec l'été. Quels documents dois-je remettre à la direction de l'école ?"
+  },
+  {
+   "qid": "CAL-AR-013",
+   "lang": "ar",
+   "refus": false,
+   "score": 0.002199623268097639,
+   "question_fr": "Après avoir remis à l &apos; école le document d &apos; approbation du projet d &apos; achèvement des études, quel document j &apos; ai reçu et combien de fois est-ce qu &apos; il est publié ?"
+  },
+  {
+   "qid": "CAL-AR-005",
+   "lang": "ar",
+   "refus": false,
+   "score": 0.001362367533147335,
+   "question_fr": "Quelles sont les dates requises pour déterminer la période d &apos; été dans le document d &apos; approbation?"
+  },
+  {
+   "qid": "CAL-FR-006",
+   "lang": "fr",
+   "refus": true,
+   "score": 0.036649830639362335,
+   "question_fr": "Après dépôt de la fiche d’accord de stage d’été, dans combien de jours la lettre d’affectation est-elle délivrée ?"
+  },
+  {
+   "qid": "CAL-FR-007",
+   "lang": "fr",
+   "refus": true,
+   "score": 0.02471357397735119,
+   "question_fr": "Quelle est la durée minimale obligatoire du stage d’été de type technicien ?"
+  },
+  {
+   "qid": "CAL-FR-008",
+   "lang": "fr",
+   "refus": true,
+   "score": 0.38049256801605225,
+   "question_fr": "Quelle démarche permet de remplacer une lettre d’affectation de stage d’été perdue ?"
+  },
+  {
+   "qid": "CAL-FR-009",
+   "lang": "fr",
+   "refus": true,
+   "score": 0.02907128818333149,
+   "question_fr": "Comment corriger le nom de la société après émission de l’affectation de stage d’été ?"
+  },
+  {
+   "qid": "CAL-FR-010",
+   "lang": "fr",
+   "refus": true,
+   "score": 0.5162982940673828,
+   "question_fr": "Peut-on déposer la fiche d’accord de stage d’été uniquement par email ?"
+  },
+  {
+   "qid": "CAL-EN-006",
+   "lang": "en",
+   "refus": true,
+   "score": 0.006268164608627558,
+   "question_fr": "Quelle est la durée maximale autorisée du rapport de stage d'été?"
+  },
+  {
+   "qid": "CAL-EN-007",
+   "lang": "en",
+   "refus": true,
+   "score": 0.03037797473371029,
+   "question_fr": "Existe-t-il un modèle requis pour le journal des stages d'été?"
+  },
+  {
+   "qid": "CAL-EN-008",
+   "lang": "en",
+   "refus": true,
+   "score": 0.01939445734024048,
+   "question_fr": "Les signatures électroniques sont-elles acceptées sur l'entente de stage d'été?"
+  },
+  {
+   "qid": "CAL-EN-009",
+   "lang": "en",
+   "refus": true,
+   "score": 0.011346176266670227,
+   "question_fr": "Un étudiant peut-il terminer le stage d'été à distance?"
+  },
+  {
+   "qid": "CAL-EN-010",
+   "lang": "en",
+   "refus": true,
+   "score": 0.11807958781719208,
+   "question_fr": "Qui donne l'approbation académique finale pour un sujet PFE proposé?"
+  },
+  {
+   "qid": "CAL-AR-006",
+   "lang": "ar",
+   "refus": true,
+   "score": 0.0035229127388447523,
+   "question_fr": "Quelles sont les conditions d &apos; achèvement du projet d &apos; achèvement de l &apos; étude en France?"
+  },
+  {
+   "qid": "CAL-AR-007",
+   "lang": "ar",
+   "refus": true,
+   "score": 0.0026014798786491156,
+   "question_fr": "Quelle est la date limite pour le dépôt du projet de clôture de l &apos; étude de 2027?"
+  },
+  {
+   "qid": "CAL-AR-008",
+   "lang": "ar",
+   "refus": true,
+   "score": 0.00016275362577289343,
+   "question_fr": "L'école couvre-t-elle l'assurance de l'élève pendant l'été ?"
+  },
+  {
+   "qid": "CAL-AR-009",
+   "lang": "ar",
+   "refus": true,
+   "score": 0.0030916077084839344,
+   "question_fr": "Quelle est la date limite pour le dépôt du rapport d'été ?"
+  },
+  {
+   "qid": "CAL-AR-010",
+   "lang": "ar",
+   "refus": true,
+   "score": 3.149920667055994e-05,
+   "question_fr": "L'école impose-t-elle un montant minimum pour l'allocation de squatter de la Fondation ?"
+  }
+ ],
+ "TOUT": {
+  "seuil": 0.062401168048381805,
+  "precision": 0.75,
+  "rappel": 0.8
+ },
+ "fr": {
+  "seuil": 0.5639981627464294,
+  "precision": 0.8333333333333334,
+  "rappel": 1.0
+ },
+ "en": {
+  "seuil": 0.06626202911138535,
+  "precision": 1.0,
+  "rappel": 0.8
+ },
+ "ar": {
+  "seuil": 0.014695766381919384,
+  "precision": 0.625,
+  "rappel": 1.0
+ }
+}
