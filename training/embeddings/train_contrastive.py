@@ -38,6 +38,7 @@ from training.embeddings.data import (
     load_pairs,
     load_partitions,
     mine_hard_negatives,
+    negative_source_sets,
     smoke_pairs,
     split_examples,
 )
@@ -137,6 +138,14 @@ def main() -> None:
         print("ESSAI TECHNIQUE : paires non relues incluses, résultats non publiables.")
     for s_ in skipped[:10]:
         print("   ignoré :", s_)
+    # Sources des négatifs, vérifiées AVANT de charger le modèle : partition train du membre 4,
+    # moins les sources de la validation retenue ici (arrêt si la partition est introuvable)
+    try:
+        allowed_docs, excluded_docs = negative_source_sets(load_partitions(args.pack), args.negative_partition, val)
+    except ValueError as err:
+        raise SystemExit(f"Arrêt : {err}") from err
+    print("Sources autorisées pour les négatifs :", sorted(allowed_docs) if allowed_docs is not None else "toutes",
+          "| exclues (validation) :", sorted(excluded_docs) or "aucune")
     if not train:
         raise SystemExit("Aucun exemple d'entraînement. Si les paires ne sont pas encore relues "
                          "(approved_for_training=false), attendre la relecture ou ajouter "
@@ -157,18 +166,10 @@ def main() -> None:
               "dev": score(base, dev_chunks, dev, use_context)}
     print("Avant — validation :", (before["validation"] or {}).get("all"), "| DEV :", before["dev"].get("all"))
 
-    # 3. Négatifs difficiles extraits avec le modèle de base, dans la partition d'entraînement
-    partitions = load_partitions(args.pack)
-    allowed_docs = None
-    if args.negative_partition == "train":
-        if partitions and partitions.get("train"):
-            allowed_docs = set(partitions["train"])
-        else:
-            print("ATTENTION : split_manifest.json introuvable, négatifs pris dans tout le corpus.")
-    print("Sources autorisées pour les négatifs :", sorted(allowed_docs) if allowed_docs else "toutes")
+    # 3. Négatifs difficiles extraits avec le modèle de base, dans les sources autorisées (étape 1)
     mining = mine_hard_negatives(train, DenseRetriever(base, chunks, use_context),
                                  n=args.hard_negatives, dup_threshold=args.dup_threshold, seed=args.seed,
-                                 allowed_doc_ids=allowed_docs)
+                                 allowed_doc_ids=allowed_docs, excluded_doc_ids=excluded_docs)
     print("Négatifs :", mining)
     if mining["examples_without_answer_terms"]:
         print(f"ATTENTION : {mining['examples_without_answer_terms']} paire(s) sans terme-réponse ni alias : "
@@ -218,7 +219,8 @@ def main() -> None:
         "dev_corpus": {"snapshot": dev_snapshot, "n_chunks": len(dev_chunks)},
         "split_method": split_method,
         "negative_sources": {"partition": args.negative_partition,
-                             "allowed_doc_ids": sorted(allowed_docs) if allowed_docs else None},
+                             "allowed_doc_ids": sorted(allowed_docs) if allowed_docs is not None else None,
+                             "excluded_validation_doc_ids": sorted(excluded_docs)},
         "base_model": spec.hf_id if not args.base_path else args.base_path,
         "config": json.loads(json.dumps(vars(args), default=str)),
         "data": {"pairs": len(pairs), "examples": len(examples), "skipped": skipped,

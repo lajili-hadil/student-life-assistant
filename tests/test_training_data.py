@@ -147,3 +147,49 @@ def test_negatives_only_from_train_partition_and_pair_policy(tmp_path):
     assert not source_allowed("TEST", set(parts["train"]))
     assert not source_allowed("GI", None, policy, {"GI"})
     assert source_allowed("MECA", None, policy, {"GI"})
+
+
+def test_missing_or_empty_train_partition_stops_instead_of_using_whole_corpus():
+    """Revue PR #17 [P1] : sans partition train, ne jamais retomber sur tout le corpus."""
+    import pytest
+
+    from training.embeddings.data import negative_source_sets
+
+    with pytest.raises(ValueError, match="introuvable"):
+        negative_source_sets(None, "train")
+    with pytest.raises(ValueError, match="vide"):
+        negative_source_sets({"train": [], "test_reserved": ["TEST"]}, "train")
+    assert negative_source_sets(None, "all") == (None, set())  # accès global : choix explicite uniquement
+    assert negative_source_sets({"train": ["GI"]}, "train") == ({"GI"}, set())
+
+
+def test_validation_brochure_never_becomes_a_train_negative():
+    """Revue PR #17 [P2] : séparation par brochure (fallback group_split) ; la brochure placée en
+    validation ne doit pas servir de négatif à l'entraînement, même si elle est dans la partition train."""
+    from training.embeddings.data import negative_source_sets, split_examples
+
+    chunks = build_chunks([
+        Page("GI", 1, "Génie informatique : intelligence artificielle, réseaux et cloud."),
+        Page("MECA", 1, "Génie mécanique : intelligence des systèmes, conception et fabrication."),
+        Page("SAMI", 1, "Systèmes embarqués : capteurs, intelligence embarquée et robotique."),
+    ], chunk_size=200, overlap=0)
+    policy = {"allowed_doc_ids": ["GI", "MECA", "SAMI"], "exclude_positive_source": True,
+              "require_same_train_partition": True}
+
+    def pair(doc, n):
+        return {"qid": f"{doc}-{n}", "question": f"Question {n} sur l'intelligence en {doc} ?", "language": "fr",
+                "gold_pages": [{"doc_id": doc, "page": 1}],
+                "evidence": [{"doc_id": doc, "page": 1, "quote": "intelligence"}],
+                "intent_group": f"brochure-{doc}", "approved_for_training": True,
+                "negative_source_policy": policy}
+
+    examples, _ = build_examples([pair(d, n) for d in ("GI", "MECA", "SAMI") for n in (1, 2)], chunks)
+    train, val, method = split_examples(examples, val_ratio=0.34, seed=1)
+    assert method == "par intent_group" and val and train
+    val_docs = {e.source_id for e in val}
+    allowed, excluded = negative_source_sets({"train": ["GI", "MECA", "SAMI"]}, "train", val)
+    assert excluded == val_docs and not (allowed & val_docs)
+    mine_hard_negatives(train, DenseRetriever(HashingEmbedder(), chunks), n=1,
+                        allowed_doc_ids=allowed, excluded_doc_ids=excluded)
+    negatives = {c.doc_id for e in train for c in e.negatives}
+    assert negatives and not (negatives & val_docs)

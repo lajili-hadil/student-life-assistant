@@ -170,9 +170,40 @@ def load_partitions(pack_dir: str | Path) -> dict[str, list[str]] | None:
     return {k: list(v) for k, v in data.items() if isinstance(v, list)}
 
 
+def negative_source_sets(partitions: dict[str, list[str]] | None, mode: str = "train",
+                         validation: list[Example] | tuple = ()) -> tuple[set[str] | None, set[str]]:
+    """Sources autorisées et sources exclues pour les négatifs d'entraînement.
+
+    - mode « train » (défaut) : uniquement la partition train du membre 4. Erreur si
+      split_manifest.json est absent ou si la partition train est vide : on ne retombe
+      jamais silencieusement sur tout le corpus ;
+    - mode « all » : tout le corpus, sur demande explicite seulement ;
+    - dans les deux cas, les sources des exemples de validation retenus après
+      `split_examples` sont exclues, pour qu'aucun document de validation n'apparaisse
+      dans l'entraînement (cas d'une séparation par brochure).
+    Retourne (autorisées ou None pour « tout », exclues).
+    """
+    excluded = {d for e in validation for d in {e.source_id, *(g[0] for g in e.gold_pages)} if d}
+    if mode == "all":
+        return None, excluded
+    if mode != "train":
+        raise ValueError(f"mode de partition inconnu : {mode!r} (train ou all)")
+    if partitions is None:
+        raise ValueError("split_manifest.json introuvable : impossible de limiter les négatifs à la partition "
+                         "train. Ajouter le manifest du membre 4 ou choisir explicitement --negative-partition all.")
+    train_docs = set(partitions.get("train") or [])
+    if not train_docs:
+        raise ValueError("partition train vide dans split_manifest.json : aucun document autorisé pour les négatifs.")
+    allowed = train_docs - excluded
+    if not allowed:
+        raise ValueError("toutes les sources train servent aussi à la validation : aucun négatif possible.")
+    return allowed, excluded
+
+
 def source_allowed(doc_id: str, allowed_doc_ids: set[str] | None = None,
                    negative_policy: dict | None = None,
-                   positive_doc_ids: set[str] | None = None) -> bool:
+                   positive_doc_ids: set[str] | None = None,
+                   excluded_doc_ids: set[str] | None = None) -> bool:
     """Un document peut-il fournir des négatifs ?
 
     - `allowed_doc_ids` : sources de la partition d'entraînement (jamais test, validation ou DEV) ;
@@ -180,6 +211,8 @@ def source_allowed(doc_id: str, allowed_doc_ids: set[str] | None = None,
       liste fermée `allowed_doc_ids`, `exclude_positive_source`.
     """
     if allowed_doc_ids is not None and doc_id not in allowed_doc_ids:
+        return False
+    if excluded_doc_ids and doc_id in excluded_doc_ids:
         return False
     if negative_policy:
         allowed = negative_policy.get("allowed_doc_ids")
@@ -203,12 +236,13 @@ def is_false_negative(candidate: Chunk, positive: Chunk, dup_threshold: float,
                       gold_pages: list[tuple[str, int]] | None = None,
                       answer_terms: list[str] | None = None,
                       allowed_doc_ids: set[str] | None = None,
-                      negative_policy: dict | None = None) -> str | None:
+                      negative_policy: dict | None = None,
+                      excluded_doc_ids: set[str] | None = None) -> str | None:
     """Raison pour laquelle `candidate` ne peut pas servir de négatif, ou None s'il le peut."""
     if candidate.chunk_id == positive.chunk_id:
         return "positif"
     positive_docs = {positive.doc_id} | {d for d, _ in gold_pages or []}
-    if not source_allowed(candidate.doc_id, allowed_doc_ids, negative_policy, positive_docs):
+    if not source_allowed(candidate.doc_id, allowed_doc_ids, negative_policy, positive_docs, excluded_doc_ids):
         return "source_interdite"
     if (candidate.doc_id, candidate.page) == (positive.doc_id, positive.page):
         return "meme_page"
@@ -223,7 +257,8 @@ def is_false_negative(candidate: Chunk, positive: Chunk, dup_threshold: float,
 
 def mine_hard_negatives(examples: list[Example], retriever, n: int = 1, top_k: int = 10,
                         dup_threshold: float = 0.5, seed: int = 42,
-                        allowed_doc_ids: set[str] | None = None) -> dict[str, int]:
+                        allowed_doc_ids: set[str] | None = None,
+                        excluded_doc_ids: set[str] | None = None) -> dict[str, int]:
     """Remplit `negatives` avec les chunks les mieux classés qui ne sont pas de faux négatifs.
 
     `retriever` : objet avec retrieve(query, language, k). Complète au hasard si besoin.
@@ -239,7 +274,7 @@ def mine_hard_negatives(examples: list[Example], retriever, n: int = 1, top_k: i
     stats = {"hard": 0, "random": 0, "rejected_duplicates": 0, "rejected_contains_answer": 0,
              "rejected_source_policy": 0, "examples_without_answer_terms": 0}
     all_chunks = retriever.chunks
-    if allowed_doc_ids is not None:  # chercher assez loin pour trouver des sources autorisées
+    if allowed_doc_ids is not None or excluded_doc_ids:  # chercher assez loin pour trouver des sources autorisées
         top_k = max(top_k, len(all_chunks))
     for ex in examples:
         ex.negatives = []
@@ -249,7 +284,7 @@ def mine_hard_negatives(examples: list[Example], retriever, n: int = 1, top_k: i
             if len(ex.negatives) >= n:
                 break
             reason = is_false_negative(p.chunk, ex.positive, dup_threshold, ex.gold_pages, ex.answer_terms,
-                                       allowed_doc_ids, ex.negative_policy)
+                                       allowed_doc_ids, ex.negative_policy, excluded_doc_ids)
             if reason:
                 if reason == "contient_reponse":
                     stats["rejected_contains_answer"] += 1
@@ -262,7 +297,7 @@ def mine_hard_negatives(examples: list[Example], retriever, n: int = 1, top_k: i
             stats["hard"] += 1
         pool = [c for c in all_chunks
                 if not is_false_negative(c, ex.positive, dup_threshold, ex.gold_pages, ex.answer_terms,
-                                         allowed_doc_ids, ex.negative_policy)
+                                         allowed_doc_ids, ex.negative_policy, excluded_doc_ids)
                 and c not in ex.negatives]
         while len(ex.negatives) < n and pool:
             ex.negatives.append(pool.pop(rng.randrange(len(pool))))
