@@ -7,7 +7,7 @@ from sentence_transformers.cross_encoder.losses import BinaryCrossEntropyLoss
 
 SEED = 42
 random.seed(SEED); np.random.seed(SEED); torch.manual_seed(SEED)
-D = "data/training"
+D = "data/training/answer_terms_v1_2026-12-06"
 
 def lire(p):
     with open(p, encoding="utf-8") as f:
@@ -68,4 +68,4 @@ CrossEncoderTrainer(model=model, args=args, train_dataset=train_ds,
                     loss=BinaryCrossEntropyLoss(model)).train()
 
 print("APRES  (validation) Hit@1, MRR, n :", evaluer(model, val))
-model.save_pretrained("models/reranker_ft_pilote")
+model.save_pretrained("models/reranker_ft_final")
