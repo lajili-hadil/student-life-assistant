@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-06",
+  "rows": 75,
+  "train": 60,
+  "validation": 15,
+  "source_fact_slots": 25,
+  "expected_term_and_all_aliases_inside_pair": true,
+  "source_annotations_unchanged": true,
+  "positive_chunk_ids_unchanged": true,
+  "verified_evidence_quotes": 132,
+  "checked_hard_negatives": 120,
+  "rows_with_changed_negative_selection": 0,
+  "answer_alias_or_gold_page_in_negatives": 0,
+  "reserved_test_sources_in_negatives": 0,
+  "surface_issues": 0,
+  "approved_for_training": false,
+  "human_review_complete": false,
+  "m2_consumer_reviewed": {
+    "ref": "a3e72ad2e9164174bd815ff902daddf03a48c8dd",
+    "path": "scripts/finetune_reranker.py",
+    "reads_nested_pair_terms": true,
+    "pilot_runner_checks_approval_before_training": false
+  },
+  "original_data_sha256": {
+    "data/training/chunk_mapping_report.json": "66903c32f57de6e41ef61131b3e4eef87a07c79aafb6107e0a446e5c16cc4365",
+    "data/training/chunks_snapshot.jsonl": "a77ae973e3901add198b6fe2b64281e750653ee08d1fd24e000aee253bfbc82a",
+    "data/training/generation_protocol.json": "c9c40f53f1f85e93981447821a73f7e37ff84cfaf5e1471accc6fb9365c5b7fe",
+    "data/training/train_pairs_mapped_DRAFT.jsonl": "aa4d63d2e9d337ed60fc2390922975cc397c2a0152f9f876993a3ee7f551f58d",
+    "data/training/train_synthetic_A_RELIRE.csv": "fbf4330ff1f28253599905b6d1b8d4d7c9e4d6d21b6a568197afe4301299e8ba",
+    "data/training/train_synthetic_DRAFT.jsonl": "660013694beee43ed2cda94c1d8a1a32add7f37aece68793c5a9c7016f9150df",
+    "data/training/validation_pairs_mapped_DRAFT.jsonl": "bb9a06caede1a11bcd3bf8df8cfe316da0a87ab658bb07a68e53803827b2efe2",
+    "data/training/validation_synthetic_A_RELIRE.csv": "7af548ace5fb5e1d1ea4707249ff4cb99828555fca1222d7a34151bebbf65aa8",
+    "data/training/validation_synthetic_DRAFT.jsonl": "9a4241f668cb0200564189de23bd80e1cd8282d6609de4c0b60ea32599b77bce"
+  },
+  "limitations": [
+    "Conceptual paraphrases and translations still require human acceptance.",
+    "Validation has only five source facts from one document; hard-negative validation pairs are empty by same-page/source exclusion.",
+    "Keep the current generator-versioned export separate from the frozen original files.",
+    "The inspected M2 pilot script does not enforce approved_for_training: add a fail-closed gate before final training. No training was executed."
+  ]
+}
