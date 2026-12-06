@@ -64,3 +64,9 @@ Taux sur les réponses générées : en attente des sorties du membre 3.
 **Fine-tuning final (paires approuvées par Achref, PR #18, 60 train / 15 val, négatifs limités à DOC009–DOC012 sans alias de réponse).** Validation : Hit@1 0,40 → 0,40, MRR 0,625 → 0,647. DEV nDCG@5 tout/fr/ar/en : base 256 0,938/0,938/0,877/1 ; affiné 0,931/0,928/0,877/1. À 512 : base 0,890/0,866/0,877, affiné 0,903/0,917/0,754. L'affiné ne dépasse pas la base. À 512, il dégrade l'arabe comme le pilote (0,754) ; à 256, l'arabe reste à 0,877. Le gain vient donc de max_length 256, pas du fine-tuning. Config retenue : modèle de base, max_length 256.
 
 **Amélioration du vérificateur : phrases d'absence.** Les phrases qui signalent une absence (« ne précise pas », « does not mention », « لا يذكر »…) sont repérées par motif et exclues du minimum ; l'ancienne valeur reste disponible (confiance_brute). DEV006 : 0,157 → 0,973. DEV010 inchangé (0,005) : sa phrase méta (« dates préimprimées 2025 ») n'a pas de tournure d'absence. DEV009/014/017 inchangés (bon passage absent du top-3, problème de recherche). Limite : motif lexical, il peut manquer des formulations ; une piste serait un petit classifieur de phrases méta.
+
+**Courbes précision/rappel du refus (lot v1_r2, 30 questions).**
+
+![Sans traduction](results/reranking/calibration_v1_r2_PROVISOIRE/courbe_pr_refus.png)
+![Traduction opus-mt](results/reranking/calibration_v1_r2_PROVISOIRE_traduction/courbe_pr_refus.png)
+
