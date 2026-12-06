@@ -15,7 +15,7 @@ EN : nDCG@5 = 1 partout ; R@5 = 1 partout.
 **Analyse.** Avec 512 tokens, le reranker dégrade légèrement la recherche seule (nDCG@5 0,918 → 0,890). Avec 256 tokens, il l'améliore (0,938), surtout en français (0,877 → 0,938), et il est plus rapide. Une explication possible : avec des passages plus courts, le modèle se concentre sur le début du passage, où se trouve souvent l'information utile. L'arabe recule (1,000 → 0,877) : le reranker déplace parfois un bon passage déjà en tête. Le fine-tuning pilote n'aide pas, faute de données validées (60 paires provisoires). DEV = 18 questions : l'écart de 256 sur la recherche seule tient à 2 questions, à confirmer.
 
 ## 2. Fine-tuning
-Script reproductible scripts/finetune_reranker.py (seed 42, 1 époque). Pilote sur 60 paires provisoires : pas de gain (val Hit@1 0,4 → 0,4 ; MRR 0,625 → 0,586), et l'arabe régresse. Fine-tuning final en attente des données validées.
+Script reproductible scripts/finetune_reranker.py (seed 42, 1 époque). Pilote sur 60 paires provisoires : pas de gain (val Hit@1 0,4 → 0,4 ; MRR 0,625 → 0,586), et l'arabe régresse. **Biais du pilote :** d'après le membre 1, 119 négatifs sur 120 de l'ancien échantillonnage venaient de documents de test, de validation ou de DEV. Les résultats du pilote ne sont donc pas interprétables. Pour le fine-tuning final, les négatifs seront tirés uniquement de la partition train (DOC009 à DOC012, split_manifest.json), en excluant ceux qui contiennent la réponse ou un de ses alias. Fine-tuning final en attente des données validées.
 
 ## 3. Latence (CPU, après chauffe)
 | Passages | p50 | p95 |
