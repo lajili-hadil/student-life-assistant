@@ -8,9 +8,10 @@ Exemples :
     # vérifier que tout tourne (paires factices, pas de résultats publiables)
     python -m training.embeddings.train_contrastive --pack data/raw/handoff_membre1 --smoke
 
-    # paires du membre 4 (dépôt) : train + validation, documents du snapshot « review »
+    # paires APPROUVÉES du membre 4 (PR #18) : train + validation, snapshot « review »
     python -m training.embeddings.train_contrastive --pack data \
-        --pairs data/training/train_synthetic_DRAFT.jsonl data/training/validation_synthetic_DRAFT.jsonl
+        --pairs data/training/answer_terms_v1_2026-12-06/train_synthetic_DRAFT.jsonl \
+                data/training/answer_terms_v1_2026-12-06/validation_synthetic_DRAFT.jsonl
 
     Les paires non relues (approved_for_training=false) sont refusées ; --include-unapproved
     permet un essai technique, marqué comme tel dans le rapport (résultats non publiables).
@@ -65,7 +66,7 @@ def to_dataset(examples, spec, use_context: bool, n_neg: int):
     return Dataset.from_dict(cols)
 
 
-def main() -> None:
+def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pack", type=Path, required=True, help="dossier handoff_membre1 (corpus + DEV)")
     ap.add_argument("--pairs", type=Path, nargs="+", help="fichier(s) de paires (format du membre 4)")
@@ -89,11 +90,18 @@ def main() -> None:
     ap.add_argument("--epochs", type=int, default=2)
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--lr", type=float, default=1e-5)
-    ap.add_argument("--max-seq-length", type=int, default=256)
+    ap.add_argument("--max-seq-length", type=int, default=512,
+                    help="tokens par texte ; doit couvrir les passages de 300 mots (~400-500 tokens). "
+                         "Avec 256, les passages sont tronqués et le modèle se dégrade (essai du 6 décembre)")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--run-name", default=None)
     ap.add_argument("--models-dir", type=Path, default=Path("models"))
     ap.add_argument("--results-dir", type=Path, default=Path("docs/results/finetune"))
+    return ap
+
+
+def main() -> None:
+    ap = build_parser()
     args = ap.parse_args()
     if not args.pairs and not args.smoke:
         ap.error("donner --pairs (données du membre 4) ou --smoke (test)")

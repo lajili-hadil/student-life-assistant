@@ -193,3 +193,10 @@ def test_validation_brochure_never_becomes_a_train_negative():
                         allowed_doc_ids=allowed, excluded_doc_ids=excluded)
     negatives = {c.doc_id for e in train for c in e.negatives}
     assert negatives and not (negatives & val_docs)
+
+
+def test_default_max_seq_length_covers_300_word_passages():
+    """Essai du 6 décembre : avec 256 tokens, les passages de 300 mots sont tronqués."""
+    from training.embeddings.train_contrastive import build_parser
+
+    assert build_parser().parse_args(["--pack", "data", "--smoke"]).max_seq_length == 512
