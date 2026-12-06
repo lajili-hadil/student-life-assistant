@@ -72,3 +72,9 @@ Taux sur les réponses générées : en attente des sorties du membre 3.
 
 
 Sans traduction, chaque langue se sépare bien seule (EN : précision 1 jusqu'à un rappel de 0,8 ; AR : jusqu'à 0,6 ; FR ≥ 0,8), mais la courbe globale chute vers 0,5–0,6 : les scores EN/AR sont proches de 0 et ne sont pas comparables aux scores FR. Un seuil unique exige donc de traduire la question en français (voir la seconde courbe), ou un seuil par langue, peu fiable avec 10 questions par langue.
+
+![NLLB](results/reranking/calibration_v1_r2_PROVISOIRE_nllb/courbe_pr_refus.png)
+![NLLB + glossaire arabe](results/reranking/calibration_v1_r2_PROVISOIRE_nllb_glossaire/courbe_pr_refus.png)
+
+Le glossaire arabe a été construit sur ces mêmes 30 questions : sa courbe est optimiste (biais).
+

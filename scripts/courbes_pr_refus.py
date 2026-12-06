@@ -14,8 +14,13 @@ def courbe(pts):
             P.append(vp / len(pred)); R.append(vp / nref)
     return R, P
 
-for f in sorted(glob.glob("docs/results/reranking/calibration_v1_r2_PROVISOIRE*/calibration.json")):
-    pts = json.load(open(f, encoding="utf-8"))["points"]
+for d in sorted(glob.glob("docs/results/reranking/calibration_v1_r2_PROVISOIRE*")):
+    f = os.path.join(d, "calibration.json")
+    if os.path.exists(f):
+        pts = json.load(open(f, encoding="utf-8"))["points"]
+    else:
+        f = os.path.join(d, "scores.jsonl")
+        pts = [json.loads(l) for l in open(f, encoding="utf-8") if l.strip()]
     nom = os.path.basename(os.path.dirname(f)).replace("calibration_v1_r2_PROVISOIRE", "base") or "base"
     plt.figure(figsize=(5, 4))
     for lg in ["TOUT", "fr", "en", "ar"]:
