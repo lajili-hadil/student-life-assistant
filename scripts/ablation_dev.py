@@ -34,5 +34,5 @@ def evaluer(nom, fn):
 evaluer("sans", lambda q, p: p)
 base = Reranker()
 evaluer("base", base.rerank)
-ft = Reranker("models/reranker_ft_pilote")
+ft = Reranker("models/reranker_ft_final")
 evaluer("affine", ft.rerank)

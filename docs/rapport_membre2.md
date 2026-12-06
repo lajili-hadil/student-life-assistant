@@ -60,3 +60,5 @@ Taux sur les réponses générées : en attente des sorties du membre 3.
 ## 6. Limites et suite
 - Fine-tuning final et latence sur le vrai top-20 : en attente des données.
 - Arabe : meilleure traduction ou seuil dédié à étudier.
+
+**Fine-tuning final (paires approuvées par Achref, PR #18, 60 train / 15 val, négatifs limités à DOC009–DOC012 sans alias de réponse).** Validation : Hit@1 0,40 → 0,40, MRR 0,625 → 0,647. DEV nDCG@5 tout/fr/ar/en : base 256 0,938/0,938/0,877/1 ; affiné 0,931/0,928/0,877/1. L'affiné ne dépasse pas la base, mais ne dégrade plus l'arabe (pilote biaisé : 0,754). Config retenue : modèle de base, max_length 256.
