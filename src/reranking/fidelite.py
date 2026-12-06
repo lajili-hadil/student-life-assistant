@@ -7,6 +7,11 @@ MODEL = "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7"
 def phrases(texte):
     return [p.strip() for p in re.split(r"(?<=[.!?؟])\s+", texte) if p.strip()]
 
+META = re.compile(r"(ne (pr[ée]cise|d[ée]crit|mentionne|indique) pas|n'est pas (pr[ée]cis|mentionn|indiqu)|does not (mention|specify|describe|state)|is not (mentioned|specified)|لا (يذكر|يحدد|تذكر|تحدد|يوضح))", re.I)
+
+def est_meta(ph):
+    return bool(META.search(ph))
+
 def fenetres(texte, taille=80, pas=40):
     mots = texte.split()
     if len(mots) <= taille:
@@ -32,5 +37,8 @@ class VerificateurFidelite:
             i = int(probs[:, self.i_ent].argmax())
             details.append({"phrase": ph, "entailment": float(probs[i, self.i_ent]),
                             "contradiction": float(probs[i, self.i_con]), "preuve": premisses[i]})
-        confiance = min((d["entailment"] for d in details), default=0.0)
-        return {"confiance": confiance, "phrases": details}
+        for d in details: d["meta"] = est_meta(d["phrase"])
+        brute = min((d["entailment"] for d in details), default=0.0)
+        utiles = [d["entailment"] for d in details if not d["meta"]]
+        confiance = min(utiles) if utiles else brute
+        return {"confiance": confiance, "confiance_brute": brute, "phrases": details}
