@@ -21,14 +21,23 @@ def texte(cid):
     c = chunks[cid]
     return f"{c.get('title', '')}\n{c['text']}"
 
+TRAIN_DOCS = set(json.load(open("data/evaluation/split_manifest.json", encoding="utf-8"))["train"])
+
+def neg_ok(c, pr):
+    if chunks[c]["doc_id"] not in TRAIN_DOCS:
+        return False
+    termes = [pr.get("expected_term")] + list(pr.get("answer_aliases") or [])
+    txt = texte(c).lower()
+    return not any(t and str(t).lower() in txt for t in termes)
+
 def exemples(lignes, n_alea=2):
     q, p, l = [], [], []
     for x in lignes:
         pr = x["pair"]; pos = pr["positive_chunk_id"]
         if pos not in chunks:
             continue
-        negs = [n for n in pr["hard_negative_chunk_ids"] if n in chunks]
-        autres = [c for c in chunks if c != pos and c not in negs and chunks[c]["doc_id"] != chunks[pos]["doc_id"]]
+        negs = [n for n in pr["hard_negative_chunk_ids"] if n in chunks and neg_ok(n, pr)]
+        autres = [c for c in chunks if c != pos and c not in negs and neg_ok(c, pr) and chunks[c]["doc_id"] != chunks[pos]["doc_id"]]
         negs += random.sample(autres, min(n_alea, len(autres)))
         q.append(pr["question"]); p.append(texte(pos)); l.append(1.0)
         for n in negs:
