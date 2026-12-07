@@ -56,6 +56,8 @@ def retrieval_metrics(results, gold):
         f"recall@{k}": sum(rank <= k for rank in relevant) / len(gold)
         for k in [1, 3, 5]
     }
+    # Any accepted page is enough for a hit; page recall retains its original meaning.
+    out.update({f"hit@{k}": float(any(rank <= k for rank in relevant)) for k in [1, 3, 5]})
     out["mrr@10"] = 1 / min(relevant) if relevant and min(relevant) <= 10 else 0.0
     dcg = sum(1 / math.log2(rank + 1) for rank in relevant if rank <= 5)
     ideal = sum(1 / math.log2(rank + 1) for rank in range(1, min(5, len(gold)) + 1))

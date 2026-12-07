@@ -1,0 +1,24 @@
+{
+  "created_on": "2026-12-07",
+  "scan_pr_head": "e8cdce13032d1e387bd191a45d55a5828c39b157",
+  "gold_pr_head": "911ebd750fac74026284a962c51647b6a19693fc",
+  "n_questions": 40,
+  "n_high_not_documented": 33,
+  "languages": {
+    "fr": 15,
+    "en": 15,
+    "ar": 10
+  },
+  "top1_partitions": {
+    "test_reserved": 23,
+    "dev_calibration": 9,
+    "excluded": 7,
+    "train": 1
+  },
+  "unique_intent_subintent": 40,
+  "input_scan_sha256": "779ae4fcbbf42a6f4a64ce3a6d05b9ae6178f136d1abb56d1f5a1750d7b76daf",
+  "files_sha256": {
+    "LOT_40_A_ANNOTER.csv": "f9a2b8fabd2ef3971840cdfda078eed20481be8de3f0fefe03f6cab33ea2c3fa",
+    "lot_40_candidates.jsonl": "e72f216c26fe535104bbcf95d3698570aa966adf49e652a33080b7ecb04ce405"
+  }
+}
