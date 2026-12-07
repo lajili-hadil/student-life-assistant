@@ -59,6 +59,22 @@ def score(questions: list[dict], predictions: list[dict]) -> dict:
     }
 
 
+def gold_set(q: dict) -> set[tuple[str, int]]:
+    return {(g["doc_id"], g["page"]) for g in q["gold_pages"]}
+
+
+def changed_qids(before: list[dict], after: list[dict]) -> list[str]:
+    """qid dont les pages acceptées changent, appariés par qid (l'ordre des fichiers ne compte pas)."""
+    b = {q["qid"]: q for q in before}
+    a = {q["qid"]: q for q in after}
+    if len(b) != len(before) or len(a) != len(after):
+        raise SystemExit("Arrêt : qid en double dans un fichier de questions")
+    if b.keys() != a.keys():
+        raise SystemExit(f"Arrêt : questions différentes ; seulement avant={sorted(b.keys() - a.keys())}, "
+                         f"seulement après={sorted(a.keys() - b.keys())}")
+    return sorted(qid for qid in a if gold_set(a[qid]) != gold_set(b[qid]))
+
+
 def table(rows: dict[str, dict]) -> str:
     cols = ["n_questions", "n_answerable", "n_with_alternative_pages", "hit@1", "hit@3", "mrr@10",
             "recall@1_m4", "recall@3_m4"]
@@ -91,9 +107,7 @@ def main() -> None:
     after = readl(args.after)
 
     rows = {"Avant": score(before, preds), "Après": score(after, preds)}
-    changed = sorted(a["qid"] for a, b in zip(after, before, strict=True)
-                     if {(g["doc_id"], g["page"]) for g in a["gold_pages"]}
-                     != {(g["doc_id"], g["page"]) for g in b["gold_pages"]})
+    changed = changed_qids(before, after)
 
     args.out.mkdir(parents=True, exist_ok=True)
     report = {"predictions": str(args.predictions), "corpus_id": corpus_id,

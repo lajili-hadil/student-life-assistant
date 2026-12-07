@@ -1,4 +1,6 @@
-from scripts.compare_gold_versions import alternative_metrics, score
+import pytest
+
+from scripts.compare_gold_versions import alternative_metrics, changed_qids, score
 
 
 def q(qid, gold, answerable=True):
@@ -24,3 +26,19 @@ def test_m4_recall_keeps_all_pages_needed_definition():
     assert r["n_questions"] == 2 and r["n_answerable"] == 1 and r["n_with_alternative_pages"] == 1
     assert r["hit@1"] == 1.0
     assert r["recall@1_m4"] == 0.5  # deux pages gold, une seule au rang 1
+
+
+def test_changed_qids_ignores_file_order():
+    qs = [q("Q1", [("A", 3)]), q("Q2", [("B", 1)]), q("Q3", [], answerable=False)]
+    assert changed_qids(qs, list(reversed(qs))) == []
+
+
+def test_changed_qids_reports_only_real_change_after_reordering():
+    before = [q("Q1", [("A", 3)]), q("Q2", [("B", 1)])]
+    after = [q("Q2", [("B", 1)]), q("Q1", [("A", 3), ("A", 2)])]
+    assert changed_qids(before, after) == ["Q1"]
+
+
+def test_changed_qids_stops_on_different_question_sets():
+    with pytest.raises(SystemExit):
+        changed_qids([q("Q1", [("A", 3)])], [q("Q2", [("A", 3)])])
