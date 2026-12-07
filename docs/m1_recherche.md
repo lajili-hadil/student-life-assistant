@@ -101,21 +101,37 @@ passages = retriever.retrieve("ما هي الوثائق المطلوبة بعد 
 
 ## Fine-tuning contrastif
 
-`training/embeddings/` — prêt, en attente des paires du membre 4.
+`training/embeddings/` — exécuté le 6 décembre sur les 75 paires approuvées par le membre 4 (PR #18) : `data/training/answer_terms_v1_2026-12-06/`. Les fichiers à la racine de `data/training/` restent non approuvés : toujours pointer vers ce dossier.
 
 | Étape | Choix |
 |---|---|
-| Données | Format du membre 4 (`source_id`, `page`, `evidence`, `intent_group`) ; le passage positif est retrouvé automatiquement à partir de l'evidence |
-| Séparation | Train / validation par `intent_group` : les traductions d'une même question restent du même côté. Les 24 DEV ne servent jamais à l'entraînement |
+| Données | Format du membre 4 (`gold_pages`, `evidence`, `expected_term`, `answer_aliases`, `split`) ; le passage positif est retrouvé automatiquement à partir de l'evidence ; seules les paires `approved_for_training=true` sont utilisées |
+| Séparation | Split du membre 4 quand il est fourni (60 train sur DOC009–DOC012, 15 validation sur DOC013), sinon par `intent_group` : les traductions d'une même question restent du même côté. Les 24 DEV ne servent jamais à l'entraînement |
 | Négatifs difficiles | Extraits avec le modèle de base. Sont écartés : les chunks de la même page, les quasi-doublons du positif (Jaccard ≥ 0,5) et tout passage qui contient le terme-réponse (`expected_term`) ou l'un de ses alias (`answer_aliases`, ex. « apprentissage automatique » pour « machine learning »), en mot entier, sans tenir compte de la casse ni des accents. Sur les paires du membre 4, 39 sur 75 ont leur terme-réponse aussi dans les plans Excel (DOC005, ex. Java, UML, DevOps) : sans ce filtre, ces passages pourraient servir de négatifs alors qu'ils répondent à la question. Sur le corpus actuel, les passages stage / PFE équivalents ont un Jaccard de 0,73 à 0,99, les autres ≤ 0,28 |
 | Sources des négatifs | Uniquement la partition **train** du membre 4 (`data/evaluation/split_manifest.json` : DOC009–DOC012), jamais un document de test, de validation ou de DEV (`--negative-partition train`, défaut). La politique `negative_source_policy` d'une paire (liste fermée, source positive exclue) est aussi appliquée. Si `split_manifest.json` est absent ou sa partition train vide, l'entraînement s'arrête avant de charger le modèle (l'accès à tout le corpus exige `--negative-partition all`). Les sources des exemples placés en validation par `split_examples` sont exclues des négatifs, pour qu'aucune brochure de validation n'apparaisse dans l'entraînement. Mesure sur les 60 paires synthétiques d'entraînement : sans ce filtre, 119 négatifs sur 120 venaient de sources hors train ; avec, 0. Le rapport d'entraînement indique les sources autorisées et `rejected_source_policy` |
 | Perte | MultipleNegativesRankingLoss (InfoNCE), batch sampler sans doublons |
-| Hyperparamètres par défaut | 2 époques, lr 1e-5, batch 16, max_seq_length 256, warmup 10 % |
+| Hyperparamètres par défaut | 2 époques, lr 1e-5, batch 16, max_seq_length 512, warmup 10 % |
 | Sorties | Modèle dans `models/` (non versionné), rapport avant / après dans `docs/results/finetune/` |
 
 Limite connue : écarter les quasi-doublons supprime aussi le seul négatif qui aiderait à distinguer les étapes propres au stage (ex. documents à remettre après le stage, absents de la procédure PFE).
 
 `--smoke` génère des paires factices pour tester le script : ses chiffres ne sont pas des résultats.
+
+### Résultats (6 décembre, bge-m3, GPU T4, corpus review, passages de 300 mots)
+
+| Run | max_seq_length | Recall@1 validation (15) | MRR validation | Recall@1 DEV (18) | MRR DEV |
+|---|---|---|---|---|---|
+| bge-m3 de base | 512 | 0,667 | 0,689 | 0,778 | 0,889 |
+| **affiné, 2 époques** | 512 | 0,667 | 0,713 | 0,778 | 0,889 |
+| bge-m3 de base | 256 | 0,600 | 0,622 | 0,722 | 0,852 |
+| affiné, 2 époques | 256 | 0,467 | 0,550 | 0,722 | 0,852 |
+
+Rapports : `docs/results/finetune/bge-m3-ft-20261206-2050/` (512) et `bge-m3-ft-20261206-2043/` (256). Dans les deux runs : 60 négatifs difficiles, tous dans DOC009–DOC012, aucun ne contenant la réponse ; DOC013 (validation) exclu.
+
+- **Pas de gain mesurable** : Recall@1 inchangé sur la validation et sur DEV ; MRR +0,024 et une question gagnée au rang 5, dans le bruit de 15 questions. 60 paires sur 4 brochures d'une page donnent 8 pas d'entraînement : trop peu pour modifier bge-m3.
+- **Troncature** : avec 256 tokens, les passages de 300 mots (~400–500 tokens) sont coupés ; le modèle de base perd déjà une question sur DEV et l'affinage dégrade la validation (−2 questions). La valeur par défaut est passée à 512.
+- **Décision** : bge-m3 de base est conservé dans l'application. Un nouvel essai demanderait beaucoup plus de paires, sur plus de documents (règlement, plans d'études), sans recouvrement avec le test.
+- Aucun réglage supplémentaire (lr, époques) n'a été cherché : avec 15 questions de validation, ce serait du sur-ajustement.
 
 ## Prochaines étapes
 
