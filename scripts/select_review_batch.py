@@ -22,7 +22,8 @@ from collections import Counter
 from pathlib import Path
 
 DEFAULT_IN = Path("docs/results/question_bank_scan/scan_a_relire.csv")
-DEFAULT_OUT = Path("docs/results/question_bank_scan/sous_lot_40_a_relire.csv")
+# Optional selection experiment. The sole annotation lot is M4's LOT_40_A_ANNOTER.csv.
+DEFAULT_OUT = Path("tmp/question_bank_selection_proposal.csv")
 
 
 def read_rows(path: Path) -> list[dict]:
@@ -67,6 +68,7 @@ def main() -> None:
     rows = read_rows(args.scan)
     batch = select(rows, args.size)
     cols = ["motif_selection", *rows[0].keys()]
+    args.out.parent.mkdir(parents=True, exist_ok=True)
     with open(args.out, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()

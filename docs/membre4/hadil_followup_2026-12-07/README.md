@@ -1,5 +1,13 @@
 # Suite aux propositions de Hadil — 7 décembre 2026
 
+## Version commune et ordre d'intégration
+
+Cette branche intègre les mises à jour de #21 (`a2948aa`) et #22 (`575778d`) et résout le conflit du README DEV. Ordre proposé : #21, puis #22, puis #23, après leurs revues. Les deux premiers commits sont déjà ancêtres de cette branche, donc aucun rebase ni force-push n'est nécessaire. Aucune fusion dans develop n'est effectuée par cette préparation.
+
+Une seule liste fait référence pour l'annotation : `LOT_40_A_ANNOTER.csv` (mêmes 40 qid que sa représentation JSONL). Les 7 compléments M4 sont conservés, avec 15 FR / 15 EN / 10 AR au total. Le CSV concurrent de #21 est retiré dans cette branche ; le script `select_review_batch.py` et ses tests sont conservés comme outil de sélection facultatif. Son export par défaut va dans `tmp/question_bank_selection_proposal.csv`, sans remplacer le lot M4. Les 33 Not_Documented à score élevé sont communs aux deux sélections.
+
+Le script `compare_gold_versions.py` de #22 et son tableau avant/après sont conservés. Ils concordent avec le diagnostic M4. Le champ `gold_pages_semantics` reste sur DEV001/DEV004 uniquement ; les statuts humains sont inchangés.
+
 ## DEV review
 
 DOC002 p.2 est une preuve alternative pour DEV001 (ouvrier/technicien) et DEV004 (responsable ou encadreur, signature/cachet). Les citations ont été rapprochées du texte extrait, en normalisant uniquement les espaces et retours à la ligne. CAP001 n'est pas retenue pour DEV006, faute de contexte certain. DOC003 p.1 n'est pas retenue pour DEV007, qui porte sur le stage d'été.
