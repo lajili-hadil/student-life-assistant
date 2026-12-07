@@ -2,9 +2,9 @@
 
 ## Version commune et ordre d'intégration
 
-Cette branche intègre les mises à jour de #21 (`a2948aa`) et #22 (`575778d`) et résout le conflit du README DEV. Ordre proposé : #21, puis #22, puis #23, après leurs revues. Les deux premiers commits sont déjà ancêtres de cette branche, donc aucun rebase ni force-push n'est nécessaire. Aucune fusion dans develop n'est effectuée par cette préparation.
+Cette branche intègre les mises à jour de #21 (`a2948aa`) et #22 (`cee25d9`, y compris l'appariement par qid) et résout le conflit du README DEV. Ordre proposé : #21, puis #22, puis #23, après leurs revues. Ces commits sont déjà ancêtres de cette branche, donc aucun rebase ni force-push n'est nécessaire. Aucune fusion dans develop n'est effectuée par cette préparation.
 
-Une seule liste fait référence pour l'annotation : `LOT_40_A_ANNOTER.csv` (mêmes 40 qid que sa représentation JSONL). Les 7 compléments M4 sont conservés, avec 15 FR / 15 EN / 10 AR au total. Le CSV concurrent de #21 est retiré dans cette branche ; le script `select_review_batch.py` et ses tests sont conservés comme outil de sélection facultatif. Son export par défaut va dans `tmp/question_bank_selection_proposal.csv`, sans remplacer le lot M4. Les 33 Not_Documented à score élevé sont communs aux deux sélections.
+Une seule liste fait référence pour l'annotation : `LOT_40_A_ANNOTER.csv` (mêmes 40 qid que sa représentation JSONL). La révision 2 corrige les 7 compléments après la revue de Hadil ; les 33 Not_Documented prioritaires restent inchangés. La répartition globale reste 15 FR / 15 EN / 10 AR. Le CSV concurrent de #21 est retiré dans cette branche ; le script `select_review_batch.py` et ses tests sont conservés comme outil de sélection facultatif. Son export par défaut va dans `tmp/question_bank_selection_proposal.csv`, sans remplacer le lot M4.
 
 Le script `compare_gold_versions.py` de #22 et son tableau avant/après sont conservés. Ils concordent avec le diagnostic M4. Le champ `gold_pages_semantics` reste sur DEV001/DEV004 uniquement ; les statuts humains sont inchangés.
 
@@ -16,11 +16,11 @@ Les questions, références, labels, statuts humains, DEV core, calibration et t
 
 ## Lot prioritaire de 40 questions
 
-`LOT_40_A_ANNOTER.csv` est un échange CSV UTF-8 compatible avec le tableau de Hadil. `lot_40_candidates.jsonl` en est la version structurée. Les 33 questions étiquetées Not_Documented dans la tranche haute sont toutes retenues, puis 7 questions pratiques d'intentions distinctes. Le score sert au tri, jamais à attribuer answerable. Répartition : 15 FR, 15 EN, 10 AR, 40 couples intention/sous-intention distincts. Ce lot ciblé ne permet pas de comparer les performances entre langues.
+`LOT_40_A_ANNOTER.csv` est un échange CSV UTF-8 compatible avec le tableau de Hadil. `lot_40_candidates.jsonl` en est la version structurée. Les 33 questions étiquetées Not_Documented dans la tranche haute sont toutes retenues, puis 7 compléments parmi Answerable/Requires_Administration (étiquettes fournies, non validées), d'intentions distinctes. Le tri privilégie les catégories pratiques, puis la langue et la catégorie les moins représentées dans le lot, puis le score décroissant et le qid. Il ne trie plus les catégories par ordre alphabétique. Les 7 compléments sont arabes car cette langue était moins représentée : 3 vie étudiante/clubs, 2 admission/inscription, 1 emploi du temps, 1 services pratiques. Le score sert au tri, jamais à attribuer answerable. Répartition : 15 FR, 15 EN, 10 AR, 40 couples intention/sous-intention distincts. Ce lot ciblé ne permet pas de comparer les performances entre langues.
 
 Chaque ligne conserve qid, question, proposition top1, extrait, top2/top3, partition et le texte de la page proposée. Ce texte est un candidat à lire, pas une citation approuvée. Renseigner décision, réponse, page réelle, citation exacte, contexte, relecteur et date. Une réponse doit être justifiée dans le bon contexte ESPRIM et dans l'édition concernée. Si la page ne répond pas, chercher ailleurs dans le corpus avant de conclure sans réponse.
 
-Tous les statuts d'usage restent false, answerable et référence restent null, gold_pages/evidence restent vides. Les champs annotation_* sont séparés des labels canoniques. Les propositions top1 touchent 23 sources test_reserved, 9 dev_calibration, 7 excluded et 1 train : ces propositions ne constituent pas une affectation de split. Après annotation, contrôler les recoupements sémantiques, toutes les preuves et les sources avant d'envisager un usage. Ne jamais incorporer une source réservée au test dans l'entraînement ou dans ses négatifs. Les 40 questions ne sont ajoutées à aucun jeu existant.
+Tous les statuts d'usage restent false, answerable et référence restent null, gold_pages/evidence restent vides. Les champs annotation_* sont séparés des labels canoniques. Les propositions top1 de la révision 2 touchent 24 questions test_reserved, 10 dev_calibration, 5 excluded et 1 train : ces propositions ne constituent pas une affectation de split. Après annotation, contrôler les recoupements sémantiques, toutes les preuves et les sources avant d'envisager un usage. Ne jamais incorporer une source réservée au test dans l'entraînement ou dans ses négatifs. Les 40 questions ne sont ajoutées à aucun jeu existant.
 
 ## DOC006 : conserver la provenance et distinguer les usages
 
@@ -32,4 +32,8 @@ Ce correctif ne modifie pas l'index de l'application ni le snapshot review. Pour
 
 ## Reproduction
 
-Depuis la racine : `python -m scripts.membre4.prepare_hadil_followup`. Aucun modèle téléchargé ou entraîné. Les commits d'entrée et empreintes du CSV et du lot sont consignés dans `selection_manifest.json`. Les annotations humaines futures doivent être conservées séparément avant de régénérer le lot.
+Depuis la racine : `python -m scripts.membre4.prepare_hadil_followup`. Aucun modèle téléchargé ou entraîné. Le fichier DEV canonique est seulement lu et vérifié ; il n'est jamais réécrit. Une revue future différente provoque un arrêt, sans effacer son contenu. Le garde-fou du CSV bloque une régénération si des champs humains sont renseignés.
+
+Les sorties CSV/JSONL/JSON sont écrites avec LF explicite. L'entrée scan utilise SHA256 UTF-8 avec seulement CRLF vers LF normalisé, politique consignée dans `selection_manifest.json` ; aucune suppression d'espaces ni parsing JSON pour cette empreinte. Les fichiers livrés restent liés par leurs SHA256 bruts. Les tests simulent les deux encodages de fin de ligne du scan, comparent tous les octets de sortie et vérifient la préservation d'un DEV modifié et d'un CSV annoté. Ce contrôle a été exécuté sous Windows, sans prétendre à une exécution native Linux.
+
+Validation de cette révision : 87 tests et ruff passent. Les annotations humaines futures doivent être conservées séparément avant de régénérer le lot. L'historique Git conserve la première sélection.

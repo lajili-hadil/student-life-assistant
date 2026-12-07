@@ -1,7 +1,8 @@
 {
   "created_on": "2026-12-07",
-  "scan_pr_head": "e8cdce13032d1e387bd191a45d55a5828c39b157",
-  "gold_pr_head": "911ebd750fac74026284a962c51647b6a19693fc",
+  "selection_revision": 2,
+  "scan_pr_head": "a2948aab31a4182a16bdd3afef9c18e2151109c2",
+  "gold_pr_head": "cee25d9e6d9d537a39f8b7e19ef8eb37086f2e8a",
   "n_questions": 40,
   "n_high_not_documented": 33,
   "languages": {
@@ -10,15 +11,22 @@
     "ar": 10
   },
   "top1_partitions": {
-    "test_reserved": 23,
-    "dev_calibration": 9,
-    "excluded": 7,
+    "test_reserved": 24,
+    "dev_calibration": 10,
+    "excluded": 5,
     "train": 1
   },
   "unique_intent_subintent": 40,
-  "input_scan_sha256": "779ae4fcbbf42a6f4a64ce3a6d05b9ae6178f136d1abb56d1f5a1750d7b76daf",
+  "complement_categories": {
+    "Vie étudiante et clubs": 3,
+    "Admission et inscription": 2,
+    "Emploi du temps et organisation": 1,
+    "Services et informations pratiques": 1
+  },
+  "input_scan_hash_policy": "sha256_utf8_crlf_to_lf",
+  "input_scan_sha256": "f6e1931f66de4501c0bb6ea1d2dee950cfc860adfef05ae088510125fe787d0f",
   "files_sha256": {
-    "LOT_40_A_ANNOTER.csv": "f9a2b8fabd2ef3971840cdfda078eed20481be8de3f0fefe03f6cab33ea2c3fa",
-    "lot_40_candidates.jsonl": "e72f216c26fe535104bbcf95d3698570aa966adf49e652a33080b7ecb04ce405"
+    "LOT_40_A_ANNOTER.csv": "03196340321ec88bb23f1f73213235a2bb26d3273fa85a8482a798fb8adb6dea",
+    "lot_40_candidates.jsonl": "fc1eacb4459b21cefc7fb5ad95696b7d5455c78f18ad1250aaaccbfb9504b528"
   }
 }

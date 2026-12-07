@@ -985,7 +985,12 @@ Introduction
 Refaire la 4ème année!
 Perdre une année mais gagner un diplôme!
  Imposée par les lois en vigueur (CTI)",Présentation ESPRIT du 23 octobre 2024; périmètre ESPRIM validé par l'école selon Achref. Les offres et modalités indicatives de l'édition ne sont pas redatées automatiquement.,[],,,[],[],False,False,False,pending,unassigned_question_pool,,,,,
-WEB-AR-224376d323d5,ar,Admission et inscription,admission_conditions,bac_sport,هل تُقبل باكالوريا رياضة في المرحلة التحضيرية؟,Liste des baccalauréats acceptés,Answerable,moyen,0.5386,DOC014,1,Règles du cycle préparatoire extrait web,test_reserved,"SOURCE : https://www.esprim.tn/formation/cycle-preparatoire Collecte : 20 novembre 2026 Extraction des chaînes textuelles du composant public ; ordre technique, sans garantie de mise en page. Ne concerne pas le règlement du cycle ingénieur. Le cycle préparatoire permet à des bacheliers scientifiques",DOC014 p1 (0.50),DOC004 p3 (0.47),,,,34,"Complément pratique, intention distincte","SOURCE : https://www.esprim.tn/formation/cycle-preparatoire
+WEB-AR-7493637161b6,ar,Vie étudiante et clubs,student_club_engagement,club_activity_or_event_participation,هل يوجد نادي مختص في الروبوتيك في ESPRIM؟,"Club directory, areas of activity, event announcements and participation arrangements",Answerable,haut,0.6221,DOC008,5,Clubs et activités ESPRIM,test_reserved,"1) Training: Meca ESPRIM Workshop – Introduction to Digital Fabrication 2) Yassima Club:Arts, Painting … 3) ESPRIMROBOTS Club Training",DOC008 p1 (0.60),DOC002 p1 (0.56),,,,34,"Complément pratique, intention distincte","1) Training: Meca ESPRIM Workshop – Introduction to Digital Fabrication
+2) Yassima Club:Arts, Painting.....
+3) ESPRIMROBOTS Club Training",Source clubs validée par l'école selon Achref. Conserver la période imprimée 2025-2026 et ne pas transformer les événements historiques en événements futurs.,[],,,[],[],False,False,False,pending,unassigned_question_pool,,,,,
+WEB-AR-d42621422e11,ar,Vie étudiante et clubs,student_life_participation,club_event_or_student_activity,كيفاش ننضم إلى نادي SciData أو نادي آخر في المدرسة؟,"Club directory, membership contacts, event calendar and participation conditions",Requires_Administration,moyen,0.5852,DOC008,2,Clubs et activités ESPRIM,test_reserved,"September: Club Scidata: A mini-training session on September 17, 2025",DOC006 p20 (0.47),DOC008 p1 (0.45),,,,35,"Complément pratique, intention distincte","September:
+Club Scidata: A mini-training session on September 17, 2025",Source clubs validée par l'école selon Achref. Conserver la période imprimée 2025-2026 et ne pas transformer les événements historiques en événements futurs.,[],,,[],[],False,False,False,pending,unassigned_question_pool,,,,,
+WEB-AR-a0fa9c250eef,ar,Admission et inscription,admission_information,eligibility_documents_or_registration,ما هي شروط الترشح للدراسة في المرحلة التحضيرية بـ ESPRIM؟,"Admission criteria, application documents, registration steps, fees and payment information",Requires_Administration,haut,0.677,DOC014,1,Règles du cycle préparatoire extrait web,test_reserved,"SOURCE : https://www.esprim.tn/formation/cycle-preparatoire Collecte : 20 novembre 2026 Extraction des chaînes textuelles du composant public ; ordre technique, sans garantie de mise en page. Ne concerne pas le règlement du cycle ingénieur. Le cycle préparatoire permet à des bacheliers scientifiques",DOC003 p2 (0.67),DOC002 p1 (0.67),,,,36,"Complément pratique, intention distincte","SOURCE : https://www.esprim.tn/formation/cycle-preparatoire
 Collecte : 20 novembre 2026
 Extraction des chaînes textuelles du composant public ; ordre technique, sans garantie de mise en page. Ne concerne pas le règlement du cycle ingénieur.
 Le cycle préparatoire permet à des bacheliers scientifiques et techniques d’intégrer l’ESPRIM à l’issue du baccalauréat. Les études en cycle préparatoire à l’ESPRIM portent sur des enseignements scientifiques et techniques d’une durée de deux années. On distingue trois filières : Mathématiques et Physiques (MP),Physique et Chimie (PC) et Technologique (T). Il s’agit d’une formation conforme au programme national de deux ans étalée sur quatre semestres. Au cours de cette formation est pratiquée une pédagogie visant à développer chez l’étudiant les capacités d’analyse que requièrent des études en cycle d’ingénieur.
@@ -996,103 +1001,56 @@ Le conseil de classes se réunit à l’issue de chaque semestre pour évaluer l
 En vertu du décret n° 2002 -1838 du 12 août 2002, fixant le régime des études et des examens dans les cycles préparatoires aux études d’ingénieur, la présence à tous les enseignements est obligatoire. Par ailleurs les étudiants doivent suivre leurs études dans les classes où ils sont inscrits conformément aux listes nominatives. Les étudiants sont tenus à respecter leur emploi du temps et à veiller d’être à l’heure à toutes les séances. Tous les étudiants retardataires ne seront pas acceptés en classe. IL est également porté à la connaissance des étudiants que toute absence non justifiée est sanctionnée par un avertissement et que trois avertissements entraînent la comparution de l’intéressé devant le conseil de discipline de l’école. Cependant, tout étudiant ayant fait l’objet d’agissements incorrects ou d’un manquement quelconque aux obligations universitaires perd le bénéfice d’un rachat éventuel par le conseil de classe lors des délibérations des résultats de fin d’année.
 La participation des étudiants des deuxièmes années MP, PC et TECHNO aux concours nationaux d’entrée aux cycles de formation d’ingénieurs n’est pas automatique. Seuls les étudiants répondant à des conditions de niveau scientifique et d’assiduité dans les études, sont autorisés à s’inscrire à ces concours. Ces conditions sont fixées chaque année par le conseil de classe.
 Admission au cycle de formation d’ingénieur à l’ESPRIM Intégration d’une école d’ingénieurs nationale ou étrangère sous réserve d’admission au concours d’accès.","Export textuel partiel, pas de PDF officiel. Les valeurs du tableau des pondérations sont absentes de cet export; ne pas les reconstruire implicitement.",[],,,[],[],False,False,False,pending,unassigned_question_pool,,,,,
-WEB-AR-4233ea3aa186,ar,Admission et inscription,admission_conditions,transfert_public_prive,هل يمكن لطالب في جامعة عمومية الانتقال إلى ESPRIM في منتصف مساره؟,Conditions de transfert entrant,Requires_Administration,haut,0.6314,DOC014,1,Règles du cycle préparatoire extrait web,test_reserved,"Cependant, tout étudiant ayant fait l’objet d’agissements incorrects ou d’un manquement quelconque aux obligations universitaires perd le bénéfice d’un rachat éventuel par le conseil de classe lors des délibérations des résultats de fin d’année. La participation des étudiants des deuxièmes années MP",DOC003 p2 (0.62),DOC002 p1 (0.61),,,,35,"Complément pratique, intention distincte","SOURCE : https://www.esprim.tn/formation/cycle-preparatoire
-Collecte : 20 novembre 2026
-Extraction des chaînes textuelles du composant public ; ordre technique, sans garantie de mise en page. Ne concerne pas le règlement du cycle ingénieur.
-Le cycle préparatoire permet à des bacheliers scientifiques et techniques d’intégrer l’ESPRIM à l’issue du baccalauréat. Les études en cycle préparatoire à l’ESPRIM portent sur des enseignements scientifiques et techniques d’une durée de deux années. On distingue trois filières : Mathématiques et Physiques (MP),Physique et Chimie (PC) et Technologique (T). Il s’agit d’une formation conforme au programme national de deux ans étalée sur quatre semestres. Au cours de cette formation est pratiquée une pédagogie visant à développer chez l’étudiant les capacités d’analyse que requièrent des études en cycle d’ingénieur.
-Les enseignements en cycles préparatoires à ESPRIT Monastir se déroulent sur 28 semaines pour la première année et la deuxième année pour chacune des filières. Ces enseignements sont dispensés sous forme de cours, travaux dirigés et travaux pratiques selon les volumes horaires hebdomadaires et les coefficients indiqués dans les tableaux ci-après.​
-Le degré d’assimilation des différentes notions abordées est contrôlé à chaque semestre de façon régulière et continue. Pour chacune des matières enseignées, il est organisé au moins un test de contrôle, un devoir surveillé, et un examen final pour chaque semestre. De même, les enseignements pratiques sont évalués sur la base d’un contrôle continu. Le calendrier de contrôle des connaissances est fixé par l’administration au début de chaque année. A la fin de chaque semestre, la moyenne des notes de l’étudiant pour les matières enseignées, est calculée selon les pourcentages de pondération suivants:
-La moyenne annuelle pour chacune des deux années de formation est calculée en affectant aux moyennes semestrielles les coefficients suivants :
-Le conseil de classes se réunit à l’issue de chaque semestre pour évaluer les résultats des étudiants cas par cas. Il décide en fonction de la moyenne annuelle et des aptitudes de l’étudiant en cours d’année du passage de la première année à la deuxième année du cycle préparatoire. Il a également la latitude d’affecter la note zéro à toute absence à une épreuve de contrôle continu ou d’examen trimestriel.
-En vertu du décret n° 2002 -1838 du 12 août 2002, fixant le régime des études et des examens dans les cycles préparatoires aux études d’ingénieur, la présence à tous les enseignements est obligatoire. Par ailleurs les étudiants doivent suivre leurs études dans les classes où ils sont inscrits conformément aux listes nominatives. Les étudiants sont tenus à respecter leur emploi du temps et à veiller d’être à l’heure à toutes les séances. Tous les étudiants retardataires ne seront pas acceptés en classe. IL est également porté à la connaissance des étudiants que toute absence non justifiée est sanctionnée par un avertissement et que trois avertissements entraînent la comparution de l’intéressé devant le conseil de discipline de l’école. Cependant, tout étudiant ayant fait l’objet d’agissements incorrects ou d’un manquement quelconque aux obligations universitaires perd le bénéfice d’un rachat éventuel par le conseil de classe lors des délibérations des résultats de fin d’année.
-La participation des étudiants des deuxièmes années MP, PC et TECHNO aux concours nationaux d’entrée aux cycles de formation d’ingénieurs n’est pas automatique. Seuls les étudiants répondant à des conditions de niveau scientifique et d’assiduité dans les études, sont autorisés à s’inscrire à ces concours. Ces conditions sont fixées chaque année par le conseil de classe.
-Admission au cycle de formation d’ingénieur à l’ESPRIM Intégration d’une école d’ingénieurs nationale ou étrangère sous réserve d’admission au concours d’accès.","Export textuel partiel, pas de PDF officiel. Les valeurs du tableau des pondérations sont absentes de cet export; ne pas les reconstruire implicitement.",[],,,[],[],False,False,False,pending,unassigned_question_pool,,,,,
-WEB-AR-85b9a4339e68,ar,Admission et inscription,admission_conditions,licence_appliquee_electronique,هل يمكنني التسجيل في السنة الثالثة بعد إجازة تطبيقية في الإلكترونيك؟,Conditions d'accès en 3ème année,Answerable,moyen,0.5576,DOC006,3,Présentation mobilité ESPRIT,excluded,"3 Introduction • Mobilités des étudiants,formationd’ingénieurs Longues: double-diplôme (1,5 ans, DD) Notre étudiant(e) intègre l’école partenaire au semestre 8  Il y passe 3 semestres  1ère expérience avec Polytech Nice  Option Sleam",DOC006 p2 (0.52),DOC014 p1 (0.51),,,,36,"Complément pratique, intention distincte","3
-Introduction
-• Mobilités des étudiants,formationd’ingénieurs
-Longues: double-diplôme (1,5 ans, DD)
-Notre étudiant(e) intègre l’école partenaire au semestre 8
- Il y passe 3 semestres
- 1ère expérience avec Polytech Nice
- Option Sleam",Présentation ESPRIT du 23 octobre 2024; périmètre ESPRIM validé par l'école selon Achref. Les offres et modalités indicatives de l'édition ne sont pas redatées automatiquement.,[],,,[],[],False,False,False,pending,unassigned_question_pool,,,,,
-WEB-AR-8eefcf9ea584,ar,Admission et inscription,admission_conditions,admission_4eme_annee,عندي ماجستير M1، هل نجم ندخل مباشرة للسنة الرابعة هندسة؟,Conditions d'accès en 4ème année,Answerable,moyen,0.5799,DOC006,4,Présentation mobilité ESPRIT,excluded,"4 Introduction • Mobilités des étudiants,formationen mastère Faire M1 puis M2 Perdre une année (refaire le niveau bac+4) Faire directement M2 • Double-diplôme: Mastère (école partenaire)+ Ingénieur (Esprit)",DOC006 p38 (0.55),DOC005 p4 (0.52),,,,37,"Complément pratique, intention distincte","4
-Introduction
-• Mobilités des étudiants,formationen mastère
-Faire M1 puis M2
-Perdre une année (refaire le niveau bac+4)
-Faire directement M2
-• Double-diplôme: Mastère (école partenaire)+ Ingénieur
-(Esprit)",Présentation ESPRIT du 23 octobre 2024; périmètre ESPRIM validé par l'école selon Achref. Les offres et modalités indicatives de l'édition ne sont pas redatées automatiquement.,[],,,[],[],False,False,False,pending,unassigned_question_pool,,,,,
-WEB-AR-b7f93e668158,ar,Admission et inscription,admission_conditions,admission_2eme_annee_prepa,نجحت في السنة الأولى تحضيري في مؤسسة أخرى، هل يمكنني التسجيل مباشرة في السنة الثانية؟,Conditions d'accès en 2ème année,Answerable,moyen,0.5465,DOC014,1,Règles du cycle préparatoire extrait web,test_reserved,"Cependant, tout étudiant ayant fait l’objet d’agissements incorrects ou d’un manquement quelconque aux obligations universitaires perd le bénéfice d’un rachat éventuel par le conseil de classe lors des délibérations des résultats de fin d’année. La participation des étudiants des deuxièmes années MP",DOC006 p38 (0.49),DOC006 p4 (0.49),,,,38,"Complément pratique, intention distincte","SOURCE : https://www.esprim.tn/formation/cycle-preparatoire
-Collecte : 20 novembre 2026
-Extraction des chaînes textuelles du composant public ; ordre technique, sans garantie de mise en page. Ne concerne pas le règlement du cycle ingénieur.
-Le cycle préparatoire permet à des bacheliers scientifiques et techniques d’intégrer l’ESPRIM à l’issue du baccalauréat. Les études en cycle préparatoire à l’ESPRIM portent sur des enseignements scientifiques et techniques d’une durée de deux années. On distingue trois filières : Mathématiques et Physiques (MP),Physique et Chimie (PC) et Technologique (T). Il s’agit d’une formation conforme au programme national de deux ans étalée sur quatre semestres. Au cours de cette formation est pratiquée une pédagogie visant à développer chez l’étudiant les capacités d’analyse que requièrent des études en cycle d’ingénieur.
-Les enseignements en cycles préparatoires à ESPRIT Monastir se déroulent sur 28 semaines pour la première année et la deuxième année pour chacune des filières. Ces enseignements sont dispensés sous forme de cours, travaux dirigés et travaux pratiques selon les volumes horaires hebdomadaires et les coefficients indiqués dans les tableaux ci-après.​
-Le degré d’assimilation des différentes notions abordées est contrôlé à chaque semestre de façon régulière et continue. Pour chacune des matières enseignées, il est organisé au moins un test de contrôle, un devoir surveillé, et un examen final pour chaque semestre. De même, les enseignements pratiques sont évalués sur la base d’un contrôle continu. Le calendrier de contrôle des connaissances est fixé par l’administration au début de chaque année. A la fin de chaque semestre, la moyenne des notes de l’étudiant pour les matières enseignées, est calculée selon les pourcentages de pondération suivants:
-La moyenne annuelle pour chacune des deux années de formation est calculée en affectant aux moyennes semestrielles les coefficients suivants :
-Le conseil de classes se réunit à l’issue de chaque semestre pour évaluer les résultats des étudiants cas par cas. Il décide en fonction de la moyenne annuelle et des aptitudes de l’étudiant en cours d’année du passage de la première année à la deuxième année du cycle préparatoire. Il a également la latitude d’affecter la note zéro à toute absence à une épreuve de contrôle continu ou d’examen trimestriel.
-En vertu du décret n° 2002 -1838 du 12 août 2002, fixant le régime des études et des examens dans les cycles préparatoires aux études d’ingénieur, la présence à tous les enseignements est obligatoire. Par ailleurs les étudiants doivent suivre leurs études dans les classes où ils sont inscrits conformément aux listes nominatives. Les étudiants sont tenus à respecter leur emploi du temps et à veiller d’être à l’heure à toutes les séances. Tous les étudiants retardataires ne seront pas acceptés en classe. IL est également porté à la connaissance des étudiants que toute absence non justifiée est sanctionnée par un avertissement et que trois avertissements entraînent la comparution de l’intéressé devant le conseil de discipline de l’école. Cependant, tout étudiant ayant fait l’objet d’agissements incorrects ou d’un manquement quelconque aux obligations universitaires perd le bénéfice d’un rachat éventuel par le conseil de classe lors des délibérations des résultats de fin d’année.
-La participation des étudiants des deuxièmes années MP, PC et TECHNO aux concours nationaux d’entrée aux cycles de formation d’ingénieurs n’est pas automatique. Seuls les étudiants répondant à des conditions de niveau scientifique et d’assiduité dans les études, sont autorisés à s’inscrire à ces concours. Ces conditions sont fixées chaque année par le conseil de classe.
-Admission au cycle de formation d’ingénieur à l’ESPRIM Intégration d’une école d’ingénieurs nationale ou étrangère sous réserve d’admission au concours d’accès.","Export textuel partiel, pas de PDF officiel. Les valeurs du tableau des pondérations sont absentes de cet export; ne pas les reconstruire implicitement.",[],,,[],[],False,False,False,pending,unassigned_question_pool,,,,,
-WEB-AR-beb77987682b,ar,Admission et inscription,admission_conditions,bac_non_scientifique,هل يقبلون الحاصلين على باكالوريا آداب أو اقتصاد في المدرسة؟,Types de baccalauréat acceptés,Answerable,moyen,0.5135,DOC004,3,Extrait du règlement interne ESPRIM,test_reserved,▪ 30 % de réduction pour les élèves ayant une moyenne supérieure à 15/20 et classés premiers de leur classe. ▪ 15 % de réduction pour les élèves classés premiers de leur classe ayant une moyenne inférieure à 15/20. Une décision du Conseil de Discipline pourrait annuler l’attribution de la bourse. Ar,DOC014 p1 (0.50),DOC004 p1 (0.49),,,,39,"Complément pratique, intention distincte","ECOLE SUPERIEURE PRIVEE
-D’INGENIEURS DE MONASTIR Règlement interne pour les étudiants
-© 2018ECOLE SUPERIEURE PRIVEE D’INGENIEURS DE MONASTIR Page | 3/2
-▪ se présenter impérativement sur le lieu d’examen 10 minutes au moins avant le début des épreuves,
-▪ avoir sur lui toutes les pièces nécessaires à son identification (carte d’étudiant impérative),
-▪ signer la liste d’appel ,
-▪ s’installer à la place réservée en cas de numérotation des places ,
-▪ n’utiliser que les copies et les brouillons mis à sa disposition par l’administration ,
-▪ remettre sa copie à l’heure indiquée pour la fin des épreuves.
-▪ L’étudiant ne doit pas :
-▪ conserver près de lui dans la salle d’examen cartable ou sac pouvant contenir cours et fiches ,
-▪ utiliser tout mode de conservation d’informations non autorisé (papier, machines programmables) ,
-▪ utiliser tout mode de communication avec l’extérieur ,
-▪ quitter la salle d’examen et ce :
-* avant 30 minutes au minimum depuis le début de l’épreuve ,
-* sans avoir émargé en face de son nom po ur la remise de copie ,
-▪ rester dans la salle d’examen une fois sa copie remise.
-Article 19 – L’accès de la salle d’examen reste autorisé à tout étudiant retardataire qui se présente après le début réel
-de l’épreuve affiché au tableau par les surveillants, uniquement si le retard n’excède pas 20 minutes. Aucun
-temps supplémentaire de composition ne sera donné au candidat concerné.
-Article 20– Toute absence à l’une des épreuves de l’examen final est sanctionnée par une note égale à zéro.
-Article 21– Les formations dispensées à l' ESPRIM sont complétées par des stages professionnels obligatoires. Dans les
-filières d’ingénieurs, deux stages professionnels sont prévus en première et en deuxième année ainsi qu’un
-Projet de Fin d’Etudes (PFE) en troisième année.
-Article 22 – Au terme de chaque stage, l’élève doit présenter un rapport qui est évalué par un jury dont la composition
-est fixée par le directeur de l’école sur proposition du département concerné. Tout stage donne lieu à
-appréciation du stagiaire par l’organisme d’ac cueil. Tout stage, déclaré non concluant par le jury, nécessite
-un stage de remplacement effectué et évalué dans les mêmes conditions. Une note est attribuée à l’élève
-par le jury. Elle vaut validation du stage.
-Article 23– Le PFE est soutenu devant un jury désigné par le directeur de l’école, sur proposition du directeur du
-département concerné. Ne sont autorisés à soutenir le PFE que les élèves ingénieurs ayant réussi aux
-examens de la troisième année et ayant obtenu la validation de tous les stages. Toute forme de plagias ou
-de reprise intégrale de publications académiques antécédentes relevées par le jury des PFE entrainent
-l’invalidation du travail et par là l’interdiction de sa soutenance.
-Article 24 – Les étudiants n’ayant pas validé leurs stages professionnels ou n’ayant pas soutenu avec succès leur PFE
-peuvent bénéficier d’une prolongation pouvant aller jusqu’à six m ois, à condition que la soutenance ne se
-déroule pas après le 31 Décembre de l’année en cours.
-Article 25 – Pour encourager l’excellence, l’École peut accorder des bourses après avis du Conseil Scientifique,
-Des réductions des frais de scolarité sont accordées annuellement aux étudiants les plus méritants sous
-forme de réduction des frais d’inscription l’année suivante, aux premiers de chaque classe, avec les taux
-de réduction suivants :
-▪ 30 % de réduction pour les élèves ayant une moyenne supérieure à 15/20 et classés premiers de
-leur classe.
-▪ 15 % de réduction pour les élèves classés premiers de leur classe ayant une moyenne inférieure à
-15/20.
-Une décision du Conseil de Discipline pourrait annuler l’attribution de la bourse.
-Article 26 – Il est rigoureusement interdit à tout public (personnels et étudiants) de fumer, comme dans tout lieu public,
-à l’intérieur de l’ensemble des bâtiments (y compris hall d’entrée, escaliers, couloirs, toilettes).
-Article 27 – Il est interdit de se restaurer (boissons comprises) dans les laboratoires, les salles d’enseigne ment ainsi que
-la bibliothèque. L’utilisation des téléphones portables est interdite, en réception tout comme en émission,
-dans ces salles.
-Article 28 – Le respect de l’autre, une attitude tolérante et respectueuse des différences sociales, humaines et
-philosophiques de chacun sont une obligation pour tous. La politesse, le respect des enseignants, du
-personnel de l’Ecole, et des étudiants comme de l’environnement, du matériel et des biens propriété de
-l'Ecole sont également des devoirs de citoyenneté.
-Article 29 - Toute personne tenue responsable d'un délit (tra nsgression du règlement intérieur, dégradation du matériel
-et des équipements, comportement répréhensible, ...) s'exposera aux sanctions appropriées (avertissement,
-blâme, exclusion et réparation des dommages).","Actualité confirmée par utilisateur. Titre Extrait, pied de page erroné x/2. Montants/réductions à confirmer avec le financier.",[],,,[],[],False,False,False,pending,unassigned_question_pool,,,,,
-WEB-AR-846cba80fc56,ar,Admission et inscription,admission_documents,documents_internationaux,ما هي الوثائق المطلوبة لتسجيل طالب أجنبي في المدرسة؟,Pièces exigées pour un candidat international,Not_Documented,moyen,0.5245,DOC004,3,Extrait du règlement interne ESPRIM,test_reserved,"© 2018ECOLE SUPERIEURE PRIVEE D’INGENIEURS DE MONASTIR Page | 3/2 ▪ se présenter impérativement sur le lieu d’examen 10 minutes au moins avant le début des épreuves, ▪ avoir sur lui toutes les pièces nécessaires à son identification (carte d’étudiant impérative), ▪ signer la liste d’appel , ▪ s’inst",DOC004 p1 (0.50),DOC004 p2 (0.49),,,,40,"Complément pratique, intention distincte","ECOLE SUPERIEURE PRIVEE
+WEB-AR-c918f127dd37,ar,Emploi du temps et organisation,schedule,volume_horaire_prepa,كم ساعة دراسة في الأسبوع في المرحلة التحضيرية؟,Volume horaire hebdomadaire en prépa,Answerable,haut,0.6466,IMG005,1,Plan préparatoire chimie1,test_reserved,Transcription visuelle de chimie1.58cefff8.png matière : Mathématiques ; volume horaire hebdomadaire : 10h00 ; cours : 06h00 ; TD : 04h00 ; coefficient : 10 ; durée épreuve : 04h00 matière : Physique ; volume horaire hebdomadaire : 09h00 ; cours : 05h00 ; TD : 02h00 ; TP : 02h00 ; coefficient : 10 ;,DOC014 p1 (0.64),IMG003 p1 (0.64),,,,37,"Complément pratique, intention distincte","Transcription visuelle de chimie1.58cefff8.png
+Colonnes : matière | volume horaire hebdomadaire | cours | TD | TP | coefficient | durée épreuve
+Mathématiques | 10h00 | 06h00 | 04h00 | . | 10 | 04h00
+Physique | 09h00 | 05h00 | 02h00 | 02h00 | 10 | 03h00
+Chimie | 06h00 | 03h45 | 01h15 | 01h00 | 6 | 03h00
+Français | 02h00 | 02h00 | . | . | 3 | 02h00
+Anglais | 02h00 | 02h00 | . | . | 3 | 02h00
+Informatique | 02h00 | 01h00 | 01h00 | . | 4 | 02h00
+Systèmes techniques automatisés | 03h00 | 01h40 | 00h50 | 00h30 | 5 | 03h00
+Total | 34h00 | 21h25 | 09h05 | 03h30 | 41 | ",Transcription visuelle assistée par IA à relire. Répartition annuelle; pas de semestre explicite.,[],,,[],[],False,False,False,pending,unassigned_question_pool,,,,,
+WEB-AR-b474c20c9ba4,ar,Services et informations pratiques,school_services_and_access,contact_location_or_digital_service,كيفاش نتصل بـ ESPRIM بالتليفون أو بالبريد الإلكتروني؟,"Official contact details, portal links, technical support and available student services",Answerable,haut,0.6006,DOC003,2,Demande et proposition PFE,dev_calibration,"Adresse : ESPRIT Monastir Boulevard de l'Environnement BP 104 Monastir République 5060, Tunisie. www.esprim.tn Monsieur le Président Directeur Général Objet : Demande de stage PFE Cher(e) Madame, Monsieur, L’Ecole Supérieure Privée d’Ingénieurs de Monastir ( ESPRIM), est un établissement d’enseignem",DOC003 p1 (0.59),DOC003 p3 (0.58),,,,38,"Complément pratique, intention distincte","ECOLE SUPERIEURE PRIVEE D’INGENIEURSDE MONASTIR
+Agrément [2014-04]
+Adresse : ESPRIT Monastir Boulevard de l'Environnement BP 104 Monastir République
+5060, Tunisie.
+Tél.: (+216) 73 500 200 - 94 840 200
+www.esprim.tn
+Monsieur le Président Directeur Général
+Objet : Demande de stage PFE
+Cher(e) Madame, Monsieur,
+L’Ecole Supérieure Privée d’Ingénieurs de Monastir ( ESPRIM), est un établissement
+d’enseignement supérieur privé ayant pour objet principal la formation d’ingénieurs (Bac+5)
+dans plusieurs spécialités, à savoir :
+▪ Génie Informatique
+▪ Génie Mécatronique
+▪ Génie Electrique : Systèmes Automatisés et Maintenance Industrielle (SAMI)
+▪ Génie Electrique : Spécialité : Electronique Embarquée et Télécoms (EET)
+▪ Génie Industriel
+Cette formation contribue à fournir aux entreprises des ingénieurs qualifiés dans les
+différentes spécialités.
+Cette formation contribue à fournir aux entreprises des ingénieurs qualifiés dans les
+différentes spécialités. Notre objectif consiste à former des ingénieurs opérationnels dès leur
+sortie de l’école. C’est dans ce but que nous encourageons nos étudiants à mettre en pratique
+le savoir qu’ils ont acquis au cours de leurs cursus universitaire et de leur permettre une
+meilleure intégration dans le marché du travail. A cet effet, nous comptons sur votre précieuse
+collaboration pour :
+L’étudiant(e) :
+Inscrit(e) en :
+Pour effectuer accueillir à effectuer un projet de fin d’études au cours du second semestre au
+sein de votre honorable société.
+En vous remerciant d'avance de votre précieuse collaboration, nous vous prions d'agréer,
+Monsieur le Président Directeur Général, l'assurance de notre considération distinguée.
+Direction des études","Page 1 annonce une fiche accord page 3, laquelle est une proposition de sujet.",[],,,[],[],False,False,False,pending,unassigned_question_pool,,,,,
+WEB-AR-8efa33a49d12,ar,Vie étudiante et clubs,events,annonces_evenements,كيف أعرف بالفعاليات القادمة قبل موعدها؟,Canal d'annonce des événements,Answerable,moyen,0.528,DOC008,6,Clubs et activités ESPRIM,test_reserved,"november:  A General Assembly to be held online on Tuesday, November 12, at 8:00 PM.  A Cybersecurity Workshop scheduled for Friday, November 15, from 1:00 PM to 4:00 PM at the ESPRIM library.  IEEE Hackathon – November 29 and 30, 2025: Insight Cybersecurity Hackathon 2025;Securing the Digital En",DOC002 p2 (0.51),DOC006 p43 (0.50),,,,39,"Complément pratique, intention distincte","november:
+ A General Assembly to be held online on Tuesday, November 12, at 8:00 PM.
+ A Cybersecurity Workshop scheduled for Friday, November 15, from 1:00 PM to 4:00 PM at the ESPRIM
+library.
+ IEEE Hackathon – November 29 and 30, 2025: Insight Cybersecurity Hackathon 2025;Securing the Digital
+Environment of a Small Business
+IEEE",Source clubs validée par l'école selon Achref. Conserver la période imprimée 2025-2026 et ne pas transformer les événements historiques en événements futurs.,[],,,[],[],False,False,False,pending,unassigned_question_pool,,,,,
+WEB-AR-113b680af21c,ar,Admission et inscription,admission_support,application_status_or_special_case,هل يمكن الترشح إلى ESPRIM إذا تحصلت على البكالوريا منذ عدة سنوات؟,"Application channel, eligibility for special cases, application status, required documents and current admission calendar",Requires_Administration,haut,0.6373,DOC004,3,Extrait du règlement interne ESPRIM,test_reserved,"Article 21– Les formations dispensées à l' ESPRIM sont complétées par des stages professionnels obligatoires. Dans les filières d’ingénieurs, deux stages professionnels sont prévus en première et en deuxième année ainsi qu’un Projet de Fin d’Etudes (PFE) en troisième année. Article 22 – Au terme de ",DOC014 p1 (0.63),DOC014 p1 (0.62),,,,40,"Complément pratique, intention distincte","ECOLE SUPERIEURE PRIVEE
 D’INGENIEURS DE MONASTIR Règlement interne pour les étudiants
 © 2018ECOLE SUPERIEURE PRIVEE D’INGENIEURS DE MONASTIR Page | 3/2
 ▪ se présenter impérativement sur le lieu d’examen 10 minutes au moins avant le début des épreuves,

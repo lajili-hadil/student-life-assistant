@@ -1,8 +1,12 @@
 import csv
 import hashlib
 import json
+import shutil
 from pathlib import Path
 
+import pytest
+
+from scripts.membre4 import prepare_hadil_followup as followup
 from src.evaluation.m4_eval import readl
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,3 +45,63 @@ def test_priority_lot_is_unlabelled_and_bound_to_input():
         assert not any(row[k] for k in ["approved_for_training", "approved_for_calibration", "approved_for_final_test"])
     for name, digest in manifest["files_sha256"].items():
         assert hashlib.sha256((folder / name).read_bytes()).hexdigest() == digest
+    complements = rows[33:]
+    assert len({r["category"] for r in complements}) >= 4
+    assert all(r["submitted_answerability"] in {"Answerable", "Requires_Administration"} for r in complements)
+    assert manifest["input_scan_sha256"] == followup.normalized_text_sha256(
+        ROOT / "docs/results/question_bank_scan/scan_a_relire.csv")
+
+
+def prepare_fixture(tmp_path, monkeypatch):
+    for name in ["data/evaluation/dev/questions_dev.jsonl",
+                 "data/evaluation/dev/review/questions_dev_review_v1.jsonl",
+                 "data/corpus/pages_review.jsonl",
+                 "data/question_bank/esprim_web_2026-12-04/questions_candidates.jsonl",
+                 "docs/results/question_bank_scan/scan_a_relire.csv",
+                 "docs/results/dev_review_k20/bge-m3__cs300_ov50_ctx/predictions_m4.jsonl"]:
+        dest = tmp_path / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / name, dest)
+    monkeypatch.setattr(followup, "ROOT", tmp_path)
+    monkeypatch.setattr(followup, "OUT", tmp_path / "generated")
+    return tmp_path / "data/evaluation/dev/review/questions_dev_review_v1.jsonl"
+
+
+def test_reproduction_lf_crlf_input_has_identical_outputs_and_never_writes_dev(tmp_path, monkeypatch):
+    canonical = prepare_fixture(tmp_path, monkeypatch)
+    original = canonical.read_bytes()
+    scan = tmp_path / "docs/results/question_bank_scan/scan_a_relire.csv"
+    lf = scan.read_bytes().replace(b"\r\n", b"\n")
+    outputs = []
+    for raw in [lf, lf.replace(b"\n", b"\r\n")]:
+        scan.write_bytes(raw)
+        followup.main()
+        outputs.append({p.name: p.read_bytes() for p in followup.OUT.iterdir()})
+        assert canonical.read_bytes() == original
+    assert outputs[0] == outputs[1]
+    assert all(b"\r\n" not in raw for raw in outputs[0].values())
+    # A human edit to DEV must be detected, never overwritten or silently normalized.
+    rows = readl(canonical)
+    rows[0]["question"] += " revue humaine"
+    canonical.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8", newline="\n")
+    edited = canonical.read_bytes()
+    with pytest.raises(AssertionError):
+        followup.main()
+    assert canonical.read_bytes() == edited
+
+
+def test_existing_annotations_block_regeneration(tmp_path, monkeypatch):
+    prepare_fixture(tmp_path, monkeypatch)
+    followup.main()
+    target = followup.OUT / "LOT_40_A_ANNOTER.csv"
+    with target.open(encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    rows[0]["annotation_answer"] = "Réponse relue"
+    with target.open("w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    annotated = target.read_bytes()
+    with pytest.raises(ValueError, match="Annotations présentes"):
+        followup.main()
+    assert target.read_bytes() == annotated

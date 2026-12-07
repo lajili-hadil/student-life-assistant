@@ -15,7 +15,37 @@ OUT = ROOT / "docs/membre4/hadil_followup_2026-12-07"
 
 
 def dump(path, value):
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
+def normalized_text_sha256(path):
+    """Strict UTF-8, only CRLF -> LF; content edits remain detectable."""
+    return hashlib.sha256(path.read_bytes().decode("utf-8").replace("\r\n", "\n").encode("utf-8")).hexdigest()
+
+
+def select_priority_rows(rows):
+    selected = sorted([r for r in rows if r["submitted_answerability"] == "Not_Documented" and r["band"] == "haut"],
+                      key=lambda r: (-float(r["top_score"]), r["qid"]))
+    if len(selected) != 33:
+        raise ValueError("Le scan de référence doit contenir 33 Not_Documented en tranche haute.")
+    taken = {r["qid"] for r in selected}
+    remaining = [r for r in rows if r["qid"] not in taken
+                 and r["submitted_answerability"] in {"Answerable", "Requires_Administration"}]
+    chosen_intents = {(r["intent"], r["sub_intent"]) for r in selected}
+    practical = ("vie", "pratique", "emploi", "inscription", "financ")
+    while len(selected) < 40:
+        languages = Counter(r["language"] for r in selected)
+        categories = Counter(r["category"] for r in selected)
+        options = [r for r in remaining if (r["intent"], r["sub_intent"]) not in chosen_intents]
+        if not options:
+            raise ValueError("Pas assez de compléments distincts admissibles.")
+        r = min(options, key=lambda r: (
+            not any(x in r["category"].lower() for x in practical),
+            languages[r["language"]], categories[r["category"]], -float(r["top_score"]), r["qid"]))
+        selected.append(r)
+        remaining.remove(r)
+        chosen_intents.add((r["intent"], r["sub_intent"]))
+    return selected
 
 
 def main():
@@ -31,19 +61,14 @@ def main():
     path = ROOT / "data/evaluation/dev/review/questions_dev_review_v1.jsonl"
     review = readl(path)
     original = {q["qid"]: q for q in core}
-    for q in review:
-        if q["qid"] == "DEV006":
-            q["gold_pages"] = original["DEV006"]["gold_pages"]
-            q["evidence"] = original["DEV006"]["evidence"]
-            q.pop("annotation_change", None)
-        if q["qid"] in {"DEV001", "DEV004"}:
-            q["gold_pages_semantics"] = "any_accepted_page"
-    path.write_text("".join(json.dumps(q, ensure_ascii=False) + "\n" for q in review), encoding="utf-8")
+    if len(review) != len(original) or {q["qid"] for q in review} != set(original):
+        raise ValueError("DEV canonique différent : revue nécessaire, aucune réécriture automatique.")
     pages = {(p["doc_id"], p["page"]): p for p in readl(ROOT / "data/corpus/pages_review.jsonl")}
     for q in review:
         assert q["question"] == original[q["qid"]]["question"]
         assert q["human_review_status"] == original[q["qid"]]["human_review_status"]
         if q["qid"] in {"DEV001", "DEV004"}:
+            assert q.get("gold_pages_semantics") == "any_accepted_page"
             for e in q["evidence"]:
                 assert " ".join(e["quote"].split()) in " ".join(pages[e["doc_id"], e["page"]]["text"].split())
         elif q["qid"] not in {"DEV001", "DEV004"}:
@@ -58,23 +83,7 @@ def main():
     with scan.open(encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
     bank = {q["qid"]: q for q in readl(ROOT / "data/question_bank/esprim_web_2026-12-04/questions_candidates.jsonl")}
-    selected = sorted([r for r in rows if r["submitted_answerability"] == "Not_Documented" and r["band"] == "haut"],
-                      key=lambda r: (-float(r["top_score"]), r["qid"]))
-    assert len(selected) == 33
-    selected_ids = {r["qid"] for r in selected}
-    # Complement with distinct practical intents. Scores only order the first review batch.
-    remaining = [r for r in rows if r["qid"] not in selected_ids]
-    chosen_intents = {(r["intent"], r["sub_intent"]) for r in selected}
-    practical = ("vie", "pratique", "emploi", "inscription", "financ")
-    while len(selected) < 40:
-        languages = Counter(r["language"] for r in selected)
-        options = [r for r in remaining if (r["intent"], r["sub_intent"]) not in chosen_intents]
-        r = min(options, key=lambda r: (
-            not any(x in r["category"].lower() for x in practical),
-            languages[r["language"]], r["category"], r["intent"], r["qid"]))
-        selected.append(r)
-        remaining.remove(r)
-        chosen_intents.add((r["intent"], r["sub_intent"]))
+    selected = select_priority_rows(rows)
     exports = []
     for i, r in enumerate(selected, 1):
         q = bank[r["qid"]]
@@ -90,19 +99,22 @@ def main():
             annotation_answer="", annotation_quote="", annotation_scope="", reviewer="", reviewed_on=""))
     # This is a machine-readable annotation exchange, retaining the incoming CSV layout.
     with (OUT / "LOT_40_A_ANNOTER.csv").open("w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(exports[0]))
+        writer = csv.DictWriter(f, fieldnames=list(exports[0]), lineterminator="\n")
         writer.writeheader()
         for row in exports:
             writer.writerow({k: json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else v for k, v in row.items()})
-    (OUT / "lot_40_candidates.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in exports), encoding="utf-8")
-    manifest = {"created_on": "2026-12-07", "scan_pr_head": "e8cdce13032d1e387bd191a45d55a5828c39b157",
-                "gold_pr_head": "911ebd750fac74026284a962c51647b6a19693fc",
+    (OUT / "lot_40_candidates.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in exports), encoding="utf-8", newline="\n")
+    manifest = {"created_on": "2026-12-07", "selection_revision": 2,
+                "scan_pr_head": "a2948aab31a4182a16bdd3afef9c18e2151109c2",
+                "gold_pr_head": "cee25d9e6d9d537a39f8b7e19ef8eb37086f2e8a",
                 "n_questions": 40, "n_high_not_documented": 33,
                 "languages": dict(Counter(r["language"] for r in exports)),
                 "top1_partitions": dict(Counter(r["top1_partition"] for r in exports)),
                 "unique_intent_subintent": len({(r["intent"], r["sub_intent"]) for r in exports}),
-                "input_scan_sha256": hashlib.sha256(scan.read_bytes()).hexdigest(),
-                "files_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in OUT.iterdir() if p.suffix in {".csv", ".jsonl"}}}
+                "complement_categories": dict(Counter(r["category"] for r in exports[33:])),
+                "input_scan_hash_policy": "sha256_utf8_crlf_to_lf",
+                "input_scan_sha256": normalized_text_sha256(scan),
+                "files_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(OUT.iterdir()) if p.suffix in {".csv", ".jsonl"}}}
     dump(OUT / "selection_manifest.json", manifest)
     print(json.dumps({"selection": manifest, "metrics": {k: v["metrics"]["all"] for k, v in reports.items()}}, ensure_ascii=False))
 
