@@ -1,0 +1,39 @@
+{
+  "predictions": "docs/results/dev_review_k20/bge-m3__cs300_ov50_ctx/predictions_m4.jsonl",
+  "corpus_id": "ESPRIM-review-d02ed655afad22b4",
+  "before": "data/evaluation/dev/questions_dev.jsonl",
+  "after": "data/evaluation/dev/review/questions_dev_review_v1.jsonl",
+  "before_corpus_id_replaced": [
+    "ESPRIM-core-6470bd3da9b7a6a6"
+  ],
+  "changed_qids": [
+    "DEV001",
+    "DEV004"
+  ],
+  "metrics": {
+    "Avant": {
+      "n_questions": 24,
+      "n_answerable": 18,
+      "n_with_alternative_pages": 0,
+      "hit@1": 0.6111111111111112,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr@10": 0.7962962962962963,
+      "recall@1_m4": 0.6111111111111112,
+      "recall@3_m4": 1.0,
+      "recall@5_m4": 1.0
+    },
+    "Après": {
+      "n_questions": 24,
+      "n_answerable": 18,
+      "n_with_alternative_pages": 2,
+      "hit@1": 0.7222222222222222,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr@10": 0.8518518518518519,
+      "recall@1_m4": 0.6666666666666666,
+      "recall@3_m4": 1.0,
+      "recall@5_m4": 1.0
+    }
+  }
+}
