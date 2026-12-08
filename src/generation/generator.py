@@ -11,6 +11,7 @@ from src.generation.query_rewrite import rewrite_query
 from src.generation.structured_output import parse_answer
 
 DEFAULT_MODEL = "Qwen/Qwen2.5-7B-Instruct"
+QUANT_LEVELS = ("4bit", "8bit", "fp16")
 
 
 class HFGenerator:
@@ -23,15 +24,21 @@ class HFGenerator:
         load_in_4bit: bool = True,
         max_new_tokens: int = 512,
         rewrite: bool = True,
+        quant: str | None = None,
     ) -> None:
         self.model_id = model_id or os.getenv("LLM_MODEL") or DEFAULT_MODEL
         self.device = device
-        self.load_in_4bit = load_in_4bit
+        # quant : 4bit (NF4), 8bit ou fp16 ; load_in_4bit reste accepté pour compatibilité.
+        self.quant = quant or ("4bit" if load_in_4bit else "fp16")
+        if self.quant not in QUANT_LEVELS:
+            raise ValueError(f"quantification inconnue : {self.quant} ({', '.join(QUANT_LEVELS)})")
+        self.load_in_4bit = self.quant == "4bit"
         self.max_new_tokens = max_new_tokens
         self.rewrite = rewrite
         self.name = self.model_id
         self._model: Any = None
         self._tokenizer: Any = None
+        self.last_raw: str | None = None
 
     def _load(self) -> None:
         """Charge le modèle une seule fois ; les dépendances lourdes sont locales."""
@@ -50,19 +57,21 @@ class HFGenerator:
             ) from exc
 
         quantization = None
-        if self.load_in_4bit:
+        if self.quant == "4bit":
             quantization = BitsAndBytesConfig(
                 load_in_4bit=True,
                 bnb_4bit_quant_type="nf4",
-                bnb_4bit_compute_dtype=torch.bfloat16,
+                bnb_4bit_compute_dtype=torch.float16,
                 bnb_4bit_use_double_quant=True,
             )
+        elif self.quant == "8bit":
+            quantization = BitsAndBytesConfig(load_in_8bit=True)
 
         self._tokenizer = AutoTokenizer.from_pretrained(self.model_id)
         if self._tokenizer.pad_token_id is None:
             self._tokenizer.pad_token = self._tokenizer.eos_token
 
-        options: dict[str, Any] = {}
+        options: dict[str, Any] = {"torch_dtype": torch.float16}
         if quantization is not None:
             options["quantization_config"] = quantization
         if self.device is None:
@@ -109,6 +118,7 @@ class HFGenerator:
 
         start = inputs["input_ids"].shape[1]
         raw = self._tokenizer.decode(output[0][start:], skip_special_tokens=True)
+        self.last_raw = raw
         return parse_answer(raw, language, passages)
 
 

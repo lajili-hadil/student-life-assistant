@@ -193,3 +193,31 @@ def test_summarize_and_comparison_table() -> None:
     assert summary["all"]["n"] == 2
     assert summary["latency_ms"]["p95"] == 30.0
     assert "| candidat-a |" in comparison_table("candidat-a", summary)
+
+
+def test_hf_generator_quant_levels() -> None:
+    import pytest
+
+    from src.generation.generator import HFGenerator
+
+    assert HFGenerator(model_id="m", quant="8bit").quant == "8bit"
+    assert HFGenerator(model_id="m", load_in_4bit=False).quant == "fp16"
+    with pytest.raises(ValueError):
+        HFGenerator(model_id="m", quant="2bit")
+
+
+def test_dev_questions_and_refusal_scores() -> None:
+    from scripts.run_dev_generation import (
+        detect_language,
+        load_questions,
+        refusal_scores,
+    )
+
+    questions = load_questions(None)
+    assert len(questions) == 6 and all("gold_pages" in q for q in questions)
+    assert detect_language("كيف أقدم طلب المنحة") == "ar"
+    assert detect_language("The internship is for the students") == "en"
+    assert detect_language("Le stage est pour les étudiants") == "fr"
+    rows = [{"refused": True, "answerable": False}, {"refused": True, "answerable": True},
+            {"refused": False, "answerable": False}]
+    assert refusal_scores(rows) == {"precision": 0.5, "recall": 0.5, "n_unanswerable": 2}
