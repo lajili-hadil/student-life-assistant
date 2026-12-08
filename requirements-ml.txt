@@ -6,6 +6,7 @@ transformers>=4.40
 accelerate>=1.1.0
 datasets>=2.19
 pymupdf>=1.24
-# Génération 4 bits (membre 3)
+# Génération 4 bits et adaptation QLoRA (membre 3)
+peft>=0.11
 bitsandbytes>=0.43
 accelerate>=0.30
