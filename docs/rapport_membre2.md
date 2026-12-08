@@ -96,3 +96,16 @@ Vérificateur NLI mDeBERTa, seuil 0,5, passages = top-5 de `docs/results/dev_rev
 | (2) soutenue par au moins un passage du top-5 | 1,000 | 0,625 | 0,600 | 0,808 |
 
 Lecture : le contenu des réponses est globalement fidèle (81 % des phrases soutenues), surtout en français, mais les citations le sont peu. 13 réponses sur 20 n'ont aucun marqueur [pN], et une phrase non citée compte comme non soutenue en (1). Cas notables : DEV023 (AR) dérive en chinois au milieu de la réponse ; DEV022 aurait dû être refusée (procédure absente des documents) mais reçoit une réponse. Effectifs faibles en EN/AR (4 réponses chacune), à lire avec prudence. Les autres modèles et précisions de Membre 3 seront ajoutés avec le même script.
+
+**Comparaison prompt v2 / adaptateur QLoRA (Membre 3, mêmes 24 questions, même top-5).** Sortie : `docs/results/reranking/taux_mouhib_qlora.json`.
+
+| | Prompt v2 | QLoRA |
+|---|---|---|
+| Réponses gardées (FR/EN/AR) | 20 (12/4/4) | 16 (11/2/3) |
+| Refus | 4 | 8 |
+| (1) soutenue par le passage cité, tout | 0,231 | 0,688 |
+| (1) FR / EN / AR | 0,385 / 0,125 / 0,000 | 0,818 / 0,500 / 0,333 |
+| (2) soutenue par au moins un passage du top-5, tout | 0,808 | 0,750 |
+| (2) FR / EN / AR | 1,000 / 0,625 / 0,600 | 0,818 / 1,000 / 0,333 |
+
+Lecture : QLoRA cite beaucoup mieux (chaque phrase a un [pN], fidélité des citations ×3) et refuse correctement DEV022 et DEV023. En contrepartie, il refuse à tort DEV006 et DEV015, et l'arabe reste faible (DEV016 attribue la signature au service des affaires étudiantes au lieu de l'entreprise). Effectifs EN/AR très petits (2 et 3 réponses).
