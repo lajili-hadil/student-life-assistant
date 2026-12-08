@@ -1,0 +1,71 @@
+Utilisation simultanée et en étroite symbiose des
+techniques du génie mécanique , de l’électronique , de
+l’automatisme et de la micro-informatique afin
+d’envisager de nouveau procédés de concevoir et de
+produire , créer de nouveaux produits plus
+performants et de nouvelle machines ;
+Large spectre de connaissances permettant à
+l’ingénieur d’intervenir dans la conception des
+produits avec une intégration de différentes
+composantes de la partie commande .
+Concevoir , analyser / valider des systèmes mécatroniques
+relevant d’un processus s’intégration de technologies
+hétérogènes ( électronique , mécanique et informatique )
+S’intégrer dans une organisation , l’animer et la faire
+évoluer : engagement et leadership management de projet
+, maitrise d’ouvrage , communication avec des spécialistes
+comme avec des profanes ;
+Prendre en compte des enjeux industriels , économiques
+et professionnels : compétitivité et productivité , innovation
+, propriété intellectuelle et industrielle , respect des
+procédures qualité et sécurité
+l’ingénieur mécatronicien est sollicité dans tous les
+domaines industriels et intervient tout au long du cycle
+de vie des produits industriels à travers les différentes
+phases : recherche et développement, avant projet,
+développement, industrialisation, exploitation et
+production
+GÉNIE MÉCATRONIQUE
+Mathématiques et outils numériques :
+mathématiques, algorithmique et programmation C ,
+Probabilité et statistiques , analyse numérique ,
+recherche opérationnelle , systèmes d’exploitation (
+Linux) , Soft computing , C Embarqué .
+Sciences de l’ingénieur :
+Matériaux et RDM , Thermodynamique , Thermique ,
+conception , Mécanique , Technologie de Fabrication ,
+Mécanique des Fluides , Mécanique vibratoire , CFAO ,
+Turbomachines , électronique , automatique , Mesures
+et Instrumentation , Automates , Programmables
+Industriels, Machines Electriques , Commande des
+Machines Electriques , Traitement du Signal
+Mécatronique :
+Elément de systèmes Mécatronique , Langage de
+description des Circuit Numériques ( VHDL ) ,
+Microprocesseurs et Microcontrôleurs , Convertisseurs
+statiques , Capteurs Industriels et actionneurs ,
+Mécanismes de transmission de puissance ,
+Modélisation et calcul par élément Finis ( CATIA et
+ABACUS ) , Réseaux locaux industriels , Robotique ,
+Périphériques et Techniques d’interfaçage , Filtrage
+numérique et traitement d’images , commande
+numérique des systèmes mécatroniques , fiabilité et
+sureté des systèmes mécatroniques , techniques
+avancées de commande des systèmes mécatroniques ,
+Systèmes automatisés de production , supervision des
+systèmes industriels , systèmes sur puces ( SoC , SoPC ) ,
+technologie de capteurs intelligents , Avionique
+Embarqué , techniques et méthodes de maintenance
+industrielle .
+Approche professionnelle :
+Stages , Projets pédagogiques , conférences et visites ,
+TOEIC , langues ( Anglais , allemand , italien , Espagnol ) ,
+Mini projet , projet professionnel ( PFE ) , certification ,
+création et gestion d’entreprise , gestion de la qualité ,
+organisation et gestion de la production
+.
+www.esprim.tn
+L E S M I S S I O N S
+L E S P O I N T S F O R T S
+L E S D É B O U C H É S
++216 94 840 200Monastir , Tunisie

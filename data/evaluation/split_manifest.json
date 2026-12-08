@@ -1,0 +1,37 @@
+{
+  "train": [
+    "DOC009",
+    "DOC010",
+    "DOC011",
+    "DOC012"
+  ],
+  "validation": [
+    "DOC013"
+  ],
+  "dev_calibration": [
+    "DOC002",
+    "DOC003"
+  ],
+  "test_reserved": [
+    "DOC004",
+    "DOC005",
+    "DOC008",
+    "DOC014",
+    "IMG001",
+    "IMG002",
+    "IMG003",
+    "IMG004",
+    "IMG005",
+    "IMG006"
+  ],
+  "excluded": [
+    "DOC001",
+    "DOC006",
+    "DOC007",
+    "FORM001",
+    "CAP001",
+    "CAP002"
+  ],
+  "status": "proposal_pending_team_review_and_source_validation",
+  "warning": "Translations/paraphrases share intent_group and stay in one split. Test-reserved documents must not generate synthetic training, even for unanswerable questions."
+}

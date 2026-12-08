@@ -1,0 +1,79 @@
+{
+  "calibration_version": "v1-r2",
+  "created_on": "2026-12-04",
+  "corpus_id": "ESPRIM-DOC002-DOC003-7c315cfaca3a",
+  "corpus_id_note": "Identifiant historique du lot conservé ; planned_corpus_id désigne le snapshot core prévu. Correspondance établie par les deux empreintes PDF ; aucun index déjà construit n’est attesté.",
+  "documents": [
+    {
+      "source_id": "DOC002",
+      "file": "data/raw/stages_pfe/stage_perfectionnement_site.pdf",
+      "sha256": "584411fc13bbb0c5b7544c00ed526307a833edc97767f0543d13d1c8411bcab6",
+      "page_count": 3,
+      "source_url": "https://esprim.tn/static/media/DOC-STG-03%20-%20Demande%20de%20stage%20de%20perfectionnement.0d380231.pdf",
+      "local_git_path": "data/raw/stages_pfe/stage_perfectionnement_site.pdf"
+    },
+    {
+      "source_id": "DOC003",
+      "file": "data/raw/stages_pfe/pfe_2025.pdf",
+      "sha256": "8383c2ca40d3481c6374d39892828cf442f5a7e755e646f5dc701d3b09429bb0",
+      "page_count": 3,
+      "source_url": "https://www.esprim.tn/static/media/DOC-STG-01%20-%20Fiche%20Proposition%20PFE%202025.82e250e8.pdf",
+      "local_git_path": "data/raw/stages_pfe/pfe_2025.pdf"
+    }
+  ],
+  "counts": {
+    "total": 30,
+    "answerable": 15,
+    "unanswerable": 15,
+    "per_language": 10
+  },
+  "parent_archive_sha256": "994b3024992547db263460e4bec32e9e9d4fcce741cd2cb66c64dd85cb3eea23",
+  "dataset_annotations_sha256": "02465cd1aec3adb0000811fae4e7af56ddd7bffef3ffc5dedb735f05991688ec",
+  "branch_reported_by_team": "develop",
+  "git_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd",
+  "git_commit_note": "Commit de référence confirmé par Wiem. Son index de calibration sera construit sur ce commit avec CORPUS_SNAPSHOT=core ; construction non déclarée réalisée. PDF vérifiés contre les blobs de ce commit.",
+  "local_pdf_verification": {
+    "commit": "6fd83aa234e1469e0bdb352d4f0bebc59c798d34",
+    "meaning": "PDF locaux et blobs de ce commit strictement identiques aux empreintes R1 ; ne prouve pas le commit du pipeline de Wiem."
+  },
+  "origin": "ai_assisted_requires_human_review",
+  "human_review_status": "approved",
+  "status": "approved_for_calibration_on_frozen_core",
+  "approved_for_calibration": true,
+  "intended_use": "calibrate_refusal_only_not_final_test",
+  "revalidate_on_corpus_change": true,
+  "priority_qids": [
+    "CAL-FR-006",
+    "CAL-FR-007"
+  ],
+  "provenance_note": "Les affirmations datées du 03/12 et du 04/12 dans R1 sont conservées dans l’archive historique, sans être reprises comme confirmation de visite ou d’état actuel. La correspondance fournie évoque également le 19/11. Les empreintes PDF sont vérifiées indépendamment.",
+  "exclusions": [
+    "DOC001",
+    "autres PDF, Excel, règlement, mobilité et captures du projet"
+  ],
+  "dataset_revision": "v1-r2-approved-2026-12-05",
+  "review_provenance": {
+    "achref": "Relecture et accord déclarés sur la R2 envoyée, avant les présentes reformulations.",
+    "wiem": "Accord final explicite sur les 30 annotations et décision commune du 5 décembre, communiqué par Achref.",
+    "final_joint_human_review": "approved_2026-12-05",
+    "changes_not_yet_approved_by_both_reviewers": []
+  },
+  "planned_corpus_id": "ESPRIM-core-6470bd3da9b7a6a6",
+  "planned_snapshot": "core",
+  "reference_commit_confirmed_by": "Wiem SAAFI",
+  "calibration_index": {
+    "status": "planned_not_built",
+    "reference_commit": "2638fe1f8fb3f2a0bba7592714b5ceab3dc23efd",
+    "configuration": {
+      "CORPUS_SNAPSHOT": "core"
+    },
+    "reported_by": "Wiem SAAFI"
+  },
+  "approval_date": "2026-12-05",
+  "approved_by": [
+    "Achref CHABENE",
+    "Wiem SAAFI"
+  ],
+  "approval_record": "docs/membre4/calibration_review_2026-12-05/DECISION_COMMUNE_2026-12-05.json",
+  "annotation_content_sha256": "bbeb7dccb06ba8c393fe597be0e8e57ef40ef4a56aa07ffaf31a809522f66370"
+}

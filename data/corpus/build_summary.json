@@ -1,0 +1,14 @@
+{
+  "raw_files": 23,
+  "sources": 23,
+  "pdf_sources": 12,
+  "page_records": 97,
+  "core_pages": 6,
+  "review_pages": 83,
+  "module_rows": 216,
+  "dev": 24,
+  "calibration": 30,
+  "human_test_written": 0,
+  "core_corpus_id": "ESPRIM-core-6470bd3da9b7a6a6",
+  "review_corpus_id": "ESPRIM-review-d02ed655afad22b4"
+}

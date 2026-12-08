@@ -1,0 +1,9 @@
+{
+  "model": "BAAI/bge-m3",
+  "chunk_size": 120,
+  "overlap": 30,
+  "token_unit": "mot",
+  "n_chunks": 13,
+  "k": 20,
+  "context_header": true
+}

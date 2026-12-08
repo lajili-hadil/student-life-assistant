@@ -1,0 +1,32 @@
+Feuille 4DS
+B2=4DS
+B3=UE | C3=Module | D3=ECTS | F3=Vol. Hor. | G3=P1 | H3=P2
+B4=S1
+B5=Apprentissage automatique et développement d’applications I | C5=Machine learning avancé | D5=2 | E5=2 | F5=42 | G5=21 | H5=21
+B6=Administration Systèmes et Réseaux  | C6=Sys exploi avancés | D6=2 | E6=8 | F6=21 | G6=21
+C7=Services et administration réseaux | D7=2 | F7=21 | G7=21
+C8=Sécurité informatique | D8=2 | F8=21 | G8=21
+C9=Virtualisation et Cloud | D9=2 | F9=30 | G9=30
+B10=Architecture n tiers I | C10=Architecture des SI  | D10=3 | E10=3 | F10=42 | G10=21 | H10=21
+B11=Management et Pilotage des projets | C11=Gestion de Projet | D11=1.5 | E11=4 | F11=21 | H11=21
+C12=Design & Ingénierie de l'innovation | D12=2 | F12=42 | G12=21 | H12=21
+B13=Comunication, culture, citoyenneté Français | C13=CCC F4 | D13=2 | E13=2 | F13=30 | H13=30
+B14=Stage | C14=Stage d'immersion en entreprise | D14=2 | E14=2
+B15=Modélisation pour la data science I | C15=Probabilités | D15=3 | E15=5 | F15=42 | G15=21 | H15=21
+C16=Statistiques | D16=2 | F16=21 | H16=21
+B17=Intelligence des données I | C17=Informatique décisionelle | D17=3 | E17=3 | F17=42 | G17=21 | H17=21
+B18=Total | D18=28.5 | E18=29 | F18=375 | G18=198 | H18=177
+B19=S2
+B20=Apprentissage automatique et développement d’applications II | C20=Deep learning | D20=2 | E20=4 | F20=21 | G20=21
+C21=Application coté client | D21=2 | F21=21 | H21=21
+B22=Architecture n tiers II | C22=MLOPS | D22=2 | E22=5 | F22=21 | H22=21
+C23=Archi web distribué | D23=3 | F23=30 | G23=30
+B24=Recherche Opérationnelle | C24=Programmation Linéaire | D24=2 | E24=4 | F24=30 | G24=30
+C25=Graphes et appli | D25=2 | F25=21 | H25=21
+B26=Comunication, culture, citoyenneté Anglais | C26=CCC A3 | D26=3 | E26=3 | F26=42 | G26=21 | H26=21
+B27=Gestion des Données | C27=Administration des bases de données | D27=2 | E27=4 | F27=21 | G27=21
+C28=Big Data | D28=2 | F28=21 | H28=21
+B29=Projet d'intégration | C29=Projet d'intégration | D29=6 | E29=6 | F29=84 | G29=42 | H29=42
+B30=Modélisation pour la data science II | C30=Série Temporelle | D30=2 | E30=2 | F30=21 | G30=21
+B31=Intelligence des données II | C31=Advance Deep Learning | D31=3 | E31=3 | F31=21 | H31=21
+B32=Total | D32=31 | E32=31 | F32=354 | G32=186 | H32=168

@@ -1,0 +1,27 @@
+Feuille 3A
+B1=3A
+B2=UE | C2=Module | D2=ECTS | F2=Vol. Hor. | G2=P1 | H2=P2
+B3=S1
+B4=Modélisation et  Programmation Objet | C4=Langage de Modélisation (UML)  | D4=4 | E4=7 | F4=42 | G4=21 | H4=21
+C5=Conception par Objet et Prog. Java | D5=3 | F5=42 | G5=21 | H5=21
+B6=Administration & sécurité des SE (Unix) | C6=Administration & sécurité des SE (Unix) | D6=3 | E6=3 | F6=42 | G6=21 | H6=21
+B7=Comm. Anglais | C7=CCC A3 | D7=3 | E7=3 | F7=42 | G7=21 | H7=21
+B8=Théorie des langages | C8=Théorie des langages | D8=3 | E8=3 | F8=42 | G8=21 | H8=21
+B9=Architecutre orienté service | C9=SOA | D9=2 | E9=2 | F9=21 | G9=21
+B10=Développement web et mobile | C10=Technologies Web 2.0 (Django) | D10=3 | E10=5 | F10=21 | H10=21
+C11=Programmation des terminaux mobiles | D11=2 | F11=21 | G11=21
+B12=Réseau IP et routage | C12=Infrastructure des réseaux IP | D12=3 | E12=4 | F12=42 | G12=21 | H12=21
+C13=CCNA | D13=1
+B14=Projet Intégré : Système et Réseau | C14=Projet Intégré Système et Réseau | D14=4 | E14=4 | F14=21 | H14=21
+B15=Total | D15=31 | E15=31 | F15=336 | G15=168 | H15=168
+B16=S2
+B17=Génie Logiciel | C17=Génie logiciel  et atelier GL | D17=3 | E17=3 | F17=42 | G17=21 | H17=21
+B18=Développement web et mobile | C18=Système de gestion de base de données | D18=4 | E18=4 | F18=42 | G18=21 | H18=21
+B19=PI web  | C19=Projet développement Web Java | D19=6 | E19=6 | F19=42 | G19=21 | H19=21
+B20=Techniques d'éstimation pour l'ingénieur  | C20=Techniques d'éstimation pour l'ingénieur  | D20=4 | E20=4 | F20=42 | G20=21 | H20=21
+B21=Méthodes numériques pour l'ingénieur | C21=Analyse numérique | D21=4 | E21=6 | F21=42 | G21=21 | H21=21
+C22=Machine Learning Fondamentale | D22=2 | F22=21 | G22=21
+B23=Comm. Français | C23=CCC F3 | D23=3 | E23=3 | F23=42 | G23=21 | H23=21
+B24=Management de l'entreprise | C24=Analyse et Décisions Financières | D24=1.5 | E24=3 | F24=21 | H24=21
+C25=Environnement de l'entreprise | D25=1.5 | F25=21 | G25=21
+B26=Total | D26=29 | E26=29 | F26=315 | G26=168 | H26=147

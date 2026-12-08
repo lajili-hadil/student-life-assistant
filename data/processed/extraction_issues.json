@@ -1,0 +1,57 @@
+[
+  {
+    "doc_id": "DOC004",
+    "locator": 4,
+    "issue": "empty_or_form_only_page_excluded_from_retrieval"
+  },
+  {
+    "doc_id": "DOC004",
+    "locator": 5,
+    "issue": "empty_or_form_only_page_excluded_from_retrieval"
+  },
+  {
+    "doc_id": "DOC006",
+    "locator": 41,
+    "issue": "empty_or_form_only_page_excluded_from_retrieval"
+  },
+  {
+    "doc_id": "DOC008",
+    "locator": 4,
+    "issue": "empty_or_form_only_page_excluded_from_retrieval"
+  },
+  {
+    "doc_id": "DOC008",
+    "locator": 8,
+    "issue": "empty_or_form_only_page_excluded_from_retrieval"
+  },
+  {
+    "doc_id": "DOC008",
+    "locator": 9,
+    "issue": "empty_or_form_only_page_excluded_from_retrieval"
+  },
+  {
+    "doc_id": "DOC008",
+    "locator": 10,
+    "issue": "empty_or_form_only_page_excluded_from_retrieval"
+  },
+  {
+    "doc_id": "DOC008",
+    "locator": 11,
+    "issue": "empty_or_form_only_page_excluded_from_retrieval"
+  },
+  {
+    "doc_id": "DOC008",
+    "locator": 13,
+    "issue": "empty_or_form_only_page_excluded_from_retrieval"
+  },
+  {
+    "doc_id": "DOC008",
+    "locator": 14,
+    "issue": "empty_or_form_only_page_excluded_from_retrieval"
+  },
+  {
+    "doc_id": "FORM001",
+    "locator": "formulaire_apercu.jpg",
+    "issue": "non_corpus_questionnaire_preview"
+  }
+]

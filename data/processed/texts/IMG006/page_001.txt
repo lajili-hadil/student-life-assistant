@@ -1,0 +1,10 @@
+Transcription visuelle de chimie2.26733812.png
+Colonnes : matière | volume horaire hebdomadaire | cours | TD | TP | coefficient | durée épreuve
+Mathématiques | 10h00 | 06h00 | 04h00 | . | 10 | 04h00
+Physique | 09h00 | 05h00 | 02h00 | 02h00 | 11 | 04h00
+Chimie | 05h00 | 03h00 | 01h00 | 01h00 | 7 | 03h00
+Français | 02h00 | 02h00 | . | . | 3 | 02h00
+Anglais | 02h00 | 02h00 | . | . | 3 | 02h00
+Informatique | 02h00 | 01h00 | 01h00 | . | 4 | 02h00
+Systèmes techniques automatisés | 03h00 | 01h40 | 00h50 | 00h30 | 6 | 03h00
+Total | 33h00 | 20h40 | 08h50 | 03h30 | 44 |

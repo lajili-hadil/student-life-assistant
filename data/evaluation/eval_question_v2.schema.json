@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed page-level evaluation question",
+  "description": "Local proposal. Not a modification of the shared repository schema.",
+  "type": "object",
+  "required": ["qid", "question", "language", "answerable", "gold_pages", "reference_answer", "corpus_id", "human_review_status"],
+  "properties": {
+    "qid": {"type": "string", "minLength": 1},
+    "question": {"type": "string", "minLength": 1},
+    "language": {"enum": ["fr", "en", "ar"]},
+    "answerable": {"type": "boolean"},
+    "gold_pages": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object", "required": ["doc_id", "page"],
+        "properties": {"doc_id": {"type": "string", "minLength": 1}, "page": {"type": "integer", "minimum": 1}},
+        "additionalProperties": false
+      }
+    },
+    "reference_answer": {"type": ["string", "null"]},
+    "corpus_id": {"type": "string", "minLength": 1},
+    "human_review_status": {"type": "string"}
+  },
+  "allOf": [{
+    "if": {"properties": {"answerable": {"const": true}}},
+    "then": {"properties": {"gold_pages": {"minItems": 1}, "reference_answer": {"type": "string", "minLength": 1}}},
+    "else": {"properties": {"gold_pages": {"maxItems": 0}, "reference_answer": {"type": "null"}}}
+  }],
+  "additionalProperties": true
+}

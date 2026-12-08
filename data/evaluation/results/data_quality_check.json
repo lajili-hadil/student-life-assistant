@@ -1,0 +1,13 @@
+{
+  "checks_passed": true,
+  "sources": 23,
+  "physical_pdf_sources": 12,
+  "page_records_including_typed_sheet_image_web_locators": 97,
+  "calibration_v1_pdf_hashes_unchanged": true,
+  "source_disjoint_train_validation_test_proposal": true,
+  "literal_evidence_checks": "passed for all positive DEV, calibration and synthetic rows",
+  "prepa_total_discrepancies": [],
+  "human_validation_completed": false,
+  "final_test_ready": false,
+  "raw_files_modified": false
+}

@@ -1,0 +1,468 @@
+{
+  "kind": "provisional_development_diagnostic",
+  "corpus_id": "ESPRIM-core-6470bd3da9b7a6a6",
+  "splits": [
+    "dev"
+  ],
+  "unapproved_qids": [
+    "DEV001",
+    "DEV002",
+    "DEV003",
+    "DEV004",
+    "DEV005",
+    "DEV006",
+    "DEV007",
+    "DEV008",
+    "DEV009",
+    "DEV010",
+    "DEV011",
+    "DEV012",
+    "DEV013",
+    "DEV014",
+    "DEV015",
+    "DEV016",
+    "DEV017",
+    "DEV018",
+    "DEV019",
+    "DEV020",
+    "DEV021",
+    "DEV022",
+    "DEV023",
+    "DEV024"
+  ],
+  "metrics": {
+    "all": {
+      "n": 24,
+      "n_answerable": 18,
+      "retrieval": {
+        "recall@1": 0.3888888888888889,
+        "recall@3": 0.9444444444444444,
+        "recall@5": 1.0,
+        "mrr@10": 0.6314814814814815,
+        "ndcg@5": 0.7245278652828794
+      },
+      "refusal": null,
+      "latency": {
+        "n": 24,
+        "mean_ms": 0.022987499960436253,
+        "p95_ms": 0.0351999988197349
+      },
+      "citation_gold_page_precision": null
+    },
+    "fr": {
+      "n": 14,
+      "n_answerable": 12,
+      "retrieval": {
+        "recall@1": 0.5,
+        "recall@3": 0.9166666666666666,
+        "recall@5": 1.0,
+        "mrr@10": 0.7111111111111111,
+        "ndcg@5": 0.784214318460031
+      },
+      "refusal": null,
+      "latency": {
+        "n": 14,
+        "mean_ms": 0.02782857128685074,
+        "p95_ms": 0.0641999995423248
+      },
+      "citation_gold_page_precision": null
+    },
+    "en": {
+      "n": 5,
+      "n_answerable": 3,
+      "retrieval": {
+        "recall@1": 0.3333333333333333,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@10": 0.6111111111111112,
+        "ndcg@5": 0.7103099178571525
+      },
+      "refusal": null,
+      "latency": {
+        "n": 5,
+        "mean_ms": 0.01478000012866687,
+        "p95_ms": 0.01680000059423037
+      },
+      "citation_gold_page_precision": null
+    },
+    "ar": {
+      "n": 5,
+      "n_answerable": 3,
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@5": 0.5
+      },
+      "refusal": null,
+      "latency": {
+        "n": 5,
+        "mean_ms": 0.017640000078245066,
+        "p95_ms": 0.028599999495781958
+      },
+      "citation_gold_page_precision": null
+    }
+  },
+  "limitations": [
+    "Citation metric measures matching gold pages, not semantic support of every claim.",
+    "No faithfulness score without separate claim-level judge outputs and human audit.",
+    "XLSX sheet ordinals are not original PDF pages; use source_locator when displaying citations.",
+    "Zero lexical scores are ties broken by chunk_id. Apparent high recall on six pages, especially Arabic, is not evidence of meaningful cross-language retrieval."
+  ],
+  "per_question": [
+    {
+      "qid": "DEV001",
+      "answerable": true,
+      "refused": null,
+      "latency_ms": 0.0641999995423248,
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      },
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV002",
+      "answerable": true,
+      "refused": null,
+      "latency_ms": 0.033099999200203456,
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      },
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV003",
+      "answerable": true,
+      "refused": null,
+      "latency_ms": 0.02320000021427404,
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@5": 0.5
+      },
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV004",
+      "answerable": true,
+      "refused": null,
+      "latency_ms": 0.02570000106061343,
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV005",
+      "answerable": true,
+      "refused": null,
+      "latency_ms": 0.021100000594742596,
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV006",
+      "answerable": true,
+      "refused": null,
+      "latency_ms": 0.023499998860643245,
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      },
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV007",
+      "answerable": true,
+      "refused": null,
+      "latency_ms": 0.02099999983329326,
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV008",
+      "answerable": true,
+      "refused": null,
+      "latency_ms": 0.03119999928458128,
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV009",
+      "answerable": true,
+      "refused": null,
+      "latency_ms": 0.020400000721565448,
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      },
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV010",
+      "answerable": true,
+      "refused": null,
+      "latency_ms": 0.020399998902576044,
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "mrr@10": 0.2,
+        "ndcg@5": 0.38685280723454163
+      },
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV011",
+      "answerable": true,
+      "refused": null,
+      "latency_ms": 0.0351999988197349,
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      },
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV012",
+      "answerable": true,
+      "refused": null,
+      "latency_ms": 0.0213999992411118,
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      },
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV013",
+      "answerable": true,
+      "refused": null,
+      "latency_ms": 0.01680000059423037,
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@5": 0.5
+      },
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV014",
+      "answerable": true,
+      "refused": null,
+      "latency_ms": 0.014799999917158857,
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 1.0
+      },
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV015",
+      "answerable": true,
+      "refused": null,
+      "latency_ms": 0.01610000072105322,
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV016",
+      "answerable": true,
+      "refused": null,
+      "latency_ms": 0.028599999495781958,
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@5": 0.5
+      },
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV017",
+      "answerable": true,
+      "refused": null,
+      "latency_ms": 0.018200000340584666,
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@5": 0.5
+      },
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV018",
+      "answerable": true,
+      "refused": null,
+      "latency_ms": 0.014400000509340316,
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@5": 0.5
+      },
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV019",
+      "answerable": false,
+      "refused": null,
+      "latency_ms": 0.026300000172341242,
+      "retrieval": null,
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV020",
+      "answerable": false,
+      "refused": null,
+      "latency_ms": 0.022900001567904837,
+      "retrieval": null,
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV021",
+      "answerable": false,
+      "refused": null,
+      "latency_ms": 0.013299999409355223,
+      "retrieval": null,
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV022",
+      "answerable": false,
+      "refused": null,
+      "latency_ms": 0.012900000001536682,
+      "retrieval": null,
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV023",
+      "answerable": false,
+      "refused": null,
+      "latency_ms": 0.01630000042496249,
+      "retrieval": null,
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    },
+    {
+      "qid": "DEV024",
+      "answerable": false,
+      "refused": null,
+      "latency_ms": 0.0106999996205559,
+      "retrieval": null,
+      "citation_gold_hits": 0,
+      "citation_count": 0
+    }
+  ],
+  "experiment": {
+    "model": "local minimal BM25, k1=1.5, b=0.75",
+    "chunk_size_words": 300,
+    "overlap_words": 50,
+    "source_docs": [
+      "DOC002",
+      "DOC003"
+    ],
+    "n_pages": 6,
+    "n_chunks": 6,
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "latency_scope": "CPU lexical retrieval only, not full-pipeline p95",
+    "git_commit": "cb5d5464f7a4c426a0046546d481d6dee608ecf3",
+    "code_provenance": "develop inspected on 2026-11-23; M1 ingestion/BM25 code unchanged",
+    "refusal": "not measured",
+    "generation": "not measured",
+    "scientific_status": "DEV diagnostic, labels AI-assisted and not human-approved",
+    "zero_top_score_qids": [
+      "DEV013",
+      "DEV016",
+      "DEV017",
+      "DEV018",
+      "DEV021",
+      "DEV022",
+      "DEV023",
+      "DEV024"
+    ]
+  }
+}

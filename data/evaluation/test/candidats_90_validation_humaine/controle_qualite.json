@@ -1,0 +1,22 @@
+{
+  "count": 90,
+  "per_language": {
+    "fr": 30,
+    "en": 30,
+    "ar": 30
+  },
+  "answerable": 72,
+  "unanswerable": 18,
+  "unique_intents": 30,
+  "paired_translations": true,
+  "positive_literal_evidence_verified": true,
+  "source_split_respected": true,
+  "exact_question_overlap_with_dev_calibration_train": false,
+  "human_review_completed": false,
+  "origin": "ai_assisted",
+  "final_human_test_replaced": false,
+  "corpus_id": "ESPRIM-review-d02ed655afad22b4",
+  "warning": "Aucun contrôle automatique ne prouve l’absence d’une réponse dans tout le corpus. Les 18 refus, les traductions et la suffisance des preuves nécessitent une relecture humaine.",
+  "assistant_review_completed": true,
+  "assistant_review_report": "revue_assistant_90.json"
+}

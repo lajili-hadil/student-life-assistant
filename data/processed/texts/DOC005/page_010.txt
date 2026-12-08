@@ -1,0 +1,18 @@
+Feuille 5MECA
+B2=UE | C2=Module | D2=ECTS | F2=Vol. Hor. | G2=P1 | H2=P2
+B3=S1
+B4=Maintenance Industrielle  | C4=Fiabilité et Sureté de Fonctionnement | D4=2 | E4=7 | F4=21 | G4=21
+C5=Techniques de Maintenance Industrielle | D5=3 | F5=30 | G5=21 | H5=9
+C6=Surveillance et Diagnostic | D6=2 | F6=21 | G6=21
+B7=Commande Des Systèmes Mécatroniques | C7=RTOS | D7=3 | E7=5 | F7=42 | G7=21 | H7=21
+C8=Techniques avancées de Commande des Systèmes Mécatroniques | D8=2 | F8=21 | G8=21
+B9=Flux indutriel  | C9=LEAN manufactiruing | D9=3 | E9=5 | F9=30 | G9=21 | H9=9
+C10=Gestion de la qualité | D10=2 | F10=21 | G10=21
+B11=Gestion de production | C11=Supply chain | D11=2 | E11=4 | F11=30 | G11=21
+C12=Gestion de la Production | D12=2 | F12=21 | G12=21
+B13=Préaparation à la vie professionnelles | C13=Déveloopement durable et responsabilité sociétale | D13=1 | E13=4 | F13=15 | H13=15
+C14=Préparation à la vie Professionnel F | D14=1.5 | F14=15 | H14=15
+C15=Préparation à la vie Professionnel A | D15=1.5 | F15=15 | H15=15
+B16=Stage et professionnalisation | C16=Stage Ingénieur | D16=5 | E16=5
+B17=PFE | C17=Stage PFE | D17=30 | E17=30
+B18=Total | D18=60 | E18=60 | F18=282 | G18=189 | H18=84

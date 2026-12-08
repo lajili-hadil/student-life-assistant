@@ -1,0 +1,24 @@
+{
+  "reviewed_on": "2026-11-23",
+  "review_type": "assistant_semantic_and_translation_review",
+  "questions_reviewed": 90,
+  "unique_intents_reviewed": 30,
+  "positive_questions": 72,
+  "provisional_refusals": 18,
+  "corrected_reference_answers": [
+    "CAND-AR-005",
+    "CAND-AR-019",
+    "CAND-EN-011",
+    "CAND-EN-019",
+    "CAND-FR-011",
+    "CAND-FR-019"
+  ],
+  "all_positive_quotes_present": true,
+  "source_corpus_id": "ESPRIM-review-d02ed655afad22b4",
+  "reviewed_dataset_sha256": "c472ce1049804a7eb27608dd5c8fd0b09d4144556ceb1de9585865779b6213e3",
+  "dataset_hash_normalization": "UTF-8 text with universal newlines normalized to LF",
+  "question_content_sha256": "55548f6ee39d28bc6c498a305d8af5cfa918f05db88ff89c81b232fc01549d25",
+  "human_review_completed": false,
+  "refusal_review": "No explicit answer identified for the six negative intents in the extracted corpus. No claim of a human corpus-wide absence audit.",
+  "school_approval_is_distinct_from_question_approval": true
+}

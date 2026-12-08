@@ -1,0 +1,27 @@
+{
+  "created_on": "2026-11-23",
+  "revised_on": "2026-11-24",
+  "dataset_version": "2026-11-24-v2",
+  "dataset_id": "SYN-v2-054404bd0225ef18",
+  "generation": "75 assistant-authored student-style questions; no document-title prefix, no named answer alias, Arabic questions and answers without Latin letters; evidence is verbatim French",
+  "counts": {
+    "train": 60,
+    "validation": 15
+  },
+  "surface_checks": {
+    "document_hints": 0,
+    "named_answer_leaks": 0,
+    "arabic_questions_with_latin": 0,
+    "arabic_answers_with_latin": 0
+  },
+  "positive_label_policy": "All explicit occurrences of the expected term in the same split are accepted positive pages. Other-split equivalents are recorded separately for diagnostic retrieval, never used as training negatives.",
+  "limitations": [
+    "Only 25 source-fact slots and fewer independent concepts because some tools occur in several sources; three translations per slot.",
+    "Validation uses five fact slots from one held-out document; this is too small to establish robust generalisation.",
+    "A source often lists only a subject name. Conceptual paraphrases, translations, alternative gold pages and semantic adequacy still need human review.",
+    "All 75 examples remain approved_for_training=false. No training was run.",
+    "No question, proof or negative comes from reserved final-test documents.",
+    "BM25 on French sources cannot understand Arabic without a shared lexical bridge; zero-score ties are not semantic retrieval."
+  ],
+  "no_test_overlap_claim": "Generation and positive-source split checked against the unchanged split manifest; semantic review is still required. No test question was used for rewriting."
+}

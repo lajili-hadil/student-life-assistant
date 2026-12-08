@@ -1,0 +1,28 @@
+Feuille 3MECA
+B2=UE | C2=Module | D2=ECTS | F2=Vol. Hor. | G2=P1 | H2=P2
+B3=S1
+B4=Systèmes électroniques et Instrumentation | C4=Electronique  | D4=5 | E4=8 | F4=63 | G4=42 | H4=21
+C5=Capteurs et Instrumentations | D5=3 | F5=30 | H5=30
+B6=Programmation | C6=Algo et Prog. C | D6=2 | E6=4 | F6=30 | G6=30
+C7=POO  C++ | D7=2 | F7=30 | H7=30
+B8=Mathématiques appliquées | C8=Maths pour l'ingénieur | D8=3 | E8=8 | F8=42 | G8=21 | H8=21
+C9=Probabilité et statiqtique | D9=3 | F9=42 | G9=21 | H9=21
+C10=Python pour calcul scientifique | D10=2 | F10=30 | G10=30
+B11=Comunication, culture, citoyenneté Anglais | C11=CCC A3 | D11=3 | E11=3 | F11=42 | G11=21 | H11=21
+B12=Conception mécanique et dimensionnement | C12=Résistance des Matériaux | D12=2.5 | E12=7 | F12=21 | G12=21
+C13=CAO Mécanique avancé | D13=2 | F13=21 | H13=21
+C14=Mécanique des Milieux Continus | D14=2.5 | F14=21 | H14=21
+B15=Total | D15=30 | E15=30 | F15=372 | G15=186 | H15=186
+B16=Architectures matérielles et développement des systèmes embarqués  | C16=Microcontrolleurs et Systèmes Embarqués | D16=2 | E16=6 | F16=30 | G16=30
+C17=Circuits Programmables et conception FPGA | D17=2 | F17=30 | G17=30
+C18=Atelier C embarqué | D18=2 | F18=30 | H18=30
+B19=Systèmes cyberphysiques et intelligence artificielle | C19=Introduction à l'intelligence artificielle | D19=2 | E19=4 | F19=30 | H19=30
+C20=Sytèmes Cyberphysiques | D20=2 | F20=30 | H20=30
+B21=Énergie électrique et électronique de puissance | C21=Electrotechnique et Convertisseurs Electriques | D21=4 | E21=6 | F21=63 | G21=31.5 | H21=31.5
+C22=Automatique | D22=2 | F22=30 | G22=30
+B23=Comunication, culture, citoyenneté Français | C23=CCC F3 | D23=3 | E23=3 | F23=42 | G23=21 | H23=21
+B24=Projet d'intégration | C24=Projet Intégré | D24=6 | E24=6 | F24=21 | G24=10.5 | H24=10.5
+B25=Mécanique des systèmes et fluides | C25=Mécanique des fluides et systèmes hydrauliques et pneumatiques | D25=2 | E25=2 | F25=42 | G25=21 | H25=21
+B26=Management et environnement de l'entreprise | C26=Environnement de l'entreprise | D26=1.5 | E26=3 | F26=21 | G26=21
+C27=Analyse et décision financière | D27=1.5 | F27=21 | H27=21
+B28=Total | D28=30 | E28=30 | F28=390 | G28=195 | H28=195
