@@ -5,7 +5,7 @@ lien Hugging Face Hub (ou Drive), la révision exacte et la date d'utilisation.
 
 | Étage | Modèle | Révision | Lien | Responsable |
 |---|---|---|---|---|
-| Embeddings | à renseigner | — | — | M1 |
+| Embeddings | BAAI/bge-m3 (dense, 1024 dimensions, passages de 300 mots, max_seq_length 1024) | main (08/12/2026) | https://huggingface.co/BAAI/bge-m3 | M1 |
 | Reranker | à renseigner | — | — | M2 |
 | LLM (noyau) | Qwen/Qwen2.5-7B-Instruct (4 bits NF4, prompt v2) | main (08/12/2026) | https://huggingface.co/Qwen/Qwen2.5-7B-Instruct | M3 |
 | Adaptateur LoRA (extension) | MouhibSouri/qwen2.5-7b-qlora-esprim-m3 | 08/12/2026 | https://huggingface.co/MouhibSouri/qwen2.5-7b-qlora-esprim-m3 | M3 |
@@ -28,3 +28,21 @@ Justification du choix : `docs/rapport_membre3.md`, section 6.
 
 Le tableau de quantification (4 bits / 8 bits / fp16) est produit par
 `scripts/run_dev_generation.py` et conservé dans `docs/results/dev_generation/`.
+
+## Embeddings — membre 1
+
+Comparaison initiale (18 novembre) sur les 24 questions DEV, avec des passages de 300 mots et 50 mots de recouvrement :
+
+| Candidat | Recall@1 | MRR@10 | Retenu |
+|---|---:|---:|---|
+| BM25 (référence lexicale) | 0,389 | 0,631 | non |
+| [intfloat/multilingual-e5-base](https://huggingface.co/intfloat/multilingual-e5-base) | 0,500 | 0,727 | non |
+| [BAAI/bge-m3](https://huggingface.co/BAAI/bge-m3) | 0,611 | 0,789 | **oui** |
+
+- Avec le corpus du membre 4 (corpus core, titres du manifest, nettoyage par document), bge-m3 atteint Recall@1 0,778 et MRR@10 0,889 (évaluateur de l'équipe).
+- Contrôle sur les 30 questions de calibration, qui n'ont servi à aucun choix : Recall@1 0,733, MRR 0,867.
+- Sur le corpus review (115 passages) : Hit@1 0,722, Hit@3 1,000, MRR@10 0,852, avec les annotations DEV versionnées (`data/evaluation/dev/review/`).
+- La recherche hybride BM25 + bge-m3 et le fine-tuning contrastif (60 paires) n'apportent pas de gain : le modèle de base est conservé (`docs/results/finetune/`).
+- Latence de recherche p95 : 27 ms sur GPU T4.
+
+Détails et protocole : `docs/m1_recherche.md`.

@@ -133,8 +133,41 @@ Rapports : `docs/results/finetune/bge-m3-ft-20261206-2050/` (512) et `bge-m3-ft-
 - **Décision** : bge-m3 de base est conservé dans l'application. Un nouvel essai demanderait beaucoup plus de paires, sur plus de documents (règlement, plans d'études), sans recouvrement avec le test.
 - Aucun réglage supplémentaire (lr, époques) n'a été cherché : avec 15 questions de validation, ce serait du sur-ajustement.
 
+## Corpus review : analyse d'erreurs et preuves acceptées (7 décembre)
+
+Sur le corpus review (115 passages), 7 des 18 questions DEV avec réponse ont une autre page au rang 1. Le passage classé premier a été lu pour chacune :
+
+- 3 cas répondent à la question : DOC002 p. 2 pour DEV001 et DEV004, CAP001 pour DEV006.
+- 4 sont de vraies erreurs (DEV007, DEV008, DEV011, DEV018). Dans les 4 cas, la bonne page est au rang 2 ou 3, donc le reranker peut les corriger.
+
+Décision du membre 4 :
+
+- DOC002 p. 2 est acceptée comme page alternative pour DEV001 et DEV004 ;
+- CAP001 n'est pas retenue (contexte et provenance incertains) ;
+- DOC003 p. 1 n'est pas retenue pour DEV007 (PFE, et non stage d'été).
+
+Les annotations sont versionnées à part, dans `data/evaluation/dev/review/`. Le tableau suivant est calculé sur les mêmes prédictions (`scripts/compare_gold_versions.py`) :
+
+| Annotations (24 questions, 18 avec réponse) | Hit@1 | Hit@3 | MRR@10 | Recall@1 (évaluateur) |
+|---|---:|---:|---:|---:|
+| Avant | 0,611 | 1,000 | 0,796 | 0,611 |
+| Après | 0,722 | 1,000 | 0,852 | 0,667 |
+
+C'est une correction des preuves acceptées, pas une amélioration du modèle. Le recall de l'évaluateur compte la part des pages gold trouvées : avec deux pages alternatives, une réussite au rang 1 n'y vaut que 0,5.
+
+## Pré-tri de la banque de 1 200 questions (7 décembre)
+
+`scripts/scan_question_bank.py` propose, pour chaque question de la banque, les pages les plus proches. Les résultats sont dans `docs/results/question_bank_scan/`. Ce sont des propositions de relecture, pas une vérité terrain. Constats :
+
+- le score ne sépare pas les étiquettes fournies (médianes 0,549 / 0,515 / 0,533), donc le refus ne peut pas reposer sur ce score ;
+- les catégories vie étudiante, questions générales, emploi du temps et services sont mal couvertes ;
+- DOC006 est classé premier pour 236 questions, y compris hors sujet ;
+- l'arabe est moins bien servi (médiane 0,511 contre 0,553 en français).
+
+Le lot de 40 questions à annoter qui fait référence est celui du membre 4 (`docs/membre4/hadil_followup_2026-12-07/`).
+
 ## Prochaines étapes
 
-1. Lancer la comparaison `e5-base` / `bge-m3` sur Colab et analyser les erreurs, surtout en arabe.
-2. Recherche hybride : comparer `bge-m3` et `hybrid:bge-m3` sur Colab.
-3. Dès que le membre 4 livre les paires : lancer le fine-tuning (notebook, section 7) et comparer avant / après par langue.
+1. Mesurer l'effet de la reformulation des questions de suivi (décision 0003) dès qu'un jeu de conversations à deux tours est disponible.
+2. Réévaluer la recherche sur le test humain final (90 questions) quand le membre 4 le livre.
+3. Un nouveau fine-tuning n'a de sens qu'avec beaucoup plus de paires, sur plus de documents.
