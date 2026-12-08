@@ -6,10 +6,18 @@ from src.common.schemas import Lang, Passage, Turn
 
 OUTPUT_FORMAT = (
     'Réponds uniquement avec un objet JSON : '
-    '{"answer": "texte [p1]", "language": "fr", '
-    '"sources": ["DOC002:p3:c01"], "confidence": 0.0, "refused": false}. '
-    "Chaque phrase factuelle se termine par un marqueur [pN]."
+    '{"answer": "Premier fait [p1]. Second fait [p3].", "language": "fr", '
+    '"sources": ["p1", "p3"], "confidence": 0.0, "refused": false}. '
+    "Chaque phrase factuelle doit obligatoirement se terminer par un marqueur [pN]. "
+    "sources est la liste des marqueurs des passages utilisés (p1, p2…), "
+    "jamais des identifiants de chunks."
 )
+
+LANGUAGE_REMINDERS: dict[Lang, str] = {
+    "fr": "Réponds uniquement en français.",
+    "en": "Answer only in English, even if the passages are in French.",
+    "ar": "أجب باللغة العربية فقط حتى لو كانت المقاطع بالفرنسية.",
+}
 
 SYSTEM_PROMPTS: dict[Lang, str] = {
     "fr": (
@@ -79,6 +87,7 @@ def build_messages(
     if history_lines:
         sections.append("HISTORIQUE:\n" + history_lines)
     sections.append("QUESTION: " + effective_query)
+    sections.append(LANGUAGE_REMINDERS.get(language, LANGUAGE_REMINDERS["fr"]))
 
     return [
         {"role": "system", "content": SYSTEM_PROMPTS.get(language, SYSTEM_PROMPTS["fr"])},

@@ -7,6 +7,8 @@ import re
 from src.common.schemas import Citation, Passage
 
 _MARKER = re.compile(r"\[p(\d+)\]")
+_SOURCE_MARKER = re.compile(r"p(\d+)", re.IGNORECASE)
+_SOURCE_PAGE = re.compile(r"([^:\s]+):p(\d+)(?::c\w+)?", re.IGNORECASE)
 
 
 def title_for(passage: Passage) -> str:
@@ -33,6 +35,30 @@ def markers_to_chunk_ids(text: str, passages: list[Passage]) -> set[str]:
         if 0 <= index < len(passages):
             used.add(passages[index].chunk.chunk_id)
     return used
+
+
+def source_to_chunk_ids(source: str, passages: list[Passage]) -> set[str]:
+    """Convertit une source déclarée par le LLM en identifiants de chunks.
+
+    Formats acceptés : "pN" (passage N), "DOC:pN" et "DOC:pN:cXX"
+    (tous les passages de ce document à cette page).
+    """
+    text = source.strip().strip("[]").strip()
+    marker = _SOURCE_MARKER.fullmatch(text)
+    if marker:
+        index = int(marker.group(1)) - 1
+        if 0 <= index < len(passages):
+            return {passages[index].chunk.chunk_id}
+        return set()
+    page_ref = _SOURCE_PAGE.fullmatch(text)
+    if page_ref:
+        doc_id, page = page_ref.group(1), int(page_ref.group(2))
+        return {
+            p.chunk.chunk_id
+            for p in passages
+            if p.chunk.doc_id == doc_id and p.chunk.page == page
+        }
+    return {p.chunk.chunk_id for p in passages if p.chunk.chunk_id == text}
 
 
 def build_citations(

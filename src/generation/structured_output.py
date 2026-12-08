@@ -6,7 +6,11 @@ import json
 
 from src.common.refusal import refusal_message
 from src.common.schemas import Answer, Lang, Passage
-from src.generation.citations import build_citations, markers_to_chunk_ids
+from src.generation.citations import (
+    build_citations,
+    markers_to_chunk_ids,
+    source_to_chunk_ids,
+)
 
 _LANGS: tuple[str, ...] = ("fr", "en", "ar")
 
@@ -61,9 +65,9 @@ def parse_answer(raw: str, language: Lang, passages: list[Passage]) -> Answer:
     sources = data.get("sources") or []
     if isinstance(sources, list):
         for item in sources:
-            chunk_id = item.get("chunk_id") if isinstance(item, dict) else item
-            if isinstance(chunk_id, str):
-                used.add(chunk_id)
+            source = item.get("chunk_id") if isinstance(item, dict) else item
+            if isinstance(source, str):
+                used |= source_to_chunk_ids(source, passages)
 
     citations = build_citations(passages, used or None)
     if not citations:
