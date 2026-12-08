@@ -77,9 +77,22 @@ mDeBERTa NLI, phrase par phrase, sur le top-3 reranké. Sur les réponses de ré
 
 **Amélioration du vérificateur : phrases d'absence.** Les phrases qui signalent une absence (« ne précise pas », « does not mention », « لا يذكر »…) sont repérées par motif et exclues du minimum ; l'ancienne valeur reste disponible (confiance_brute). DEV006 : 0,157 → 0,973. DEV010 inchangé (0,005) : sa phrase méta (« dates préimprimées 2025 ») n'a pas de tournure d'absence. DEV009/014/017 inchangés (bon passage absent du top-3, problème de recherche). Limite : motif lexical, il peut manquer des formulations ; une piste serait un petit classifieur de phrases méta.
 
-Taux sur les réponses générées : en attente des sorties du membre 3.
+Taux sur les réponses générées : voir la sous-section « Fidélité des réponses générées » en fin de rapport.
 
 ## 6. Limites et suite
 - Latence sur le vrai top-20 : faite (section 3).
 - Arabe : meilleure traduction ou seuil dédié à étudier.
 
+
+### Fidélité des réponses générées (Membre 3, Qwen2.5-7B, prompt v2)
+
+Vérificateur NLI mDeBERTa, seuil 0,5, passages = top-5 de `docs/results/dev_review_k20/bge-m3__cs300_ov50_ctx/resultats_dev.jsonl`, réponses `refused=true` exclues. Les marqueurs [pN] sont notés phrase par phrase puis retirés avant le NLI (script `scripts/taux_citations_mouhib.py`, sortie `docs/results/reranking/taux_mouhib_qwen.json`).
+
+| | FR | EN | AR | Tout |
+|---|---|---|---|---|
+| Réponses gardées | 12 | 4 | 4 | 20 (4 refus exclus) |
+| Phrases | 13 | 8 | 5 | 26 |
+| (1) soutenue par le passage cité | 0,385 | 0,125 | 0,000 | 0,231 |
+| (2) soutenue par au moins un passage du top-5 | 1,000 | 0,625 | 0,600 | 0,808 |
+
+Lecture : le contenu des réponses est globalement fidèle (81 % des phrases soutenues), surtout en français, mais les citations le sont peu. 13 réponses sur 20 n'ont aucun marqueur [pN], et une phrase non citée compte comme non soutenue en (1). Cas notables : DEV023 (AR) dérive en chinois au milieu de la réponse ; DEV022 aurait dû être refusée (procédure absente des documents) mais reçoit une réponse. Effectifs faibles en EN/AR (4 réponses chacune), à lire avec prudence. Les autres modèles et précisions de Membre 3 seront ajoutés avec le même script.
