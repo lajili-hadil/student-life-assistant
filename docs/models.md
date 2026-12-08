@@ -19,7 +19,8 @@ top-5 bge-m3, graine 42, décodage glouton, 2× Tesla T4 (Kaggle), décembre 202
 |---|---|---|---|---|---|---|---|---|---|
 | [Qwen/Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) | 4 bits NF4 | 1.0 / 0.765 | 0.267 / 0.75 | 0.867 / 0.714 | 0.75 | 0.87 | 1.0 | 9.5 s | oui (avec prompt v2) |
 | [microsoft/Phi-3.5-mini-instruct](https://huggingface.co/microsoft/Phi-3.5-mini-instruct) | 4 bits NF4 | 1.0 / 0.941 | 0.867 / 1.0 | 0.4 / 0.875 | 0.939 | 0.611 | 0.315 | 14.9 s | non |
-| Qwen/Qwen2.5-7B-Instruct + prompt v2 | 4 bits NF4 | 1.0 / 0.765 | 1.0 / 0.625 | 1.0 / 0.333 | 0.645 | 0.833 | 0.944 | 11.5 s | **configuration retenue** |
+| Qwen/Qwen2.5-7B-Instruct + prompt v2 | 4 bits NF4 | 1.0 / 0.765 | 1.0 / 0.625 | 1.0 / 0.333 | 0.645 | 0.833 | 0.944 | 11.5 s | non (base de l'adaptateur) |
+| Qwen/Qwen2.5-7B-Instruct + prompt v2 + QLoRA | 4 bits NF4 | 1.0 / 0.667 | 1.0 / 0.857 | 1.0 / 0.75 | 0.733 | 0.944 | 1.0 | 12.4 s | **configuration retenue** |
 
 Colonnes FR / EN / AR : langue OK / citations OK par langue (`metrics.json`) ;
 autres colonnes : valeurs globales sur 54 questions (`comparaison.md`).
