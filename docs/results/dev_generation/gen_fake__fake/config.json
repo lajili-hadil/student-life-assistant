@@ -1,9 +1,0 @@
-{
-  "generator": "fake",
-  "model": "fake",
-  "load_in_4bit": true,
-  "max_new_tokens": 256,
-  "k": 5,
-  "pack": null,
-  "n_questions": 6
-}

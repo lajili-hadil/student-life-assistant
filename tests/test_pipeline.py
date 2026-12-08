@@ -39,3 +39,25 @@ def test_metrics():
     assert mrr_at_k(["a", "b", "c"], ["c"], k=3) == 1 / 3
     scores = refusal_scores(refused=[True, True, False], answerable=[False, True, False])
     assert scores == {"precision": 0.5, "recall": 0.5}
+
+
+def test_generator_from_env(monkeypatch):
+    from src.generation.fake import FakeGenerator
+    from src.pipeline import build_generator, build_pipeline
+
+    monkeypatch.setenv("GENERATOR", "mock")
+    assert isinstance(build_generator(), MockGenerator)
+    monkeypatch.setenv("GENERATOR", "fake")
+    assert isinstance(build_generator(), FakeGenerator)
+    answer = build_pipeline().answer("Comment s'inscrire ?", "fr")
+    assert answer.sources and "[p1]" in answer.answer
+
+
+def test_unknown_generator(monkeypatch):
+    import pytest
+
+    from src.pipeline import build_generator
+
+    monkeypatch.setenv("GENERATOR", "inconnu")
+    with pytest.raises(RuntimeError):
+        build_generator()
