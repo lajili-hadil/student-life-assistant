@@ -1,0 +1,30 @@
+{
+ "taux_cite": {
+  "fr": 0.385,
+  "en": 0.125,
+  "ar": 0.0,
+  "TOUT": 0.231
+ },
+ "taux_top5": {
+  "fr": 1.0,
+  "en": 0.625,
+  "ar": 0.6,
+  "TOUT": 0.808
+ },
+ "phrases": {
+  "fr": 13,
+  "en": 8,
+  "ar": 5
+ },
+ "reponses_gardees": {
+  "fr": 12,
+  "en": 4,
+  "ar": 4
+ },
+ "refusees_exclues": 4,
+ "ignorees": [],
+ "source": "docs\\results\\generation\\reponses_dev_qwen_prompt_v2.jsonl",
+ "passages": "docs/results/dev_review_k20/bge-m3__cs300_ov50_ctx/resultats_dev.jsonl",
+ "k": 5,
+ "seuil": 0.5
+}
