@@ -334,6 +334,8 @@ def main() -> None:
     parser.add_argument("--k", type=int, default=5)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--out", type=Path, default=Path("docs/results/dev_generation"))
+    parser.add_argument("--suffix", default="",
+                        help="texte ajouté à la fin du tag de l'exécution (ex. __prompt_v2)")
     args = parser.parse_args()
     if args.no_4bit:
         args.quant = "fp16"
@@ -378,7 +380,7 @@ def main() -> None:
     summary = summarize(rows)
     name = args.model or getattr(generator, "name", args.generator)
     suffix = f"__{args.quant}" if args.generator == "hf" else ""
-    tag = f"gen_{args.generator}__{name.replace('/', '_')}{suffix}" + ("__demo" if demo else "")
+    tag = f"gen_{args.generator}__{name.replace('/', '_')}{suffix}" + ("__demo" if demo else "") + args.suffix
     run_dir = args.out / tag
     run_dir.mkdir(parents=True, exist_ok=True)
 

@@ -206,6 +206,82 @@ def test_hf_generator_quant_levels() -> None:
         HFGenerator(model_id="m", quant="2bit")
 
 
+def test_output_format_uses_passage_markers() -> None:
+    from src.generation.prompts import OUTPUT_FORMAT
+
+    assert '"sources": ["p1", "p3"]' in OUTPUT_FORMAT
+    assert "DOC002:p3:c01" not in OUTPUT_FORMAT
+    assert "[pN]" in OUTPUT_FORMAT
+    for prompt in SYSTEM_PROMPTS.values():
+        assert OUTPUT_FORMAT in prompt
+
+
+def test_build_messages_ends_with_language_reminder() -> None:
+    expected = {
+        "fr": "Réponds uniquement en français.",
+        "en": "Answer only in English, even if the passages are in French.",
+        "ar": "أجب باللغة العربية فقط حتى لو كانت المقاطع بالفرنسية.",
+    }
+    for language, line in expected.items():
+        history = [Turn(role="user", content="Bonjour")]
+        user = build_messages("question", language, make_passages(), history)[1]["content"]
+        assert user.endswith("\n" + line)
+        assert user.count(line) == 1
+
+
+def make_passages_same_page() -> list[Passage]:
+    """Les passages de base plus un second chunk de la page DOC002 p3."""
+    extra = Passage(
+        chunk=Chunk(
+            chunk_id="DOC002:p3:c02",
+            doc_id="DOC002",
+            page=3,
+            language="fr",
+            text="Le paiement des frais suit l'inscription.",
+        ),
+        score=0.5,
+        stage="rerank",
+    )
+    return make_passages() + [extra]
+
+
+def test_source_to_chunk_ids_formats() -> None:
+    from src.generation.citations import source_to_chunk_ids
+
+    passages = make_passages_same_page()
+    assert source_to_chunk_ids("p2", passages) == {"DOC003:p1:c01"}
+    assert source_to_chunk_ids("[p1]", passages) == {"DOC002:p3:c01"}
+    assert source_to_chunk_ids("p9", passages) == set()
+    assert source_to_chunk_ids("DOC002:p3", passages) == {"DOC002:p3:c01", "DOC002:p3:c02"}
+    assert source_to_chunk_ids("DOC002:p3:c02", passages) == {
+        "DOC002:p3:c01", "DOC002:p3:c02"}
+    assert source_to_chunk_ids("DOC002:p4", passages) == set()
+    assert source_to_chunk_ids("inconnu", passages) == set()
+
+
+def test_parse_answer_sources_by_marker() -> None:
+    raw = json.dumps({
+        "answer": "Les bourses ferment le 31 mars.",
+        "language": "fr",
+        "sources": ["p2"],
+        "confidence": 0.8,
+    }, ensure_ascii=False)
+    answer = parse_answer(raw, "fr", make_passages())
+    assert [(c.doc_id, c.page) for c in answer.sources] == [("DOC003", 1)]
+
+
+def test_parse_answer_sources_by_doc_page() -> None:
+    passages = make_passages_same_page()
+    for source in ("DOC003:p1", "DOC003:p1:c07"):
+        raw = json.dumps({"answer": "Fait.", "sources": [source]})
+        answer = parse_answer(raw, "fr", passages)
+        assert [(c.doc_id, c.page) for c in answer.sources] == [("DOC003", 1)]
+
+    raw = json.dumps({"answer": "Fait.", "sources": ["DOC999:p1", "p7"]})
+    fallback = parse_answer(raw, "fr", passages)
+    assert {(c.doc_id, c.page) for c in fallback.sources} == {("DOC002", 3), ("DOC003", 1)}
+
+
 def test_dev_questions_and_refusal_scores() -> None:
     from scripts.run_dev_generation import (
         detect_language,
