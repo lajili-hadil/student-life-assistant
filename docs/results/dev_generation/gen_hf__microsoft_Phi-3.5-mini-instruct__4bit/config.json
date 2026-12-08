@@ -1,0 +1,17 @@
+{
+  "generator": "hf",
+  "model": "microsoft/Phi-3.5-mini-instruct",
+  "quant": "4bit",
+  "max_new_tokens": 256,
+  "k": 5,
+  "seed": 42,
+  "questions": [
+    "data/evaluation/dev/questions_dev.jsonl",
+    "data/evaluation/calibration/v1_r2/calibration_core_gold_pages.jsonl"
+  ],
+  "passages": "docs/results/dev_review_k20/bge-m3__cs300_ov50_ctx/resultats_dev.jsonl",
+  "retriever": "dense",
+  "snapshot": "core",
+  "n_questions": 54,
+  "skipped_without_passages": []
+}
