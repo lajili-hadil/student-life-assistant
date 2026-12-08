@@ -28,6 +28,22 @@ class EvaluationTests(unittest.TestCase):
             [{"doc_id": "D", "page": 1}, {"doc_id": "D", "page": 2}],
         )
         self.assertEqual(m["recall@5"], 0.5)
+        self.assertEqual(m["hit@1"], 1.0)
+
+    def test_alternative_page_at_third_chunk_rank(self):
+        m = retrieval_metrics(
+            [{"doc_id": "X", "page": 1}] * 2 + [{"doc_id": "D", "page": 2}],
+            [{"doc_id": "D", "page": 1}, {"doc_id": "D", "page": 2}],
+        )
+        self.assertEqual(m["hit@1"], 0.0)
+        self.assertEqual(m["hit@3"], 1.0)
+        self.assertEqual(m["recall@3"], 0.5)
+        self.assertEqual(m["mrr@10"], 1 / 3)
+
+    def test_empty_ranking_has_no_hits(self):
+        m = retrieval_metrics([], [{"doc_id": "D", "page": 1}])
+        self.assertEqual(m["hit@5"], 0.0)
+        self.assertEqual(m["mrr@10"], 0.0)
 
     def test_duplicate_pages_do_not_inflate(self):
         m = retrieval_metrics(
