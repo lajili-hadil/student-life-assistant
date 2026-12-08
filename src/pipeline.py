@@ -72,8 +72,27 @@ def build_pipeline() -> RAGPipeline:
         model_path=os.getenv("EMBEDDING_MODEL_PATH") or None,
         snapshot=os.getenv("CORPUS_SNAPSHOT", DEFAULT_SNAPSHOT) or None,
     )
-    threshold = float(os.getenv("RERANK_THRESHOLD", "0"))
-    return RAGPipeline(retriever, MockReranker(threshold), build_generator())
+    return RAGPipeline(retriever, build_reranker(), build_generator())
+
+
+def build_reranker() -> Reranker:
+    """Reranker choisi par RERANKER (voir .env.example).
+
+    mock (défaut) : MockReranker, aucun modèle (CI) ; seuil RERANK_THRESHOLD (défaut 0).
+    cross : cross-encoder du membre 2 (RERANKER_MODEL, défaut bge-reranker-v2-m3, max_length 256),
+    refus si le meilleur score est sous RERANK_THRESHOLD (défaut 0.062, calibré sur v1_r2).
+    """
+    kind = os.getenv("RERANKER", "mock")
+    if kind == "mock":
+        return MockReranker(float(os.getenv("RERANK_THRESHOLD") or "0"))
+    if kind == "cross":
+        from src.reranking.adapter import DEFAULT_THRESHOLD, CrossEncoderReranker
+
+        return CrossEncoderReranker(
+            model_name=os.getenv("RERANKER_MODEL") or "BAAI/bge-reranker-v2-m3",
+            threshold=float(os.getenv("RERANK_THRESHOLD") or DEFAULT_THRESHOLD),
+        )
+    raise RuntimeError(f"RERANKER inconnu : {kind} (mock ou cross)")
 
 
 def build_generator() -> Generator:
