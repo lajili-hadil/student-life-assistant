@@ -1,28 +1,91 @@
-"""API FastAPI (M5). Lancer : uvicorn src.api.main:app --reload"""
+"""API FastAPI (M5). Lancer : uvicorn src.api.main:app --env-file .env"""
 
 from __future__ import annotations
 
-from fastapi import FastAPI
-from pydantic import BaseModel
+import logging
+import os
+from contextlib import asynccontextmanager
+from typing import Annotated
 
+from fastapi import FastAPI, HTTPException, Request
+from pydantic import BaseModel, Field, StringConstraints, field_validator
+
+from src.api.runtime import NotReadyError, PipelineRuntime
 from src.common.schemas import Answer, Lang, Turn
 from src.pipeline import build_pipeline
 
-app = FastAPI(title="Academic and Student-Life Assistant")
-pipeline = build_pipeline()  # RETRIEVER=dense pour la vraie recherche (voir .env.example)
+MAX_QUESTION_CHARS = 1000
+MAX_HISTORY_TURNS = 10
+MAX_TURN_CHARS = 4000
+DEFAULT_TIMEOUT_S = 60.0
+
+logger = logging.getLogger(__name__)
+
+
+def setup_logging() -> None:
+    """uvicorn ne configure que ses propres logs : on affiche aussi ceux de `src`."""
+    root = logging.getLogger("src")
+    root.setLevel(logging.INFO)
+    if not root.handlers:
+        handler = logging.StreamHandler()
+        handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s %(message)s"))
+        root.addHandler(handler)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    setup_logging()
+    timeout_s = float(os.getenv("API_TIMEOUT_S") or DEFAULT_TIMEOUT_S)
+    if not timeout_s > 0:
+        raise RuntimeError("API_TIMEOUT_S doit être un nombre positif")
+    # RETRIEVER=dense pour la vraie recherche (voir .env.example)
+    app.state.runtime = PipelineRuntime(build_pipeline, timeout_s)
+    try:
+        yield
+    finally:
+        app.state.runtime.close()
+
+
+app = FastAPI(title="Academic and Student-Life Assistant", lifespan=lifespan)
 
 
 class ChatRequest(BaseModel):
-    question: str
+    question: Annotated[
+        str,
+        StringConstraints(strip_whitespace=True, min_length=1, max_length=MAX_QUESTION_CHARS),
+    ]
     language: Lang
-    history: list[Turn] = []
+    history: list[Turn] = Field(default_factory=list, max_length=MAX_HISTORY_TURNS)
+
+    @field_validator("history")
+    @classmethod
+    def limit_turn_size(cls, history: list[Turn]) -> list[Turn]:
+        if any(len(turn.content) > MAX_TURN_CHARS for turn in history):
+            raise ValueError(f"un tour d'historique dépasse {MAX_TURN_CHARS} caractères")
+        return history
 
 
 @app.get("/health")
-def health() -> dict:
+async def health() -> dict:
     return {"status": "ok"}
 
 
+@app.get("/ready")
+async def ready(request: Request) -> dict:
+    if not request.app.state.runtime.ready:
+        raise HTTPException(503, "pipeline indisponible")
+    return {"status": "ready"}
+
+
 @app.post("/api/chat", response_model=Answer)
-def chat(req: ChatRequest) -> Answer:
-    return pipeline.answer(req.question, req.language, req.history)
+async def chat(req: ChatRequest, request: Request) -> Answer:
+    try:
+        return await request.app.state.runtime.answer(req.question, req.language, req.history)
+    except NotReadyError:
+        raise HTTPException(503, "pipeline indisponible") from None
+    except TimeoutError:
+        logger.warning("délai dépassé")
+        raise HTTPException(504, "délai de réponse dépassé") from None
+    except Exception:
+        logger.exception("erreur du pipeline")
+        raise HTTPException(500, "erreur interne") from None
