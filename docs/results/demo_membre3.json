@@ -1,0 +1,118 @@
+[
+ {
+  "language": "fr",
+  "question": "Quels documents présenter à l’entreprise pour demander un stage ?",
+  "history": [],
+  "answer": "Les étudiants doivent présenter la Demande de Stage et la Fiche d’Accord de Stage à l’entreprise d’accueil [p1].",
+  "refused": false,
+  "sources": [
+   "DOC002 p3"
+  ],
+  "latency_s": 62.7
+ },
+ {
+  "language": "fr",
+  "question": "Quels documents remettre à l’administration après le stage ?",
+  "history": [],
+  "answer": "L'étudiant doit remettre à l’administration de l’ESPRIM une Attestation de stage, un journal et un rapport de stage à la fin du stage [p3].",
+  "refused": false,
+  "sources": [
+   "DOC004 p3"
+  ],
+  "latency_s": 7.6
+ },
+ {
+  "language": "en",
+  "question": "What must I submit to the administration after the internship?",
+  "history": [],
+  "answer": "At the end of the internship, the student must submit a certificate of internship, a diary and an internship report to the administration of ESPIRIM.",
+  "refused": false,
+  "sources": [
+   "DOC002 p3"
+  ],
+  "latency_s": 7.4
+ },
+ {
+  "language": "en",
+  "question": "When should the PFE assignment document be returned to the company?",
+  "history": [],
+  "answer": "The PFE assignment document should be returned to the company before the start of the internship.",
+  "refused": false,
+  "sources": [
+   "DOC003 p1"
+  ],
+  "latency_s": 5.8
+ },
+ {
+  "language": "ar",
+  "question": "متى يجب تسليم وثيقة التعيين إلى المؤسسة؟",
+  "history": [],
+  "answer": "يجب تسليم وثيقة التعيين إلى المؤسسة قبل بداية فترة التدريب.",
+  "refused": false,
+  "sources": [
+   "DOC002 p3",
+   "DOC003 p1"
+  ],
+  "latency_s": 6.4
+ },
+ {
+  "language": "ar",
+  "question": "انتهيت من التربص الصيفي، فما الوثائق التي يجب أن أسلمها إلى إدارة المدرسة؟",
+  "history": [],
+  "answer": "عند انتهاء التربص الصيفي، يجب أن تسلم لإدارة المدرسة attestat من التربص، دفتر الورديات، ورقة التقرير عن التربص.",
+  "refused": false,
+  "sources": [
+   "DOC002 p3"
+  ],
+  "latency_s": 8.2
+ },
+ {
+  "language": "fr",
+  "question": "Combien de jours faut-il pour obtenir la lettre d’affectation ?",
+  "history": [],
+  "answer": "Je n'ai pas trouvé cette information dans les documents officiels. Contactez le service de scolarité.",
+  "refused": true,
+  "sources": [],
+  "latency_s": 6.1
+ },
+ {
+  "language": "en",
+  "question": "Are electronic signatures accepted on the summer internship agreement?",
+  "history": [],
+  "answer": "I could not find this information in the official documents. Please contact the registrar's office.",
+  "refused": true,
+  "sources": [],
+  "latency_s": 6.8
+ },
+ {
+  "language": "ar",
+  "question": "كم تبلغ رسوم التسجيل الحالية؟",
+  "history": [],
+  "answer": "لم أجد هذه المعلومة في الوثائق الرسمية. يرجى الاتصال بمصلحة الشؤون الطلابية.",
+  "refused": true,
+  "sources": [],
+  "latency_s": 5.8
+ },
+ {
+  "language": "fr",
+  "question": "Et après signature, je la présente à qui ?",
+  "history": [
+   {
+    "role": "user",
+    "content": "Qui remplit et signe la fiche d’accord côté entreprise ?"
+   },
+   {
+    "role": "assistant",
+    "content": "Le responsable ou l’encadreur de l’entreprise remplit et signe la fiche d’accord."
+   }
+  ],
+  "answer": "Après signature, la fiche d’accord doit être présentée à l’ESPRIM.",
+  "refused": false,
+  "sources": [
+   "DOC002 p3",
+   "DOC003 p1",
+   "DOC002 p2"
+  ],
+  "latency_s": 6.1
+ }
+]

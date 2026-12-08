@@ -51,13 +51,14 @@ def build_pipeline() -> RAGPipeline:
     RETRIEVER=mock (défaut) : tout simulé, aucun modèle à télécharger (CI, développement UI).
     RETRIEVER=dense : vraie recherche du membre 1 sur CORPUS_DIR (snapshot CORPUS_SNAPSHOT :
     review par défaut, choix de l'équipe ; core ; vide = sources index_default), avec EMBEDDING_MODEL
-    (défaut bge-m3) ; index mis en cache dans INDEX_DIR. Reranker et générateur restent
-    simulés tant que les membres 2 et 3 n'ont pas branché les leurs ; le refus du reranker
+    (défaut bge-m3) ; index mis en cache dans INDEX_DIR. Le reranker reste
+    simulé tant que le membre 2 n'a pas branché le sien ; le générateur est choisi par
+    GENERATOR (voir build_generator) ; le refus du reranker
     simulé est désactivé (RERANK_THRESHOLD=0) car un seuil sur le score de recherche
     ne sépare pas les questions sans réponse.
     """
     if os.getenv("RETRIEVER", "mock") != "dense":
-        return build_demo_pipeline()
+        return RAGPipeline(MockRetriever(), MockReranker(), build_generator())
 
     from src.retrieval.service import DEFAULT_SNAPSHOT, build_retriever
 
@@ -72,4 +73,26 @@ def build_pipeline() -> RAGPipeline:
         snapshot=os.getenv("CORPUS_SNAPSHOT", DEFAULT_SNAPSHOT) or None,
     )
     threshold = float(os.getenv("RERANK_THRESHOLD", "0"))
-    return RAGPipeline(retriever, MockReranker(threshold), MockGenerator())
+    return RAGPipeline(retriever, MockReranker(threshold), build_generator())
+
+
+def build_generator() -> Generator:
+    """Générateur choisi par GENERATOR (voir .env.example).
+
+    mock (défaut) : MockGenerator ; fake : générateur déterministe du membre 3,
+    sans modèle ; hf : LLM local quantifié (LLM_MODEL, LLM_QUANT = 4bit, 8bit ou fp16).
+    Les dépendances lourdes ne sont importées qu'en mode hf.
+    """
+    kind = os.getenv("GENERATOR", "mock")
+    if kind == "mock":
+        return MockGenerator()
+    if kind == "fake":
+        from src.generation.fake import FakeGenerator
+
+        return FakeGenerator()
+    if kind == "hf":
+        from src.generation.generator import HFGenerator
+
+        return HFGenerator(model_id=os.getenv("LLM_MODEL") or None,
+                           quant=os.getenv("LLM_QUANT") or "4bit")
+    raise RuntimeError(f"GENERATOR inconnu : {kind} (mock, fake ou hf)")

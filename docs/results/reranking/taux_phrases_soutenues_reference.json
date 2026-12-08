@@ -1,0 +1,10 @@
+{
+ "source": "reference",
+ "seuil": 0.5,
+ "taux": {
+  "fr": 0.733,
+  "en": 0.667,
+  "ar": 0.333,
+  "TOUT": 0.667
+ }
+}

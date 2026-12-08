@@ -1,0 +1,63 @@
+{
+  "ar": {
+    "language_ok": 0.0,
+    "has_sources": 1.0,
+    "citations_ok": 0.667,
+    "refusal_ok": 0.6,
+    "supported": 0.55,
+    "valid_json": null,
+    "n": 5,
+    "refusal": {
+      "precision": null,
+      "recall": 0.0,
+      "n_unanswerable": 2
+    }
+  },
+  "en": {
+    "language_ok": 0.0,
+    "has_sources": 1.0,
+    "citations_ok": 1.0,
+    "refusal_ok": 0.6,
+    "supported": 0.5,
+    "valid_json": null,
+    "n": 5,
+    "refusal": {
+      "precision": null,
+      "recall": 0.0,
+      "n_unanswerable": 2
+    }
+  },
+  "fr": {
+    "language_ok": 1.0,
+    "has_sources": 1.0,
+    "citations_ok": 0.5,
+    "refusal_ok": 0.857,
+    "supported": 0.445,
+    "valid_json": null,
+    "n": 14,
+    "refusal": {
+      "precision": null,
+      "recall": 0.0,
+      "n_unanswerable": 2
+    }
+  },
+  "all": {
+    "language_ok": 0.583,
+    "has_sources": 1.0,
+    "citations_ok": 0.611,
+    "refusal_ok": 0.75,
+    "supported": 0.478,
+    "valid_json": null,
+    "n": 24,
+    "refusal": {
+      "precision": null,
+      "recall": 0.0,
+      "n_unanswerable": 6
+    }
+  },
+  "latency_ms": {
+    "mean": 0.0,
+    "p50": 0.0,
+    "p95": 0.0
+  }
+}
