@@ -1,13 +1,14 @@
 ﻿import re
+
 import torch
-from transformers import AutoTokenizer, AutoModelForSequenceClassification
+from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 MODEL = "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7"
 
 def phrases(texte):
     return [p.strip() for p in re.split(r"(?<=[.!?؟])\s+", texte) if p.strip()]
 
-META = re.compile(r"(ne (pr[ée]cise|d[ée]crit|mentionne|indique) pas|n'est pas (pr[ée]cis|mentionn|indiqu)|does not (mention|specify|describe|state)|is not (mentioned|specified)|لا (يذكر|يحدد|تذكر|تحدد|يوضح))", re.I)
+META = re.compile(r"(ne (pr[ée]cise|d[ée]crit|mentionne|indique) pas|n'est pas (pr[ée]cis|mentionn|indiqu)|does not (mention|specify|describe|state)|is not (mentioned|specified)|لا (يذكر|يحدد|تذكر|تحدد|يوضح))", re.IGNORECASE)
 
 def est_meta(ph):
     return bool(META.search(ph))
