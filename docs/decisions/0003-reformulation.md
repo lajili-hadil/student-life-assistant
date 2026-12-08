@@ -1,6 +1,6 @@
 # 0003 — Place de la reformulation dans le pipeline
 
-**Statut :** validé par M3 — en attente de M1 et M5
+**Statut :** validé par M3 et M1 — en attente de M5
 
 ## Contexte
 
@@ -50,3 +50,10 @@ internationaux ? » ne retrouvera pas le bon passage.
 
 Réécrire la question uniquement dans le prompt du LLM : simple, mais le passage
 pertinent reste absent si le retrieval a échoué.
+
+## Validation M1 (8 décembre 2026)
+
+- D'accord sur le principe : la recherche doit recevoir la question effective. Sinon, une question de suivi ne retrouve pas le bon passage. `Retriever.retrieve` n'a pas besoin de changer : il reçoit simplement `effective_query`.
+- Dans `src/pipeline.py`, la recherche utilise toujours la question brute. Le branchement (point 2) reste à faire par M5.
+- Le gain n'est pas encore mesuré. Les jeux DEV, calibration et validation ne contiennent pas de questions de suivi avec historique. Pour l'ablation avec / sans reformulation (Hit@1, MRR), il faut un petit jeu de conversations à deux tours, annoté par M4 (question initiale, question de suivi, pages attendues). M1 lancera la mesure dès que ce jeu existera.
+- Point d'attention : la reformulation actuelle ajoute « — contexte : <question précédente> » à la requête. Avec bge-m3, ce texte ajouté peut aussi déplacer la recherche vers le document de la question précédente. L'ablation doit donc aussi vérifier que les questions qui ne sont pas des suites ne se dégradent pas.

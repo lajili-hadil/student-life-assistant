@@ -1,6 +1,6 @@
 # 0005 — Résolution du titre des citations
 
-**Statut :** validé par M3 — en attente de M1 et M4
+**Statut :** validé par M3 et M1 — en attente de M4
 
 ## Contexte
 
@@ -48,3 +48,9 @@ pouvoir construire une citation valide même quand ces métadonnées manquent.
 
 Laisser le LLM écrire le titre et l'URL dans sa sortie JSON : cela introduirait
 des références inventées, exactement ce que le cahier des charges interdit.
+
+## Validation M1 (8 décembre 2026)
+
+- Le point 1 est fait : depuis la PR #4, `Chunk` porte `title`, rempli avec le titre du `manifest.json` pour chaque source. Sur le corpus review, les 115 passages ont un titre, donc la chaîne de repli n'est pas utilisée.
+- `source_url` est propagé quand le manifest le fournit : 25 passages sur 115 en ont un. Pour DOC004, DOC005, DOC006, DOC008, CAP001 et CAP002, il reste vide. L'URL dépend donc des données (M4), et son affichage reste un choix de M5 (point 3).
+- `Passage` transmet aussi `locator_kind` et `locator`, utilisés par `Citation` pour les sources qui ne sont pas des pages PDF (Excel, captures, pages web).
