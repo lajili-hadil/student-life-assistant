@@ -25,6 +25,7 @@ class HFGenerator:
         max_new_tokens: int = 512,
         rewrite: bool = True,
         quant: str | None = None,
+        adapter: str | None = None,
     ) -> None:
         self.model_id = model_id or os.getenv("LLM_MODEL") or DEFAULT_MODEL
         self.device = device
@@ -35,7 +36,9 @@ class HFGenerator:
         self.load_in_4bit = self.quant == "4bit"
         self.max_new_tokens = max_new_tokens
         self.rewrite = rewrite
-        self.name = self.model_id
+        # adapter : dossier ou dépôt Hugging Face d'un adaptateur LoRA (extension QLoRA)
+        self.adapter = adapter or os.getenv("LLM_ADAPTER") or None
+        self.name = self.model_id + ("+lora" if self.adapter else "")
         self._model: Any = None
         self._tokenizer: Any = None
         self.last_raw: str | None = None
@@ -78,6 +81,10 @@ class HFGenerator:
             options["device_map"] = "auto"
 
         self._model = AutoModelForCausalLM.from_pretrained(self.model_id, **options)
+        if self.adapter:
+            from peft import PeftModel
+
+            self._model = PeftModel.from_pretrained(self._model, self.adapter)
         if self.device is not None:
             self._model.to(self.device)
         self._model.eval()

@@ -163,6 +163,7 @@ def make_generator(args: argparse.Namespace):
     return HFGenerator(
         model_id=args.model,
         quant=args.quant,
+        adapter=args.adapter,
         max_new_tokens=args.max_new_tokens,
         device=args.device,
     )
@@ -327,6 +328,8 @@ def main() -> None:
                         help="snapshot du corpus pour la recherche dense (core, review)")
     parser.add_argument("--generator", choices=["fake", "hf"], default="fake")
     parser.add_argument("--model", default=None, help="identifiant Hugging Face (mode hf)")
+    parser.add_argument("--adapter", default=None,
+                        help="adaptateur LoRA à charger sur le modèle (extension QLoRA)")
     parser.add_argument("--quant", choices=["4bit", "8bit", "fp16"], default="4bit")
     parser.add_argument("--no-4bit", action="store_true", help="alias de --quant fp16")
     parser.add_argument("--max-new-tokens", type=int, default=256)
@@ -395,6 +398,7 @@ def main() -> None:
         "generator": args.generator,
         "model": name,
         "quant": args.quant if args.generator == "hf" else None,
+        "adapter": args.adapter,
         "max_new_tokens": args.max_new_tokens,
         "k": args.k,
         "seed": args.seed,

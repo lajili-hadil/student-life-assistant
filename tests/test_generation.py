@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib
 import json
+from pathlib import Path
 
 from scripts.run_dev_generation import (
     comparison_table,
@@ -297,3 +298,33 @@ def test_dev_questions_and_refusal_scores() -> None:
     rows = [{"refused": True, "answerable": False}, {"refused": True, "answerable": True},
             {"refused": False, "answerable": False}]
     assert refusal_scores(rows) == {"precision": 0.5, "recall": 0.5, "n_unanswerable": 2}
+
+
+def test_qlora_examples_are_approved_and_balanced() -> None:
+    import json as _json
+
+    from training.llm_lora.build_examples import DATA_DIR, build
+
+    examples = build(DATA_DIR)
+    assert len(examples["train"]) == 120 and len(examples["validation"]) == 30
+    for split in examples.values():
+        for example in split:
+            roles = [m["role"] for m in example["messages"]]
+            assert roles == ["system", "user", "assistant"]
+            target = _json.loads(example["messages"][-1]["content"])
+            if example["kind"] == "answer":
+                marker = target["sources"][0]
+                assert f"[{marker}]" in target["answer"] and not target["refused"]
+            else:
+                assert target["refused"] and target["sources"] == []
+    dev = (Path("data/evaluation/dev/questions_dev.jsonl").read_text(encoding="utf-8"))
+    assert not any(e["qid"] in dev for s in examples.values() for e in s)
+
+
+def test_hf_generator_adapter_option(monkeypatch) -> None:
+    from src.generation.generator import HFGenerator
+
+    assert HFGenerator(model_id="m").adapter is None
+    monkeypatch.setenv("LLM_ADAPTER", "models/lora")
+    generator = HFGenerator(model_id="m")
+    assert generator.adapter == "models/lora" and generator._model is None
