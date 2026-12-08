@@ -1,5 +1,7 @@
 # R3 — corrections après revue M1 de Hadil
 
+Mise à jour : Hadil a confirmé les 15 lignes de la R3 au commit `6b7a7c5`, dans son périmètre M1 uniquement. Son CSV original est conservé dans `../reviews/REVUE_90_R3_Hadil_original.csv`. Le bilan courant est `REVUE_M1_TERMINEE.json` : 15 confirmations R3 et 57 avis positifs R2 sur contenu inchangé, soit les 72 positives couvertes côté M1. Les 18 refus ne sont pas approuvés pour absence de réponse par cette revue. Les sections ci-dessous décrivent la préparation et les demandes historiques ; la confirmation M1 est maintenant acquise. Les traductions, les recoupements/refus Wiem et la décision de provenance restent ouverts. Les fichiers candidats et les statuts globaux n'ont pas été modifiés pour consigner cet accord.
+
 Cette révision est distincte de la R2. Le CSV original de Hadil est conservé octet pour octet dans `../reviews/REVUE_90_Hadil_original.csv`, lié par SHA256. Il comporte 60 avis approved dans son périmètre M1, 12 correction_required et 18 refus laissés à vérifier par le membre 2. Ces avis ne deviennent pas une approbation globale ni une revue des traductions. Les modifications R3 ne sont pas déclarées relues par Hadil.
 
 ## Corrections et confirmations attendues
