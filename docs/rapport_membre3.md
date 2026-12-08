@@ -172,11 +172,39 @@ de l'adaptateur (section 9).
 
 ## 7. Taux de phrases soutenues
 
-Mesure NLI par le membre 2, à compléter.
+La part des phrases portant un marqueur `[pN]`, rapportée dans les tableaux
+ci-dessus, n'est qu'une heuristique de forme : elle ne vérifie pas que le passage
+cité implique effectivement la phrase. Cette vérification a été réalisée par le
+membre 2 à l'aide d'un modèle d'inférence en langue naturelle (NLI) mDeBERTa, avec
+un seuil de 0,5, sur les passages du top-5. Les réponses refusées
+(`refused = true`) sont exclues ; la mesure porte sur les 24 questions DEV.
 
-La valeur rapportée dans les tableaux ci-dessus (part des phrases portant un
-marqueur `[pN]`) n'est qu'une heuristique de forme : elle ne vérifie pas que le
-passage cité implique effectivement la phrase.
+| | Prompt v2 | Prompt v2 + QLoRA |
+|---|---|---|
+| Réponses gardées (FR / EN / AR) | 20 (12 / 4 / 4) | 16 (11 / 2 / 3) |
+| Refus | 4 | 8 |
+| Soutenue par le passage cité, global | 0,231 | 0,688 |
+| Soutenue par le passage cité, FR / EN / AR | 0,385 / 0,125 / 0,000 | 0,818 / 0,500 / 0,333 |
+| Soutenue par au moins un passage du top-5, global | 0,808 | 0,750 |
+| Soutenue par au moins un passage du top-5, FR / EN / AR | 1,000 / 0,625 / 0,600 | 0,818 / 1,000 / 0,333 |
+
+Avec l'adaptateur QLoRA, chaque phrase porte un marqueur `[pN]` et la fidélité des
+citations, c'est-à-dire la part des phrases soutenues par le passage effectivement
+cité, est multipliée par trois (0,231 → 0,688).
+
+Les refus corrects sur DEV022 et DEV023 sont obtenus, alors que le prompt v2 seul
+répondait à ces deux questions sans réponse. En revanche, DEV006 (FR) et DEV015 (EN)
+sont refusées à tort alors que la réponse figure dans les documents. Sur l'ensemble
+des 54 questions, l'adaptateur refuse à tort trois questions avec réponse :
+DEV006 et CAL-FR-005 en français, ce qui explique la précision du refus de 0,778
+en français, et DEV015 en anglais (précision de 0,875).
+
+L'arabe reste le point faible : par exemple, pour DEV016, la réponse attribue la
+signature de la fiche d'accord à « مصلحة الشؤون الطلابية » (le service des affaires
+étudiantes) au lieu de l'entreprise.
+
+Les effectifs en anglais et en arabe sont très faibles (2 et 3 réponses gardées
+avec l'adaptateur) : les chiffres par langue sont indicatifs.
 
 ## 8. Analyse d'erreurs
 
@@ -291,8 +319,10 @@ membre 2 (section 7).
   la chaîne complète avec le reranker.
 - **Détection de langue** : la vérification de langue ne détecte pas les
   changements d'écriture, comme la dérive vers le chinois observée sur DEV023.
-- **Phrases soutenues** : le taux de phrases soutenues reste une heuristique en
-  attendant la mesure NLI.
+- **Refus à tort et fidélité en arabe** : l'adaptateur QLoRA refuse à tort trois
+  questions avec réponse (DEV006 et CAL-FR-005 en français, DEV015 en anglais) et
+  la fidélité des citations reste faible en arabe ; plus d'exemples arabes et de
+  cas non-refus dans les données d'entraînement sont à prévoir.
 - **Repli de citation** : lorsque la sortie n'est pas un JSON valide, toutes les
   pages sont citées, ce qui gonfle le score de citations des configurations les
   moins fiables.
