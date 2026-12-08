@@ -8,7 +8,7 @@ lien Hugging Face Hub (ou Drive), la révision exacte et la date d'utilisation.
 | Embeddings | à renseigner | — | — | M1 |
 | Reranker | à renseigner | — | — | M2 |
 | LLM (noyau) | Qwen/Qwen2.5-7B-Instruct (4 bits NF4, prompt v2) | main (08/12/2026) | https://huggingface.co/Qwen/Qwen2.5-7B-Instruct | M3 |
-| Adaptateur LoRA (extension) | à renseigner | — | — | M3 |
+| Adaptateur LoRA (extension) | MouhibSouri/qwen2.5-7b-qlora-esprim-m3 | 08/12/2026 | https://huggingface.co/MouhibSouri/qwen2.5-7b-qlora-esprim-m3 | M3 |
 
 ## LLM — membre 3
 
