@@ -1,6 +1,6 @@
 # Test final : dossier de revue préparé le 8 décembre 2026
 
-Mise à jour après réception de la revue M1 de Hadil : commencer désormais par `r3_apres_hadil/README.md` et son tableau. Cette racine conserve la R2 à laquelle ses avis se rapportent. Le CSV original de la revue est archivé dans `reviews/` ; aucun avis R2 n'est transféré automatiquement en approbation de la R3 ou du test final.
+Version courante après réception des revues M1 et M2 : commencer par `r4_apres_wiem/README.md`. R4 conserve les 87 lignes acceptées côté M2 et remplace uniquement l'intention 025 FR/EN/AR, à reconfirmer par Wiem. Cette racine conserve la R2 et `r3_apres_hadil/` conserve la R3 avec les accords M1. Les CSV originaux sont archivés dans `reviews/` ; aucun avis scoped n'est transféré en approbation globale du test final.
 
 Le test final n'est pas encore livrable. Les 90 candidats sont assistés par IA et restent pending. Aucun nom de relecteur, avis humain, signature ou approbation n'est inventé. `questions_test.jsonl` demeure inchangé. Ce dossier permet de faire la revue, pas de la déclarer accomplie.
 
