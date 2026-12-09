@@ -18,7 +18,7 @@ from src.common.schemas import Answer, Citation, Lang, Turn
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_API_URL = "http://localhost:8000"
+DEFAULT_API_URL = "http://127.0.0.1:8000"  # 127.0.0.1 : l'erreur « API injoignable » est plus rapide sous Windows
 # Limites de l'API (src/api/main.py), recopiées pour ne pas importer le pipeline.
 MAX_QUESTION_CHARS = 1000
 MAX_HISTORY_TURNS = 10  # des messages (5 échanges), pas des paires

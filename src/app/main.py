@@ -1,6 +1,6 @@
 """Interface de chat Gradio (M5). Lancer : python -m src.app.main
 
-L'interface appelle l'API par HTTP (API_URL, défaut http://localhost:8000). Gradio écoute sur
+L'interface appelle l'API par HTTP (API_URL, défaut http://127.0.0.1:8000). Gradio écoute sur
 127.0.0.1:7860 ; GRADIO_SERVER_NAME et GRADIO_SERVER_PORT changent l'adresse.
 """
 

@@ -50,7 +50,7 @@ Lancer l'interface de chat (Gradio), dans un second terminal et l'API démarrée
 
 ```bash
 pip install -r requirements-app.txt
-python -m src.app.main      # http://127.0.0.1:7860 ; API_URL change l'adresse de l'API
+python -m src.app.main      # http://127.0.0.1:7860 ; API_URL (défaut http://127.0.0.1:8000) : adresse de l'API
 ```
 
 ## Règles de travail
