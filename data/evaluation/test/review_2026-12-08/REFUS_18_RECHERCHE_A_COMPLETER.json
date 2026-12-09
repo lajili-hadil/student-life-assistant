@@ -1,0 +1,469 @@
+[
+  {
+    "intent_number": "025",
+    "terms": [
+      "frais",
+      "tarif",
+      "scolarité",
+      "2026",
+      "2027",
+      "tuition",
+      "رسوم"
+    ],
+    "pages_to_examine": [
+      {
+        "doc_id": "DOC004",
+        "page": 1,
+        "terms": [
+          "frais",
+          "scolarité"
+        ],
+        "source_file": "raw/reglement/Reglement_interne_ESPRIM.pdf",
+        "warning": "Actualité confirmée par utilisateur. Titre Extrait, pied de page erroné x/2. Montants/réductions à confirmer avec le financier."
+      },
+      {
+        "doc_id": "DOC004",
+        "page": 2,
+        "terms": [
+          "frais",
+          "scolarité"
+        ],
+        "source_file": "raw/reglement/Reglement_interne_ESPRIM.pdf",
+        "warning": "Actualité confirmée par utilisateur. Titre Extrait, pied de page erroné x/2. Montants/réductions à confirmer avec le financier."
+      },
+      {
+        "doc_id": "DOC004",
+        "page": 3,
+        "terms": [
+          "frais",
+          "scolarité"
+        ],
+        "source_file": "raw/reglement/Reglement_interne_ESPRIM.pdf",
+        "warning": "Actualité confirmée par utilisateur. Titre Extrait, pied de page erroné x/2. Montants/réductions à confirmer avec le financier."
+      },
+      {
+        "doc_id": "DOC006",
+        "page": 42,
+        "terms": [
+          "scolarité"
+        ],
+        "source_file": "raw/mobilite/Mobilite_internationale_Octobre_2024.pdf",
+        "warning": "Présentation ESPRIT du 23 octobre 2024; périmètre ESPRIM validé par l'école selon Achref. Les offres et modalités indicatives de l'édition ne sont pas redatées automatiquement."
+      },
+      {
+        "doc_id": "DOC008",
+        "page": 1,
+        "terms": [
+          "2026"
+        ],
+        "source_file": "raw/clubs_evenements/Clubs 25-26.pdf",
+        "warning": "Source clubs validée par l'école selon Achref. Conserver la période imprimée 2025-2026 et ne pas transformer les événements historiques en événements futurs."
+      },
+      {
+        "doc_id": "DOC014",
+        "page": 1,
+        "terms": [
+          "2026"
+        ],
+        "source_file": "raw/reglement/Regles_preparatoire_extrait_web_2026-11-20.txt",
+        "warning": "Export textuel partiel, pas de PDF officiel. Les valeurs du tableau des pondérations sont absentes de cet export; ne pas les reconstruire implicitement."
+      }
+    ],
+    "status": "not_a_proof_of_absence_human_corpus_wide_review_required"
+  },
+  {
+    "intent_number": "026",
+    "terms": [
+      "certificat",
+      "médical",
+      "absence",
+      "justifi",
+      "شهادة"
+    ],
+    "pages_to_examine": [
+      {
+        "doc_id": "DOC004",
+        "page": 1,
+        "terms": [
+          "absence"
+        ],
+        "source_file": "raw/reglement/Reglement_interne_ESPRIM.pdf",
+        "warning": "Actualité confirmée par utilisateur. Titre Extrait, pied de page erroné x/2. Montants/réductions à confirmer avec le financier."
+      },
+      {
+        "doc_id": "DOC004",
+        "page": 3,
+        "terms": [
+          "absence"
+        ],
+        "source_file": "raw/reglement/Reglement_interne_ESPRIM.pdf",
+        "warning": "Actualité confirmée par utilisateur. Titre Extrait, pied de page erroné x/2. Montants/réductions à confirmer avec le financier."
+      },
+      {
+        "doc_id": "DOC005",
+        "page": 5,
+        "terms": [
+          "certificat"
+        ],
+        "source_file": "raw/plans_etudes/ingenieur/PE_ESPRIM_Cycle_Inge.xlsx",
+        "warning": "Transmis par le directeur selon utilisateur. Année et certaines limites de semestres à confirmer. ECTS distincts des coefficients."
+      },
+      {
+        "doc_id": "DOC005",
+        "page": 9,
+        "terms": [
+          "certificat"
+        ],
+        "source_file": "raw/plans_etudes/ingenieur/PE_ESPRIM_Cycle_Inge.xlsx",
+        "warning": "Transmis par le directeur selon utilisateur. Année et certaines limites de semestres à confirmer. ECTS distincts des coefficients."
+      },
+      {
+        "doc_id": "DOC008",
+        "page": 7,
+        "terms": [
+          "certificat"
+        ],
+        "source_file": "raw/clubs_evenements/Clubs 25-26.pdf",
+        "warning": "Source clubs validée par l'école selon Achref. Conserver la période imprimée 2025-2026 et ne pas transformer les événements historiques en événements futurs."
+      },
+      {
+        "doc_id": "DOC010",
+        "page": 1,
+        "terms": [
+          "certificat"
+        ],
+        "source_file": "raw/formations/Génie_Mécatronique.b55972f6.pdf",
+        "warning": "Brochure non datée, applicable comme description seulement après relecture."
+      },
+      {
+        "doc_id": "DOC011",
+        "page": 1,
+        "terms": [
+          "certificat"
+        ],
+        "source_file": "raw/formations/Génie_ElectroniqueEmbarquée&télécommunications.e927bcc8.pdf",
+        "warning": "Brochure non datée; modalités de certification absentes."
+      },
+      {
+        "doc_id": "DOC012",
+        "page": 1,
+        "terms": [
+          "certificat"
+        ],
+        "source_file": "raw/formations/Systèmes_automatisés&maintenance_industrielle.e3c0351b.pdf",
+        "warning": "Brochure non datée; pas de ventilation par semestre."
+      },
+      {
+        "doc_id": "DOC013",
+        "page": 1,
+        "terms": [
+          "certificat"
+        ],
+        "source_file": "raw/formations/GenieIndustriel.c523c58b.pdf",
+        "warning": "Intitulé Froid et climatisation à distinguer du menu Systèmes énergétiques."
+      },
+      {
+        "doc_id": "DOC014",
+        "page": 1,
+        "terms": [
+          "absence",
+          "justifi"
+        ],
+        "source_file": "raw/reglement/Regles_preparatoire_extrait_web_2026-11-20.txt",
+        "warning": "Export textuel partiel, pas de PDF officiel. Les valeurs du tableau des pondérations sont absentes de cet export; ne pas les reconstruire implicitement."
+      }
+    ],
+    "status": "not_a_proof_of_absence_human_corpus_wide_review_required"
+  },
+  {
+    "intent_number": "027",
+    "terms": [
+      "prérequis",
+      "prerequis",
+      "prerequisite",
+      "deep learning",
+      "pré-requis"
+    ],
+    "pages_to_examine": [
+      {
+        "doc_id": "DOC005",
+        "page": 4,
+        "terms": [
+          "deep learning"
+        ],
+        "source_file": "raw/plans_etudes/ingenieur/PE_ESPRIM_Cycle_Inge.xlsx",
+        "warning": "Transmis par le directeur selon utilisateur. Année et certaines limites de semestres à confirmer. ECTS distincts des coefficients."
+      },
+      {
+        "doc_id": "DOC005",
+        "page": 5,
+        "terms": [
+          "deep learning"
+        ],
+        "source_file": "raw/plans_etudes/ingenieur/PE_ESPRIM_Cycle_Inge.xlsx",
+        "warning": "Transmis par le directeur selon utilisateur. Année et certaines limites de semestres à confirmer. ECTS distincts des coefficients."
+      },
+      {
+        "doc_id": "DOC005",
+        "page": 8,
+        "terms": [
+          "deep learning"
+        ],
+        "source_file": "raw/plans_etudes/ingenieur/PE_ESPRIM_Cycle_Inge.xlsx",
+        "warning": "Transmis par le directeur selon utilisateur. Année et certaines limites de semestres à confirmer. ECTS distincts des coefficients."
+      },
+      {
+        "doc_id": "DOC005",
+        "page": 9,
+        "terms": [
+          "deep learning"
+        ],
+        "source_file": "raw/plans_etudes/ingenieur/PE_ESPRIM_Cycle_Inge.xlsx",
+        "warning": "Transmis par le directeur selon utilisateur. Année et certaines limites de semestres à confirmer. ECTS distincts des coefficients."
+      },
+      {
+        "doc_id": "DOC009",
+        "page": 1,
+        "terms": [
+          "deep learning"
+        ],
+        "source_file": "raw/formations/Génie_INFORMATIQUE.13817d56.pdf",
+        "warning": "Présentation de domaines; pas un plan semestriel ni une garantie de certification."
+      },
+      {
+        "doc_id": "DOC011",
+        "page": 1,
+        "terms": [
+          "deep learning"
+        ],
+        "source_file": "raw/formations/Génie_ElectroniqueEmbarquée&télécommunications.e927bcc8.pdf",
+        "warning": "Brochure non datée; modalités de certification absentes."
+      }
+    ],
+    "status": "not_a_proof_of_absence_human_corpus_wide_review_required"
+  },
+  {
+    "intent_number": "028",
+    "terms": [
+      "ieee",
+      "adhésion",
+      "cotisation",
+      "membership",
+      "انخراط"
+    ],
+    "pages_to_examine": [
+      {
+        "doc_id": "DOC008",
+        "page": 1,
+        "terms": [
+          "ieee"
+        ],
+        "source_file": "raw/clubs_evenements/Clubs 25-26.pdf",
+        "warning": "Source clubs validée par l'école selon Achref. Conserver la période imprimée 2025-2026 et ne pas transformer les événements historiques en événements futurs."
+      },
+      {
+        "doc_id": "DOC008",
+        "page": 6,
+        "terms": [
+          "ieee"
+        ],
+        "source_file": "raw/clubs_evenements/Clubs 25-26.pdf",
+        "warning": "Source clubs validée par l'école selon Achref. Conserver la période imprimée 2025-2026 et ne pas transformer les événements historiques en événements futurs."
+      }
+    ],
+    "status": "not_a_proof_of_absence_human_corpus_wide_review_required"
+  },
+  {
+    "intent_number": "029",
+    "terms": [
+      "concours",
+      "moyenne",
+      "scientifique",
+      "seuil",
+      "مناظرة"
+    ],
+    "pages_to_examine": [
+      {
+        "doc_id": "DOC004",
+        "page": 1,
+        "terms": [
+          "moyenne"
+        ],
+        "source_file": "raw/reglement/Reglement_interne_ESPRIM.pdf",
+        "warning": "Actualité confirmée par utilisateur. Titre Extrait, pied de page erroné x/2. Montants/réductions à confirmer avec le financier."
+      },
+      {
+        "doc_id": "DOC004",
+        "page": 2,
+        "terms": [
+          "moyenne",
+          "scientifique"
+        ],
+        "source_file": "raw/reglement/Reglement_interne_ESPRIM.pdf",
+        "warning": "Actualité confirmée par utilisateur. Titre Extrait, pied de page erroné x/2. Montants/réductions à confirmer avec le financier."
+      },
+      {
+        "doc_id": "DOC004",
+        "page": 3,
+        "terms": [
+          "moyenne",
+          "scientifique"
+        ],
+        "source_file": "raw/reglement/Reglement_interne_ESPRIM.pdf",
+        "warning": "Actualité confirmée par utilisateur. Titre Extrait, pied de page erroné x/2. Montants/réductions à confirmer avec le financier."
+      },
+      {
+        "doc_id": "DOC005",
+        "page": 2,
+        "terms": [
+          "scientifique"
+        ],
+        "source_file": "raw/plans_etudes/ingenieur/PE_ESPRIM_Cycle_Inge.xlsx",
+        "warning": "Transmis par le directeur selon utilisateur. Année et certaines limites de semestres à confirmer. ECTS distincts des coefficients."
+      },
+      {
+        "doc_id": "DOC005",
+        "page": 3,
+        "terms": [
+          "scientifique"
+        ],
+        "source_file": "raw/plans_etudes/ingenieur/PE_ESPRIM_Cycle_Inge.xlsx",
+        "warning": "Transmis par le directeur selon utilisateur. Année et certaines limites de semestres à confirmer. ECTS distincts des coefficients."
+      },
+      {
+        "doc_id": "DOC006",
+        "page": 5,
+        "terms": [
+          "scientifique"
+        ],
+        "source_file": "raw/mobilite/Mobilite_internationale_Octobre_2024.pdf",
+        "warning": "Présentation ESPRIT du 23 octobre 2024; périmètre ESPRIM validé par l'école selon Achref. Les offres et modalités indicatives de l'édition ne sont pas redatées automatiquement."
+      },
+      {
+        "doc_id": "DOC009",
+        "page": 1,
+        "terms": [
+          "scientifique"
+        ],
+        "source_file": "raw/formations/Génie_INFORMATIQUE.13817d56.pdf",
+        "warning": "Présentation de domaines; pas un plan semestriel ni une garantie de certification."
+      },
+      {
+        "doc_id": "DOC013",
+        "page": 1,
+        "terms": [
+          "scientifique"
+        ],
+        "source_file": "raw/formations/GenieIndustriel.c523c58b.pdf",
+        "warning": "Intitulé Froid et climatisation à distinguer du menu Systèmes énergétiques."
+      },
+      {
+        "doc_id": "DOC014",
+        "page": 1,
+        "terms": [
+          "concours",
+          "moyenne",
+          "scientifique"
+        ],
+        "source_file": "raw/reglement/Regles_preparatoire_extrait_web_2026-11-20.txt",
+        "warning": "Export textuel partiel, pas de PDF officiel. Les valeurs du tableau des pondérations sont absentes de cet export; ne pas les reconstruire implicitement."
+      }
+    ],
+    "status": "not_a_proof_of_absence_human_corpus_wide_review_required"
+  },
+  {
+    "intent_number": "030",
+    "terms": [
+      "sci-data",
+      "scidata",
+      "hebdomadaire",
+      "réunion",
+      "weekly",
+      "أسبوع"
+    ],
+    "pages_to_examine": [
+      {
+        "doc_id": "DOC008",
+        "page": 1,
+        "terms": [
+          "sci-data"
+        ],
+        "source_file": "raw/clubs_evenements/Clubs 25-26.pdf",
+        "warning": "Source clubs validée par l'école selon Achref. Conserver la période imprimée 2025-2026 et ne pas transformer les événements historiques en événements futurs."
+      },
+      {
+        "doc_id": "DOC008",
+        "page": 2,
+        "terms": [
+          "scidata"
+        ],
+        "source_file": "raw/clubs_evenements/Clubs 25-26.pdf",
+        "warning": "Source clubs validée par l'école selon Achref. Conserver la période imprimée 2025-2026 et ne pas transformer les événements historiques en événements futurs."
+      },
+      {
+        "doc_id": "DOC014",
+        "page": 1,
+        "terms": [
+          "hebdomadaire"
+        ],
+        "source_file": "raw/reglement/Regles_preparatoire_extrait_web_2026-11-20.txt",
+        "warning": "Export textuel partiel, pas de PDF officiel. Les valeurs du tableau des pondérations sont absentes de cet export; ne pas les reconstruire implicitement."
+      },
+      {
+        "doc_id": "IMG001",
+        "page": 1,
+        "terms": [
+          "hebdomadaire"
+        ],
+        "source_file": "raw/plans_etudes/preparatoire/techno1.be232913.png",
+        "warning": "Transcription visuelle assistée par IA à relire. Répartition annuelle; pas de semestre explicite."
+      },
+      {
+        "doc_id": "IMG002",
+        "page": 1,
+        "terms": [
+          "hebdomadaire"
+        ],
+        "source_file": "raw/plans_etudes/preparatoire/techno2.073b1db3.png",
+        "warning": "Transcription visuelle assistée par IA à relire. Répartition annuelle; pas de semestre explicite."
+      },
+      {
+        "doc_id": "IMG003",
+        "page": 1,
+        "terms": [
+          "hebdomadaire"
+        ],
+        "source_file": "raw/plans_etudes/preparatoire/physique1.41842497.png",
+        "warning": "Transcription visuelle assistée par IA à relire. Répartition annuelle; pas de semestre explicite."
+      },
+      {
+        "doc_id": "IMG004",
+        "page": 1,
+        "terms": [
+          "hebdomadaire"
+        ],
+        "source_file": "raw/plans_etudes/preparatoire/physique2.06273440.png",
+        "warning": "Transcription visuelle assistée par IA à relire. Répartition annuelle; pas de semestre explicite."
+      },
+      {
+        "doc_id": "IMG005",
+        "page": 1,
+        "terms": [
+          "hebdomadaire"
+        ],
+        "source_file": "raw/plans_etudes/preparatoire/chimie1.58cefff8.png",
+        "warning": "Transcription visuelle assistée par IA à relire. Répartition annuelle; pas de semestre explicite."
+      },
+      {
+        "doc_id": "IMG006",
+        "page": 1,
+        "terms": [
+          "hebdomadaire"
+        ],
+        "source_file": "raw/plans_etudes/preparatoire/chimie2.26733812.png",
+        "warning": "Transcription visuelle assistée par IA à relire. Répartition annuelle; pas de semestre explicite."
+      }
+    ],
+    "status": "not_a_proof_of_absence_human_corpus_wide_review_required"
+  }
+]

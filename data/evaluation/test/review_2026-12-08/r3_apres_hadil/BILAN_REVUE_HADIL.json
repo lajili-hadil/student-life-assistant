@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-08",
+  "review_scope": "M1_only",
+  "input_review_sha256": "84ce623337b186c6d202e64dbeaf47226c6ed43e876966451dd35d8929d480d2",
+  "reviewed_r2_sha256": "7b1ad4ccdbe0651a42d3102710455c42504b374b87003b29fbedc7a55309e108",
+  "decisions_on_r2": {
+    "approved": 60,
+    "correction_required": 12,
+    "deferred": 18
+  },
+  "r3_rows_to_reconfirm": 15,
+  "n": 90,
+  "human_review_complete": false,
+  "approved_for_final_test": false,
+  "web_context_019_020": "confirmed_by_official_component; no corpus mutation",
+  "semantics_006": "all_required; Hit/MRR alone are insufficient to establish complete evidence",
+  "remaining": [
+    "Hadil confirmation of corrected/context-corroborated rows",
+    "Wiem refusal/overlap review",
+    "translation/global review and origin contract decision"
+  ]
+}
