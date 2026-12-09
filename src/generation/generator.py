@@ -15,6 +15,13 @@ QUANT_LEVELS = ("4bit", "8bit", "fp16")
 DEFAULT_MAX_TIME = 20.0
 
 
+TRANSLATE_PROMPT = (
+    "Traduis en français la question d'un étudiant d'une école d'ingénieurs tunisienne. "
+    "Utilise le vocabulaire universitaire tunisien en français (stage, projet de fin d'études (PFE), "
+    "fiche d'accord, lettre d'affectation, examen, inscription…). Réponds uniquement par la question traduite."
+)
+
+
 class HFGenerator:
     """Charge un LLM open source en 4 bits et produit des réponses citées."""
 
@@ -135,6 +142,24 @@ class HFGenerator:
         raw = self._tokenizer.decode(output[0][start:], skip_special_tokens=True)
         self.last_raw = raw
         return parse_answer(raw, language, passages)
+
+    def translate_to_french(self, text: str) -> str:
+        """Traduit une question en français avec le LLM déjà chargé (sans l'adaptateur LoRA, comme la mesure
+        de scripts/refus_arabe.py). Sert au reranker : le vocabulaire universitaire (PFE, التربص…) est mieux
+        traduit qu'avec opus-mt."""
+        self._load()
+        import contextlib
+
+        import torch
+
+        messages = [{"role": "system", "content": TRANSLATE_PROMPT}, {"role": "user", "content": text}]
+        inputs = self._tokenizer(self._render(messages), return_tensors="pt").to(self._model.device)
+        no_adapter = getattr(self._model, "disable_adapter", None)
+        with torch.inference_mode(), (no_adapter() if no_adapter else contextlib.nullcontext()):
+            output = self._model.generate(**inputs, max_new_tokens=80, do_sample=False,
+                                          pad_token_id=self._tokenizer.eos_token_id)
+        translated = self._tokenizer.decode(output[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()
+        return translated or text
 
 
 def load_generator(**kwargs: Any) -> HFGenerator:

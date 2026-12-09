@@ -90,3 +90,35 @@ def test_langue_fr_envoyee_par_l_api_ni_traduction_ni_seuil_en():
     r.set_language(None)  # retour à la détection sur le texte
     r.rerank(question, [_passage(1, "stage")])
     assert vu == [(question, "en")]
+
+
+class QueryModel:
+    """Score élevé seulement si la question (traduite) contient « projet de fin d'études »."""
+
+    def __init__(self):
+        self.queries = []
+
+    def predict(self, pairs):
+        self.queries += [q for q, _ in pairs]
+        return [0.9 if "projet de fin d'études" in q else 0.001 for q, _ in pairs]
+
+
+def test_traduction_llm_pour_les_langues_choisies_seulement():
+    llm, opus = [], []
+    model = QueryModel()
+    r = CrossEncoderReranker(model=model, translate=True, translate_langs=("en", "ar"),
+                             translator=lambda t, lg: opus.append(lg) or "internship",
+                             llm_translator=lambda t: llm.append(t) or "Quand déposer le projet de fin d'études ?",
+                             llm_langs=("ar",), thresholds={"ar": 0.2933, "en": 0.0663})
+    r.set_language("ar")
+    out = r.rerank("متى أودع مشروع ختم الدراسة؟", [_passage(1, "PFE")])
+    assert llm == ["متى أودع مشروع ختم الدراسة؟"] and opus == []
+    assert not r.should_refuse(out)  # 0.9 ≥ seuil AR
+    r.set_language("en")
+    r.rerank("When?", [_passage(1, "PFE")])
+    assert opus == ["en"]  # l'anglais reste traduit par opus-mt
+
+
+def test_sans_traducteur_llm_les_langues_llm_sont_ignorees():
+    r = CrossEncoderReranker(model=QueryModel(), llm_translator=None, llm_langs=("ar",))
+    assert r.llm_langs == ()

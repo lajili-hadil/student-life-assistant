@@ -24,6 +24,14 @@ for _lg in ("fr", "en", "ar"):
     if os.getenv(f"RERANK_THRESHOLD_{_lg.upper()}"):
         LANG_THRESHOLDS[_lg] = float(os.environ[f"RERANK_THRESHOLD_{_lg.upper()}"])
 
+# Langues traduites par le LLM de l'application plutôt que par opus-mt (RERANK_LLM_TRANSLATE_LANGS, ex. "ar").
+# Mesure du 9 décembre (scripts/refus_arabe.py, docs/results/reranking/refus_arabe/) : en arabe, opus-mt traduit
+# mal le vocabulaire universitaire ; avec la traduction LLM, seuil 0.2933 choisi sur la calibration v1_r2
+# (règle M2 : précision du refus 0,83, rappel 1, contre 0,67 / 0,80 sans traduction).
+LLM_TRANSLATE_LANGS = tuple(
+    x.strip() for x in (os.getenv("RERANK_LLM_TRANSLATE_LANGS") or "").split(",") if x.strip())
+LLM_LANG_THRESHOLDS = {"ar": 0.2933}
+
 TRAD_MODELS = {"en": "Helsinki-NLP/opus-mt-en-fr", "ar": "Helsinki-NLP/opus-mt-ar-fr"}
 _AR = re.compile(r"[؀-ۿ]")
 _EN = {"the", "what", "how", "when", "where", "which", "who", "is", "are", "do", "does",
@@ -45,6 +53,7 @@ class CrossEncoderReranker:
     def __init__(self, model_name: str = "BAAI/bge-reranker-v2-m3",
                  threshold: float = DEFAULT_THRESHOLD, max_length: int = 256, model=None,
                  translate: bool = False, translator=None, thresholds: dict | None = None,
+                 llm_translator=None, llm_langs: tuple[str, ...] = (),
                  translate_langs: tuple = ("en", "ar")):
         if model is None:
             from sentence_transformers import CrossEncoder
@@ -56,6 +65,8 @@ class CrossEncoderReranker:
         self._translator = translator  # fonction (texte, langue) -> texte FR, pour les tests
         self._trad = {}
         self.thresholds = thresholds
+        self._llm_translator = llm_translator  # fonction texte -> texte FR (LLM de l'application)
+        self.llm_langs = tuple(llm_langs) if llm_translator is not None else ()
         self.translate_langs = translate_langs
         self.last_lang = "fr"
         self._language: str | None = None  # langue envoyée par l'API ; None : détection sur le texte
@@ -71,6 +82,8 @@ class CrossEncoderReranker:
 
     def vers_fr(self, query: str) -> str:
         lg = self._lang(query)
+        if lg in self.llm_langs:
+            return self._llm_translator(query)
         if not self.translate or lg not in self.translate_langs:
             return query
         if self._translator is not None:

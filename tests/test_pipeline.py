@@ -128,3 +128,23 @@ def test_pipeline_fills_the_optional_timings_per_executed_stage():
     refused: dict[str, float] = {}
     RAGPipeline(MockRetriever(), AlwaysRefuse(), MockGenerator()).answer("Hors corpus", "fr", timings=refused)
     assert list(refused) == ["retrieve", "rerank"]
+
+
+def test_build_reranker_branche_la_traduction_llm_et_le_seuil_arabe(monkeypatch):
+    from src.pipeline import build_reranker
+    from src.reranking import adapter
+
+    class Gen:
+        def translate_to_french(self, text):
+            return "fr"
+
+    monkeypatch.setenv("RERANKER", "cross")
+    monkeypatch.delenv("RERANK_THRESHOLD", raising=False)
+    monkeypatch.delenv("RERANK_THRESHOLD_AR", raising=False)
+    monkeypatch.setattr(adapter, "LLM_TRANSLATE_LANGS", ("ar",))
+    monkeypatch.setattr(adapter.CrossEncoderReranker, "__init__",
+                        lambda self, **kw: self.__dict__.update(kw) or None)
+    with_llm = build_reranker(Gen())
+    assert with_llm.llm_langs == ("ar",) and with_llm.thresholds["ar"] == adapter.LLM_LANG_THRESHOLDS["ar"]
+    without = build_reranker(None)  # générateur sans traduction : opus-mt et seuil habituel
+    assert without.llm_translator is None and without.thresholds["ar"] == adapter.LANG_THRESHOLDS["ar"]

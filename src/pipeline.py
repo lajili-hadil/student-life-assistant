@@ -81,10 +81,12 @@ def build_pipeline() -> RAGPipeline:
         from src.retrieval.pg_retriever import build_pgvector_retriever
 
         default_k = "6" if os.getenv("RERANKER", "mock") == "cross" else "20"
-        return RAGPipeline(build_pgvector_retriever(), build_reranker(), build_generator(),
+        generator = build_generator()
+        return RAGPipeline(build_pgvector_retriever(), build_reranker(generator), generator,
                            k_retrieve=int(os.getenv("K_RETRIEVE") or default_k))
     if os.getenv("RETRIEVER", "mock") != "dense":
-        return RAGPipeline(MockRetriever(), build_reranker(), build_generator())
+        generator = build_generator()
+        return RAGPipeline(MockRetriever(), build_reranker(generator), generator)
 
     from src.retrieval.service import DEFAULT_SNAPSHOT, build_retriever
 
@@ -101,15 +103,19 @@ def build_pipeline() -> RAGPipeline:
     # 20 passages au cross-encoder = p95 ~17 s sur CPU ; 6 recommandé (rapport M2, p95 ~3,6 s)
     default_k = "6" if os.getenv("RERANKER", "mock") == "cross" else "20"
     k_retrieve = int(os.getenv("K_RETRIEVE") or default_k)
-    return RAGPipeline(retriever, build_reranker(), build_generator(), k_retrieve=k_retrieve)
+    generator = build_generator()
+    return RAGPipeline(retriever, build_reranker(generator), generator, k_retrieve=k_retrieve)
 
 
-def build_reranker() -> Reranker:
+def build_reranker(generator: Generator | None = None) -> Reranker:
     """Reranker choisi par RERANKER (voir .env.example).
 
     mock (défaut) : MockReranker, aucun modèle (CI) ; seuil RERANK_THRESHOLD (défaut 0).
     cross : cross-encoder du membre 2 (RERANKER_MODEL, défaut bge-reranker-v2-m3, max_length 256),
     refus si le meilleur score est sous RERANK_THRESHOLD (défaut 0.062, calibré sur v1_r2).
+    RERANK_LLM_TRANSLATE_LANGS (ex. "ar") : ces langues sont traduites en français par le LLM du générateur
+    (GENERATOR=hf) avant le reranker, avec leur seuil mesuré (LLM_LANG_THRESHOLDS, sauf RERANK_THRESHOLD_xx) ;
+    sans générateur capable de traduire, opus-mt et les seuils habituels restent utilisés.
     """
     kind = os.getenv("RERANKER", "mock")
     if kind == "mock":
@@ -118,18 +124,28 @@ def build_reranker() -> Reranker:
         from src.reranking.adapter import (
             DEFAULT_THRESHOLD,
             LANG_THRESHOLDS,
+            LLM_LANG_THRESHOLDS,
+            LLM_TRANSLATE_LANGS,
             TRANSLATE_LANGS,
             CrossEncoderReranker,
         )
 
+        llm_translator = getattr(generator, "translate_to_french", None) if LLM_TRANSLATE_LANGS else None
+        thresholds = dict(LANG_THRESHOLDS)
+        if llm_translator is not None:
+            for lang in LLM_TRANSLATE_LANGS:
+                if lang in LLM_LANG_THRESHOLDS and not os.getenv(f"RERANK_THRESHOLD_{lang.upper()}"):
+                    thresholds[lang] = LLM_LANG_THRESHOLDS[lang]
         # RERANK_THRESHOLD renseigné = seuil unique ; vide = seuils par langue (FR/EN/AR)
         unique = os.getenv("RERANK_THRESHOLD")
         return CrossEncoderReranker(
             model_name=os.getenv("RERANKER_MODEL") or "BAAI/bge-reranker-v2-m3",
             threshold=float(unique or DEFAULT_THRESHOLD),
-            thresholds=None if unique else LANG_THRESHOLDS,
+            thresholds=None if unique else thresholds,
             translate=True,
             translate_langs=TRANSLATE_LANGS,
+            llm_translator=llm_translator,
+            llm_langs=LLM_TRANSLATE_LANGS,
         )
     raise RuntimeError(f"RERANKER inconnu : {kind} (mock ou cross)")
 

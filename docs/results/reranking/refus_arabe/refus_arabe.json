@@ -1,0 +1,228 @@
+{
+ "statut": "diagnostic DEV (calibration v1_r2 approuvée + DEV) ; aucune question du test",
+ "config": {
+  "snapshot": "review",
+  "corpus_id": "ESPRIM-review-d02ed655afad22b4",
+  "k_retrieve": 6,
+  "reranker": "BAAI/bge-reranker-v2-m3 (max_length 256)",
+  "llm": "Qwen/Qwen2.5-7B-Instruct",
+  "llm_prompt": "Traduis en français la question d'un étudiant d'une école d'ingénieurs tunisienne. Utilise le vocabulaire universitaire tunisien en français (stage, projet de fin d'études (PFE), fiche d'accord, lettre d'affectation, examen, inscription…). Réponds uniquement par la question traduite."
+ },
+ "variantes": {
+  "brute": {
+   "calibration": {
+    "seuil": 0.001213346840813756,
+    "precision": 0.6666666666666666,
+    "rappel": 0.8
+   },
+   "dev": {
+    "repondables_repondues": "0/3",
+    "sans_reponse_refusees": "2/2"
+   }
+  },
+  "opus": {
+   "calibration": {
+    "seuil": 0.01469583809375763,
+    "precision": 0.625,
+    "rappel": 1.0
+   },
+   "dev": {
+    "repondables_repondues": "1/3",
+    "sans_reponse_refusees": "2/2"
+   }
+  },
+  "llm": {
+   "calibration": {
+    "seuil": 0.2932703495025635,
+    "precision": 0.8333333333333334,
+    "rappel": 1.0
+   },
+   "dev": {
+    "repondables_repondues": "1/3",
+    "sans_reponse_refusees": "2/2"
+   }
+  }
+ },
+ "questions": [
+  {
+   "split": "calibration",
+   "qid": "CAL-AR-011",
+   "question": "ما أول خطوة يجب أن أقوم بها في وثيقة الموافقة على التربص الصيفي قبل إرسالها إلى المؤسسة؟",
+   "answerable": true,
+   "requete_brute": "ما أول خطوة يجب أن أقوم بها في وثيقة الموافقة على التربص الصيفي قبل إرسالها إلى المؤسسة؟",
+   "score_brute": 0.0030030293855816126,
+   "requete_opus": "Quelle est la première étape que je devrais faire dans le formulaire d'approbation de l'été avant de l'envoyer à l'institution ?",
+   "score_opus": 0.01469583809375763,
+   "requete_llm": "Quelle est la première étape que je dois effectuer dans la fiche d'accord pour le stage avant de l'envoyer à l'institution ?",
+   "score_llm": 0.5910691618919373
+  },
+  {
+   "split": "calibration",
+   "qid": "CAL-AR-002",
+   "question": "ما التاريخان اللذان يجب إدخالهما في استمارة اقتراح موضوع مشروع ختم الدراسة؟",
+   "answerable": true,
+   "requete_brute": "ما التاريخان اللذان يجب إدخالهما في استمارة اقتراح موضوع مشروع ختم الدراسة؟",
+   "score_brute": 0.09826818108558655,
+   "requete_opus": "Quelles sont les dates à insérer dans le formulaire de proposition sur l ' objet du projet de clôture de l ' étude?",
+   "score_opus": 0.4882517158985138,
+   "requete_llm": "Quels sont les deux dates qui doivent être entrées dans la fiche d'accord pour le projet de fin d'études ?",
+   "score_llm": 0.32406899333000183
+  },
+  {
+   "split": "calibration",
+   "qid": "CAL-AR-012",
+   "question": "انتهيت من التربص الصيفي، فما الوثائق التي يجب أن أسلمها إلى إدارة المدرسة؟",
+   "answerable": true,
+   "requete_brute": "انتهيت من التربص الصيفي، فما الوثائق التي يجب أن أسلمها إلى إدارة المدرسة؟",
+   "score_brute": 0.001213346840813756,
+   "requete_opus": "J'en ai fini avec l'été. Quels documents dois-je remettre à la direction de l'école ?",
+   "score_opus": 0.0010914452141150832,
+   "requete_llm": "Quelles documents dois-je remettre à l'administration de l'école après avoir terminé mon stage d'été ?",
+   "score_llm": 0.2932703495025635
+  },
+  {
+   "split": "calibration",
+   "qid": "CAL-AR-013",
+   "question": "بعد تسليم وثيقة الموافقة على مشروع ختم الدراسة إلى المدرسة، ما الوثيقة التي أستلمها وكم مرة تصدر؟",
+   "answerable": true,
+   "requete_brute": "بعد تسليم وثيقة الموافقة على مشروع ختم الدراسة إلى المدرسة، ما الوثيقة التي أستلمها وكم مرة تصدر؟",
+   "score_brute": 0.00010053667210740969,
+   "requete_opus": "Après avoir remis à l ' école le document d ' approbation du projet d ' achèvement des études, quel document j ' ai reçu et combien de fois est-ce qu ' il est publié ?",
+   "score_opus": 0.002033970784395933,
+   "requete_llm": "Après la transmission de la fiche d'accord du stage à l'école, quelle est la documentation que j'ai reçue et combien de fois elle est émise ?",
+   "score_llm": 0.01896083913743496
+  },
+  {
+   "split": "calibration",
+   "qid": "CAL-AR-005",
+   "question": "ما التاريخان المطلوبان لتحديد فترة التربص الصيفي في وثيقة الموافقة؟",
+   "answerable": true,
+   "requete_brute": "ما التاريخان المطلوبان لتحديد فترة التربص الصيفي في وثيقة الموافقة؟",
+   "score_brute": 0.00023778896138537675,
+   "requete_opus": "Quelles sont les dates requises pour déterminer la période d ' été dans le document d ' approbation?",
+   "score_opus": 0.0005559259443543851,
+   "requete_llm": "Quels sont les deux dates nécessaires pour définir la période du stage d'été dans la fiche d'accord ?",
+   "score_llm": 0.6408672332763672
+  },
+  {
+   "split": "calibration",
+   "qid": "CAL-AR-006",
+   "question": "ما هي شروط إنجاز مشروع ختم الدراسة في فرنسا؟",
+   "answerable": false,
+   "requete_brute": "ما هي شروط إنجاز مشروع ختم الدراسة في فرنسا؟",
+   "score_brute": 0.0010111439041793346,
+   "requete_opus": "Quelles sont les conditions d ' achèvement du projet d ' achèvement de l ' étude en France?",
+   "score_opus": 0.006822959519922733,
+   "requete_llm": "Quelles sont les conditions pour réaliser un projet de fin d'études en France ?",
+   "score_llm": 0.07860250025987625
+  },
+  {
+   "split": "calibration",
+   "qid": "CAL-AR-007",
+   "question": "ما هي آخر مهلة لإيداع موضوع مشروع ختم الدراسة لسنة 2027؟",
+   "answerable": false,
+   "requete_brute": "ما هي آخر مهلة لإيداع موضوع مشروع ختم الدراسة لسنة 2027؟",
+   "score_brute": 0.005348803475499153,
+   "requete_opus": "Quelle est la date limite pour le dépôt du projet de clôture de l ' étude de 2027?",
+   "score_opus": 0.0031513823196291924,
+   "requete_llm": "Quelle est la dernière date limite pour déposer le sujet de la PFE pour l'année 2027 ?",
+   "score_llm": 0.021074913442134857
+  },
+  {
+   "split": "calibration",
+   "qid": "CAL-AR-008",
+   "question": "هل تغطي المدرسة تأمين الطالب أثناء التربص الصيفي؟",
+   "answerable": false,
+   "requete_brute": "هل تغطي المدرسة تأمين الطالب أثناء التربص الصيفي؟",
+   "score_brute": 6.275686610024422e-05,
+   "requete_opus": "L'école couvre-t-elle l'assurance de l'élève pendant l'été ?",
+   "score_opus": 0.001100296969525516,
+   "requete_llm": "La faculté couvre-t-elle l'assurance du stagiaire pendant le stage d'été ?",
+   "score_llm": 0.0017323482315987349
+  },
+  {
+   "split": "calibration",
+   "qid": "CAL-AR-009",
+   "question": "ما هو آخر أجل لإيداع تقرير التربص الصيفي بعد انتهائه؟",
+   "answerable": false,
+   "requete_brute": "ما هو آخر أجل لإيداع تقرير التربص الصيفي بعد انتهائه؟",
+   "score_brute": 0.00010637396917445585,
+   "requete_opus": "Quelle est la date limite pour le dépôt du rapport d'été ?",
+   "score_opus": 0.0005440522218123078,
+   "requete_llm": "Quel est la date limite pour déposer le rapport du stage d'été après son achèvement ?",
+   "score_llm": 0.01100698672235012
+  },
+  {
+   "split": "calibration",
+   "qid": "CAL-AR-010",
+   "question": "هل تفرض المدرسة مبلغًا أدنى لمنحة التربص التي تدفعها المؤسسة؟",
+   "answerable": false,
+   "requete_brute": "هل تفرض المدرسة مبلغًا أدنى لمنحة التربص التي تدفعها المؤسسة؟",
+   "score_brute": 0.00030966667691245675,
+   "requete_opus": "L'école impose-t-elle un montant minimum pour l'allocation de squatter de la Fondation ?",
+   "score_opus": 0.0005260479520075023,
+   "requete_llm": "La faculté fixe-t-elle un montant minimum pour les bourses de stage versées par l'institution ?",
+   "score_llm": 0.003109988523647189
+  },
+  {
+   "split": "dev",
+   "qid": "DEV016",
+   "question": "من يملأ ويمضي وثيقة الموافقة على التربص من جهة المؤسسة؟",
+   "answerable": true,
+   "requete_brute": "من يملأ ويمضي وثيقة الموافقة على التربص من جهة المؤسسة؟",
+   "score_brute": 0.0006732572219334543,
+   "requete_opus": "Qui remplit le formulaire d'approbation de l'entreprise ?",
+   "score_opus": 0.035733845084905624,
+   "requete_llm": "Qui remplit et signe la fiche d'accord pour le stage de l'institution ?",
+   "score_llm": 0.9198992252349854
+  },
+  {
+   "split": "dev",
+   "qid": "DEV017",
+   "question": "ما هي الوثائق التي يجب تسليمها للإدارة بعد نهاية التربص؟",
+   "answerable": true,
+   "requete_brute": "ما هي الوثائق التي يجب تسليمها للإدارة بعد نهاية التربص؟",
+   "score_brute": 0.00026241966406814754,
+   "requete_opus": "Quels documents doivent être remis à l'administration après la fin du triage ?",
+   "score_opus": 0.0036865039728581905,
+   "requete_llm": "Quelles sont les documents qui doivent être remis à l'administration après la fin du stage ?",
+   "score_llm": 0.1921394169330597
+  },
+  {
+   "split": "dev",
+   "qid": "DEV018",
+   "question": "متى يجب تسليم وثيقة التعيين إلى المؤسسة؟",
+   "answerable": true,
+   "requete_brute": "متى يجب تسليم وثيقة التعيين إلى المؤسسة؟",
+   "score_brute": 0.0001865849772002548,
+   "requete_opus": "Quand le document de nomination doit-il être remis à l ' institution?",
+   "score_opus": 0.000565179216209799,
+   "requete_llm": "Quand doit-on remettre la lettre d'affectation à l'institution ?",
+   "score_llm": 0.012906462885439396
+  },
+  {
+   "split": "dev",
+   "qid": "DEV023",
+   "question": "ما هي شروط إنجاز مشروع ختم الدراسة في فرنسا؟",
+   "answerable": false,
+   "requete_brute": "ما هي شروط إنجاز مشروع ختم الدراسة في فرنسا؟",
+   "score_brute": 0.0010111439041793346,
+   "requete_opus": "Quelles sont les conditions d ' achèvement du projet d ' achèvement de l ' étude en France?",
+   "score_opus": 0.006822959519922733,
+   "requete_llm": "Quelles sont les conditions pour réaliser un projet de fin d'études en France ?",
+   "score_llm": 0.07860250025987625
+  },
+  {
+   "split": "dev",
+   "qid": "DEV024",
+   "question": "كم تبلغ رسوم التسجيل الحالية؟",
+   "answerable": false,
+   "requete_brute": "كم تبلغ رسوم التسجيل الحالية؟",
+   "score_brute": 0.00023054321354720742,
+   "requete_opus": "Combien sont les frais d'inscription actuels ?",
+   "score_opus": 0.0014675018610432744,
+   "requete_llm": "Quelle est la valeur actuelle des frais d'inscription ?",
+   "score_llm": 0.0008740599150769413
+  }
+ ]
+}
