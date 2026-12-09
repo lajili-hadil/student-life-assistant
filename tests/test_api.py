@@ -153,3 +153,50 @@ def test_one_generation_at_a_time(monkeypatch):
         results = list(pool.map(lambda _: client.post("/api/chat", json=QUESTION), range(4)))
     assert [r.status_code for r in results] == [200] * 4
     assert generator.max_active == 1
+
+
+def _server_timing(res) -> dict[str, float]:
+    """Lit l'en-tête Server-Timing (`etage;dur=ms, ...`) en {étage: ms}."""
+    entries = [part.strip().split(";dur=") for part in res.headers["server-timing"].split(",")]
+    return {stage: float(ms) for stage, ms in entries}
+
+
+def test_server_timing_header_is_off_by_default():
+    with started_client() as client:
+        res = client.post("/api/chat", json=QUESTION)
+    assert res.status_code == 200 and "server-timing" not in res.headers
+
+
+def test_server_timing_header_lists_the_stages_when_enabled(monkeypatch):
+    monkeypatch.setenv("API_DEBUG_TIMINGS", "1")
+    with started_client() as client:
+        res = client.post("/api/chat", json=QUESTION)
+    assert res.status_code == 200
+    timings = _server_timing(res)
+    assert list(timings) == ["retrieve", "rerank", "generate"] and min(timings.values()) >= 0
+    assert QUESTION["question"] not in res.headers["server-timing"]
+
+
+def test_server_timing_header_has_no_generate_stage_on_refusal(monkeypatch):
+    monkeypatch.setenv("API_DEBUG_TIMINGS", "1")
+    use_pipeline(monkeypatch, reranker=MockReranker(threshold=2.0))
+    with started_client() as client:
+        res = client.post("/api/chat", json=QUESTION)
+    assert res.json()["refused"] is True
+    assert list(_server_timing(res)) == ["retrieve", "rerank"]
+
+
+def test_server_timing_is_not_sent_on_errors(monkeypatch):
+    monkeypatch.setenv("API_DEBUG_TIMINGS", "1")
+
+    class BrokenGenerator(MockGenerator):
+        def generate(self, *args):
+            if getattr(self, "warm", False):
+                raise RuntimeError("panne")
+            self.warm = True
+            return super().generate(*args)
+
+    use_pipeline(monkeypatch, generator=BrokenGenerator())
+    with started_client() as client:
+        res = client.post("/api/chat", json=QUESTION)
+    assert res.status_code == 500 and "server-timing" not in res.headers

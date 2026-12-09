@@ -10,6 +10,7 @@ import asyncio
 import logging
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 
 from src.common.schemas import Answer, Lang, Turn
 from src.pipeline import RAGPipeline
@@ -52,17 +53,21 @@ class PipelineRuntime:
     def ready(self) -> bool:
         return self.pipeline is not None
 
-    async def answer(self, query: str, language: Lang, history: list[Turn]) -> Answer:
+    async def answer(self, query: str, language: Lang, history: list[Turn],
+                     timings: dict[str, float] | None = None) -> Answer:
         """Lève NotReadyError, ou TimeoutError après `timeout_s` (attente comprise).
 
         À l'expiration, une question encore en file est annulée. Un calcul déjà commencé ne
         peut pas être interrompu : il se termine avant la question suivante.
+        `timings`, optionnel, est rempli par le pipeline (durée en ms de chaque étage) ; il n'est
+        complet qu'au retour sans erreur.
         """
         if self.pipeline is None:
             raise NotReadyError
-        future = asyncio.get_running_loop().run_in_executor(
-            self._executor, self.pipeline.answer, query, language, history
-        )
+        call = partial(self.pipeline.answer, query, language, history)
+        if timings is not None:
+            call = partial(call, timings=timings)
+        future = asyncio.get_running_loop().run_in_executor(self._executor, call)
         return await asyncio.wait_for(future, self.timeout_s)
 
     def close(self) -> None:

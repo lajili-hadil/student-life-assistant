@@ -2,7 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from src.api.main import app
-from src.common.interfaces import MockGenerator, MockRetriever
+from src.common.interfaces import MockGenerator, MockReranker, MockRetriever
 from src.common.schemas import Passage
 from src.evaluation.metrics import mrr_at_k, recall_at_k, refusal_scores
 from src.pipeline import RAGPipeline, build_demo_pipeline
@@ -118,3 +118,13 @@ def test_unknown_generator(monkeypatch):
     monkeypatch.setenv("GENERATOR", "inconnu")
     with pytest.raises(RuntimeError):
         build_generator()
+
+
+def test_pipeline_fills_the_optional_timings_per_executed_stage():
+    pipe = RAGPipeline(MockRetriever(), MockReranker(), MockGenerator())
+    timings: dict[str, float] = {}
+    assert not pipe.answer("Comment s'inscrire ?", "fr", timings=timings).refused
+    assert list(timings) == ["retrieve", "rerank", "generate"] and min(timings.values()) >= 0
+    refused: dict[str, float] = {}
+    RAGPipeline(MockRetriever(), AlwaysRefuse(), MockGenerator()).answer("Hors corpus", "fr", timings=refused)
+    assert list(refused) == ["retrieve", "rerank"]

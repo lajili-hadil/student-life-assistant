@@ -20,13 +20,18 @@ from src.common.schemas import Answer, Lang, Turn
 logger = logging.getLogger(__name__)
 
 
-def _timed(stage: str, func, *args):
-    """Exécute un étage et journalise sa durée (sans le texte de la question)."""
+def _timed(stage: str, func, *args, timings: dict[str, float] | None = None):
+    """Exécute un étage et journalise sa durée (sans le texte de la question).
+
+    `timings`, s'il est fourni, reçoit aussi la durée en ms sous le nom de l'étage."""
     start = time.perf_counter()
     try:
         return func(*args)
     finally:
-        logger.info("stage=%s duration_ms=%.1f", stage, (time.perf_counter() - start) * 1000)
+        duration_ms = (time.perf_counter() - start) * 1000
+        logger.info("stage=%s duration_ms=%.1f", stage, duration_ms)
+        if timings is not None:
+            timings[stage] = duration_ms
 
 
 class RAGPipeline:
@@ -38,16 +43,20 @@ class RAGPipeline:
         self.k_retrieve = k_retrieve
         self.k_rerank = k_rerank
 
-    def answer(self, query: str, language: Lang, history: list[Turn] | None = None) -> Answer:
-        passages = _timed("retrieve", self.retriever.retrieve, query, language, self.k_retrieve)
+    def answer(self, query: str, language: Lang, history: list[Turn] | None = None,
+               timings: dict[str, float] | None = None) -> Answer:
+        """`timings`, optionnel, reçoit la durée en ms de chaque étage exécuté (pas de generate si refus)."""
+        passages = _timed("retrieve", self.retriever.retrieve, query, language, self.k_retrieve,
+                          timings=timings)
         set_language = getattr(self.reranker, "set_language", None)
         if set_language is not None:  # reranker qui traduit et choisit son seuil selon la langue
             set_language(language)
-        passages = _timed("rerank", self.reranker.rerank, query, passages, self.k_rerank)
+        passages = _timed("rerank", self.reranker.rerank, query, passages, self.k_rerank,
+                          timings=timings)
         if self.reranker.should_refuse(passages):
             return Answer(answer=refusal_message(language), language=language, refused=True)
         return _timed("generate", self.generator.generate, query, language, passages,
-                      history or [])
+                      history or [], timings=timings)
 
 
 def build_demo_pipeline() -> RAGPipeline:
