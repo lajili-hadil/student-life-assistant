@@ -6,6 +6,7 @@ import { Clubs } from './components/Clubs'
 import { Header, type View } from './components/Header'
 import { Procedures } from './components/Procedures'
 import { pickLanguage, TEXTS } from './i18n'
+import type { Lang } from './api'
 import type { Theme } from './logo'
 
 /** Historique envoyé à l'API : les échanges réussis seulement, en texte brut. */
@@ -19,14 +20,22 @@ const toHistory = (exchanges: Exchange[]): Turn[] =>
 export default function App() {
   const [exchanges, setExchanges] = useState<Exchange[]>([])
   const [view, setView] = useState<View>('chat')
+  // Langue de l'interface : choisie par l'utilisateur (mémorisée), sinon celle du navigateur. Elle ne change pas
+  // quand on écrit dans une autre langue : la réponse suit la langue de la question, avec son propre sens d'écriture.
+  const [language, setLanguage] = useState<Lang>(() => {
+    let stored: string | null = null
+    try {
+      stored = localStorage.getItem('lang')
+    } catch {
+      // stockage indisponible
+    }
+    return pickLanguage(navigator.languages, stored)
+  })
   const [theme, setTheme] = useState<Theme>(() => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'))
   const [servable, setServable] = useState<ReadonlySet<string>>(new Set()) // GET /api/documents : doc_id servis par l'API
   const conversation = useRef(0) // change à « Nouvelle conversation » : la réponse tardive de l'ancienne est ignorée
   const pending = useRef<AbortController | null>(null) // requête en attente, pour le bouton « Annuler »
 
-  // Textes de l'interface : langue de la dernière réponse, sinon celle du navigateur
-  const lastAnswer = [...exchanges].reverse().find((x) => x.answer)?.answer
-  const language = pickLanguage(navigator.languages, lastAnswer?.language)
   const t = TEXTS[language]
   const busy = exchanges.some((x) => !x.answer && !x.error && !x.cancelled)
 
@@ -65,6 +74,15 @@ export default function App() {
     setExchanges([])
   }
 
+  function chooseLanguage(next: Lang) {
+    try {
+      localStorage.setItem('lang', next)
+    } catch {
+      // stockage indisponible : le choix vaut pour cette visite seulement
+    }
+    setLanguage(next)
+  }
+
   function toggleTheme() {
     const next: Theme = theme === 'dark' ? 'light' : 'dark'
     document.documentElement.dataset.theme = next
@@ -78,7 +96,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <Header t={t} view={view} onView={setView} theme={theme} canReset={exchanges.length > 0}
+      <Header t={t} language={language} onLanguage={chooseLanguage} view={view} onView={setView} theme={theme} canReset={exchanges.length > 0}
         onToggleTheme={toggleTheme} onNewChat={newChat} />
       <main className="main">
         {view === 'chat' && <Chat exchanges={exchanges} t={t} servable={servable} onPick={send} />}

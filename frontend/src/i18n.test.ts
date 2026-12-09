@@ -49,8 +49,10 @@ describe('accueil : titre et sous-titre', () => {
 })
 
 describe('pickLanguage', () => {
-  it('langue de la dernière réponse en premier', () => {
+  it('langue choisie par l’utilisateur en premier ; valeur mémorisée invalide ignorée', () => {
     expect(pickLanguage(['fr-FR'], 'ar')).toBe('ar')
+    expect(pickLanguage(['en-US'], 'de')).toBe('en')
+    expect(pickLanguage(['en-US'], null)).toBe('en')
   })
   it('sinon première langue du navigateur gérée, sinon fr', () => {
     expect(pickLanguage(['de-DE', 'en-GB', 'ar'])).toBe('en')
