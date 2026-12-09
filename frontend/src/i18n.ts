@@ -2,7 +2,7 @@ import type { ErrorKind, Lang } from './api'
 
 export interface Texts {
   welcome: string
-  tryThese: string
+  tagline: string
   placeholder: string
   send: string
   newChat: string
@@ -15,8 +15,8 @@ export interface Texts {
 
 export const TEXTS: Record<Lang, Texts> = {
   fr: {
-    welcome: 'Posez votre question sur la vie universitaire.',
-    tryThese: 'Essayez par exemple :',
+    welcome: 'Posez votre question sur la vie étudiante.',
+    tagline: 'ASSISTANT ÉTUDIANT',
     placeholder: 'Votre question…',
     send: 'Envoyer',
     newChat: 'Nouvelle conversation',
@@ -33,8 +33,8 @@ export const TEXTS: Record<Lang, Texts> = {
     },
   },
   en: {
-    welcome: 'Ask your question about university life.',
-    tryThese: 'Try for example:',
+    welcome: 'Ask your question about student life.',
+    tagline: 'STUDENT ASSISTANT',
     placeholder: 'Your question…',
     send: 'Send',
     newChat: 'New conversation',
@@ -51,8 +51,8 @@ export const TEXTS: Record<Lang, Texts> = {
     },
   },
   ar: {
-    welcome: 'اطرح سؤالك حول الحياة الجامعية.',
-    tryThese: 'جرّب مثلاً:',
+    welcome: 'اطرح سؤالك حول الحياة الطلابية.',
+    tagline: 'المساعد الطلابي',
     placeholder: 'سؤالك…',
     send: 'إرسال',
     newChat: 'محادثة جديدة',

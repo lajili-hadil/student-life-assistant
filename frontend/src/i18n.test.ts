@@ -27,6 +27,27 @@ describe('pied de page', () => {
   })
 })
 
+describe('accueil : titre et sous-titre', () => {
+  it('FR et EN', () => {
+    expect(TEXTS.fr.welcome).toBe('Posez votre question sur la vie étudiante.')
+    expect([TEXTS.fr.tagline, TEXTS.en.tagline]).toEqual(['ASSISTANT ÉTUDIANT', 'STUDENT ASSISTANT'])
+    expect(TEXTS.en.welcome).toBe('Ask your question about student life.')
+  })
+
+  it('AR : mot à mot, par points de code', () => {
+    expect(TEXTS.ar.tagline).toBe(['المساعد', 'الطلابي'].join(' '))
+    expect(TEXTS.ar.welcome).toBe(
+      [
+        'اطرح', // ordonne : pose
+        'سؤالك', // ta question
+        'حول', // sur
+        'الحياة', // la vie
+        'الطلابية.', // étudiante.
+      ].join(' '),
+    )
+  })
+})
+
 describe('pickLanguage', () => {
   it('langue de la dernière réponse en premier', () => {
     expect(pickLanguage(['fr-FR'], 'ar')).toBe('ar')

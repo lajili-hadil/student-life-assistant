@@ -4,8 +4,7 @@ import { Chat, type Exchange } from './components/Chat'
 import { Composer } from './components/Composer'
 import { Header } from './components/Header'
 import { pickLanguage, TEXTS } from './i18n'
-
-type Theme = 'light' | 'dark'
+import type { Theme } from './logo'
 
 /** Historique envoyé à l'API : les échanges réussis seulement, en texte brut. */
 const toHistory = (exchanges: Exchange[]): Turn[] =>
