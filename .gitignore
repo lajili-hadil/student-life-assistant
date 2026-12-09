@@ -35,3 +35,7 @@ Thumbs.db
 livrables/
 archives_nettoyage/
 tmp/
+
+# Interface React (frontend/)
+node_modules/
+frontend/dist/
