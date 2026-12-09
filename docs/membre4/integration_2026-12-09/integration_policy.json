@@ -1,0 +1,26 @@
+{
+  "source_status_field": "manifest.status / pgvector.source_status",
+  "accepted_values": [
+    "validated"
+  ],
+  "known_rejected_values": [
+    "draft",
+    "expired"
+  ],
+  "unknown_or_missing": "reject",
+  "verification_status": "human-readable provenance only; never substring-match as validation",
+  "public_download": "separate explicit authorization required; source validation does not establish redistribution permission",
+  "approved_calibration_path": "data/evaluation/calibration/v1_r2/calibration_annotations.jsonl",
+  "approved_calibration_rows": 30,
+  "approved_calibration_scope": [
+    "DOC002",
+    "DOC003"
+  ],
+  "approved_calibration_snapshot": "core",
+  "blocked_for_calibration": [
+    "data/evaluation/calibration/v2/calibration_a_revalider.jsonl",
+    "data/evaluation/calibration/v2/revue_refus_proches.jsonl"
+  ],
+  "legacy_v2_use": "historical draft and overlap checks only; never threshold fitting or model selection",
+  "followup_dataset": "data/evaluation/conversation/dev_followup_v1/conversations_18_A_RELIRE.jsonl"
+}
