@@ -166,8 +166,12 @@ C'est une correction des preuves acceptées, pas une amélioration du modèle. L
 
 Le lot de 40 questions à annoter qui fait référence est celui du membre 4 (`docs/membre4/hadil_followup_2026-12-07/`).
 
+## Reformulation des questions de suivi (9 décembre)
+
+Mesurée sur le jeu de suivi DEV de M4 (diagnostic provisoire, bge-m3 ; détails dans la décision 0003). Sur le corpus review, pour les 9 suivis, Hit@1 vaut 0,444 avec la question brute, 0,333 avec `rewrite_query` (M3) et 0,889 avec une question autonome de référence. La reformulation actuelle (ajout de la question précédente) dégrade la recherche, y compris sur les questions autonomes détectées à tort comme des suites. Recommandation : ne pas la brancher telle quelle ; une reformulation en question autonome aurait un fort potentiel.
+
 ## Prochaines étapes
 
-1. Mesurer l'effet de la reformulation des questions de suivi (décision 0003) dès qu'un jeu de conversations à deux tours est disponible.
+1. Mesurer une reformulation en question autonome (LLM) sur le jeu de suivi avec `scripts/m1_followup_ablation.py`, avant tout branchement.
 2. Réévaluer la recherche sur le test humain final (90 questions) quand le membre 4 le livre.
 3. Un nouveau fine-tuning n'a de sens qu'avec beaucoup plus de paires, sur plus de documents.
