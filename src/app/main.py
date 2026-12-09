@@ -14,6 +14,7 @@ from src.app import logic
 from src.app.i18n import LANGUAGES, t
 
 logger = logging.getLogger(__name__)
+LINKS = logic.DocumentLinks()  # documents que l'API peut ouvrir ; relue tant qu'elle échoue
 
 
 def new_state() -> dict:
@@ -41,7 +42,7 @@ def respond(question: str, language: str, shown: list, state: dict):
         # a déjà commencé à taper pendant l'attente.
         yield gr.skip(), [*shown, error], state
         return
-    shown = [*shown, {"role": "assistant", "content": logic.render_answer(answer)}]
+    shown = [*shown, {"role": "assistant", "content": logic.render_answer(answer, LINKS.ids())}]
     state = {
         "turns": logic.add_exchange(state["turns"], question, answer.answer),
         "records": {**state["records"], len(shown) - 1: logic.feedback_record(question, answer)},
@@ -91,6 +92,8 @@ def build_ui() -> gr.Blocks:
 def main() -> None:
     logging.basicConfig(format="%(asctime)s %(levelname)s %(name)s %(message)s")
     logging.getLogger("src.app").setLevel(logging.INFO)
+    if not LINKS.ids():  # lecture au démarrage ; si elle échoue, retentée à la prochaine réponse
+        logger.warning("liste des documents indisponible ou vide : sources sans lien de document")
     build_ui().launch()
 
 

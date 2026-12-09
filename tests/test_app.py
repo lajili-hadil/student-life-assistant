@@ -77,6 +77,51 @@ def test_arabic_source_labels():
     assert "المصادر" in out and "ص 3" in out and "ورقة 3A" in out
 
 
+def test_document_link_only_for_servable_ids_and_source_url_wins(monkeypatch):
+    for name in ("API_URL", "API_PUBLIC_URL"):
+        monkeypatch.delenv(name, raising=False)
+    sources = [cite(doc_id="DOC4"), cite(doc_id="DOC9", title="Autre"),
+               cite(doc_id="DOC7", title="Officiel", source_url="https://esprim.tn/a.pdf")]
+    out = logic.format_sources(sources, "fr", {"DOC4", "DOC7"})
+    assert "- [Règlement](http://127.0.0.1:8000/api/documents/DOC4) — p. 3" in out
+    assert "- Autre — p. 3" in out and "documents/DOC9" not in out
+    assert "[Officiel](https://esprim.tn/a.pdf)" in out and "documents/DOC7" not in out
+
+
+def test_document_links_use_the_public_api_url(monkeypatch):
+    monkeypatch.setenv("API_URL", "http://api:8000")
+    monkeypatch.delenv("API_PUBLIC_URL", raising=False)
+    assert logic.document_url("DOC1") == "http://api:8000/api/documents/DOC1"
+    monkeypatch.setenv("API_PUBLIC_URL", "https://demo.example.org/")
+    assert logic.document_url("DOC 1/x") == "https://demo.example.org/api/documents/DOC%201%2Fx"
+    assert "https://demo.example.org/api/documents/DOC1" in logic.render_answer(
+        Answer(answer="Réponse", language="fr", sources=[cite()]), {"DOC1"})
+
+
+def unreachable(request: httpx.Request) -> httpx.Response:
+    raise httpx.ConnectError("refusé")
+
+
+@pytest.mark.parametrize("handler, expected", [
+    (lambda r: httpx.Response(200, json={"documents": ["DOC2", "DOC4"]}), {"DOC2", "DOC4"}),
+    (lambda r: httpx.Response(200, json={"documents": []}), frozenset()),
+    (lambda r: httpx.Response(404, json={"detail": "Not Found"}), None),
+    (lambda r: httpx.Response(200, text="pas du json"), None),
+    (lambda r: httpx.Response(200, json={"autre": 1}), None),
+    (unreachable, None)])
+def test_servable_documents_are_read_from_the_api(handler, expected):
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    assert logic.fetch_servable_documents(client=client) == expected
+
+
+def test_document_links_are_read_again_until_they_succeed():
+    answers = iter([None, frozenset({"A"}), frozenset({"B"})])
+    links = logic.DocumentLinks(fetch=lambda: next(answers))
+    assert links.ids() == frozenset()  # l'API n'est pas encore là
+    assert links.ids() == frozenset({"A"})  # relue, puis gardée
+    assert links.ids() == frozenset({"A"})
+
+
 # --- RTL ---
 
 def test_direction_follows_language():
