@@ -6,6 +6,7 @@ import logging
 import os
 import time
 
+from src.common.clarification import clarification_answer, is_vague
 from src.common.interfaces import (
     Generator,
     MockGenerator,
@@ -18,6 +19,8 @@ from src.common.refusal import refusal_message
 from src.common.schemas import Answer, Lang, Turn
 
 logger = logging.getLogger(__name__)
+# CLARIFY_SHORT_QUESTIONS=0 désactive la demande de clarification (refus habituel pour toutes les questions)
+CLARIFY = os.getenv("CLARIFY_SHORT_QUESTIONS", "1").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _timed(stage: str, func, *args, timings: dict[str, float] | None = None):
@@ -54,6 +57,12 @@ class RAGPipeline:
         passages = _timed("rerank", self.reranker.rerank, query, passages, self.k_rerank,
                           timings=timings)
         if self.reranker.should_refuse(passages):
+            # question très courte (« plan d'étude ») : documents retrouvés + demande de précision (F03)
+            if CLARIFY and is_vague(query):
+                clarification = clarification_answer(language, passages)
+                if clarification is not None:
+                    logger.info("clarification documents=%d", len(clarification.sources))
+                    return clarification
             return Answer(answer=refusal_message(language), language=language, refused=True)
         return _timed("generate", self.generator.generate, query, language, passages,
                       history or [], timings=timings)

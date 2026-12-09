@@ -33,7 +33,7 @@ def test_demo_pipeline_returns_sources():
 def test_refusal_in_each_language():
     pipe = RAGPipeline(MockRetriever(), AlwaysRefuse(), MockGenerator())
     for lang in ("fr", "en", "ar"):
-        answer = pipe.answer("question hors corpus", lang)
+        answer = pipe.answer("une question précise hors du corpus", lang)
         assert answer.refused and answer.language == lang and not answer.sources
 
 
@@ -106,7 +106,7 @@ def test_mock_retriever_follows_rerank_threshold(monkeypatch):
     monkeypatch.setenv("GENERATOR", "mock")
     monkeypatch.setenv("RERANK_THRESHOLD", "0.95")  # score du MockRetriever : 0,9
     for lang in ("fr", "en", "ar"):
-        answer = build_pipeline().answer("Comment s'inscrire ?", lang)
+        answer = build_pipeline().answer("Comment faut-il s'inscrire à l'école ?", lang)
         assert answer.refused and answer.language == lang and not answer.sources
     monkeypatch.delenv("RERANK_THRESHOLD")
     assert not build_pipeline().answer("Comment s'inscrire ?", "fr").refused
@@ -148,3 +148,34 @@ def test_build_reranker_branche_la_traduction_llm_et_le_seuil_arabe(monkeypatch)
     assert with_llm.llm_langs == ("ar",) and with_llm.thresholds["ar"] == adapter.LLM_LANG_THRESHOLDS["ar"]
     without = build_reranker(None)  # générateur sans traduction : opus-mt et seuil habituel
     assert without.llm_translator is None and without.thresholds["ar"] == adapter.LANG_THRESHOLDS["ar"]
+
+
+def test_short_question_under_threshold_gets_a_clarification_with_the_documents_found():
+    from src.common.clarification import ASK, INTRO
+
+    pipe = RAGPipeline(MockRetriever(), AlwaysRefuse(), MockGenerator())
+    for lang in ("fr", "en", "ar"):
+        answer = pipe.answer("plan d'étude", lang)
+        assert answer.refused and answer.language == lang
+        assert answer.answer.startswith(INTRO[lang]) and answer.answer.endswith(ASK[lang])
+        assert answer.sources and "[1]" in answer.answer  # documents retrouvés, cliquables
+
+
+def test_clarification_lists_each_document_once_and_can_be_disabled(monkeypatch):
+    from src import pipeline
+    from src.common.clarification import clarification_answer, is_vague
+    from src.common.refusal import refusal_message
+    from src.common.schemas import Chunk
+
+    def p(doc, page):
+        return Passage(chunk=Chunk(chunk_id=f"{doc}{page}", doc_id=doc, page=page, language="fr", text="t",
+                                   title=f"Titre {doc}"), score=0.1, stage="rerank")
+
+    answer = clarification_answer("fr", [p("DOC005", 1), p("DOC005", 4), p("IMG001", 1), p("DOC004", 2), p("X", 1)])
+    assert [c.doc_id for c in answer.sources] == ["DOC005", "IMG001", "DOC004"]
+    assert "1. Titre DOC005 [1]" in answer.answer
+    assert clarification_answer("fr", []) is None
+    assert is_vague("plan d'étude") and is_vague("الجدول الزمني") and not is_vague("Quels sont les modules du S1 ?")
+    monkeypatch.setattr(pipeline, "CLARIFY", False)
+    refused = RAGPipeline(MockRetriever(), AlwaysRefuse(), MockGenerator()).answer("plan d'étude", "fr")
+    assert refused.answer == refusal_message("fr") and not refused.sources

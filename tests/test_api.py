@@ -130,11 +130,15 @@ def test_chat_returns_markers_and_logs_stage_times(caplog):
     assert QUESTION["question"] not in caplog.text
 
 
+LONG_QUESTION = "Quelle est la date limite de dépôt du rapport de stage ?"
+
+
 @pytest.mark.parametrize("language", ["fr", "en", "ar"])
 def test_chat_refusal(monkeypatch, language):
     use_pipeline(monkeypatch, reranker=MockReranker(threshold=2.0))
     with started_client() as client:
-        body = client.post("/api/chat", json={**QUESTION, "language": language}).json()
+        # question précise (plus de 4 mots) : refus habituel ; une question courte reçoit une clarification
+        body = client.post("/api/chat", json={**QUESTION, "question": LONG_QUESTION, "language": language}).json()
     assert body["refused"] and body["answer"] == refusal_message(language)
     assert body["sources"] == []
 
