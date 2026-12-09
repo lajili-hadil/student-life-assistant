@@ -1,27 +1,78 @@
-﻿"""Adaptateur : reranker cross-encoder (Membre 2) vers le contrat Reranker de src/common/interfaces.py."""
+﻿"""Adaptateur : reranker cross-encoder (Membre 2) vers le contrat Reranker de src/common/interfaces.py.
+
+Option translate : une question EN/AR est traduite en français (opus-mt) avant le reranker,
+car le cross-encoder donne des scores proches de 0 à une question EN/AR face au corpus FR.
+"""
 
 from __future__ import annotations
 
+import html
+import re
+
 from src.common.schemas import Passage
 
-# Seuil global calibré sur le lot v1_r2 (sans traduction), voir docs/rapport_membre2.md
-DEFAULT_THRESHOLD = 0.062
+DEFAULT_THRESHOLD = 0.062  # seuil unique (précision 0,59) : préférer LANG_THRESHOLDS
+# Seuils par langue recalibrés sur v1_r2 avec k=6 (scripts/calibrer_seuil_k6.py) :
+# FR sans traduction, EN traduit en FR (opus-mt), AR sans traduction. Total : précision 0,81, rappel 0,87.
+LANG_THRESHOLDS = {"fr": 0.564, "en": 0.0663, "ar": 0.0012}
+TRANSLATE_LANGS = ("en",)
+TRAD_MODELS = {"en": "Helsinki-NLP/opus-mt-en-fr", "ar": "Helsinki-NLP/opus-mt-ar-fr"}
+_AR = re.compile(r"[؀-ۿ]")
+_EN = {"the", "what", "how", "when", "where", "which", "who", "is", "are", "do", "does",
+       "can", "should", "must", "my", "i", "of", "to", "for", "an", "internship"}
+_FR = {"le", "la", "les", "de", "des", "du", "un", "une", "est", "que", "quoi", "quand",
+       "comment", "quel", "quelle", "je", "dois", "pour", "au", "stage"}
+
+
+def detect_lang(text: str) -> str:
+    if _AR.search(text):
+        return "ar"
+    mots = re.findall(r"[a-zà-ÿ']+", text.lower())
+    en = sum(m in _EN for m in mots)
+    fr = sum(m in _FR for m in mots)
+    return "en" if en > fr else "fr"
 
 
 class CrossEncoderReranker:
     def __init__(self, model_name: str = "BAAI/bge-reranker-v2-m3",
-                 threshold: float = DEFAULT_THRESHOLD, max_length: int = 256, model=None):
+                 threshold: float = DEFAULT_THRESHOLD, max_length: int = 256, model=None,
+                 translate: bool = False, translator=None, thresholds: dict | None = None,
+                 translate_langs: tuple = ("en", "ar")):
         if model is None:
             from sentence_transformers import CrossEncoder
 
             model = CrossEncoder(model_name, max_length=max_length)
         self.model = model
         self.threshold = threshold
+        self.translate = translate
+        self._translator = translator  # fonction (texte, langue) -> texte FR, pour les tests
+        self._trad = {}
+        self.thresholds = thresholds
+        self.translate_langs = translate_langs
+        self.last_lang = "fr"
+
+    def vers_fr(self, query: str) -> str:
+        lg = detect_lang(query)
+        if not self.translate or lg not in self.translate_langs:
+            return query
+        if self._translator is not None:
+            return self._translator(query, lg)
+        if lg not in self._trad:
+            from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+
+            nom = TRAD_MODELS[lg]
+            self._trad[lg] = (AutoTokenizer.from_pretrained(nom),
+                              AutoModelForSeq2SeqLM.from_pretrained(nom))
+        tok, mod = self._trad[lg]
+        out = mod.generate(**tok(query, return_tensors="pt"), max_new_tokens=128)
+        return html.unescape(tok.decode(out[0], skip_special_tokens=True))
 
     def rerank(self, query: str, passages: list[Passage], k: int = 5) -> list[Passage]:
         if not passages:
             return []
-        pairs = [(query, f"{p.chunk.title or ''}\n{p.chunk.text}".strip()) for p in passages]
+        self.last_lang = detect_lang(query)
+        q = self.vers_fr(query)
+        pairs = [(q, f"{p.chunk.title or ''}\n{p.chunk.text}".strip()) for p in passages]
         scores = self.model.predict(pairs)
         out = [
             p.model_copy(update={
@@ -35,4 +86,5 @@ class CrossEncoderReranker:
         return out[:k]
 
     def should_refuse(self, passages: list[Passage]) -> bool:
-        return not passages or passages[0].score < self.threshold
+        seuil = (self.thresholds or {}).get(self.last_lang, self.threshold)
+        return not passages or passages[0].score < seuil

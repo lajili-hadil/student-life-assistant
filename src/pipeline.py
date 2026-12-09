@@ -96,11 +96,21 @@ def build_reranker() -> Reranker:
     if kind == "mock":
         return MockReranker(float(os.getenv("RERANK_THRESHOLD") or "0"))
     if kind == "cross":
-        from src.reranking.adapter import DEFAULT_THRESHOLD, CrossEncoderReranker
+        from src.reranking.adapter import (
+            DEFAULT_THRESHOLD,
+            LANG_THRESHOLDS,
+            TRANSLATE_LANGS,
+            CrossEncoderReranker,
+        )
 
+        # RERANK_THRESHOLD renseigné = seuil unique ; vide = seuils par langue (FR/EN/AR)
+        unique = os.getenv("RERANK_THRESHOLD")
         return CrossEncoderReranker(
             model_name=os.getenv("RERANKER_MODEL") or "BAAI/bge-reranker-v2-m3",
-            threshold=float(os.getenv("RERANK_THRESHOLD") or DEFAULT_THRESHOLD),
+            threshold=float(unique or DEFAULT_THRESHOLD),
+            thresholds=None if unique else LANG_THRESHOLDS,
+            translate=True,
+            translate_langs=TRANSLATE_LANGS,
         )
     raise RuntimeError(f"RERANKER inconnu : {kind} (mock ou cross)")
 
