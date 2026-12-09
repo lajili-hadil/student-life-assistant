@@ -4,7 +4,7 @@
 
 Le statut structuré est `data/corpus/manifest.json[].status`, importé par pg_index comme `source_status`. Valeur acceptée : uniquement `validated`. `draft`, `expired`, valeur absente/inconnue/non textuelle sont rejetés. `verification_status` reste un commentaire de provenance libre ; aucune recherche de sous-chaîne comme « valid » ou « école » ne doit en faire un statut.
 
-Helper fourni : `src.common.source_policy.source_is_validated(manifest_entry)`. Le schéma partagé n'est pas modifié. Oumaima peut appeler ce helper ou appliquer l'égalité stricte dans son filtre SQL. Ce helper n'est pas branché automatiquement dans ses routes. Conserver la sélection du snapshot, content_usable, les locators, la version et les warnings. Une validation rapportée de l'école n'efface pas le millésime 2024/2025–2026 et n'établit pas des modalités actuelles.
+Le schéma partagé n'est pas modifié. Le filtre strict `status == validated` est déjà appliqué par `PGVECTOR_ACCEPTED_STATUSES` (pg_retriever). Aucun helper n'est ajouté dans `src/common/`. Conserver la sélection du snapshot, content_usable, les locators, la version et les warnings. Une validation rapportée de l'école n'efface pas le millésime 2024/2025–2026 et n'établit pas des modalités actuelles.
 
 `integration_policy.json` formalise ces règles. Ne pas utiliser status=validated comme preuve d'autorisation de diffusion publique.
 

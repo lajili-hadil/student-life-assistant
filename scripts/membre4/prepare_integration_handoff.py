@@ -8,7 +8,6 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import quote
 
-from src.common.source_policy import load_approved_calibration
 from src.evaluation.m4_eval import readl, validate_question
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -16,6 +15,24 @@ OUT = Path("data/evaluation/conversation/dev_followup_v1")
 DOCS = Path("docs/membre4/integration_2026-12-09")
 LANGS = ["fr", "en", "ar"]
 BASE_COMMIT = "b3afc51"
+APPROVED_CALIBRATION_PATH = Path("evaluation/calibration/v1_r2/calibration_annotations.jsonl")
+CALIBRATION_SOURCE_IDS = frozenset({"DOC002", "DOC003"})
+
+
+def load_approved_calibration(data_dir: str | Path) -> list[dict]:
+    """Lot de calibration approuvé (v1_r2 core) uniquement, jamais les brouillons v2."""
+    path = Path(data_dir).resolve() / APPROVED_CALIBRATION_PATH
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+    if len(rows) != 30 or len({q["qid"] for q in rows}) != 30:
+        raise ValueError("Expected 30 unique approved calibration questions")
+    for q in rows:
+        if q.get("approved_for_calibration") is not True or q.get("human_review_status") != "approved":
+            raise ValueError("Calibration annotation not approved")
+        references = [p.get("doc_id") for key in ["gold_pages", "evidence", "related_pages"] for p in q.get(key) or []]
+        references += q.get("source_doc_ids") or []
+        if not set(references) <= CALIBRATION_SOURCE_IDS:
+            raise ValueError("Calibration references a source outside approved core")
+    return rows
 
 
 def write_json(path, value):
