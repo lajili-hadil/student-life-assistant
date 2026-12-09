@@ -20,13 +20,18 @@ from src.common.schemas import Answer, Lang, Turn
 logger = logging.getLogger(__name__)
 
 
-def _timed(stage: str, func, *args):
-    """Exécute un étage et journalise sa durée (sans le texte de la question)."""
+def _timed(stage: str, func, *args, timings: dict[str, float] | None = None):
+    """Exécute un étage et journalise sa durée (sans le texte de la question).
+
+    `timings`, s'il est fourni, reçoit aussi la durée en ms sous le nom de l'étage."""
     start = time.perf_counter()
     try:
         return func(*args)
     finally:
-        logger.info("stage=%s duration_ms=%.1f", stage, (time.perf_counter() - start) * 1000)
+        duration_ms = (time.perf_counter() - start) * 1000
+        logger.info("stage=%s duration_ms=%.1f", stage, duration_ms)
+        if timings is not None:
+            timings[stage] = duration_ms
 
 
 class RAGPipeline:
@@ -38,16 +43,20 @@ class RAGPipeline:
         self.k_retrieve = k_retrieve
         self.k_rerank = k_rerank
 
-    def answer(self, query: str, language: Lang, history: list[Turn] | None = None) -> Answer:
-        passages = _timed("retrieve", self.retriever.retrieve, query, language, self.k_retrieve)
+    def answer(self, query: str, language: Lang, history: list[Turn] | None = None,
+               timings: dict[str, float] | None = None) -> Answer:
+        """`timings`, optionnel, reçoit la durée en ms de chaque étage exécuté (pas de generate si refus)."""
+        passages = _timed("retrieve", self.retriever.retrieve, query, language, self.k_retrieve,
+                          timings=timings)
         set_language = getattr(self.reranker, "set_language", None)
         if set_language is not None:  # reranker qui traduit et choisit son seuil selon la langue
             set_language(language)
-        passages = _timed("rerank", self.reranker.rerank, query, passages, self.k_rerank)
+        passages = _timed("rerank", self.reranker.rerank, query, passages, self.k_rerank,
+                          timings=timings)
         if self.reranker.should_refuse(passages):
             return Answer(answer=refusal_message(language), language=language, refused=True)
         return _timed("generate", self.generator.generate, query, language, passages,
-                      history or [])
+                      history or [], timings=timings)
 
 
 def build_demo_pipeline() -> RAGPipeline:
@@ -58,7 +67,8 @@ def build_demo_pipeline() -> RAGPipeline:
 def build_pipeline() -> RAGPipeline:
     """Pipeline configuré par variables d'environnement (voir .env.example).
 
-    RETRIEVER=mock (défaut) : tout simulé, aucun modèle à télécharger (CI, développement UI).
+    RETRIEVER=mock (défaut) : recherche simulée, aucun modèle à télécharger (CI, développement UI) ;
+    RERANKER et RERANK_THRESHOLD s'appliquent comme en mode dense (voir build_reranker).
     RETRIEVER=dense : vraie recherche du membre 1 sur CORPUS_DIR (snapshot CORPUS_SNAPSHOT :
     review par défaut, choix de l'équipe ; core ; vide = sources index_default), avec EMBEDDING_MODEL
     (défaut bge-m3) ; index mis en cache dans INDEX_DIR. Le reranker reste
@@ -67,8 +77,14 @@ def build_pipeline() -> RAGPipeline:
     simulé est désactivé (RERANK_THRESHOLD=0) car un seuil sur le score de recherche
     ne sépare pas les questions sans réponse.
     """
+    if os.getenv("RETRIEVER") == "pgvector":  # index importé dans PostgreSQL (README), mêmes réglages que dense
+        from src.retrieval.pg_retriever import build_pgvector_retriever
+
+        default_k = "6" if os.getenv("RERANKER", "mock") == "cross" else "20"
+        return RAGPipeline(build_pgvector_retriever(), build_reranker(), build_generator(),
+                           k_retrieve=int(os.getenv("K_RETRIEVE") or default_k))
     if os.getenv("RETRIEVER", "mock") != "dense":
-        return RAGPipeline(MockRetriever(), MockReranker(), build_generator())
+        return RAGPipeline(MockRetriever(), build_reranker(), build_generator())
 
     from src.retrieval.service import DEFAULT_SNAPSHOT, build_retriever
 

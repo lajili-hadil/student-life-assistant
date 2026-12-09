@@ -65,6 +65,8 @@ METRIC_KEYS = ("language_ok", "has_sources", "citations_ok", "refusal_ok", "supp
 
 _ARABIC = re.compile(r"[؀-ۿ]")
 _LATIN = re.compile(r"[A-Za-zÀ-ÿ]")
+# Marqueur de citation : [pN] (sortie du LLM) ou [N] (après renumérotation)
+_CITATION_MARKER = re.compile(r"\[p?\d+\]")
 _FR_WORDS = {"le", "la", "les", "des", "est", "et", "du", "une", "pour", "dans", "vous", "il"}
 _EN_WORDS = {"the", "is", "and", "of", "to", "for", "in", "you", "a", "an", "be", "it"}
 
@@ -187,11 +189,12 @@ def detect_language(text: str) -> str | None:
 
 
 def sentence_support(text: str) -> float:
-    """Heuristique : part des phrases portant au moins un marqueur [pN]."""
-    sentences = [part for part in re.split(r"[.!?؟\n]", text) if part.strip(" []p0123456789")]
+    """Heuristique : part des phrases portant au moins un marqueur [pN] ou [N]."""
+    sentences = [part for part in re.split(r"[.!?؟\n]", text)
+                 if _CITATION_MARKER.sub("", part).strip()]
     if not sentences:
         return 0.0
-    return sum("[p" in sentence for sentence in sentences) / len(sentences)
+    return sum(bool(_CITATION_MARKER.search(s)) for s in sentences) / len(sentences)
 
 
 def is_valid_json(raw: str | None) -> bool | None:

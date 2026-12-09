@@ -12,6 +12,7 @@ from src.generation.structured_output import parse_answer
 
 DEFAULT_MODEL = "Qwen/Qwen2.5-7B-Instruct"
 QUANT_LEVELS = ("4bit", "8bit", "fp16")
+DEFAULT_MAX_TIME = 20.0
 
 
 class HFGenerator:
@@ -26,6 +27,7 @@ class HFGenerator:
         rewrite: bool = True,
         quant: str | None = None,
         adapter: str | None = None,
+        max_time: float | None = None,
     ) -> None:
         self.model_id = model_id or os.getenv("LLM_MODEL") or DEFAULT_MODEL
         self.device = device
@@ -35,6 +37,11 @@ class HFGenerator:
             raise ValueError(f"quantification inconnue : {self.quant} ({', '.join(QUANT_LEVELS)})")
         self.load_in_4bit = self.quant == "4bit"
         self.max_new_tokens = max_new_tokens
+        # max_time : durée maximale de génération en secondes (LLM_MAX_TIME, défaut 20)
+        self.max_time = (
+            float(max_time) if max_time is not None
+            else float(os.getenv("LLM_MAX_TIME") or DEFAULT_MAX_TIME)
+        )
         self.rewrite = rewrite
         # adapter : dossier ou dépôt Hugging Face d'un adaptateur LoRA (extension QLoRA)
         self.adapter = adapter or os.getenv("LLM_ADAPTER") or None
@@ -119,6 +126,7 @@ class HFGenerator:
             output = self._model.generate(
                 **inputs,
                 max_new_tokens=self.max_new_tokens,
+                max_time=self.max_time,
                 do_sample=False,
                 pad_token_id=self._tokenizer.eos_token_id,
             )

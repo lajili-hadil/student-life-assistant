@@ -1,11 +1,19 @@
+import pytest
 from fastapi.testclient import TestClient
 
 from src.api.main import app
-from src.common.interfaces import MockGenerator, MockRetriever
+from src.common.interfaces import MockGenerator, MockReranker, MockRetriever
 from src.common.schemas import Passage
 from src.evaluation.metrics import mrr_at_k, recall_at_k, refusal_scores
 from src.pipeline import RAGPipeline, build_demo_pipeline
 from src.reranking.adapter import CrossEncoderReranker
+
+
+@pytest.fixture(autouse=True)
+def mock_reranker_env(monkeypatch):
+    """build_pipeline() en mode mock ne doit jamais charger le vrai cross-encoder."""
+    monkeypatch.delenv("RERANKER", raising=False)
+    monkeypatch.delenv("RERANK_THRESHOLD", raising=False)
 
 
 class AlwaysRefuse:
@@ -91,11 +99,32 @@ def test_generator_from_env(monkeypatch):
     assert answer.sources and "[p1]" in answer.answer
 
 
-def test_unknown_generator(monkeypatch):
-    import pytest
+def test_mock_retriever_follows_rerank_threshold(monkeypatch):
+    from src.pipeline import build_pipeline
 
+    monkeypatch.setenv("RETRIEVER", "mock")
+    monkeypatch.setenv("GENERATOR", "mock")
+    monkeypatch.setenv("RERANK_THRESHOLD", "0.95")  # score du MockRetriever : 0,9
+    for lang in ("fr", "en", "ar"):
+        answer = build_pipeline().answer("Comment s'inscrire ?", lang)
+        assert answer.refused and answer.language == lang and not answer.sources
+    monkeypatch.delenv("RERANK_THRESHOLD")
+    assert not build_pipeline().answer("Comment s'inscrire ?", "fr").refused
+
+
+def test_unknown_generator(monkeypatch):
     from src.pipeline import build_generator
 
     monkeypatch.setenv("GENERATOR", "inconnu")
     with pytest.raises(RuntimeError):
         build_generator()
+
+
+def test_pipeline_fills_the_optional_timings_per_executed_stage():
+    pipe = RAGPipeline(MockRetriever(), MockReranker(), MockGenerator())
+    timings: dict[str, float] = {}
+    assert not pipe.answer("Comment s'inscrire ?", "fr", timings=timings).refused
+    assert list(timings) == ["retrieve", "rerank", "generate"] and min(timings.values()) >= 0
+    refused: dict[str, float] = {}
+    RAGPipeline(MockRetriever(), AlwaysRefuse(), MockGenerator()).answer("Hors corpus", "fr", timings=refused)
+    assert list(refused) == ["retrieve", "rerank"]

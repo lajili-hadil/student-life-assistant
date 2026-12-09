@@ -1,3 +1,4 @@
+# Versions à figer à l'étape 5 à partir de l'environnement Kaggle de M3.
 # Dépendances lourdes (GPU / Colab). Non installées par la CI.
 -r requirements.txt
 torch
@@ -7,7 +8,9 @@ sentencepiece  # tokenizer opus-mt (traduction EN->FR du reranker)
 accelerate>=1.1.0
 datasets>=2.19
 pymupdf>=1.24
+# Tokenizers des modèles de traduction (opus-mt) et du reranker
+sentencepiece
+sacremoses
 # Génération 4 bits et adaptation QLoRA (membre 3)
 peft>=0.11
 bitsandbytes>=0.43
-accelerate>=0.30
