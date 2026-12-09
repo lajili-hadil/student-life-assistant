@@ -35,3 +35,5 @@ Thumbs.db
 livrables/
 archives_nettoyage/
 tmp/
+node_modules/
+frontend/dist/

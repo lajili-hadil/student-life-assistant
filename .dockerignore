@@ -1,9 +1,13 @@
 # Liste blanche : seuls le code et les listes de dépendances entrent dans le contexte de build.
 # Donc ni .venv, ni data/, ni models/, ni .env, ni .git, ni notebooks, ni futur fichier sensible.
+# frontend/ y entre sans node_modules ni dist : l'image les reconstruit (npm ci, npm run build).
 *
 !src
 !requirements.txt
 !requirements-ml.txt
 !requirements-app.txt
+!frontend
+frontend/node_modules
+frontend/dist
 **/__pycache__
 **/*.pyc

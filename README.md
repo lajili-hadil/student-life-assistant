@@ -22,7 +22,8 @@ question → détection de langue → recherche dense (+ BM25) → reranking →
 | `src/generation/` | LLM, prompts, citations, reformulation de la question | M3 |
 | `src/evaluation/` | Métriques (Recall@k, MRR, fidélité, refus) et banc d'évaluation | M4 |
 | `src/api/` | API FastAPI | M5 |
-| `src/app/` | Interface de chat (Gradio ou Streamlit) | M5 |
+| `frontend/` | Interface React (Vite, TypeScript), servie par l'API | M5 |
+| `src/app/` | Interface Gradio de secours | M5 |
 | `training/` | Scripts d'entraînement : `embeddings/`, `reranker/`, `llm_lora/` | M1, M2, M3 |
 | `data/` | `raw/` (PDF, non versionnés), `processed/`, `eval/` (jeux de test) | M4 |
 | `notebooks/` | Explorations ; ne pas y mettre de code utilisé par le pipeline | Tous |
@@ -69,7 +70,33 @@ Colab), toute personne qui a l'URL pourrait les télécharger : garder `1`. `GET
 `doc_id` servables ; l'interface ne met un lien que pour eux. `API_PUBLIC_URL` (défaut : `API_URL`) est
 l'adresse de l'API vue par le navigateur, utilisée pour ces liens.
 
-Lancer l'interface de chat (Gradio), dans un second terminal et l'API démarrée :
+### Interface React (Esprimo)
+
+`frontend/` : Vite, React, TypeScript (Node ≥ 22.12). **En développement**, deux terminaux, deux commandes :
+
+```bash
+uvicorn src.api.main:app --env-file .env       # terminal 1 : API, http://127.0.0.1:8000
+cd frontend && npm ci && npm run dev           # terminal 2 : interface, http://localhost:5173
+```
+
+Vite relaie `/api` vers l'API (`API_URL`, défaut `http://127.0.0.1:8000`). `npm ci` n'est utile qu'à la première fois
+ou quand `package-lock.json` change. Tests : `npm test` (Vitest) et `npx tsc --noEmit`.
+
+**Servie par l'API** : après `npm run build`, l'API sert `frontend/dist` sur `/`, à la même adresse que `/api` (ni
+proxy, ni CORS) :
+
+```bash
+cd frontend && npm ci && npm run build && cd ..
+uvicorn src.api.main:app --env-file .env       # interface et API sur http://127.0.0.1:8000
+```
+
+Sans `frontend/dist`, l'API tourne seule. Les pages du front reçoivent `index.html` ; `/api/*`, `/health` et `/ready`
+ne sont jamais masqués (un chemin d'API inconnu ou un fichier manquant reste un 404). `FRONTEND_DIST` change le
+dossier servi. `DEMO_MODE=1` retire `/docs`, `/redoc` et `/openapi.json` (démo exposée par un tunnel public).
+
+### Interface Gradio de secours
+
+`src/app/` reste disponible, dans un second terminal et l'API démarrée :
 
 ```bash
 pip install -r requirements-app.txt
@@ -78,20 +105,23 @@ python -m src.app.main      # http://127.0.0.1:7860 ; API_URL (défaut http://12
 
 ## Docker Compose
 
-Trois services : `db` (PostgreSQL + pgvector), `api` et `app` (l'interface). `.env` est facultatif.
+Deux services par défaut : `db` (PostgreSQL + pgvector) et `api`, qui sert aussi l'interface React : l'image se
+construit en deux étapes (Node fait `npm ci && npm run build`, puis l'image Python copie `frontend/dist`). Le service
+`app` (interface Gradio de secours) est optionnel, profil `gradio`. `.env` est facultatif.
 
 **Mode mock** (aucun modèle, une commande) :
 
 ```bash
-docker compose up --build    # interface http://localhost:7860, API http://localhost:8000
+docker compose up --build    # interface React et API : http://localhost:8000
+docker compose --profile gradio up --build   # + interface Gradio de secours : http://localhost:7860
 docker compose down          # arrêt ; -v supprime aussi la base, l'index et le cache des modèles
 ```
 
-`api` attend `db` (`pg_isready`) et `app` attend `/ready` de l'API. Si un port est déjà pris, définir
-`API_PORT`, `APP_PORT` ou `DB_PORT` (la base n'est publiée que sur `127.0.0.1`). Compose impose
-`DATABASE_URL`, `CORPUS_DIR`, `INDEX_DIR`, `API_URL=http://api:8000` (interface vers API, dans le réseau
-Docker) et `API_PUBLIC_URL=http://localhost:<API_PORT>` (liens de documents ouverts par le navigateur) ;
-`DOCUMENTS_PUBLIC_ONLY` reste à 1 par défaut.
+`api` attend `db` (`pg_isready`) ; `app` (profil `gradio`) attend `/ready` de l'API. Si un port est déjà pris,
+définir `API_PORT`, `APP_PORT` (Gradio) ou `DB_PORT` (la base n'est publiée que sur `127.0.0.1`). Compose impose
+`DATABASE_URL`, `CORPUS_DIR`, `INDEX_DIR`, et pour Gradio `API_URL=http://api:8000` (dans le réseau Docker) et
+`API_PUBLIC_URL=http://localhost:<API_PORT>` (liens de documents ouverts par le navigateur) ;
+`DOCUMENTS_PUBLIC_ONLY` reste à 1 par défaut. `DEMO_MODE=1` dans `.env` retire `/docs` si l'API est exposée.
 
 **Mode réel sur CPU** : dans `.env`, `RETRIEVER=dense` et `RERANKER=cross` (voir `.env.example`), puis
 `ML=1 docker compose up --build` (image avec torch CPU, `requirements-ml.txt`). Trois volumes, rien de cela
@@ -105,10 +135,10 @@ Toolkit requis). La démo GPU de référence est celle de Kaggle (étape 5), qui
 
 ## Démo Kaggle
 
-`notebooks/demo_kaggle.ipynb` lance l'API et l'interface sur Kaggle (2×T4) avec `.env.demo-gpu` (recherche dense
+`notebooks/demo_kaggle.ipynb` lance l'API sur Kaggle (2×T4) avec `.env.demo-gpu` (recherche dense
 bge-m3, reranker cross-encoder avec seuils par langue et traduction EN → FR, Qwen2.5-7B en 4 bits avec l'adaptateur
-de M3), puis expose l'interface par un tunnel public : cloudflared sans compte, avec ngrok puis un lien Gradio en
-repli.
+de M3). Il construit l'interface React, que l'API sert sur `/`, puis expose l'API (donc l'interface) par **un seul
+tunnel public** vers le port 8000 : cloudflared sans compte, avec ngrok puis un lien Gradio en repli.
 
 - **Réglages Kaggle** : *Accelerator* = GPU T4 ×2 et *Internet* = On (clone, `pip`, Hugging Face, tunnels).
   Le secret Kaggle `HF_TOKEN` n'est utile que si un modèle ou l'adaptateur est privé : le notebook le lit avec
@@ -116,6 +146,9 @@ repli.
   que pour le repli ngrok : lu de la même façon, il ne passe que par l'environnement du processus ngrok (ni ligne
   de commande, ni fichier, ni affichage). Kaggle fournit Python 3.13 alors que le dépôt cible 3.11 : la cellule de
   contrôle ne fait qu'avertir.
+- **Interface React** : le notebook installe Node ≥ 22.12 s'il manque (binaire officiel de nodejs.org dans
+  `/kaggle/working`, somme SHA-256 vérifiée), puis lance `npm ci && npm run build` dans `frontend/` avant
+  l'API, qui sert `frontend/dist`. La branche `BRANCH` doit donc contenir `frontend/`. Il définit `DEMO_MODE=1`.
 - **Paramètres** (première cellule) : `BRANCH` (défaut `develop`, branche clonée du dépôt public), `CUDA_DEVICES`
   (`0,1` ; `0` pour tout mettre sur un seul GPU), `LOAD_TIMEOUT_MIN` (15), `KEEP_ALIVE_MIN` (120), `CONFIG_NAME`
   (`kaggle-2xT4`, nom de la mesure de latence), `TUNNEL` (`auto` par défaut, ou `cloudflared`, `ngrok`, `gradio`).
@@ -126,15 +159,17 @@ repli.
   pour le LLM). `/ready` répond 503 jusqu'à la fin du préchauffage fr/en/ar, dont les durées sont dans
   `demo_logs/api.log` (lignes `warmup lang=…`) ; le notebook attend 15 minutes au plus.
 - **URL publique** : affichée par la cellule du tunnel, avec le nom du tunnel retenu (`trycloudflare.com`, ngrok ou
-  `gradio.live`). Seule l'interface est exposée ; l'API reste sur `127.0.0.1` (ni `/api/chat`, ni `/api/feedback`,
-  ni `/docs`). Les sources publiques s'ouvrent par leur `source_url` (site de l'école), sans passer par
-  `/api/documents` : `API_PUBLIC_URL` est inutile.
+  `gradio.live`). Le tunnel expose l'API et l'interface : `/api/chat`, `/api/feedback` et `/api/documents` sont
+  joignables par toute personne qui a l'URL (l'interface en a besoin) ; `DEMO_MODE=1` retire `/docs` et
+  `/openapi.json`. L'en-tête `Server-Timing` (`API_DEBUG_TIMINGS=1`, utile à la mesure de latence) est donc visible
+  aussi : durées par étage, aucun texte. Les sources s'ouvrent par leur `source_url` (site de l'école) ou, à
+  défaut, par `/api/documents/{doc_id}` quand le document est public ; `API_PUBLIC_URL` est inutile.
   Passer `DOCUMENTS_PUBLIC_ONLY=0` sur Kaggle est interdit (documents non redistribuables).
 - **Tunnel** (`TUNNEL = "auto"`) : cloudflared d'abord, en 4 tentatives au plus (attentes de 30, 60 puis 120 s) ;
   une erreur 429 de trycloudflare (limite des tunnels rapides, fréquente car les IP de Kaggle sont partagées) est
   retentée sans attendre la fin du délai de 90 s. Puis ngrok si le secret `NGROK_AUTHTOKEN` existe (binaire installé
-  par `pyngrok`, URL lue sur l'API locale `127.0.0.1:4040`), puis le lien public Gradio (interface relancée avec
-  `GRADIO_SHARE=True`, sans modifier `src/app/`). Si aucun tunnel ne fonctionne, la cellule explique quoi faire
+  par `pyngrok`, URL lue sur l'API locale `127.0.0.1:4040`), puis le lien public Gradio (interface Gradio de secours
+  lancée avec `GRADIO_SHARE=True`, sans modifier `src/app/` ; elle n'expose pas l'interface React). Si aucun tunnel ne fonctionne, la cellule explique quoi faire
   (rejouer plus tard, ajouter `NGROK_AUTHTOKEN`) et le notebook continue : le test de fumée et la mesure de latence
   n'ont pas besoin du tunnel. Gradio se partage de lui-même quand il détecte Kaggle (`KAGGLE_KERNEL_RUN_TYPE`, voir
   sa source) : le notebook retire cette variable pour l'interface, donc aucun lien `gradio.live` n'existe hors du

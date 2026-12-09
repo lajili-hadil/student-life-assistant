@@ -1,5 +1,17 @@
-# Image de l'API. Légère par défaut (mocks, comme la CI) ; ML=1 installe requirements-ml.txt (torch...).
+# Image de l'API, qui sert aussi l'interface React (frontend/dist sur /). Deux étapes : Node construit
+# l'interface, puis l'image Python n'en copie que dist (ni Node ni node_modules dans l'image finale).
+# Légère par défaut (mocks, comme la CI) ; ML=1 installe requirements-ml.txt (torch...).
 # Ni données, ni index, ni modèles dans l'image : ils arrivent par les volumes de docker-compose.yml.
+
+# Étape 1 : interface React (Vite 8 demande Node >= 22.12)
+FROM node:22-slim AS frontend
+WORKDIR /frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend ./
+RUN npm run build
+
+# Étape 2 : API
 FROM python:3.11-slim
 
 ARG ML=0
@@ -19,6 +31,7 @@ RUN if [ "$ML" = "1" ]; then \
 # /index et /hf : points de montage des volumes, accessibles à l'utilisateur non-root
 RUN useradd --create-home app && mkdir /index /hf && chown app /index /hf
 COPY src ./src
+COPY --from=frontend /frontend/dist ./frontend/dist
 USER app
 
 EXPOSE 8000

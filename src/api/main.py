@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field, StringConstraints, field_validator
 from src.api.documents import router as documents_router
 from src.api.feedback import FeedbackStore
 from src.api.feedback import router as feedback_router
+from src.api.frontend import docs_kwargs, mount_frontend
 from src.api.language import resolve_language, warm_up_detector
 from src.api.runtime import NotReadyError, PipelineRuntime
 from src.common.schemas import Answer, Lang, Turn
@@ -61,7 +62,7 @@ async def lifespan(app: FastAPI):
         app.state.runtime.close()
 
 
-app = FastAPI(title="Academic and Student-Life Assistant", lifespan=lifespan)
+app = FastAPI(title="Academic and Student-Life Assistant", lifespan=lifespan, **docs_kwargs())  # DEMO_MODE=1 : sans /docs
 app.include_router(feedback_router)
 app.include_router(documents_router)
 
@@ -123,3 +124,6 @@ async def chat(req: ChatRequest, request: Request, response: Response) -> Answer
     except Exception:
         logger.exception("erreur du pipeline")
         raise HTTPException(500, "erreur interne") from None
+
+
+mount_frontend(app)  # en dernier : les routes ci-dessus passent avant l'interface React (src/api/frontend.py)
