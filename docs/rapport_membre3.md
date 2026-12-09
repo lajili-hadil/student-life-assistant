@@ -323,9 +323,9 @@ membre 2 (section 7).
   questions avec réponse (DEV006 et CAL-FR-005 en français, DEV015 en anglais) et
   la fidélité des citations reste faible en arabe ; plus d'exemples arabes et de
   cas non-refus dans les données d'entraînement sont à prévoir.
-- **Repli de citation** : lorsque la sortie n'est pas un JSON valide, toutes les
-  pages sont citées, ce qui gonfle le score de citations des configurations les
-  moins fiables.
+- **Repli sur JSON invalide** : lorsque la sortie n'est pas un JSON valide, le
+  champ « answer » est récupéré s'il contient des marqueurs [pN], avec les seuls
+  passages qu'ils citent ; sinon, la réponse devient un refus sans source.
 
 ## 11. Travaux futurs
 

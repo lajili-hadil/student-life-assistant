@@ -7,6 +7,8 @@ import re
 from src.common.schemas import Citation, Passage
 
 _MARKER = re.compile(r"\[p(\d+)\]")
+# Suite de marqueurs consécutifs (« [p1][p3] » ou « [p1] [p3] »), avec l'espace qui précède.
+_MARKER_RUN = re.compile(r"(?:\s*\[p\d+\])+")
 _SOURCE_MARKER = re.compile(r"p(\d+)", re.IGNORECASE)
 _SOURCE_PAGE = re.compile(r"([^:\s]+):p(\d+)(?::c\w+)?", re.IGNORECASE)
 
@@ -81,6 +83,40 @@ def build_citations(
                 title=title_for(passage),
                 page=chunk.page,
                 source_url=source_url_for(passage),
+                locator_kind=chunk.locator_kind,
+                locator=chunk.locator,
             )
         )
     return citations
+
+
+def renumber_markers(
+    text: str, passages: list[Passage], citations: list[Citation]
+) -> str:
+    """Remplace les marqueurs [pN] par [k], k étant la position (à partir de 1)
+    de la source dans la liste des citations affichées.
+
+    Un marqueur qui désigne un passage absent des citations est supprimé, ainsi
+    que l'espace qui le précède ; deux marqueurs consécutifs identiques après
+    renumérotation sont fusionnés.
+    """
+    positions = {(c.doc_id, c.page): k for k, c in enumerate(citations, start=1)}
+
+    def run(match: re.Match[str]) -> str:
+        group = match.group(0)
+        kept: list[int] = []
+        for marker in _MARKER.finditer(group):
+            index = int(marker.group(1)) - 1
+            if not 0 <= index < len(passages):
+                continue
+            chunk = passages[index].chunk
+            position = positions.get((chunk.doc_id, chunk.page))
+            if position is not None and (not kept or kept[-1] != position):
+                kept.append(position)
+        if not kept:
+            return ""
+        lead = group[: len(group) - len(group.lstrip())]
+        separator = " " if re.search(r"\]\s+\[", group) else ""
+        return lead + separator.join(f"[{k}]" for k in kept)
+
+    return _MARKER_RUN.sub(run, text)

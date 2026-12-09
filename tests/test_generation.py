@@ -86,10 +86,140 @@ def test_parse_answer_refusal() -> None:
 
 
 def test_parse_answer_malformed_fallback() -> None:
+    from src.common.refusal import refusal_message
+
     answer = parse_answer("réponse brute", "ar", make_passages())
-    assert answer.answer == "réponse brute"
+    assert answer.refused
+    assert answer.answer == refusal_message("ar")
+    assert answer.language == "ar"
+    assert not answer.sources
+
+
+def test_fallback_recovers_partial_answer() -> None:
+    raw = '{"answer": "Les bourses ferment le 31 mars [p2]. Inscription [p9]. Suite \\"x\\"'
+    answer = parse_answer(raw, "fr", make_passages())
+    assert not answer.refused
+    assert answer.answer == 'Les bourses ferment le 31 mars [1]. Inscription. Suite "x"'
+    assert [(c.doc_id, c.page) for c in answer.sources] == [("DOC003", 1)]
     assert answer.confidence == 0.3
-    assert len(answer.sources) == 2
+
+
+def test_fallback_without_markers_refuses() -> None:
+    from src.common.refusal import refusal_message
+
+    for raw in ('{"answer": "Texte sans marqueur", "language": ', '{"answer": "Hors [p9]"'):
+        answer = parse_answer(raw, "en", make_passages())
+        assert answer.refused
+        assert answer.answer == refusal_message("en")
+        assert not answer.sources
+
+
+def test_fallback_keeps_last_raw(monkeypatch) -> None:
+    generator = make_fake_hf_generator(monkeypatch, '{"answer": "coupé')
+    answer = generator.generate("question", "fr", make_passages())
+    assert answer.refused and not answer.sources
+    assert generator.last_raw == '{"answer": "coupé'
+
+
+def test_build_citations_copies_locator() -> None:
+    passage = Passage(
+        chunk=Chunk(
+            chunk_id="DOC010:p3:c01",
+            doc_id="DOC010",
+            page=3,
+            language="fr",
+            text="Emploi du temps 3A.",
+            locator_kind="xlsx_sheet_ordinal",
+            locator={"sheet": "3A", "range": "A1:H26"},
+        ),
+        score=0.8,
+        stage="rerank",
+    )
+    citations = build_citations(make_passages() + [passage])
+    assert citations[0].locator_kind is None and citations[0].locator is None
+    assert citations[2].locator_kind == "xlsx_sheet_ordinal"
+    assert citations[2].locator == {"sheet": "3A", "range": "A1:H26"}
+
+
+def test_parse_answer_renumbers_markers() -> None:
+    raw = json.dumps({
+        "answer": "Bourses [p2]. Inscription [p1][p3]. Frais [p3] [p2]. Autre [p9].",
+        "sources": ["p1", "p2"],
+    }, ensure_ascii=False)
+    answer = parse_answer(raw, "fr", make_passages_same_page())
+    assert [(c.doc_id, c.page) for c in answer.sources] == [("DOC002", 3), ("DOC003", 1)]
+    assert answer.answer == "Bourses [2]. Inscription [1]. Frais [1] [2]. Autre."
+
+
+def test_renumber_markers_drops_uncited_passages() -> None:
+    from src.generation.citations import renumber_markers
+
+    passages = make_passages()
+    citations = build_citations(passages, {passages[1].chunk.chunk_id})
+    text = "Un fait [p1]. Un autre [p2]. Sans marqueur."
+    assert renumber_markers(text, passages, citations) == "Un fait. Un autre [1]. Sans marqueur."
+
+
+def make_fake_hf_generator(monkeypatch, raw: str, **kwargs):
+    """HFGenerator branché sur un faux modèle et un faux tokenizer, sans torch."""
+    import contextlib
+    import sys
+    import types
+
+    from src.generation.generator import HFGenerator
+
+    class FakeIds(list):
+        @property
+        def shape(self) -> tuple[int, int]:
+            return (1, len(self[0]))
+
+    class FakeInputs(dict):
+        def to(self, device: str) -> FakeInputs:
+            return self
+
+    class FakeTokenizer:
+        eos_token_id = 0
+
+        def apply_chat_template(self, messages, tokenize, add_generation_prompt) -> str:
+            return "prompt"
+
+        def __call__(self, prompt: str, return_tensors: str) -> FakeInputs:
+            return FakeInputs(input_ids=FakeIds([[1, 2]]))
+
+        def decode(self, tokens, skip_special_tokens: bool) -> str:
+            return raw
+
+    class FakeModel:
+        device = "cpu"
+
+        def __init__(self) -> None:
+            self.calls: list[dict] = []
+
+        def generate(self, **kwargs) -> list[list[int]]:
+            self.calls.append(kwargs)
+            return [[1, 2, 3]]
+
+    fake_torch = types.SimpleNamespace(inference_mode=contextlib.nullcontext)
+    monkeypatch.setitem(sys.modules, "torch", fake_torch)
+    generator = HFGenerator(model_id="modele/fictif", rewrite=False, **kwargs)
+    generator._model = FakeModel()
+    generator._tokenizer = FakeTokenizer()
+    return generator
+
+
+def test_hf_generator_passes_max_time(monkeypatch) -> None:
+    monkeypatch.delenv("LLM_MAX_TIME", raising=False)
+    generator = make_fake_hf_generator(monkeypatch, '{"answer": "Fait [p1].", "sources": ["p1"]}')
+    assert generator.max_time == 20.0
+    answer = generator.generate("question", "fr", make_passages())
+    assert generator._model.calls[0]["max_time"] == 20.0
+    assert answer.answer == "Fait [1]."
+
+    monkeypatch.setenv("LLM_MAX_TIME", "7.5")
+    generator = make_fake_hf_generator(monkeypatch, '{"answer": "Fait [p1]."}')
+    generator.generate("question", "fr", make_passages())
+    assert generator._model.calls[0]["max_time"] == 7.5
+    assert make_fake_hf_generator(monkeypatch, "x", max_time=3).max_time == 3.0
 
 
 def test_strip_fences() -> None:
@@ -163,6 +293,12 @@ def test_sentence_support() -> None:
     assert sentence_support("Un fait [p1]. Un autre fait [p2].") == 1.0
     assert sentence_support("Un fait sans marqueur.") == 0.0
     assert sentence_support("") == 0.0
+
+
+def test_sentence_support_renumbered_markers() -> None:
+    assert sentence_support("Un fait [1]. Un autre fait [2].") == 1.0
+    assert sentence_support("Un fait [p1]. Un autre [2]. Sans marqueur.") == 2 / 3
+    assert sentence_support("Phrase [1] [2].") == 1.0
 
 
 def test_evaluate_answer_metrics() -> None:
