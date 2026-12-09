@@ -25,6 +25,7 @@ MAX_HISTORY_TURNS = 10  # des messages (5 échanges), pas des paires
 MAX_TURN_CHARS = 4000
 # Au-dessus d'API_TIMEOUT_S (60 s par défaut) : on reçoit le 504 de l'API avant d'abandonner.
 REQUEST_TIMEOUT_S = 90.0
+FEEDBACK_TIMEOUT_S = 10.0
 
 REFUSAL_STYLE = ("border-inline-start:4px solid #d97706;background:#fef3c7;color:#78350f;"
                  "padding:.5rem .75rem;border-radius:6px")
@@ -72,18 +73,22 @@ def add_exchange(turns: Sequence[Turn], question: str, answer: str) -> list[Turn
     return build_history([*turns, *new])
 
 
+def _post(path: str, payload: dict, timeout: float, client: httpx.Client | None = None,
+          base_url: str | None = None) -> httpx.Response:
+    url = f"{base_url or api_url()}{path}"
+    if client is not None:
+        return client.post(url, json=payload)
+    with httpx.Client(timeout=timeout) as own_client:
+        return own_client.post(url, json=payload)
+
+
 def ask(question: str, language: Lang, history: Sequence[Turn],
         client: httpx.Client | None = None, base_url: str | None = None) -> Answer:
     """POST /api/chat. Ne lève que ApiError (le type d'erreur est dans `kind`)."""
     payload = {"question": question, "language": language,
                "history": [turn.model_dump() for turn in build_history(history)]}
-    url = f"{base_url or api_url()}/api/chat"
     try:
-        if client is None:
-            with httpx.Client(timeout=REQUEST_TIMEOUT_S) as own_client:
-                response = own_client.post(url, json=payload)
-        else:
-            response = client.post(url, json=payload)
+        response = _post("/api/chat", payload, REQUEST_TIMEOUT_S, client, base_url)
     except httpx.TimeoutException:
         raise ApiError("timeout") from None
     except httpx.TransportError:
@@ -194,7 +199,21 @@ def rating_from(liked: object) -> int | None:
     return None
 
 
-def send_feedback(record: dict, rating: int) -> None:
-    """Étape 3 : POST /api/feedback. Pour l'instant rien n'est stocké : journal sans texte."""
-    logger.info("feedback rating=%+d language=%s refused=%s",
+def send_feedback(record: dict, rating: int, client: httpx.Client | None = None,
+                  base_url: str | None = None) -> bool:
+    """POST /api/feedback. True seulement si l'API a enregistré le feedback (201).
+
+    Un échec est journalisé sans aucun texte et n'interrompt pas la conversation.
+    """
+    try:
+        response = _post("/api/feedback", {**record, "rating": rating}, FEEDBACK_TIMEOUT_S,
+                         client, base_url)
+    except httpx.HTTPError:
+        logger.warning("feedback non envoyé : API injoignable")
+        return False
+    if not response.is_success:
+        logger.warning("feedback refusé par l'API : HTTP %d", response.status_code)
+        return False
+    logger.info("feedback enregistré rating=%+d language=%s refused=%s",
                 rating, record["language"], record["refused"])
+    return True

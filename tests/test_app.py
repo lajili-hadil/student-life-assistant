@@ -205,11 +205,30 @@ def test_feedback_record_and_rating():
     assert [logic.rating_from(v) for v in (True, False, None, "x")] == [1, -1, None, None]
 
 
-def test_send_feedback_logs_without_any_text(caplog):
-    record = {"question": "Ma question", "answer": "Ma réponse", "language": "ar", "refused": True}
+RECORD = {"question": "Ma question", "language": "ar", "answer": "Ma réponse",
+          "sources": ["DOC1"], "refused": True}
+
+
+def test_send_feedback_posts_the_record_and_its_rating():
+    sent = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        sent.update(json.loads(request.content), path=request.url.path)
+        return httpx.Response(201, json={"status": "saved"})
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    assert logic.send_feedback(RECORD, -1, client=client) is True
+    assert sent == {**RECORD, "rating": -1, "path": "/api/feedback"}
+
+
+@pytest.mark.parametrize("handler", [lambda r: httpx.Response(503, json={"detail": "x"}),
+                                     lambda r: httpx.Response(422, json={"detail": []}),
+                                     raising(httpx.ConnectError("refusé"))])
+def test_send_feedback_failure_returns_false_and_logs_no_text(handler, caplog):
+    client = httpx.Client(transport=httpx.MockTransport(handler))
     with caplog.at_level(logging.INFO, logger="src.app.logic"):
-        logic.send_feedback(record, -1)
-    assert "rating=-1 language=ar refused=True" in caplog.text
+        assert logic.send_feedback(RECORD, 1, client=client) is False
+    assert "WARNING" in caplog.text
     assert "Ma question" not in caplog.text and "Ma réponse" not in caplog.text
 
 

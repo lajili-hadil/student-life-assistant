@@ -46,6 +46,10 @@ Lancer l'API : `uvicorn src.api.main:app --env-file .env` (copier `.env.example`
 
 `API_TIMEOUT_S` (60 s par défaut, attente comprise) : au-delà, `/api/chat` renvoie 504.
 
+`POST /api/feedback` enregistre les 👍/👎 de l'interface dans PostgreSQL (`DATABASE_URL`, table `feedback`
+créée au démarrage). Si la base est injoignable il répond 503 ; `/api/chat` et `/ready` ne sont pas
+affectés. Les journaux ne contiennent jamais le texte des questions ni des réponses.
+
 Lancer l'interface de chat (Gradio), dans un second terminal et l'API démarrée :
 
 ```bash

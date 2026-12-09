@@ -4,12 +4,15 @@ from __future__ import annotations
 
 import logging
 import os
+import threading
 from contextlib import asynccontextmanager
 from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field, StringConstraints, field_validator
 
+from src.api.feedback import FeedbackStore
+from src.api.feedback import router as feedback_router
 from src.api.runtime import NotReadyError, PipelineRuntime
 from src.common.schemas import Answer, Lang, Turn
 from src.pipeline import build_pipeline
@@ -40,6 +43,11 @@ async def lifespan(app: FastAPI):
         raise RuntimeError("API_TIMEOUT_S doit être un nombre positif")
     # RETRIEVER=dense pour la vraie recherche (voir .env.example)
     app.state.runtime = PipelineRuntime(build_pipeline, timeout_s)
+    app.state.feedback_store = FeedbackStore.from_env()
+    if app.state.feedback_store.url:  # en tâche de fond : /health ne dépend pas de la base
+        threading.Thread(target=app.state.feedback_store.try_init, daemon=True).start()
+    else:
+        logger.warning("DATABASE_URL absente : /api/feedback répondra 503")
     try:
         yield
     finally:
@@ -47,6 +55,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Academic and Student-Life Assistant", lifespan=lifespan)
+app.include_router(feedback_router)
 
 
 class ChatRequest(BaseModel):

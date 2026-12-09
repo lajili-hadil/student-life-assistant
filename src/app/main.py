@@ -49,11 +49,12 @@ def respond(question: str, language: str, shown: list, state: dict):
     yield gr.skip(), shown, state
 
 
-def on_like(state: dict, event: gr.LikeData) -> None:
+def on_like(state: dict, language: str, event: gr.LikeData) -> None:
     rating = logic.rating_from(event.liked)
     record = state["records"].get(event.index)
-    if rating is not None and record is not None:  # pas de note sur un message d'erreur
-        logic.send_feedback(record, rating)
+    # Pas de note sur un message d'erreur ; confirmation seulement si l'API a enregistré.
+    if rating is not None and record is not None and logic.send_feedback(record, rating):
+        gr.Info(t(language, "feedback_saved"))
 
 
 def switch_language(language: str):
@@ -82,7 +83,7 @@ def build_ui() -> gr.Blocks:
         box.submit(respond, ask_inputs, ask_outputs)
         send.click(respond, ask_inputs, ask_outputs)
         clear.click(lambda: ("", [], new_state()), None, ask_outputs)
-        chatbot.like(on_like, state)
+        chatbot.like(on_like, [state, language])
         language.change(switch_language, language, [title, language, box, send, clear])
     return demo
 
