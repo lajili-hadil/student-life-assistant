@@ -1,0 +1,394 @@
+{
+  "metriques": {
+    "brute": {
+      "suivis": {
+        "all": {
+          "n_avec_reponse": 9,
+          "hit@1": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 0.8333333333333334
+        },
+        "fr": {
+          "n_avec_reponse": 3,
+          "hit@1": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 0.8333333333333334
+        },
+        "en": {
+          "n_avec_reponse": 3,
+          "hit@1": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 0.8333333333333334
+        },
+        "ar": {
+          "n_avec_reponse": 3,
+          "hit@1": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 0.8333333333333334
+        }
+      },
+      "controles_independants": {
+        "all": {
+          "n_avec_reponse": 6,
+          "hit@1": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 0.8333333333333334
+        },
+        "fr": {
+          "n_avec_reponse": 2,
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0
+        },
+        "en": {
+          "n_avec_reponse": 2,
+          "hit@1": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.75
+        },
+        "ar": {
+          "n_avec_reponse": 2,
+          "hit@1": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.75
+        }
+      }
+    },
+    "reformulee": {
+      "suivis": {
+        "all": {
+          "n_avec_reponse": 9,
+          "hit@1": 0.5555555555555556,
+          "hit@3": 1.0,
+          "mrr@10": 0.7592592592592593
+        },
+        "fr": {
+          "n_avec_reponse": 3,
+          "hit@1": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 0.8333333333333334
+        },
+        "en": {
+          "n_avec_reponse": 3,
+          "hit@1": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 0.8333333333333334
+        },
+        "ar": {
+          "n_avec_reponse": 3,
+          "hit@1": 0.3333333333333333,
+          "hit@3": 1.0,
+          "mrr@10": 0.6111111111111112
+        }
+      },
+      "controles_independants": {
+        "all": {
+          "n_avec_reponse": 6,
+          "hit@1": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.7222222222222222
+        },
+        "fr": {
+          "n_avec_reponse": 2,
+          "hit@1": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.75
+        },
+        "en": {
+          "n_avec_reponse": 2,
+          "hit@1": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.75
+        },
+        "ar": {
+          "n_avec_reponse": 2,
+          "hit@1": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.6666666666666666
+        }
+      }
+    },
+    "reference": {
+      "suivis": {
+        "all": {
+          "n_avec_reponse": 9,
+          "hit@1": 0.8888888888888888,
+          "hit@3": 1.0,
+          "mrr@10": 0.9444444444444444
+        },
+        "fr": {
+          "n_avec_reponse": 3,
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0
+        },
+        "en": {
+          "n_avec_reponse": 3,
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0
+        },
+        "ar": {
+          "n_avec_reponse": 3,
+          "hit@1": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 0.8333333333333334
+        }
+      },
+      "controles_independants": {
+        "all": {
+          "n_avec_reponse": 6,
+          "hit@1": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 0.8333333333333334
+        },
+        "fr": {
+          "n_avec_reponse": 2,
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0
+        },
+        "en": {
+          "n_avec_reponse": 2,
+          "hit@1": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.75
+        },
+        "ar": {
+          "n_avec_reponse": 2,
+          "hit@1": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.75
+        }
+      }
+    }
+  },
+  "par_question": [
+    {
+      "qid": "FOLLOWUP-FR-001",
+      "type": "followup",
+      "avec_reponse": true,
+      "requete_reformulee_modifiee": true,
+      "rang_brute": 1,
+      "top1_brute": "DOC002 p2",
+      "rang_reformulee": 2,
+      "top1_reformulee": "DOC002 p3",
+      "rang_reference": 1,
+      "top1_reference": "DOC002 p2"
+    },
+    {
+      "qid": "FOLLOWUP-EN-001",
+      "type": "followup",
+      "avec_reponse": true,
+      "requete_reformulee_modifiee": true,
+      "rang_brute": 1,
+      "top1_brute": "DOC002 p2",
+      "rang_reformulee": 2,
+      "top1_reformulee": "DOC002 p3",
+      "rang_reference": 1,
+      "top1_reference": "DOC002 p2"
+    },
+    {
+      "qid": "FOLLOWUP-AR-001",
+      "type": "followup",
+      "avec_reponse": true,
+      "requete_reformulee_modifiee": true,
+      "rang_brute": 1,
+      "top1_brute": "DOC002 p2",
+      "rang_reformulee": 2,
+      "top1_reformulee": "DOC002 p3",
+      "rang_reference": 1,
+      "top1_reference": "DOC002 p2"
+    },
+    {
+      "qid": "FOLLOWUP-FR-002",
+      "type": "followup",
+      "avec_reponse": true,
+      "requete_reformulee_modifiee": true,
+      "rang_brute": 2,
+      "top1_brute": "DOC003 p1",
+      "rang_reformulee": 1,
+      "top1_reformulee": "DOC002 p3",
+      "rang_reference": 1,
+      "top1_reference": "DOC002 p3"
+    },
+    {
+      "qid": "FOLLOWUP-EN-002",
+      "type": "followup",
+      "avec_reponse": true,
+      "requete_reformulee_modifiee": true,
+      "rang_brute": 2,
+      "top1_brute": "DOC003 p1",
+      "rang_reformulee": 1,
+      "top1_reformulee": "DOC002 p3",
+      "rang_reference": 1,
+      "top1_reference": "DOC002 p3"
+    },
+    {
+      "qid": "FOLLOWUP-AR-002",
+      "type": "followup",
+      "avec_reponse": true,
+      "requete_reformulee_modifiee": true,
+      "rang_brute": 2,
+      "top1_brute": "DOC003 p1",
+      "rang_reformulee": 3,
+      "top1_reformulee": "DOC003 p1",
+      "rang_reference": 2,
+      "top1_reference": "DOC003 p1"
+    },
+    {
+      "qid": "FOLLOWUP-FR-003",
+      "type": "followup",
+      "avec_reponse": true,
+      "requete_reformulee_modifiee": true,
+      "rang_brute": 1,
+      "top1_brute": "DOC003 p1",
+      "rang_reformulee": 1,
+      "top1_reformulee": "DOC003 p1",
+      "rang_reference": 1,
+      "top1_reference": "DOC003 p1"
+    },
+    {
+      "qid": "FOLLOWUP-EN-003",
+      "type": "followup",
+      "avec_reponse": true,
+      "requete_reformulee_modifiee": true,
+      "rang_brute": 1,
+      "top1_brute": "DOC003 p1",
+      "rang_reformulee": 1,
+      "top1_reformulee": "DOC003 p1",
+      "rang_reference": 1,
+      "top1_reference": "DOC003 p1"
+    },
+    {
+      "qid": "FOLLOWUP-AR-003",
+      "type": "followup",
+      "avec_reponse": true,
+      "requete_reformulee_modifiee": true,
+      "rang_brute": 1,
+      "top1_brute": "DOC003 p1",
+      "rang_reformulee": 1,
+      "top1_reformulee": "DOC003 p1",
+      "rang_reference": 1,
+      "top1_reference": "DOC003 p1"
+    },
+    {
+      "qid": "FOLLOWUP-FR-004",
+      "type": "followup",
+      "avec_reponse": false,
+      "requete_reformulee_modifiee": true,
+      "rang_brute": null,
+      "top1_brute": "DOC002 p3",
+      "rang_reformulee": null,
+      "top1_reformulee": "DOC003 p1",
+      "rang_reference": null,
+      "top1_reference": "DOC003 p1"
+    },
+    {
+      "qid": "FOLLOWUP-EN-004",
+      "type": "followup",
+      "avec_reponse": false,
+      "requete_reformulee_modifiee": true,
+      "rang_brute": null,
+      "top1_brute": "DOC002 p3",
+      "rang_reformulee": null,
+      "top1_reformulee": "DOC003 p1",
+      "rang_reference": null,
+      "top1_reference": "DOC003 p1"
+    },
+    {
+      "qid": "FOLLOWUP-AR-004",
+      "type": "followup",
+      "avec_reponse": false,
+      "requete_reformulee_modifiee": true,
+      "rang_brute": null,
+      "top1_brute": "DOC002 p3",
+      "rang_reformulee": null,
+      "top1_reformulee": "DOC003 p1",
+      "rang_reference": null,
+      "top1_reference": "DOC003 p1"
+    },
+    {
+      "qid": "FOLLOWUP-FR-005",
+      "type": "independent_control",
+      "avec_reponse": true,
+      "requete_reformulee_modifiee": false,
+      "rang_brute": 1,
+      "top1_brute": "DOC002 p2",
+      "rang_reformulee": 1,
+      "top1_reformulee": "DOC002 p2",
+      "rang_reference": 1,
+      "top1_reference": "DOC002 p2"
+    },
+    {
+      "qid": "FOLLOWUP-EN-005",
+      "type": "independent_control",
+      "avec_reponse": true,
+      "requete_reformulee_modifiee": false,
+      "rang_brute": 1,
+      "top1_brute": "DOC002 p2",
+      "rang_reformulee": 1,
+      "top1_reformulee": "DOC002 p2",
+      "rang_reference": 1,
+      "top1_reference": "DOC002 p2"
+    },
+    {
+      "qid": "FOLLOWUP-AR-005",
+      "type": "independent_control",
+      "avec_reponse": true,
+      "requete_reformulee_modifiee": false,
+      "rang_brute": 1,
+      "top1_brute": "DOC002 p2",
+      "rang_reformulee": 1,
+      "top1_reformulee": "DOC002 p2",
+      "rang_reference": 1,
+      "top1_reference": "DOC002 p2"
+    },
+    {
+      "qid": "FOLLOWUP-FR-006",
+      "type": "independent_control",
+      "avec_reponse": true,
+      "requete_reformulee_modifiee": true,
+      "rang_brute": 1,
+      "top1_brute": "DOC002 p3",
+      "rang_reformulee": 2,
+      "top1_reformulee": "DOC003 p1",
+      "rang_reference": 1,
+      "top1_reference": "DOC002 p3"
+    },
+    {
+      "qid": "FOLLOWUP-EN-006",
+      "type": "independent_control",
+      "avec_reponse": true,
+      "requete_reformulee_modifiee": false,
+      "rang_brute": 2,
+      "top1_brute": "DOC003 p1",
+      "rang_reformulee": 2,
+      "top1_reformulee": "DOC003 p1",
+      "rang_reference": 2,
+      "top1_reference": "DOC003 p1"
+    },
+    {
+      "qid": "FOLLOWUP-AR-006",
+      "type": "independent_control",
+      "avec_reponse": true,
+      "requete_reformulee_modifiee": true,
+      "rang_brute": 2,
+      "top1_brute": "DOC003 p1",
+      "rang_reformulee": 3,
+      "top1_reformulee": "DOC003 p1",
+      "rang_reference": 2,
+      "top1_reference": "DOC003 p1"
+    }
+  ],
+  "config": {
+    "model": "bge-m3",
+    "snapshot": "core",
+    "corpus_id": "ESPRIM-core-6470bd3da9b7a6a6",
+    "n_passages": 6,
+    "chunk_size": 300,
+    "overlap": 50,
+    "k": 20,
+    "statut": "diagnostic DEV provisoire (jeu en revue humaine)"
+  }
+}
