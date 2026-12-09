@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
@@ -17,18 +18,49 @@ from src.pipeline import RAGPipeline
 
 logger = logging.getLogger(__name__)
 
-WARMUP_QUERY = "Comment s'inscrire ?"
+# Une question par langue : charge le traducteur (EN) et le LLM, et exerce le reranker dans chaque langue.
+WARMUP_QUERIES: dict[Lang, str] = {
+    "fr": "Comment s'inscrire ?",
+    "en": "How do I register?",
+    "ar": "كيف أسجل؟",
+}
 
 
 class NotReadyError(RuntimeError):
     """Le pipeline n'est pas (encore) chargé."""
 
 
+def _timed_ms(durations: dict[str, float], stage: str, func, *args):
+    start = time.perf_counter()
+    try:
+        return func(*args)
+    finally:
+        durations[stage] = (time.perf_counter() - start) * 1000
+
+
 def warm_up(pipeline: RAGPipeline) -> None:
-    """Appelle les trois étages, sans le seuil de refus, pour que le LLM soit bien chargé."""
-    passages = pipeline.retriever.retrieve(WARMUP_QUERY, "fr", pipeline.k_retrieve)
-    passages = pipeline.reranker.rerank(WARMUP_QUERY, passages, pipeline.k_rerank)
-    pipeline.generator.generate(WARMUP_QUERY, "fr", passages, [])
+    """Une question par langue, sans le seuil de refus : le LLM (premier appel) et le traducteur
+    du reranker sont chargés ici. Journalise la durée de chaque langue, par étage (sans la question)."""
+    set_language = getattr(pipeline.reranker, "set_language", None)
+    try:
+        for language, query in WARMUP_QUERIES.items():
+            if set_language is not None:
+                set_language(language)
+            ms: dict[str, float] = {}
+            start = time.perf_counter()
+            try:
+                passages = _timed_ms(ms, "retrieve", pipeline.retriever.retrieve, query, language,
+                                     pipeline.k_retrieve)
+                passages = _timed_ms(ms, "rerank", pipeline.reranker.rerank, query, passages,
+                                     pipeline.k_rerank)
+                _timed_ms(ms, "generate", pipeline.generator.generate, query, language, passages, [])
+            finally:
+                logger.info("warmup lang=%s duration_ms=%.0f %s", language,
+                            (time.perf_counter() - start) * 1000,
+                            " ".join(f"{stage}_ms={value:.0f}" for stage, value in ms.items()))
+    finally:
+        if set_language is not None:
+            set_language(None)  # chaque question de l'API fixe sa langue avant le reranking
 
 
 class PipelineRuntime:
@@ -40,14 +72,16 @@ class PipelineRuntime:
         self.loading = self._executor.submit(self._load, builder)
 
     def _load(self, builder: Callable[[], RAGPipeline]) -> None:
+        start = time.perf_counter()
         try:
             pipeline = builder()
+            logger.info("build duration_ms=%.0f", (time.perf_counter() - start) * 1000)
             warm_up(pipeline)
         except Exception:
             logger.exception("échec du chargement du pipeline")
             return
-        self.pipeline = pipeline
-        logger.info("pipeline prêt")
+        self.pipeline = pipeline  # /ready passe à 200 seulement ici, après les trois préchauffages
+        logger.info("pipeline prêt total_ms=%.0f", (time.perf_counter() - start) * 1000)
 
     @property
     def ready(self) -> bool:

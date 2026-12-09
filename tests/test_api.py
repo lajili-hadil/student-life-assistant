@@ -10,6 +10,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 import src.api.main as api
+from src.api.runtime import WARMUP_QUERIES
 from src.common.interfaces import MockGenerator, MockReranker, MockRetriever
 from src.common.refusal import refusal_message
 from src.pipeline import RAGPipeline
@@ -50,7 +51,7 @@ class SlowGenerator(MockGenerator):
             self.calls += 1
             self.active += 1
             self.max_active = max(self.max_active, self.active)
-        if self.calls > 1:
+        if self.calls > len(WARMUP_QUERIES):
             time.sleep(self.delay)
         with self.lock:
             self.active -= 1
@@ -81,6 +82,41 @@ def test_loading_failure_keeps_api_alive(monkeypatch):
         assert client.get("/health").status_code == 200
         assert client.get("/ready").status_code == 503
         assert client.post("/api/chat", json=QUESTION).status_code == 503
+
+
+def test_warmup_covers_each_language_before_ready(monkeypatch, caplog):
+    caplog.set_level(logging.INFO, logger="src")
+    seen, last_language, release = [], threading.Event(), threading.Event()
+
+    class LanguageReranker(MockReranker):
+        language = None
+
+        def set_language(self, language):
+            self.language = language
+
+    reranker = LanguageReranker()
+
+    class BlockingGenerator(MockGenerator):
+        def generate(self, query, language, passages, history):
+            seen.append((language, reranker.language))  # set_language précède le reranking
+            if language == "ar":
+                last_language.set()
+                release.wait(timeout=10)
+            return super().generate(query, language, passages, history)
+
+    use_pipeline(monkeypatch, generator=BlockingGenerator(), reranker=reranker)
+    with TestClient(api.app) as client:
+        assert last_language.wait(timeout=10)
+        assert client.get("/ready").status_code == 503  # le dernier préchauffage n'est pas fini
+        release.set()
+        api.app.state.runtime.loading.result(timeout=10)
+        assert client.get("/ready").status_code == 200
+    assert seen == [("fr", "fr"), ("en", "en"), ("ar", "ar")]
+    assert reranker.language is None
+    for language in WARMUP_QUERIES:
+        assert f"warmup lang={language} duration_ms=" in caplog.text
+    assert "pipeline prêt total_ms=" in caplog.text
+    assert not any(query in caplog.text for query in WARMUP_QUERIES.values())
 
 
 def test_chat_returns_markers_and_logs_stage_times(caplog):
@@ -136,7 +172,7 @@ def test_chat_internal_error_hides_details(monkeypatch):
 
         def generate(self, *args):
             self.calls += 1
-            if self.calls > 1:  # le préchauffage réussit
+            if self.calls > len(WARMUP_QUERIES):  # le préchauffage réussit
                 raise RuntimeError("détail secret")
             return super().generate(*args)
 
@@ -190,10 +226,12 @@ def test_server_timing_is_not_sent_on_errors(monkeypatch):
     monkeypatch.setenv("API_DEBUG_TIMINGS", "1")
 
     class BrokenGenerator(MockGenerator):
+        calls = 0
+
         def generate(self, *args):
-            if getattr(self, "warm", False):
+            self.calls += 1
+            if self.calls > len(WARMUP_QUERIES):  # le préchauffage réussit
                 raise RuntimeError("panne")
-            self.warm = True
             return super().generate(*args)
 
     use_pipeline(monkeypatch, generator=BrokenGenerator())
