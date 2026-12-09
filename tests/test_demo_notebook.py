@@ -37,6 +37,28 @@ def test_notebook_has_no_secret(cells):
     assert 'get_secret("HF_TOKEN")' in text  # le jeton vient des secrets Kaggle
 
 
+def source(cells, cell_id):
+    return "".join(next(cell["source"] for cell in cells if cell["id"] == cell_id))
+
+
+def test_notebook_builds_the_react_interface_before_starting_the_api(cells):
+    ids = [cell["id"] for cell in cells]
+    assert ids.index("node") < ids.index("frontend") < ids.index("api")  # l'API monte frontend/dist au démarrage
+    text = "\n".join("".join(cell["source"]) for cell in cells)
+    assert "https://nodejs.org/dist/" in text and "SHASUMS256.txt" in text and "(22, 12)" in text
+    assert '["ci", "--no-audit", "--no-fund"], ["run", "build"]' in source(cells, "frontend")
+    assert '"DEMO_MODE": "1"' in source(cells, "config")
+
+
+def test_notebook_opens_a_single_tunnel_to_the_api(cells):
+    text = "\n".join("".join(cell["source"]) for cell in cells)
+    assert '"--url", API]' in source(cells, "tunnel-cloudflared") and '"http", API,' in source(cells, "tunnel-ngrok")
+    assert '"--url", UI' not in text and '"http", UI' not in text  # plus de tunnel vers Gradio
+    # la cellule `ui` ne fait que définir start_ui ; seul le repli « gradio » la lance
+    assert all(isinstance(node, ast.FunctionDef) for node in ast.parse(source(cells, "ui")).body)
+    assert source(cells, "tunnel-gradio").count("start_ui(") == 1 and "TUNNEL" in source(cells, "params")
+
+
 @pytest.mark.parametrize("path", [".env.demo-gpu", ".env.demo-cpu"])
 def test_demo_env_files_have_no_secret_and_keep_documents_public(path):
     env = read_env(path)
