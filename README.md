@@ -50,6 +50,14 @@ Lancer l'API : `uvicorn src.api.main:app --env-file .env` (copier `.env.example`
 créée au démarrage). Si la base est injoignable il répond 503 ; `/api/chat` et `/ready` ne sont pas
 affectés. Les journaux ne contiennent jamais le texte des questions ni des réponses.
 
+`GET /api/documents/{doc_id}` ouvre les documents sources : seulement ceux du manifest de `CORPUS_DIR` et du
+snapshot `CORPUS_SNAPSHOT`, et par défaut (`DOCUMENTS_PUBLIC_ONLY=1`) seulement les sources publiques.
+`DOCUMENTS_PUBLIC_ONLY=0` sert aussi les sources « fournies pour le projet local » (redistribution non
+autorisée) : à réserver à un usage local, après accord de M4. Derrière un tunnel public (démo Kaggle ou
+Colab), toute personne qui a l'URL pourrait les télécharger : garder `1`. `GET /api/documents` liste les
+`doc_id` servables ; l'interface ne met un lien que pour eux. `API_PUBLIC_URL` (défaut : `API_URL`) est
+l'adresse de l'API vue par le navigateur, utilisée pour ces liens.
+
 Lancer l'interface de chat (Gradio), dans un second terminal et l'API démarrée :
 
 ```bash

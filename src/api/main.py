@@ -11,6 +11,7 @@ from typing import Annotated
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field, StringConstraints, field_validator
 
+from src.api.documents import router as documents_router
 from src.api.feedback import FeedbackStore
 from src.api.feedback import router as feedback_router
 from src.api.runtime import NotReadyError, PipelineRuntime
@@ -56,6 +57,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Academic and Student-Life Assistant", lifespan=lifespan)
 app.include_router(feedback_router)
+app.include_router(documents_router)
 
 
 class ChatRequest(BaseModel):
