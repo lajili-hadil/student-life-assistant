@@ -1,0 +1,22 @@
+{
+  "origin": "ai_assisted",
+  "human_review_status": "pending",
+  "n": 18,
+  "languages": {
+    "fr": 6,
+    "en": 6,
+    "ar": 6
+  },
+  "n_followups": 12,
+  "n_independent_controls": 6,
+  "n_answerable": 15,
+  "n_unanswerable_provisional": 3,
+  "n_intents": 6,
+  "corpus_id": "ESPRIM-core-6470bd3da9b7a6a6",
+  "purpose": "separate conversational DEV diagnostic; overlaps existing DEV/calibration intents intentionally",
+  "approved_for_final_test": false,
+  "source_hashes": {
+    "DOC002": "584411fc13bbb0c5b7544c00ed526307a833edc97767f0543d13d1c8411bcab6",
+    "DOC003": "8383c2ca40d3481c6374d39892828cf442f5a7e755e646f5dc701d3b09429bb0"
+  }
+}
