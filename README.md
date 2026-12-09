@@ -46,6 +46,17 @@ Lancer l'API : `uvicorn src.api.main:app --env-file .env` (copier `.env.example`
 
 `API_TIMEOUT_S` (60 s par défaut, attente comprise) : au-delà, `/api/chat` renvoie 504.
 
+`language` (`fr`, `en` ou `ar`) est optionnel dans `POST /api/chat` ; `null` vaut absent, une autre valeur
+(`de`…) renvoie 422. La langue est résolue dans cet ordre : `language` fourni, détection sur la question
+(plus de 50 % des lettres en écriture arabe → `ar`, sinon `lingua-language-detector` limité à fr/en), langue
+d'un tour de l'historique (le plus récent d'abord, 10 tours et 500 caractères au plus), puis `fr`. Cette langue
+est celle du reranker, du générateur et de `Answer.language`. Le journal donne
+`language=… source=explicit|detected|history|default`, sans texte. Le détecteur se charge en tâche de fond au
+démarrage (`/ready` ne l'attend pas) et n'est pas utilisé quand `language` est fourni.
+Limites : un mot isolé ou un sigle sans historique (« Stage PFE ? ») est traité comme du français ; l'arabe
+écrit en lettres latines n'est pas reconnu. `python -m scripts.measure_language_detection` mesure la détection
+sur les questions DEV et de calibration.
+
 `POST /api/feedback` enregistre les 👍/👎 de l'interface dans PostgreSQL (`DATABASE_URL`, table `feedback`
 créée au démarrage). Si la base est injoignable il répond 503 ; `/api/chat` et `/ready` ne sont pas
 affectés. Les journaux ne contiennent jamais le texte des questions ni des réponses.
