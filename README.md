@@ -40,6 +40,12 @@ docker compose up -d db          # PostgreSQL + pgvector
 pytest
 ```
 
+Lancer l'API : `uvicorn src.api.main:app --env-file .env` (copier `.env.example` en `.env`).
+
+`/health` répond dès le démarrage ; `/ready` renvoie 503 tant que le pipeline n'est pas chargé et préchauffé.
+
+`API_TIMEOUT_S` (60 s par défaut, attente comprise) : au-delà, `/api/chat` renvoie 504.
+
 ## Règles de travail
 
 Voir [`CONTRIBUTING.md`](CONTRIBUTING.md). En résumé :

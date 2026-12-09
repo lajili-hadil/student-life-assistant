@@ -29,7 +29,9 @@ def test_refusal_in_each_language():
 
 
 def test_chat_endpoint():
-    res = TestClient(app).post("/api/chat", json={"question": "Inscription ?", "language": "fr"})
+    with TestClient(app) as client:
+        app.state.runtime.loading.result(timeout=10)
+        res = client.post("/api/chat", json={"question": "Inscription ?", "language": "fr"})
     assert res.status_code == 200
     assert "sources" in res.json()
 

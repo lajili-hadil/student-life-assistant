@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import logging
 import os
+import time
 
 from src.common.interfaces import (
     Generator,
@@ -12,15 +14,19 @@ from src.common.interfaces import (
     Reranker,
     Retriever,
 )
+from src.common.refusal import refusal_message
 from src.common.schemas import Answer, Lang, Turn
 
-REFUSAL = {
-    "fr": "Je n'ai pas trouvé cette information dans les documents officiels. "
-          "Contactez le service de scolarité.",
-    "en": "I could not find this information in the official documents. "
-          "Please contact the registrar's office.",
-    "ar": "لم أجد هذه المعلومة في الوثائق الرسمية. يرجى الاتصال بمصلحة الشؤون الطلابية.",
-}
+logger = logging.getLogger(__name__)
+
+
+def _timed(stage: str, func, *args):
+    """Exécute un étage et journalise sa durée (sans le texte de la question)."""
+    start = time.perf_counter()
+    try:
+        return func(*args)
+    finally:
+        logger.info("stage=%s duration_ms=%.1f", stage, (time.perf_counter() - start) * 1000)
 
 
 class RAGPipeline:
@@ -33,11 +39,12 @@ class RAGPipeline:
         self.k_rerank = k_rerank
 
     def answer(self, query: str, language: Lang, history: list[Turn] | None = None) -> Answer:
-        passages = self.retriever.retrieve(query, language, self.k_retrieve)
-        passages = self.reranker.rerank(query, passages, self.k_rerank)
+        passages = _timed("retrieve", self.retriever.retrieve, query, language, self.k_retrieve)
+        passages = _timed("rerank", self.reranker.rerank, query, passages, self.k_rerank)
         if self.reranker.should_refuse(passages):
-            return Answer(answer=REFUSAL[language], language=language, refused=True)
-        return self.generator.generate(query, language, passages, history or [])
+            return Answer(answer=refusal_message(language), language=language, refused=True)
+        return _timed("generate", self.generator.generate, query, language, passages,
+                      history or [])
 
 
 def build_demo_pipeline() -> RAGPipeline:

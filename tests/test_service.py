@@ -61,8 +61,9 @@ def test_api_returns_real_sources_with_dense_retriever(tmp_path, monkeypatch):
     monkeypatch.setenv("INDEX_DIR", str(tmp_path / "index"))
     import src.api.main as api
 
-    monkeypatch.setattr(api, "pipeline", build_pipeline())
-    res = TestClient(api.app).post("/api/chat", json={"question": "rapport de stage", "language": "fr"})
+    with TestClient(api.app) as client:  # le pipeline est construit au démarrage
+        api.app.state.runtime.loading.result(timeout=30)
+        res = client.post("/api/chat", json={"question": "rapport de stage", "language": "fr"})
     body = res.json()
     assert res.status_code == 200 and not body["refused"]
     top = body["sources"][0]
