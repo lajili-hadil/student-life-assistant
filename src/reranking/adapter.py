@@ -61,6 +61,16 @@ class CrossEncoderReranker:
     def _lang(self, query: str) -> str:
         return self._language or detect_lang(query)
 
+    def warmup(self) -> None:
+        """Charge le cross-encoder et le traducteur au démarrage (sinon ~11 s à la 1re question EN)."""
+        saved = self._language
+        self._language = None
+        try:
+            q = self.vers_fr("What is the duration of the internship?")
+            self.model.predict([(q, "stage")])
+        finally:
+            self._language = saved
+
     def vers_fr(self, query: str) -> str:
         lg = self._lang(query)
         if not self.translate or lg not in self.translate_langs:
