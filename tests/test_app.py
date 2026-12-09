@@ -303,7 +303,8 @@ def test_ui_reads_a_real_api_answer(monkeypatch):
 def test_ui_reads_a_real_api_refusal(monkeypatch, language):
     with serve(monkeypatch, MockReranker(threshold=0.95)) as client:
         api.app.state.runtime.loading.result(timeout=10)
-        answer = logic.ask("Question ?", language, [], client=client, base_url="http://testserver")
+        answer = logic.ask("Quelle est la date limite de dépôt du rapport ?", language, [], client=client,
+                           base_url="http://testserver")
     assert answer.refused and answer.answer == refusal_message(language) and not answer.sources
 
 
