@@ -9,6 +9,14 @@ export interface Texts {
   toLight: string
   toDark: string
   thinking: string
+  cancel: string
+  cancelled: string
+  sources: string
+  source: string
+  locator: { page: string; sheet: string; web: string; image: string }
+  helpful: string
+  unhelpful: string
+  feedbackSaved: string
   footer: string
   errors: Record<ErrorKind, string>
 }
@@ -23,12 +31,21 @@ export const TEXTS: Record<Lang, Texts> = {
     toLight: 'Passer au thème clair',
     toDark: 'Passer au thème sombre',
     thinking: 'Recherche en cours…',
+    cancel: 'Annuler',
+    cancelled: 'Question annulée.',
+    sources: 'Sources',
+    source: 'Source',
+    locator: { page: 'p.', sheet: 'feuille', web: 'page web', image: 'image' },
+    helpful: 'Réponse utile',
+    unhelpful: 'Réponse peu utile',
+    feedbackSaved: 'Merci pour votre retour !',
     footer: "Projet étudiant ESPRIM, non officiel. Vérifiez toute information auprès de l'administration.",
     errors: {
       unreachable: "Impossible de joindre l'assistant. Vérifiez votre connexion puis réessayez.",
       loading: "L'assistant démarre : réessayez dans un instant.",
       timeout: 'La réponse prend trop de temps. Réessayez.',
-      invalid: 'Question trop longue ou invalide. Reformulez-la.',
+      invalid: 'Requête invalide. Reformulez votre question.',
+      tooLong: 'Question trop longue (1000 caractères maximum).',
       server: 'Une erreur est survenue. Réessayez.',
     },
   },
@@ -41,12 +58,21 @@ export const TEXTS: Record<Lang, Texts> = {
     toLight: 'Switch to light theme',
     toDark: 'Switch to dark theme',
     thinking: 'Searching…',
+    cancel: 'Cancel',
+    cancelled: 'Question cancelled.',
+    sources: 'Sources',
+    source: 'Source',
+    locator: { page: 'p.', sheet: 'sheet', web: 'web page', image: 'image' },
+    helpful: 'Helpful answer',
+    unhelpful: 'Unhelpful answer',
+    feedbackSaved: 'Thanks for your feedback!',
     footer: 'ESPRIM student project, unofficial. Please verify all information with the administration.',
     errors: {
       unreachable: 'Cannot reach the assistant. Check your connection and try again.',
       loading: 'The assistant is starting up: try again in a moment.',
       timeout: 'The answer is taking too long. Try again.',
-      invalid: 'Question too long or invalid. Please rephrase it.',
+      invalid: 'Invalid request. Please rephrase your question.',
+      tooLong: 'Question too long (1,000 characters maximum).',
       server: 'Something went wrong. Try again.',
     },
   },
@@ -59,12 +85,21 @@ export const TEXTS: Record<Lang, Texts> = {
     toLight: 'التبديل إلى المظهر الفاتح',
     toDark: 'التبديل إلى المظهر الداكن',
     thinking: 'جارٍ البحث…',
+    cancel: 'إلغاء',
+    cancelled: 'تم إلغاء السؤال.',
+    sources: 'المصادر',
+    source: 'المصدر',
+    locator: { page: 'ص', sheet: 'ورقة', web: 'صفحة ويب', image: 'صورة' },
+    helpful: 'إجابة مفيدة',
+    unhelpful: 'إجابة غير مفيدة',
+    feedbackSaved: 'شكراً على ملاحظاتك!',
     footer: 'مشروع طلابي في ESPRIM، غير رسمي. يُرجى التحقق من كل معلومة لدى الإدارة.',
     errors: {
       unreachable: 'تعذّر الاتصال بالمساعد. تحقق من اتصالك ثم أعد المحاولة.',
       loading: 'المساعد قيد التشغيل: أعد المحاولة بعد قليل.',
       timeout: 'الإجابة تستغرق وقتاً طويلاً. أعد المحاولة.',
-      invalid: 'السؤال طويل جداً أو غير صالح. أعد صياغته.',
+      invalid: 'طلب غير صالح. أعد صياغة سؤالك.',
+      tooLong: 'السؤال طويل جداً (1000 حرف كحد أقصى).',
       server: 'حدث خطأ. أعد المحاولة.',
     },
   },

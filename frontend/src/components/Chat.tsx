@@ -2,12 +2,14 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import type { Answer, ErrorKind } from '../api'
 import { SUGGESTIONS, type Texts } from '../i18n'
 import { ICON_SRC } from '../logo'
+import { Reply } from './Reply'
 
-/** Une question et son résultat : réponse, erreur, ou rien tant que l'API travaille. */
+/** Une question et son résultat : réponse, erreur, annulation, ou rien tant que l'API travaille. */
 export interface Exchange {
   question: string
   answer?: Answer
   error?: ErrorKind
+  cancelled?: boolean
 }
 
 const dir = (lang: string) => (lang === 'ar' ? 'rtl' : 'ltr')
@@ -25,10 +27,11 @@ function Turn({ children }: { children: ReactNode }) {
 interface Props {
   exchanges: Exchange[]
   t: Texts
+  servable: ReadonlySet<string>
   onPick: (question: string) => void
 }
 
-export function Chat({ exchanges, t, onPick }: Props) {
+export function Chat({ exchanges, t, servable, onPick }: Props) {
   const end = useRef<HTMLDivElement>(null)
   useEffect(() => {
     end.current?.scrollIntoView({ block: 'end' }) // sans `return` : une valeur renvoyée serait prise pour un nettoyage
@@ -63,12 +66,11 @@ export function Chat({ exchanges, t, onPick }: Props) {
           <p className="question" dir="auto">{x.question}</p>
           <Turn>
             {x.answer ? (
-              // La direction vient de la langue de la réponse, pas de son premier caractère
-              <div className={x.answer.refused ? 'reply refusal' : 'reply'} lang={x.answer.language} dir={dir(x.answer.language)}>
-                {x.answer.answer}
-              </div>
+              <Reply question={x.question} answer={x.answer} t={t} servable={servable} />
             ) : x.error ? (
               <p className="reply error" role="alert">{t.errors[x.error]}</p>
+            ) : x.cancelled ? (
+              <p className="muted">{t.cancelled}</p>
             ) : (
               <p className="muted">{t.thinking}</p>
             )}

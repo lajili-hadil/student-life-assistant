@@ -6,9 +6,10 @@ interface Props {
   t: Texts
   busy: boolean
   onSend: (question: string) => void
+  onCancel: () => void
 }
 
-export function Composer({ t, busy, onSend }: Props) {
+export function Composer({ t, busy, onSend, onCancel }: Props) {
   const [text, setText] = useState('')
   const canSend = !busy && text.trim() !== ''
 
@@ -36,7 +37,11 @@ export function Composer({ t, busy, onSend }: Props) {
         onChange={(e) => setText(e.target.value)}
         onKeyDown={onKeyDown}
       />
-      <button type="submit" className="btn btn-primary" disabled={!canSend}>{t.send}</button>
+      {busy ? (
+        <button type="button" className="btn" onClick={onCancel}>{t.cancel}</button>
+      ) : (
+        <button type="submit" className="btn btn-primary" disabled={!canSend}>{t.send}</button>
+      )}
     </form>
   )
 }
