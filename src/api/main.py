@@ -8,7 +8,7 @@ import threading
 from contextlib import asynccontextmanager
 from typing import Annotated
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request, Response
 from pydantic import BaseModel, Field, StringConstraints, field_validator
 
 from src.api.documents import router as documents_router
@@ -42,6 +42,8 @@ async def lifespan(app: FastAPI):
     timeout_s = float(os.getenv("API_TIMEOUT_S") or DEFAULT_TIMEOUT_S)
     if not timeout_s > 0:
         raise RuntimeError("API_TIMEOUT_S doit être un nombre positif")
+    # API_DEBUG_TIMINGS=1 : durées des étages dans l'en-tête Server-Timing de /api/chat (mesure de latence)
+    app.state.debug_timings = os.getenv("API_DEBUG_TIMINGS", "").strip() == "1"
     # RETRIEVER=dense pour la vraie recherche (voir .env.example)
     app.state.runtime = PipelineRuntime(build_pipeline, timeout_s)
     app.state.feedback_store = FeedbackStore.from_env()
@@ -89,9 +91,17 @@ async def ready(request: Request) -> dict:
 
 
 @app.post("/api/chat", response_model=Answer)
-async def chat(req: ChatRequest, request: Request) -> Answer:
+async def chat(req: ChatRequest, request: Request, response: Response) -> Answer:
+    timings: dict[str, float] | None = {} if request.app.state.debug_timings else None
     try:
-        return await request.app.state.runtime.answer(req.question, req.language, req.history)
+        answer = await request.app.state.runtime.answer(
+            req.question, req.language, req.history, timings=timings
+        )
+        if timings:  # étages exécutés : generate absent si la question est refusée
+            response.headers["Server-Timing"] = ", ".join(
+                f"{stage};dur={ms:.1f}" for stage, ms in timings.items()
+            )
+        return answer
     except NotReadyError:
         raise HTTPException(503, "pipeline indisponible") from None
     except TimeoutError:
