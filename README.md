@@ -92,6 +92,25 @@ monté en lecture seule. Un LLM de 7 milliards de paramètres (`GENERATOR=hf`) e
 **NVIDIA** : `docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build` (NVIDIA Container
 Toolkit requis). La démo GPU de référence est celle de Kaggle (étape 5), qui ne passe pas par Docker.
 
+## Recherche dans PostgreSQL (pgvector)
+
+`RETRIEVER=pgvector` fait la même recherche que `dense`, mais les vecteurs sont dans PostgreSQL (`DATABASE_URL`).
+La recherche est exacte, sans index approximatif : avec 115 passages le top-5 est identique à celui de numpy
+(test de non-régression sur les questions DEV, exécuté quand `DATABASE_URL` est défini).
+
+1. Construire l'index une fois avec `RETRIEVER=dense` (il est écrit dans `INDEX_DIR`).
+2. L'importer, de façon idempotente et en une transaction (`--force` pour réimporter) :
+   `python -m src.retrieval.pg_index`, ou dans Docker `docker compose run --rm api python -m src.retrieval.pg_index`.
+   Variables : `DATABASE_URL`, `INDEX_DIR`, `CORPUS_DIR`, `EMBEDDING_MODEL` (et `EMBEDDING_MODEL_PATH`) comme pour
+   l'index ; hors Docker, le script ne lit pas `.env`. Le statut structuré de chaque source (`validated`, `draft`...)
+   est lu dans le manifest et stocké dans `source_status`, à côté du texte libre `verification_status`.
+3. Lancer l'API avec `RETRIEVER=pgvector`. Au démarrage, `EMBEDDING_MODEL` et la dimension doivent être ceux de
+   l'import, sinon le chargement échoue (`/ready` reste à 503, message dans le journal). Un chemin de modèle ou un
+   `CORPUS_SNAPSHOT` différents de l'import ne donnent qu'un avertissement.
+
+`PGVECTOR_ACCEPTED_STATUSES` (valeurs de `source_status` séparées par `|`, égalité exacte) restreint la recherche ;
+vide par défaut : aucun filtre, tant que M4 n'a pas fixé le vocabulaire de `verification_status`.
+
 ## Règles de travail
 
 Voir [`CONTRIBUTING.md`](CONTRIBUTING.md). En résumé :
