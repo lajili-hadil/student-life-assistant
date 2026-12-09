@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import os
 import threading
@@ -104,7 +105,8 @@ async def chat(req: ChatRequest, request: Request, response: Response) -> Answer
         return answer
     except NotReadyError:
         raise HTTPException(503, "pipeline indisponible") from None
-    except TimeoutError:
+    # Python 3.10 : asyncio.wait_for lève asyncio.TimeoutError, distincte de TimeoutError (alias dès 3.11)
+    except (TimeoutError, asyncio.TimeoutError):  # noqa: UP041
         logger.warning("délai dépassé")
         raise HTTPException(504, "délai de réponse dépassé") from None
     except Exception:
