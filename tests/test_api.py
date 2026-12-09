@@ -21,6 +21,8 @@ QUESTION = {"question": "Comment s'inscrire ?", "language": "fr"}
 def mock_env(monkeypatch):
     monkeypatch.delenv("RETRIEVER", raising=False)
     monkeypatch.delenv("API_TIMEOUT_S", raising=False)
+    monkeypatch.delenv("RERANKER", raising=False)
+    monkeypatch.delenv("RERANK_THRESHOLD", raising=False)
     monkeypatch.setenv("GENERATOR", "fake")
 
 
