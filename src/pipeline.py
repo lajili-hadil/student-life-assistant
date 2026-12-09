@@ -55,7 +55,8 @@ def build_demo_pipeline() -> RAGPipeline:
 def build_pipeline() -> RAGPipeline:
     """Pipeline configuré par variables d'environnement (voir .env.example).
 
-    RETRIEVER=mock (défaut) : tout simulé, aucun modèle à télécharger (CI, développement UI).
+    RETRIEVER=mock (défaut) : recherche simulée, aucun modèle à télécharger (CI, développement UI) ;
+    RERANKER et RERANK_THRESHOLD s'appliquent comme en mode dense (voir build_reranker).
     RETRIEVER=dense : vraie recherche du membre 1 sur CORPUS_DIR (snapshot CORPUS_SNAPSHOT :
     review par défaut, choix de l'équipe ; core ; vide = sources index_default), avec EMBEDDING_MODEL
     (défaut bge-m3) ; index mis en cache dans INDEX_DIR. Le reranker reste
@@ -65,7 +66,7 @@ def build_pipeline() -> RAGPipeline:
     ne sépare pas les questions sans réponse.
     """
     if os.getenv("RETRIEVER", "mock") != "dense":
-        return RAGPipeline(MockRetriever(), MockReranker(), build_generator())
+        return RAGPipeline(MockRetriever(), build_reranker(), build_generator())
 
     from src.retrieval.service import DEFAULT_SNAPSHOT, build_retriever
 
