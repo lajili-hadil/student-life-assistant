@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { ApiError, ask, fetchServable, type Turn } from './api'
 import { Chat, type Exchange } from './components/Chat'
 import { Composer } from './components/Composer'
-import { Header } from './components/Header'
+import { Clubs } from './components/Clubs'
+import { Header, type View } from './components/Header'
+import { Procedures } from './components/Procedures'
 import { pickLanguage, TEXTS } from './i18n'
 import type { Theme } from './logo'
 
@@ -16,6 +18,7 @@ const toHistory = (exchanges: Exchange[]): Turn[] =>
 
 export default function App() {
   const [exchanges, setExchanges] = useState<Exchange[]>([])
+  const [view, setView] = useState<View>('chat')
   const [theme, setTheme] = useState<Theme>(() => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'))
   const [servable, setServable] = useState<ReadonlySet<string>>(new Set()) // GET /api/documents : doc_id servis par l'API
   const conversation = useRef(0) // change à « Nouvelle conversation » : la réponse tardive de l'ancienne est ignorée
@@ -75,11 +78,14 @@ export default function App() {
 
   return (
     <div className="app">
-      <Header t={t} theme={theme} canReset={exchanges.length > 0} onToggleTheme={toggleTheme} onNewChat={newChat} />
+      <Header t={t} view={view} onView={setView} theme={theme} canReset={exchanges.length > 0}
+        onToggleTheme={toggleTheme} onNewChat={newChat} />
       <main className="main">
-        <Chat exchanges={exchanges} t={t} servable={servable} onPick={send} />
+        {view === 'chat' && <Chat exchanges={exchanges} t={t} servable={servable} onPick={send} />}
+        {view === 'procedures' && <Procedures t={t} servable={servable} />}
+        {view === 'clubs' && <Clubs t={t} servable={servable} />}
       </main>
-      <Composer t={t} busy={busy} onSend={send} onCancel={() => pending.current?.abort()} />
+      {view === 'chat' && <Composer t={t} busy={busy} onSend={send} onCancel={() => pending.current?.abort()} />}
       <footer className="footer">{t.footer}</footer>
     </div>
   )

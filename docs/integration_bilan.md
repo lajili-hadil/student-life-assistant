@@ -11,7 +11,8 @@ Docker, CI, démo Kaggle) ; les fichiers marqués « B3 » n'existent qu'après 
 - Mesure sur Kaggle 2×T4 (54 questions) : **19 réponses sur 33 questions répondables, 21 refus sur 21 questions sans
   réponse, p95 de 13,1 s** : la cible de 8 s n'est pas atteinte.
 - Must : F01, F02 et F06 faites (F01 sans reformulation des questions de suite) ; F03 faite avec des réserves ; F04 et F05
-  partielles (données prêtes, procédures et clubs non servis comme tels). Should : F08 faite, F07 non réalisée. Could : F09
+  faites par des pages dédiées (contenus de M4 servis tels quels, sans clubs ni procédures interrogeables par le chat de
+  façon structurée). Should : F07 et F08 faites. Could : F09
   non réalisée.
 
 ## Exigences F01 à F09
@@ -21,10 +22,10 @@ Docker, CI, démo Kaggle) ; les fichiers marqués « B3 » n'existent qu'après 
 | F01 | Chat FR/EN/AR avec contexte conversationnel et détection de la langue (Must) | **Fait, sauf la reformulation des questions de suite.** La langue est détectée (le front n'envoie jamais `language`) ; l'historique (10 tours) part au LLM. La recherche utilise encore la question brute. | `src/api/main.py` (`POST /api/chat`), `src/api/language.py`, `tests/test_language_detection.py`, `tests/test_api.py` ; `python -m scripts.measure_language_detection` ; [ADR 0003](decisions/0003-reformulation.md) (reformulation en attente de M5) |
 | F02 | Réponse sourcée : document, page et lien (Must) | **Fait.** Chaque réponse porte ses sources (titre, page ou feuille/plage, `source_url`) ; marqueurs `[1]`, `[2]` renumérotés et cliquables ; lien `source_url` http(s), sinon `/api/documents/{doc_id}` si le document est public ; 6 sources non publiques citées sans lien. | `src/generation/citations.py`, `tests/test_generation.py`, `tests/test_documents.py`, `frontend/src/sources.test.ts`, `frontend/src/markdown.test.ts` |
 | F03 | Refus ou clarification si la preuve est insuffisante, avec le contact officiel (Must) | **Fait, avec des réserves.** 21 refus sur 21 questions sans réponse ; mais 14 questions répondables sur 33 sont aussi refusées (seuil prudent). Le message renvoie au service de scolarité, sans coordonnées précises ; pas de demande de clarification. | `src/common/refusal.py`, `tests/test_pipeline.py`, `tests/test_reranker_adapter.py`, [mesure de latence](results/latency/2026-12-09_kaggle-2xT4.csv) |
-| F04 | Trois procédures structurées en étapes, pièces et contacts (Must) | **Partiel.** Quatre procédures (PROC001 à PROC004, statut `school_validation_reported`) existent en données ; ni l'API ni l'interface ne les servent. Le chat répond à partir des documents du snapshot `review`, sans parcours structuré en étapes, pièces et contacts. | `data/content/procedures.json`, `data/content/procedures.md` |
-| F05 | Clubs et événements, via le chat (Must) | **Partiel, non mesuré.** Les clubs sont dans le snapshot `review` (DOC008, source non publique) ; `data/content/clubs.json` (11 clubs) n'est pas servi ; aucune des 54 questions mesurées ne porte sur les clubs. | `data/corpus/corpus_snapshot.json`, `data/content/clubs.json` |
+| F04 | Trois procédures structurées en étapes, pièces et contacts (Must) | **Fait.** `GET /api/procedures` sert les 4 procédures de M4 (`data/content/procedures.json`) : étapes ordonnées, pièces, contact, points non précisés ; chaque étape cite son document et sa page (lien si le document est public). Onglet « Procédures » de l'interface. Contenu rédigé en français, même quand l'interface est en anglais ou en arabe. | `src/api/content.py`, `tests/test_content.py`, `frontend/src/components/Procedures.tsx`, `frontend/src/content.test.ts` |
+| F05 | Clubs et événements, via le chat (Must) | **Fait, avec des réserves.** `GET /api/clubs` et l'onglet « Clubs » listent les 9 clubs approuvés dans la source (DOC008, période 2025-2026 ; MecaEsprim et Sport, non approuvés, sont exclus) et 6 activités passées, jamais présentées comme à venir. Les noms des responsables ne sont pas affichés (source non publique, données personnelles). Via le chat : DOC008 est dans le snapshot `review`, mais aucune des 54 questions mesurées ne porte sur les clubs. | `src/api/content.py`, `tests/test_content.py`, `frontend/src/components/Clubs.tsx` |
 | F06 | Interface web légère avec affichage RTL de l'arabe (Must) | **Fait.** Interface React Esprimo (FR/EN/AR, RTL, thème clair/sombre), servie par l'API sur `/` (B3) ; interface Gradio conservée en secours. Le RTL est appliqué à la réponse arabe et à l'interface quand la langue est l'arabe ; pas de test de rendu automatisé. | `frontend/` (Vitest : 43 tests, dont `i18n.test.ts`), `src/api/frontend.py` et `tests/test_frontend.py` (B3), `src/app/`, `tests/test_app.py` |
-| F07 | Pages dédiées : parcours de procédure et catalogue clubs/événements (Should) | **Non réalisé.** Pas de route `/api/procedures`, `/api/clubs`, `/api/events` ni d'onglet ; les données de M4 sont prêtes (voir F04, F05). | `data/content/` ; absence de ces routes dans `src/api/` |
+| F07 | Pages dédiées : parcours de procédure et catalogue clubs/événements (Should) | **Fait.** Onglets « Procédures » et « Clubs » (FR/EN/AR, RTL), alimentés par `GET /api/procedures` et `GET /api/clubs`. | `frontend/src/components/Procedures.tsx`, `frontend/src/components/Clubs.tsx` |
 | F08 | Feedback utilisateur sur les réponses (Should) | **Fait.** 👍/👎 sous chaque réponse, enregistrés dans PostgreSQL (`POST /api/feedback`, 201) ; sans base (Kaggle) l'API répond 503 et l'interface reste silencieuse. | `src/api/feedback.py`, `tests/test_feedback.py`, `frontend/src/api.test.ts` |
 | F09 | Import d'un document par un administrateur avec réindexation ; historique persistant (Could) | **Non réalisé.** Pas d'import ni de réindexation à chaud ; seul le feedback est conservé, pas l'historique des conversations. L'index se construit en ligne de commande (`scripts/build_index.py`, `src/retrieval/pg_index.py`). | `src/retrieval/pg_index.py`, `tests/test_pgvector.py` (import de l'index, pas d'upload) |
 
@@ -76,7 +77,7 @@ questions de calibration viennent du lot `v1_r2` de M4, utilisé pour régler le
   « fournis pour le projet local » : ni URL officielle ni autorisation de redistribution consignées. Avec
   `DOCUMENTS_PUBLIC_ONLY=1` (réglage conservé), 14 des 20 sources du snapshot sont servies et ces 6 sont citées sans lien.
 - **Feedback sans base.** Sur Kaggle, `DATABASE_URL` est absente : les 👍/👎 ne sont pas enregistrés.
-- **Procédures, clubs et administration.** F04 et F05 ne sont atteints que par le chat, F07 et F09 ne sont pas faites.
+- **Procédures et clubs en français.** Les contenus de M4 n'existent qu'en français : les onglets les affichent tels quels, avec une mention, quand l'interface est en anglais ou en arabe. F09 n'est pas faite.
 - **Versions à figer après une exécution complète du notebook.** `requirements-ml.txt` n'est pas figé : son en-tête
   donne les versions relevées sur Kaggle, liste incomplète (bitsandbytes, sacremoses, lingua, huggingface_hub, pymupdf,
   psycopg et pgvector manquent). Écart à lever : le relevé donne `gradio==6.30.0` alors que `requirements-app.txt`
@@ -97,7 +98,7 @@ questions de calibration viennent du lot `v1_r2` de M4, utilisé pour régler le
 
 1. Exécuter le notebook en entier et figer `requirements-ml.txt` à partir du `pip freeze` filtré (section 6).
 2. Brancher la reformulation avant la recherche, avec le jeu de suivi de M4 pour la mesurer.
-3. Servir les procédures et les clubs (F04, F05, F07) à partir de `data/content/`.
+3. Traduire les contenus de procédures et de clubs (aujourd'hui en français seulement), après validation par M4.
 4. Obtenir les URL et les droits des 6 documents non publics ; tant que ce n'est pas fait, garder `DOCUMENTS_PUBLIC_ONLY=1`.
 5. Mesurer sur le jeu de test final, refaire la mesure de latence en trois passes et chiffrer les leviers.
 6. Ajouter `DEMO_MODE` et `FRONTEND_DIST` à `.env.example`.

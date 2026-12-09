@@ -18,6 +18,21 @@ export interface Texts {
   unhelpful: string
   feedbackSaved: string
   footer: string
+  navChat: string
+  navProcedures: string
+  navClubs: string
+  proceduresTitle: string
+  clubsTitle: string
+  pieces: string
+  steps: string
+  contact: string
+  unknown: string
+  pastEvents: string
+  pastEventsNote: string
+  contentNote: string
+  loadingContent: string
+  contentError: string
+  contentEmpty: string
   errors: Record<ErrorKind, string>
 }
 
@@ -40,6 +55,21 @@ export const TEXTS: Record<Lang, Texts> = {
     unhelpful: 'Réponse peu utile',
     feedbackSaved: 'Merci pour votre retour !',
     footer: "Projet étudiant ESPRIM, non officiel. Vérifiez toute information auprès de l'administration.",
+    navChat: 'Assistant',
+    navProcedures: 'Procédures',
+    navClubs: 'Clubs',
+    proceduresTitle: 'Procédures administratives',
+    clubsTitle: 'Clubs étudiants',
+    pieces: 'Pièces à fournir',
+    steps: 'Étapes',
+    contact: 'Contact',
+    unknown: 'Non précisé dans les documents',
+    pastEvents: 'Activités passées',
+    pastEventsNote: 'Activités relevées dans les documents des clubs : ce n’est pas un agenda à venir.',
+    contentNote: 'Contenu tiré des documents officiels (en français), avec la source de chaque information.',
+    loadingContent: 'Chargement…',
+    contentError: 'Contenu indisponible : l’API ne répond pas.',
+    contentEmpty: 'Aucun contenu disponible.',
     errors: {
       unreachable: "Impossible de joindre l'assistant. Vérifiez votre connexion puis réessayez.",
       loading: "L'assistant démarre : réessayez dans un instant.",
@@ -67,6 +97,21 @@ export const TEXTS: Record<Lang, Texts> = {
     unhelpful: 'Unhelpful answer',
     feedbackSaved: 'Thanks for your feedback!',
     footer: 'ESPRIM student project, unofficial. Please verify all information with the administration.',
+    navChat: 'Assistant',
+    navProcedures: 'Procedures',
+    navClubs: 'Clubs',
+    proceduresTitle: 'Administrative procedures',
+    clubsTitle: 'Student clubs',
+    pieces: 'Documents to provide',
+    steps: 'Steps',
+    contact: 'Contact',
+    unknown: 'Not specified in the documents',
+    pastEvents: 'Past activities',
+    pastEventsNote: 'Activities found in the club documents: this is not an upcoming schedule.',
+    contentNote: 'Content taken from the official documents (in French), with the source of each item.',
+    loadingContent: 'Loading…',
+    contentError: 'Content unavailable: the API is not responding.',
+    contentEmpty: 'No content available.',
     errors: {
       unreachable: 'Cannot reach the assistant. Check your connection and try again.',
       loading: 'The assistant is starting up: try again in a moment.',
@@ -94,6 +139,21 @@ export const TEXTS: Record<Lang, Texts> = {
     unhelpful: 'إجابة غير مفيدة',
     feedbackSaved: 'شكراً على ملاحظاتك!',
     footer: 'مشروع طلابي في ESPRIM، غير رسمي. يُرجى التحقق من كل معلومة لدى الإدارة.',
+    navChat: 'المساعد',
+    navProcedures: 'الإجراءات',
+    navClubs: 'النوادي',
+    proceduresTitle: 'الإجراءات الإدارية',
+    clubsTitle: 'النوادي الطلابية',
+    pieces: 'الوثائق المطلوبة',
+    steps: 'الخطوات',
+    contact: 'جهة الاتصال',
+    unknown: 'غير محدد في الوثائق',
+    pastEvents: 'أنشطة سابقة',
+    pastEventsNote: 'أنشطة وردت في وثائق النوادي، وليست رزنامة لأنشطة قادمة.',
+    contentNote: 'محتوى مأخوذ من الوثائق الرسمية (باللغة الفرنسية)، مع مصدر كل معلومة.',
+    loadingContent: 'جارٍ التحميل…',
+    contentError: 'المحتوى غير متوفر: الواجهة البرمجية لا تستجيب.',
+    contentEmpty: 'لا يوجد محتوى متاح.',
     errors: {
       unreachable: 'تعذّر الاتصال بالمساعد. تحقق من اتصالك ثم أعد المحاولة.',
       loading: 'المساعد قيد التشغيل: أعد المحاولة بعد قليل.',

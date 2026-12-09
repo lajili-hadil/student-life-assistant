@@ -22,7 +22,7 @@ body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
 
 /* Coque de la hauteur de l'écran : seule la conversation défile, la saisie et le pied de page restent visibles. */
 .app { display: flex; flex-direction: column; height: 100dvh; }
-.header, .welcome, .messages, .composer, .footer { width: min(100% - 2rem, 48rem); margin-inline: auto; }
+.header, .welcome, .messages, .composer, .footer, .panel { width: min(100% - 2rem, 48rem); margin-inline: auto; }
 .main { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; }
 
 .header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.75rem; border-block-end: 2px solid var(--brand); }
@@ -91,3 +91,23 @@ body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
 .composer textarea { flex: 1; max-height: 9rem; field-sizing: content; resize: none; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--field); border-radius: 10px; padding: 0.6rem 0.9rem; }
 .composer textarea::placeholder { color: var(--muted); }
 .footer { padding-block: 0.75rem 1rem; font-size: 0.8rem; color: var(--muted); text-align: center; border-block-start: 1px solid var(--rule); }
+
+/* Onglets et pages Procédures / Clubs (F04, F05, F07) */
+.header { flex-wrap: wrap; }
+.tabs { display: flex; gap: 0.25rem; }
+.tab { font: inherit; font-size: 0.9rem; color: var(--muted); background: none; border: none; border-block-end: 2px solid transparent; padding: 0.4rem 0.6rem; cursor: pointer; }
+.tab:hover { color: var(--text); }
+.tab[aria-current='page'] { color: var(--text); font-weight: 600; border-block-end-color: var(--accent); }
+.panel { padding-block: 1.5rem; }
+.panel h2 { margin: 0 0 0.25rem; font-size: 1.25rem; }
+.panel h3 { margin: 0.9rem 0 0.3rem; font-size: 0.95rem; }
+.card { display: block; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 0.8rem 1rem; margin-block: 0.75rem; }
+details.card > summary { font-weight: 600; cursor: pointer; }
+.card ul, .card ol { margin: 0; padding-inline-start: 1.4rem; }
+.steps li { margin-block-end: 0.5rem; }
+.doc-ref { font-size: 0.85rem; color: var(--muted); }
+.doc-ref a { color: var(--accent); }
+.club-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.75rem; margin: 0.75rem 0; padding: 0; list-style: none; }
+.club-grid .card { margin: 0; }
+.events { padding-inline-start: 1.2rem; }
+.events li { margin-block-end: 0.5rem; }

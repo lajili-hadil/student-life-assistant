@@ -85,6 +85,10 @@ sur les questions DEV et de calibration.
 créée au démarrage). Si la base est injoignable il répond 503 ; `/api/chat` et `/ready` ne sont pas
 affectés. Les journaux ne contiennent jamais le texte des questions ni des réponses.
 
+`GET /api/procedures` et `GET /api/clubs` servent les procédures (étapes, pièces, contact) et le catalogue des clubs
+préparés par M4 dans `CORPUS_DIR/content/`, avec la source de chaque information ; l'interface les affiche dans les
+onglets « Procédures » et « Clubs ». Les noms des responsables de clubs ne sont pas exposés.
+
 `GET /api/documents/{doc_id}` ouvre les documents sources : seulement ceux du manifest de `CORPUS_DIR` et du
 snapshot `CORPUS_SNAPSHOT`, et par défaut (`DOCUMENTS_PUBLIC_ONLY=1`) seulement les sources publiques.
 `DOCUMENTS_PUBLIC_ONLY=0` sert aussi les sources « fournies pour le projet local » (redistribution non
