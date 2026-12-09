@@ -1,0 +1,18 @@
+# Surcouche NVIDIA : image ML avec torch CUDA et accès au GPU.
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+# Demande le NVIDIA Container Toolkit sur la machine. La démo GPU de référence reste Kaggle, sans Docker.
+# cu132 = index PyTorch CUDA 13.2 (même version de torch que les roues Linux de PyPI) : il exige un pilote
+# NVIDIA récent ; avec un pilote plus ancien, changer l'index et figer torch (étape 5).
+services:
+  api:
+    build:
+      args:
+        ML: "1"
+        TORCH_INDEX_URL: https://download.pytorch.org/whl/cu132
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

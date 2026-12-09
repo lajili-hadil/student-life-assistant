@@ -1,0 +1,9 @@
+# Liste blanche : seuls le code et les listes de dépendances entrent dans le contexte de build.
+# Donc ni .venv, ni data/, ni models/, ni .env, ni .git, ni notebooks, ni futur fichier sensible.
+*
+!src
+!requirements.txt
+!requirements-ml.txt
+!requirements-app.txt
+**/__pycache__
+**/*.pyc

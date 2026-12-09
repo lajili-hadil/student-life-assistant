@@ -65,6 +65,33 @@ pip install -r requirements-app.txt
 python -m src.app.main      # http://127.0.0.1:7860 ; API_URL (défaut http://127.0.0.1:8000) : adresse de l'API
 ```
 
+## Docker Compose
+
+Trois services : `db` (PostgreSQL + pgvector), `api` et `app` (l'interface). `.env` est facultatif.
+
+**Mode mock** (aucun modèle, une commande) :
+
+```bash
+docker compose up --build    # interface http://localhost:7860, API http://localhost:8000
+docker compose down          # arrêt ; -v supprime aussi la base, l'index et le cache des modèles
+```
+
+`api` attend `db` (`pg_isready`) et `app` attend `/ready` de l'API. Si un port est déjà pris, définir
+`API_PORT`, `APP_PORT` ou `DB_PORT` (la base n'est publiée que sur `127.0.0.1`). Compose impose
+`DATABASE_URL`, `CORPUS_DIR`, `INDEX_DIR`, `API_URL=http://api:8000` (interface vers API, dans le réseau
+Docker) et `API_PUBLIC_URL=http://localhost:<API_PORT>` (liens de documents ouverts par le navigateur) ;
+`DOCUMENTS_PUBLIC_ONLY` reste à 1 par défaut.
+
+**Mode réel sur CPU** : dans `.env`, `RETRIEVER=dense` et `RERANKER=cross` (voir `.env.example`), puis
+`ML=1 docker compose up --build` (image avec torch CPU, `requirements-ml.txt`). Trois volumes, rien de cela
+n'est dans les images : `hf-cache` (modèles Hugging Face, téléchargés au premier démarrage ; `/ready` reste
+à 503 pendant ce temps, voir `API_START_PERIOD`), `index` (index mis en cache dans `INDEX_DIR`) et `data/`,
+monté en lecture seule. Un LLM de 7 milliards de paramètres (`GENERATOR=hf`) est très lent sur CPU : garder
+`mock` ou `fake`.
+
+**NVIDIA** : `docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build` (NVIDIA Container
+Toolkit requis). La démo GPU de référence est celle de Kaggle (étape 5), qui ne passe pas par Docker.
+
 ## Règles de travail
 
 Voir [`CONTRIBUTING.md`](CONTRIBUTING.md). En résumé :
