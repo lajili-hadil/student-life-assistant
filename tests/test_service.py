@@ -48,6 +48,8 @@ def test_index_is_rebuilt_when_corpus_changes(tmp_path):
 
 def test_pipeline_defaults_to_mock(monkeypatch):
     monkeypatch.delenv("RETRIEVER", raising=False)
+    monkeypatch.delenv("RERANKER", raising=False)
+    monkeypatch.delenv("RERANK_THRESHOLD", raising=False)
     answer = build_pipeline().answer("Comment s'inscrire ?", "fr")
     assert answer.sources and answer.sources[0].doc_id == "doc-demo"
 
