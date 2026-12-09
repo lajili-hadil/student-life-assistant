@@ -8,8 +8,9 @@ Docker, CI, démo Kaggle) ; les fichiers marqués « B3 » n'existent qu'après 
 
 - Chaîne complète en trois langues : détection de langue, recherche dense, reranking, seuil de refus, génération avec
   citations, interface React avec sources cliquables, feedback et thème sombre.
-- Mesure sur Kaggle 2×T4 (54 questions) : **19 réponses sur 33 questions répondables, 21 refus sur 21 questions sans
-  réponse, p95 de 13,1 s** : la cible de 8 s n'est pas atteinte.
+- Mesure sur Kaggle 2×T4 (54 questions, 9 décembre au soir, avec la traduction LLM des questions arabes) : **21 réponses
+  sur 33 questions répondables, 21 refus sur 21 questions sans réponse, p95 de 13,6 s** : la cible de 8 s n'est pas
+  atteinte. Première mesure du même jour, sans cette traduction : 19 sur 33, 21 sur 21, p95 13,1 s.
 - Must : F01, F02 et F06 faites (F01 sans reformulation des questions de suite) ; F03 faite avec des réserves ; F04 et F05
   faites par des pages dédiées (contenus de M4 servis tels quels, sans clubs ni procédures interrogeables par le chat de
   façon structurée). Should : F07 et F08 faites. Could : F09
@@ -21,7 +22,7 @@ Docker, CI, démo Kaggle) ; les fichiers marqués « B3 » n'existent qu'après 
 |---|---|---|---|
 | F01 | Chat FR/EN/AR avec contexte conversationnel et détection de la langue (Must) | **Fait, sauf la reformulation des questions de suite.** La langue est détectée (le front n'envoie jamais `language`) ; l'historique (10 tours) part au LLM. La recherche utilise encore la question brute. | `src/api/main.py` (`POST /api/chat`), `src/api/language.py`, `tests/test_language_detection.py`, `tests/test_api.py` ; `python -m scripts.measure_language_detection` ; [ADR 0003](decisions/0003-reformulation.md) (reformulation en attente de M5) |
 | F02 | Réponse sourcée : document, page et lien (Must) | **Fait.** Chaque réponse porte ses sources (titre, page ou feuille/plage, `source_url`) ; marqueurs `[1]`, `[2]` renumérotés et cliquables ; lien `source_url` http(s), sinon `/api/documents/{doc_id}` si le document est public ; 6 sources non publiques citées sans lien. | `src/generation/citations.py`, `tests/test_generation.py`, `tests/test_documents.py`, `frontend/src/sources.test.ts`, `frontend/src/markdown.test.ts` |
-| F03 | Refus ou clarification si la preuve est insuffisante, avec le contact officiel (Must) | **Fait, avec des réserves.** 21 refus sur 21 questions sans réponse ; mais 14 questions répondables sur 33 sont aussi refusées (seuil prudent). Le message renvoie au service de scolarité, sans coordonnées précises ; pas de demande de clarification. | `src/common/refusal.py`, `tests/test_pipeline.py`, `tests/test_reranker_adapter.py`, [mesure de latence](results/latency/2026-12-09_kaggle-2xT4.csv) |
+| F03 | Refus ou clarification si la preuve est insuffisante, avec le contact officiel (Must) | **Fait, avec des réserves.** 21 refus sur 21 questions sans réponse ; mais 12 questions répondables sur 33 sont aussi refusées (seuil prudent, surtout en français). Le message renvoie au service de scolarité, sans coordonnées précises ; pas de demande de clarification. | `src/common/refusal.py`, `tests/test_pipeline.py`, `tests/test_reranker_adapter.py`, [mesure de latence](results/latency/2026-12-09_kaggle-2xT4-2.csv) |
 | F04 | Trois procédures structurées en étapes, pièces et contacts (Must) | **Fait.** `GET /api/procedures` sert les 4 procédures de M4 (`data/content/procedures.json`) : étapes ordonnées, pièces, contact, points non précisés ; chaque étape cite son document et sa page (lien si le document est public). Onglet « Procédures » de l'interface. Contenu rédigé en français, même quand l'interface est en anglais ou en arabe. | `src/api/content.py`, `tests/test_content.py`, `frontend/src/components/Procedures.tsx`, `frontend/src/content.test.ts` |
 | F05 | Clubs et événements, via le chat (Must) | **Fait, avec des réserves.** `GET /api/clubs` et l'onglet « Clubs » listent les 9 clubs approuvés dans la source (DOC008, période 2025-2026 ; MecaEsprim et Sport, non approuvés, sont exclus) et 6 activités passées, jamais présentées comme à venir. Les noms des responsables ne sont pas affichés (source non publique, données personnelles). Via le chat : DOC008 est dans le snapshot `review`, mais aucune des 54 questions mesurées ne porte sur les clubs. | `src/api/content.py`, `tests/test_content.py`, `frontend/src/components/Clubs.tsx` |
 | F06 | Interface web légère avec affichage RTL de l'arabe (Must) | **Fait.** Interface React Esprimo (FR/EN/AR, RTL, thème clair/sombre), servie par l'API sur `/` (B3) ; interface Gradio conservée en secours. La langue de l'interface est choisie par l'utilisateur (sélecteur FR / EN / ع, mémorisé ; par défaut celle du navigateur) et ne change plus avec la langue des questions ; chaque réponse garde la langue de sa question, avec RTL pour l'arabe. Pas de test de rendu automatisé. | `frontend/` (Vitest : 43 tests, dont `i18n.test.ts`), `src/api/frontend.py` et `tests/test_frontend.py` (B3), `src/app/`, `tests/test_app.py` |
@@ -37,20 +38,21 @@ choisit les sources de la recherche dense ; le filtre par statut (`PGVECTOR_ACCE
 
 Mesure du 2026-12-09 sur Kaggle 2×T4, Python 3.13.16, commit `1fc220d` : Qwen2.5-7B-Instruct en 4 bits avec
 l'adaptateur de M3, bge-m3, reranker cross-encoder, snapshot `review`, une passe, durées des étages par
-`Server-Timing`. Sources : [CSV](results/latency/2026-12-09_kaggle-2xT4.csv) (une ligne par question, sans texte) et
-[rapport](results/latency/2026-12-09_kaggle-2xT4.md). Commande : `python -m scripts.measure_latency --config kaggle-2xT4`.
+`Server-Timing`. Sources : [CSV](results/latency/2026-12-09_kaggle-2xT4-2.csv) (une ligne par question, sans texte) et
+[rapport](results/latency/2026-12-09_kaggle-2xT4-2.md) ; première mesure du même jour, sans la traduction LLM de l'arabe :
+[CSV](results/latency/2026-12-09_kaggle-2xT4.csv), [rapport](results/latency/2026-12-09_kaggle-2xT4.md). Commande : `python -m scripts.measure_latency --config kaggle-2xT4`.
 
 **Questions** : 54 (24 du jeu DEV et 30 de calibration ; 24 en français, 15 en anglais, 15 en arabe), dont 33 répondables et
 21 sans réponse (7 par langue). Aucune erreur, aucun timeout.
 
 | Mesure | Résultat |
 |---|---|
-| Questions répondables ayant reçu une réponse | **19 sur 33** (58 %) : français 10 sur 17, anglais 7 sur 8, arabe 2 sur 8 |
+| Questions répondables ayant reçu une réponse | **21 sur 33** (64 %) : français 10 sur 17, anglais 7 sur 8, arabe 4 sur 8 (2 sur 8 sans la traduction LLM) |
 | Questions sans réponse refusées | **21 sur 21** (100 %), 7 sur 7 dans chaque langue ; aucune réponse inventée |
-| Latence p50 des réponses générées | 10,4 s |
-| Latence p95 des réponses générées | **13,1 s** toutes langues (n = 19) ; 13,2 s en français (n = 10) ; maximum 15,0 s |
-| Latence des refus | p50 0,3 s ; les refus qui passent par le LLM durent environ 10 s |
-| Temps par étage (p50, toutes réponses générées) | génération 10,0 s, reranking 0,31 s, recherche 22 ms |
+| Latence p50 des réponses générées | 10,5 s |
+| Latence p95 des réponses générées | **13,6 s** toutes langues (n = 21) ; 13,1 s en français (n = 10) ; maximum 15,0 s |
+| Latence des refus | p50 0,3 s en français, 0,9 s en anglais, 2,0 s en arabe (traduction LLM) ; les refus qui passent par le LLM durent environ 10 s |
+| Temps par étage (p50, toutes réponses générées) | génération 9,9 s, reranking 0,77 s (traduction comprise ; environ 2,4 s pour l'arabe), recherche 23 ms |
 | Cible p95 | 8 s : **non atteinte** (la génération représente presque toute la durée) |
 
 Lecture : n < 20 par langue, une seule passe : les p95 sont indicatifs (`--repeat 3` les rendrait plus fiables). Les 30
@@ -61,17 +63,19 @@ questions de calibration viennent du lot `v1_r2` de M4, utilisé pour régler le
 ## Limites
 
 - **Seuils de refus FR et AR (M2).** Réglés sur le lot de calibration `v1_r2` de M4 ; leur validité sur de nouvelles
-  questions et sur le snapshot `review` n'est pas démontrée. Le seuil français (0,564) est prudent : 14 questions répondables
-  sur 33 sont refusées.
+  questions et sur le snapshot `review` n'est pas démontrée. Le seuil français (0,564) est prudent : 7 questions répondables
+  françaises sur 17 sont refusées.
 - **Arabe peu calibré.** Mesure Kaggle : seules 2 questions arabes répondables sur 8 recevaient une réponse (seuil 0,0012,
   sans traduction). Cause : opus-mt traduit mal le vocabulaire universitaire. Correctif (9 décembre) :
   `RERANK_LLM_TRANSLATE_LANGS=ar` fait traduire la question arabe par le LLM de l'application avant le reranker, avec un
   seuil de 0,2933 choisi sur la calibration v1_r2 (règle M2). Sur la calibration, la précision / le rappel du refus passent
   de 0,67 / 0,80 à 0,83 / 1,00 ; sur les 5 questions arabes DEV (non utilisées pour le choix), les 2 sans réponse sont
-  refusées et 1 répondable sur 3 est servie (0 sans traduction). Effectifs très faibles : à remesurer de bout en bout sur
-  Kaggle ; la traduction ajoute un appel au LLM pour chaque question arabe (`scripts/refus_arabe.py`,
-  `docs/results/reranking/refus_arabe/`).
-- **Cible de 8 s non atteinte sur T4** : p95 de 13,1 s. Leviers listés dans le rapport de latence, aucun chiffré (reranker
+  refusées et 1 répondable sur 3 est servie (0 sans traduction). Mesure de bout en bout sur Kaggle : 4 questions arabes
+  répondables sur 8 reçoivent une réponse (2 avant), les 7 sans réponse restent refusées ; la traduction ajoute environ
+  1,5 s par question arabe (`scripts/refus_arabe.py`, `docs/results/reranking/refus_arabe/`). Effectifs faibles, et la
+  calibration fait partie des questions mesurées (chiffres optimistes). La rédaction des réponses arabes par le LLM reste
+  parfois maladroite.
+- **Cible de 8 s non atteinte sur T4** : p95 de 13,6 s. Leviers listés dans le rapport de latence, aucun chiffré (reranker
   sur GPU, `K_RETRIEVE` plus petit, adaptateur fusionné, `max_new_tokens`, LLM distant).
 - **Reformulation non branchée.** La recherche utilise la question brute ([ADR 0003](decisions/0003-reformulation.md)) :
   une question de suite (« et pour le PFE ? ») retrouve mal ses passages. Faute de jeu d'évaluation, elle n'a pas été
