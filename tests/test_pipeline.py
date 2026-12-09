@@ -5,6 +5,7 @@ from src.common.interfaces import MockGenerator, MockRetriever
 from src.common.schemas import Passage
 from src.evaluation.metrics import mrr_at_k, recall_at_k, refusal_scores
 from src.pipeline import RAGPipeline, build_demo_pipeline
+from src.reranking.adapter import CrossEncoderReranker
 
 
 class AlwaysRefuse:
@@ -26,6 +27,41 @@ def test_refusal_in_each_language():
     for lang in ("fr", "en", "ar"):
         answer = pipe.answer("question hors corpus", lang)
         assert answer.refused and answer.language == lang and not answer.sources
+
+
+class SpyReranker:
+    def __init__(self):
+        self.calls = []
+
+    def set_language(self, language):
+        self.calls.append(("set_language", language))
+
+    def rerank(self, query, passages, k=5):
+        self.calls.append(("rerank", query))
+        return passages
+
+    def should_refuse(self, passages: list[Passage]) -> bool:
+        return False
+
+
+def test_pipeline_sends_the_language_to_the_reranker_before_reranking():
+    spy = SpyReranker()
+    pipe = RAGPipeline(MockRetriever(), spy, MockGenerator())
+    for lang in ("fr", "en", "ar"):
+        spy.calls.clear()
+        pipe.answer("Library opening hours?", lang)
+        assert spy.calls == [("set_language", lang), ("rerank", "Library opening hours?")]
+
+
+def test_cross_encoder_threshold_follows_the_language_sent_to_the_pipeline():
+    class FakeModel:
+        def predict(self, pairs):
+            return [0.01 for _ in pairs]
+
+    reranker = CrossEncoderReranker(model=FakeModel(), thresholds={"fr": 0.5, "en": 0.005})
+    pipe = RAGPipeline(MockRetriever(), reranker, MockGenerator())
+    assert not pipe.answer("Library opening hours?", "en").refused  # seuil EN
+    assert pipe.answer("Library opening hours?", "fr").refused  # même score, seuil FR
 
 
 def test_chat_endpoint():

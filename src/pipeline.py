@@ -40,6 +40,9 @@ class RAGPipeline:
 
     def answer(self, query: str, language: Lang, history: list[Turn] | None = None) -> Answer:
         passages = _timed("retrieve", self.retriever.retrieve, query, language, self.k_retrieve)
+        set_language = getattr(self.reranker, "set_language", None)
+        if set_language is not None:  # reranker qui traduit et choisit son seuil selon la langue
+            set_language(language)
         passages = _timed("rerank", self.reranker.rerank, query, passages, self.k_rerank)
         if self.reranker.should_refuse(passages):
             return Answer(answer=refusal_message(language), language=language, refused=True)
