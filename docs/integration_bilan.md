@@ -63,8 +63,14 @@ questions de calibration viennent du lot `v1_r2` de M4, utilisé pour régler le
 - **Seuils de refus FR et AR (M2).** Réglés sur le lot de calibration `v1_r2` de M4 ; leur validité sur de nouvelles
   questions et sur le snapshot `review` n'est pas démontrée. Le seuil français (0,564) est prudent : 14 questions répondables
   sur 33 sont refusées.
-- **Arabe peu calibré.** Seuil très bas (0,0012), pas de traduction AR → FR par défaut : seules 2 questions répondables sur
-  8 reçoivent une réponse. `RERANK_TRANSLATE_LANGS=en,ar` (seuil 0,0147) existe mais n'a pas été mesuré de bout en bout .
+- **Arabe peu calibré.** Mesure Kaggle : seules 2 questions arabes répondables sur 8 recevaient une réponse (seuil 0,0012,
+  sans traduction). Cause : opus-mt traduit mal le vocabulaire universitaire. Correctif (9 décembre) :
+  `RERANK_LLM_TRANSLATE_LANGS=ar` fait traduire la question arabe par le LLM de l'application avant le reranker, avec un
+  seuil de 0,2933 choisi sur la calibration v1_r2 (règle M2). Sur la calibration, la précision / le rappel du refus passent
+  de 0,67 / 0,80 à 0,83 / 1,00 ; sur les 5 questions arabes DEV (non utilisées pour le choix), les 2 sans réponse sont
+  refusées et 1 répondable sur 3 est servie (0 sans traduction). Effectifs très faibles : à remesurer de bout en bout sur
+  Kaggle ; la traduction ajoute un appel au LLM pour chaque question arabe (`scripts/refus_arabe.py`,
+  `docs/results/reranking/refus_arabe/`).
 - **Cible de 8 s non atteinte sur T4** : p95 de 13,1 s. Leviers listés dans le rapport de latence, aucun chiffré (reranker
   sur GPU, `K_RETRIEVE` plus petit, adaptateur fusionné, `max_new_tokens`, LLM distant).
 - **Reformulation non branchée.** La recherche utilise la question brute ([ADR 0003](decisions/0003-reformulation.md)) :
