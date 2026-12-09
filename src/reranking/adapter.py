@@ -50,9 +50,19 @@ class CrossEncoderReranker:
         self.thresholds = thresholds
         self.translate_langs = translate_langs
         self.last_lang = "fr"
+        self._language: str | None = None  # langue envoyée par l'API ; None : détection sur le texte
+
+    def set_language(self, language: str | None) -> None:
+        """Langue de la question donnée par l'appelant (API, interface) ; elle prime sur detect_lang,
+        qui se trompe sur les questions courtes sans mot-outil (« Library opening hours? » donne fr).
+        None : retour à la détection sur le texte, utilisée aussi tant qu'aucune langue n'est fixée."""
+        self._language = language
+
+    def _lang(self, query: str) -> str:
+        return self._language or detect_lang(query)
 
     def vers_fr(self, query: str) -> str:
-        lg = detect_lang(query)
+        lg = self._lang(query)
         if not self.translate or lg not in self.translate_langs:
             return query
         if self._translator is not None:
@@ -70,7 +80,7 @@ class CrossEncoderReranker:
     def rerank(self, query: str, passages: list[Passage], k: int = 5) -> list[Passage]:
         if not passages:
             return []
-        self.last_lang = detect_lang(query)
+        self.last_lang = self._lang(query)  # langue du seuil de refus (should_refuse)
         q = self.vers_fr(query)
         pairs = [(q, f"{p.chunk.title or ''}\n{p.chunk.text}".strip()) for p in passages]
         scores = self.model.predict(pairs)

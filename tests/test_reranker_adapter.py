@@ -1,5 +1,7 @@
-﻿from src.common.schemas import Chunk, Passage
-from src.reranking.adapter import CrossEncoderReranker
+﻿import pytest
+
+from src.common.schemas import Chunk, Passage
+from src.reranking.adapter import CrossEncoderReranker, detect_lang
 
 
 class FakeModel:
@@ -54,3 +56,37 @@ def test_seuil_par_langue():
     assert not r.should_refuse(out)
     out = r.rerank("Quel est le délai ?", [_passage(1, "stage")])
     assert r.should_refuse(out)
+
+
+def _reranker(vu):
+    def trad(texte, lg):
+        vu.append((texte, lg))
+        return "PFE"
+
+    return CrossEncoderReranker(model=FakeModel(), translate=True, translator=trad,
+                                thresholds={"fr": 0.5, "en": 0.005}, translate_langs=("en",))
+
+
+@pytest.mark.parametrize("question", ["Library opening hours?", "Registration deadline?", "Any robotics club?"])
+def test_langue_envoyee_par_l_api_traduit_et_applique_le_seuil_en(question):
+    assert detect_lang(question) == "fr"  # sans mot-outil anglais, la détection se trompe
+    vu = []
+    r = _reranker(vu)
+    assert r.should_refuse(r.rerank(question, [_passage(1, "stage")])) and vu == []  # secours : seuil FR
+    r.set_language("en")
+    out = r.rerank(question, [_passage(1, "stage")])
+    assert vu == [(question, "en")]  # traduite
+    assert not r.should_refuse(out)  # score 0.01 : au-dessus du seuil EN (0.005), sous le seuil FR (0.5)
+
+
+def test_langue_fr_envoyee_par_l_api_ni_traduction_ni_seuil_en():
+    question = "Mon internship ?"
+    assert detect_lang(question) == "en"  # mot anglais dans une question française
+    vu = []
+    r = _reranker(vu)
+    r.set_language("fr")
+    assert r.should_refuse(r.rerank(question, [_passage(1, "stage")]))  # seuil FR
+    assert vu == []
+    r.set_language(None)  # retour à la détection sur le texte
+    r.rerank(question, [_passage(1, "stage")])
+    assert vu == [(question, "en")]
