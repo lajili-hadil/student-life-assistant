@@ -7,6 +7,7 @@ car le cross-encoder donne des scores proches de 0 à une question EN/AR face au
 from __future__ import annotations
 
 import html
+import os
 import re
 
 from src.common.schemas import Passage
@@ -14,8 +15,15 @@ from src.common.schemas import Passage
 DEFAULT_THRESHOLD = 0.062  # seuil unique (précision 0,59) : préférer LANG_THRESHOLDS
 # Seuils par langue recalibrés sur v1_r2 avec k=6 (scripts/calibrer_seuil_k6.py) :
 # FR sans traduction, EN traduit en FR (opus-mt), AR sans traduction. Total : précision 0,81, rappel 0,87.
-LANG_THRESHOLDS = {"fr": 0.564, "en": 0.0663, "ar": 0.0012}
-TRANSLATE_LANGS = ("en",)
+# Langues traduites en FR avant le rerank : RERANK_TRANSLATE_LANGS (ex. "en,ar"), défaut "en".
+TRANSLATE_LANGS = tuple(x.strip() for x in (os.getenv("RERANK_TRANSLATE_LANGS") or "en").split(",") if x.strip())
+# AR traduit (opus-mt) : seuil 0.0147, rappel 1 (scripts/calibrer_seuil_k6.py) ; sinon 0.0012.
+LANG_THRESHOLDS = {"fr": 0.564, "en": 0.0663, "ar": 0.0147 if "ar" in TRANSLATE_LANGS else 0.0012}
+# Surcharge possible par langue : RERANK_THRESHOLD_FR / _EN / _AR
+for _lg in ("fr", "en", "ar"):
+    if os.getenv(f"RERANK_THRESHOLD_{_lg.upper()}"):
+        LANG_THRESHOLDS[_lg] = float(os.environ[f"RERANK_THRESHOLD_{_lg.upper()}"])
+
 TRAD_MODELS = {"en": "Helsinki-NLP/opus-mt-en-fr", "ar": "Helsinki-NLP/opus-mt-ar-fr"}
 _AR = re.compile(r"[؀-ۿ]")
 _EN = {"the", "what", "how", "when", "where", "which", "who", "is", "are", "do", "does",
