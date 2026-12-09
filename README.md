@@ -111,6 +111,20 @@ La recherche est exacte, sans index approximatif : avec 115 passages le top-5 es
 `PGVECTOR_ACCEPTED_STATUSES` (valeurs de `source_status` séparées par `|`, égalité exacte) restreint la recherche ;
 vide par défaut : aucun filtre, tant que M4 n'a pas fixé le vocabulaire de `verification_status`.
 
+## Mesure de la latence
+
+`scripts/measure_latency.py` n'appelle que l'API (`/api/chat`), après un préchauffage, avec les questions DEV et de
+calibration de M4. Le lancer à côté de l'API, démarrée avec `API_DEBUG_TIMINGS=1` pour obtenir les temps par étage
+(en-tête `Server-Timing`, absent par défaut) :
+
+```bash
+python -m scripts.measure_latency --config kaggle-t4 --api-url http://127.0.0.1:8000
+```
+
+Sorties dans `docs/results/latency/<date>_<config>.csv` (une ligne par question, sans texte) et `.md` (p50, p95 et max
+par langue, refus séparés des réponses générées, erreurs, timeouts, leviers pour passer sous 8 s). `--repeat 3` rend le
+p95 plus fiable ; `--hardware`, `--timeout`, `--target`, `--dev` et `--calibration` ajustent la mesure.
+
 ## Règles de travail
 
 Voir [`CONTRIBUTING.md`](CONTRIBUTING.md). En résumé :
