@@ -64,6 +64,12 @@ def build_pipeline() -> RAGPipeline:
     simulé est désactivé (RERANK_THRESHOLD=0) car un seuil sur le score de recherche
     ne sépare pas les questions sans réponse.
     """
+    if os.getenv("RETRIEVER") == "pgvector":  # index importé dans PostgreSQL (README), mêmes réglages que dense
+        from src.retrieval.pg_retriever import build_pgvector_retriever
+
+        default_k = "6" if os.getenv("RERANKER", "mock") == "cross" else "20"
+        return RAGPipeline(build_pgvector_retriever(), build_reranker(), build_generator(),
+                           k_retrieve=int(os.getenv("K_RETRIEVE") or default_k))
     if os.getenv("RETRIEVER", "mock") != "dense":
         return RAGPipeline(MockRetriever(), MockReranker(), build_generator())
 
