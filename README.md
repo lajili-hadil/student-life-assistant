@@ -96,24 +96,38 @@ Toolkit requis). La démo GPU de référence est celle de Kaggle (étape 5), qui
 
 `notebooks/demo_kaggle.ipynb` lance l'API et l'interface sur Kaggle (2×T4) avec `.env.demo-gpu` (recherche dense
 bge-m3, reranker cross-encoder avec seuils par langue et traduction EN → FR, Qwen2.5-7B en 4 bits avec l'adaptateur
-de M3), puis expose l'interface par un tunnel cloudflared, sans compte.
+de M3), puis expose l'interface par un tunnel public : cloudflared sans compte, avec ngrok puis un lien Gradio en
+repli.
 
-- **Réglages Kaggle** : *Accelerator* = GPU T4 ×2 et *Internet* = On (clone, `pip`, Hugging Face, cloudflared).
+- **Réglages Kaggle** : *Accelerator* = GPU T4 ×2 et *Internet* = On (clone, `pip`, Hugging Face, tunnels).
   Le secret Kaggle `HF_TOKEN` n'est utile que si un modèle ou l'adaptateur est privé : le notebook le lit avec
-  `kaggle_secrets`, ne le donne qu'à l'API et ne l'écrit ni ne l'affiche.
+  `kaggle_secrets`, ne le donne qu'à l'API et ne l'écrit ni ne l'affiche. Le secret `NGROK_AUTHTOKEN` n'est utile
+  que pour le repli ngrok : lu de la même façon, il ne passe que par l'environnement du processus ngrok (ni ligne
+  de commande, ni fichier, ni affichage). Kaggle fournit Python 3.13 alors que le dépôt cible 3.11 : la cellule de
+  contrôle ne fait qu'avertir.
 - **Paramètres** (première cellule) : `BRANCH` (défaut `develop`, branche clonée du dépôt public), `CUDA_DEVICES`
   (`0,1` ; `0` pour tout mettre sur un seul GPU), `LOAD_TIMEOUT_MIN` (15), `KEEP_ALIVE_MIN` (120), `CONFIG_NAME`
-  (`kaggle-2xT4`, nom de la mesure de latence).
+  (`kaggle-2xT4`, nom de la mesure de latence), `TUNNEL` (`auto` par défaut, ou `cloudflared`, `ngrok`, `gradio`).
 - **GPU** : `device_map="auto"` doit répartir le LLM sur les deux GPU ; bge-m3 et le reranker vont sur `cuda:0` et le
   traducteur opus-mt reste sur CPU (le tableau `nvidia-smi` du notebook montre le placement réel). Réserver un GPU au LLM demanderait de modifier `src/generation/`, sans gain : le
   pipeline traite une question à la fois.
 - **Durée** : *Run All* prend plusieurs minutes (installation, téléchargement des modèles, index bge-m3, environ 60 s
   pour le LLM). `/ready` répond 503 jusqu'à la fin du préchauffage fr/en/ar, dont les durées sont dans
   `demo_logs/api.log` (lignes `warmup lang=…`) ; le notebook attend 15 minutes au plus.
-- **URL publique** : affichée par la cellule du tunnel (`https://….trycloudflare.com`). Seule l'interface est
-  exposée ; l'API reste sur `127.0.0.1` (ni `/api/chat`, ni `/api/feedback`, ni `/docs`). Les sources publiques
-  s'ouvrent par leur `source_url` (site de l'école), sans passer par `/api/documents` : `API_PUBLIC_URL` est inutile.
+- **URL publique** : affichée par la cellule du tunnel, avec le nom du tunnel retenu (`trycloudflare.com`, ngrok ou
+  `gradio.live`). Seule l'interface est exposée ; l'API reste sur `127.0.0.1` (ni `/api/chat`, ni `/api/feedback`,
+  ni `/docs`). Les sources publiques s'ouvrent par leur `source_url` (site de l'école), sans passer par
+  `/api/documents` : `API_PUBLIC_URL` est inutile.
   Passer `DOCUMENTS_PUBLIC_ONLY=0` sur Kaggle est interdit (documents non redistribuables).
+- **Tunnel** (`TUNNEL = "auto"`) : cloudflared d'abord, en 4 tentatives au plus (attentes de 30, 60 puis 120 s) ;
+  une erreur 429 de trycloudflare (limite des tunnels rapides, fréquente car les IP de Kaggle sont partagées) est
+  retentée sans attendre la fin du délai de 90 s. Puis ngrok si le secret `NGROK_AUTHTOKEN` existe (binaire installé
+  par `pyngrok`, URL lue sur l'API locale `127.0.0.1:4040`), puis le lien public Gradio (interface relancée avec
+  `GRADIO_SHARE=True`, sans modifier `src/app/`). Si aucun tunnel ne fonctionne, la cellule explique quoi faire
+  (rejouer plus tard, ajouter `NGROK_AUTHTOKEN`) et le notebook continue : le test de fumée et la mesure de latence
+  n'ont pas besoin du tunnel. Gradio se partage de lui-même quand il détecte Kaggle (`KAGGLE_KERNEL_RUN_TYPE`, voir
+  sa source) : le notebook retire cette variable pour l'interface, donc aucun lien `gradio.live` n'existe hors du
+  repli Gradio.
 - **Vérifications** : `python -m scripts.smoke_pipeline` (3 questions par langue dont une sans réponse ; code de
   sortie non nul si une erreur HTTP apparaît ou si une réponse attendue manque ; `--strict` exige aussi le refus de
   la question sans réponse), puis `python -m scripts.measure_latency --config kaggle-2xT4` avec le CSV et le
