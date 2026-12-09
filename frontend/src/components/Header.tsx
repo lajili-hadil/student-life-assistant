@@ -1,10 +1,13 @@
-import type { Texts } from '../i18n'
+import type { Lang } from '../api'
+import { LANGUAGES, type Texts } from '../i18n'
 import { logoSrc, type Theme } from '../logo'
 
 export type View = 'chat' | 'procedures' | 'clubs'
 
 interface Props {
   t: Texts
+  language: Lang
+  onLanguage: (language: Lang) => void
   view: View
   onView: (view: View) => void
   theme: Theme
@@ -13,7 +16,7 @@ interface Props {
   onNewChat: () => void
 }
 
-export function Header({ t, view, onView, theme, canReset, onToggleTheme, onNewChat }: Props) {
+export function Header({ t, language, onLanguage, view, onView, theme, canReset, onToggleTheme, onNewChat }: Props) {
   const label = theme === 'dark' ? t.toLight : t.toDark
   const tabs: [View, string][] = [['chat', t.navChat], ['procedures', t.navProcedures], ['clubs', t.navClubs]]
   return (
@@ -30,6 +33,14 @@ export function Header({ t, view, onView, theme, canReset, onToggleTheme, onNewC
         ))}
       </nav>
       <div className="actions">
+        <div className="lang-switch" role="group" aria-label={t.languageLabel}>
+          {LANGUAGES.map((l) => (
+            <button key={l.lang} type="button" className="lang-btn" lang={l.lang} title={l.name}
+              aria-pressed={language === l.lang} onClick={() => onLanguage(l.lang)}>
+              {l.label}
+            </button>
+          ))}
+        </div>
         <button type="button" className="icon-btn" onClick={onToggleTheme} aria-label={label} title={label}>
           <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
         </button>

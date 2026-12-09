@@ -111,3 +111,10 @@ details.card > summary { font-weight: 600; cursor: pointer; }
 .club-grid .card { margin: 0; }
 .events { padding-inline-start: 1.2rem; }
 .events li { margin-block-end: 0.5rem; }
+
+/* Choix de la langue de l'interface */
+.lang-switch { display: flex; border: 1px solid var(--field); border-radius: 8px; overflow: hidden; }
+.lang-btn { font: inherit; font-size: 0.85rem; min-width: 2.2rem; padding: 0.45rem 0.6rem; color: var(--muted); background: transparent; border: none; cursor: pointer; }
+.lang-btn + .lang-btn { border-inline-start: 1px solid var(--field); }
+.lang-btn:hover { color: var(--text); }
+.lang-btn[aria-pressed='true'] { color: var(--on-accent); background: var(--accent); font-weight: 600; }

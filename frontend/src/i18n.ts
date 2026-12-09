@@ -18,6 +18,7 @@ export interface Texts {
   unhelpful: string
   feedbackSaved: string
   footer: string
+  languageLabel: string
   navChat: string
   navProcedures: string
   navClubs: string
@@ -55,6 +56,7 @@ export const TEXTS: Record<Lang, Texts> = {
     unhelpful: 'Réponse peu utile',
     feedbackSaved: 'Merci pour votre retour !',
     footer: "Projet étudiant ESPRIM, non officiel. Vérifiez toute information auprès de l'administration.",
+    languageLabel: 'Langue de l’interface',
     navChat: 'Assistant',
     navProcedures: 'Procédures',
     navClubs: 'Clubs',
@@ -97,6 +99,7 @@ export const TEXTS: Record<Lang, Texts> = {
     unhelpful: 'Unhelpful answer',
     feedbackSaved: 'Thanks for your feedback!',
     footer: 'ESPRIM student project, unofficial. Please verify all information with the administration.',
+    languageLabel: 'Interface language',
     navChat: 'Assistant',
     navProcedures: 'Procedures',
     navClubs: 'Clubs',
@@ -139,6 +142,7 @@ export const TEXTS: Record<Lang, Texts> = {
     unhelpful: 'إجابة غير مفيدة',
     feedbackSaved: 'شكراً على ملاحظاتك!',
     footer: 'مشروع طلابي في ESPRIM، غير رسمي. يُرجى التحقق من كل معلومة لدى الإدارة.',
+    languageLabel: 'لغة الواجهة',
     navChat: 'المساعد',
     navProcedures: 'الإجراءات',
     navClubs: 'النوادي',
@@ -173,11 +177,18 @@ export const SUGGESTIONS: { lang: Lang; text: string }[] = [
   { lang: 'ar', text: 'ما أول خطوة يجب أن أقوم بها في وثيقة الموافقة على التربص الصيفي قبل إرسالها إلى المؤسسة؟' },
 ]
 
-const isLang = (value: string): value is Lang => value === 'fr' || value === 'en' || value === 'ar'
+export const LANGUAGES: { lang: Lang; label: string; name: string }[] = [
+  { lang: 'fr', label: 'FR', name: 'Français' },
+  { lang: 'en', label: 'EN', name: 'English' },
+  { lang: 'ar', label: 'ع', name: 'العربية' },
+]
 
-/** Langue de l'interface : celle de la dernière réponse, sinon la première langue du navigateur gérée, sinon fr. */
-export function pickLanguage(browserLanguages: readonly string[], lastAnswer?: Lang): Lang {
-  if (lastAnswer) return lastAnswer
+export const isLang = (value: unknown): value is Lang => value === 'fr' || value === 'en' || value === 'ar'
+
+/** Langue de l'interface : celle choisie par l'utilisateur (mémorisée), sinon la première langue du navigateur
+ *  gérée, sinon fr. Elle ne suit pas la langue des questions : chaque réponse garde la sienne (lang/dir). */
+export function pickLanguage(browserLanguages: readonly string[], chosen?: string | null): Lang {
+  if (isLang(chosen)) return chosen
   for (const tag of browserLanguages) {
     const base = tag.slice(0, 2).toLowerCase()
     if (isLang(base)) return base
