@@ -57,6 +57,8 @@ def test_pipeline_defaults_to_mock(monkeypatch):
 def test_api_returns_real_sources_with_dense_retriever(tmp_path, monkeypatch):
     pack = make_pack(tmp_path / "pack")
     monkeypatch.setenv("RETRIEVER", "dense")
+    monkeypatch.setenv("RERANKER", "mock")
+    monkeypatch.delenv("RERANK_THRESHOLD", raising=False)
     monkeypatch.setenv("CORPUS_DIR", str(pack))
     monkeypatch.setenv("CORPUS_SNAPSHOT", "")  # pack de test sans snapshots : sources index_default
     monkeypatch.setenv("EMBEDDING_MODEL", "hashing-test")
