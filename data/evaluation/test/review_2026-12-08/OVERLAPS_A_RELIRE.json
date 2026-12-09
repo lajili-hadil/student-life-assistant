@@ -1,0 +1,371 @@
+{
+  "reference_files": [
+    "data/evaluation/dev/questions_dev.jsonl",
+    "data/evaluation/calibration/v1_r2/calibration_annotations.jsonl",
+    "data/training/answer_terms_v1_2026-12-06/train_synthetic_DRAFT.jsonl",
+    "data/training/answer_terms_v1_2026-12-06/validation_synthetic_DRAFT.jsonl"
+  ],
+  "method": "token Jaccard >= .35, top3; no semantic independence claim",
+  "rows": [
+    {
+      "qid": "CAND-FR-001",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-001",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-001",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-002",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-002",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-002",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-003",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-003",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-003",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-004",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-004",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-004",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-005",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-005",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-005",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-006",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-006",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-006",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-007",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-007",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-007",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-008",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-008",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-008",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-009",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-009",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-009",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-010",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-010",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-010",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-011",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-011",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-011",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-012",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-012",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-012",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-013",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-013",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-013",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-014",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-014",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-014",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-015",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-015",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-015",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-016",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-016",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-016",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-017",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-017",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-017",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-018",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-018",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-018",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-019",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-019",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-019",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-020",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-020",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-020",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-021",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-021",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-021",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-022",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-022",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-022",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-023",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-023",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-023",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-024",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-024",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-024",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-025",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-025",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-025",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-026",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-026",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-026",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-027",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-027",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-027",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-028",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-028",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-028",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-029",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-029",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-029",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-FR-030",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-EN-030",
+      "candidates_to_review": []
+    },
+    {
+      "qid": "CAND-AR-030",
+      "candidates_to_review": []
+    }
+  ]
+}

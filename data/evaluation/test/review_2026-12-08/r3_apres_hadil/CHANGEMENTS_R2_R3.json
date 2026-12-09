@@ -1,0 +1,143 @@
+[
+  {
+    "qid": "CAND-FR-001",
+    "changed_fields": [
+      "evidence"
+    ],
+    "web_context_confirmed": false,
+    "r2_question": "À partir de quel taux d’absence je risque de ne plus pouvoir passer l’examen principal d’une UE, d’après le règlement fourni ?",
+    "r3_question": "À partir de quel taux d’absence je risque de ne plus pouvoir passer l’examen principal d’une UE, d’après le règlement fourni ?",
+    "human_confirmation_pending": true
+  },
+  {
+    "qid": "CAND-EN-001",
+    "changed_fields": [
+      "evidence"
+    ],
+    "web_context_confirmed": false,
+    "r2_question": "According to the supplied regulations, when can absences prevent me from taking a course unit’s main exam?",
+    "r3_question": "According to the supplied regulations, when can absences prevent me from taking a course unit’s main exam?",
+    "human_confirmation_pending": true
+  },
+  {
+    "qid": "CAND-AR-001",
+    "changed_fields": [
+      "evidence"
+    ],
+    "web_context_confirmed": false,
+    "r2_question": "حسب النظام الداخلي المرفق، متى يمكن أن تمنعني الغيابات من اجتياز امتحان الدورة الرئيسية لوحدة تعليمية؟",
+    "r3_question": "حسب النظام الداخلي المرفق، متى يمكن أن تمنعني الغيابات من اجتياز امتحان الدورة الرئيسية لوحدة تعليمية؟",
+    "human_confirmation_pending": true
+  },
+  {
+    "qid": "CAND-FR-006",
+    "changed_fields": [
+      "question",
+      "gold_pages_semantics"
+    ],
+    "web_context_confirmed": false,
+    "r2_question": "Et si ma moyenne générale est inférieure à 10/20, quelle moyenne faut-il avoir dans une UE pour la valider ?",
+    "r3_question": "Si ma moyenne générale est inférieure à 10/20, quelle moyenne faut-il obtenir dans une unité d’enseignement pour la valider ?",
+    "human_confirmation_pending": true
+  },
+  {
+    "qid": "CAND-EN-006",
+    "changed_fields": [
+      "question",
+      "gold_pages_semantics"
+    ],
+    "web_context_confirmed": false,
+    "r2_question": "What unit average is needed for validation if my overall average is below 10/20?",
+    "r3_question": "If my overall average is below 10/20, what unit average is needed to validate a course unit?",
+    "human_confirmation_pending": true
+  },
+  {
+    "qid": "CAND-AR-006",
+    "changed_fields": [
+      "question",
+      "gold_pages_semantics"
+    ],
+    "web_context_confirmed": false,
+    "r2_question": "ما معدل الوحدة المطلوب للمصادقة عليها إذا كان المعدل العام أقل من 10 من 20؟",
+    "r3_question": "إذا كان معدلي العام أقل من 10 من 20، فما معدل الوحدة المطلوب للمصادقة عليها؟",
+    "human_confirmation_pending": true
+  },
+  {
+    "qid": "CAND-FR-011",
+    "changed_fields": [
+      "evidence"
+    ],
+    "web_context_confirmed": false,
+    "r2_question": "Puis-je rendre ma copie et quitter la salle moins de 30 minutes après le début d’un examen ?",
+    "r3_question": "Puis-je rendre ma copie et quitter la salle moins de 30 minutes après le début d’un examen ?",
+    "human_confirmation_pending": true
+  },
+  {
+    "qid": "CAND-EN-011",
+    "changed_fields": [
+      "evidence"
+    ],
+    "web_context_confirmed": false,
+    "r2_question": "Can I submit my paper and leave less than 30 minutes after an exam starts?",
+    "r3_question": "Can I submit my paper and leave less than 30 minutes after an exam starts?",
+    "human_confirmation_pending": true
+  },
+  {
+    "qid": "CAND-AR-011",
+    "changed_fields": [
+      "evidence"
+    ],
+    "web_context_confirmed": false,
+    "r2_question": "هل يمكنني تسليم ورقتي ومغادرة القاعة قبل مرور 30 دقيقة على بداية الامتحان؟",
+    "r3_question": "هل يمكنني تسليم ورقتي ومغادرة القاعة قبل مرور 30 دقيقة على بداية الامتحان؟",
+    "human_confirmation_pending": true
+  },
+  {
+    "qid": "CAND-FR-019",
+    "changed_fields": [],
+    "web_context_confirmed": true,
+    "r2_question": "Quelle durée d’épreuve est affichée pour les mathématiques dans le tableau MP de deuxième année ?",
+    "r3_question": "Quelle durée d’épreuve est affichée pour les mathématiques dans le tableau MP de deuxième année ?",
+    "human_confirmation_pending": true
+  },
+  {
+    "qid": "CAND-EN-019",
+    "changed_fields": [],
+    "web_context_confirmed": true,
+    "r2_question": "What examination duration is shown for mathematics in the second-year MP table?",
+    "r3_question": "What examination duration is shown for mathematics in the second-year MP table?",
+    "human_confirmation_pending": true
+  },
+  {
+    "qid": "CAND-AR-019",
+    "changed_fields": [],
+    "web_context_confirmed": true,
+    "r2_question": "ما مدة اختبار الرياضيات المعروضة في جدول السنة الثانية MP؟",
+    "r3_question": "ما مدة اختبار الرياضيات المعروضة في جدول السنة الثانية MP؟",
+    "human_confirmation_pending": true
+  },
+  {
+    "qid": "CAND-FR-020",
+    "changed_fields": [],
+    "web_context_confirmed": true,
+    "r2_question": "En première année PC, combien d’heures de physique sont prévues par semaine, dont combien de TP ?",
+    "r3_question": "En première année PC, combien d’heures de physique sont prévues par semaine, dont combien de TP ?",
+    "human_confirmation_pending": true
+  },
+  {
+    "qid": "CAND-EN-020",
+    "changed_fields": [],
+    "web_context_confirmed": true,
+    "r2_question": "In first-year PC, how many weekly physics hours are listed, including how many practical-work hours?",
+    "r3_question": "In first-year PC, how many weekly physics hours are listed, including how many practical-work hours?",
+    "human_confirmation_pending": true
+  },
+  {
+    "qid": "CAND-AR-020",
+    "changed_fields": [],
+    "web_context_confirmed": true,
+    "r2_question": "في السنة الأولى PC، كم ساعة فيزياء أسبوعيًا يذكر الجدول، وكم منها للأعمال التطبيقية؟",
+    "r3_question": "في السنة الأولى PC، كم ساعة فيزياء أسبوعيًا يذكر الجدول، وكم منها للأعمال التطبيقية؟",
+    "human_confirmation_pending": true
+  }
+]

@@ -29,19 +29,42 @@ question → détection de langue → recherche dense (+ BM25) → reranking →
 | `notebooks/` | Explorations ; ne pas y mettre de code utilisé par le pipeline | Tous |
 | `docs/decisions/` | Décisions d'architecture | Tous |
 
-## Démarrage
+## Installation de zéro
+
+Prérequis : Git ; **Python 3.11** (celui de la CI et de Docker) ; Docker avec Compose (base PostgreSQL, mode
+conteneurs) ; **Node ≥ 22.12**, seulement pour construire ou modifier l'interface React. Le mode mock ne demande ni
+GPU ni modèle.
 
 ```bash
 git clone <url-du-repo>
 cd student-life-assistant
 python -m venv .venv && source .venv/bin/activate   # Windows : .venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env
-docker compose up -d db          # PostgreSQL + pgvector
-pytest
+pip install -r requirements.txt                     # socle, mocks et tests (comme la CI)
+cp .env.example .env                                # Windows : copy .env.example .env
+docker compose up -d db                             # PostgreSQL + pgvector (feedback, RETRIEVER=pgvector)
+pytest                                              # les tests pgvector sont ignorés sans DATABASE_URL
+uvicorn src.api.main:app --env-file .env            # API en mode mock : http://127.0.0.1:8000
 ```
 
-Lancer l'API : `uvicorn src.api.main:app --env-file .env` (copier `.env.example` en `.env`).
+Contrôle : `/health` répond `{"status":"ok"}` tout de suite ; `/ready` répond 200 quand le pipeline est prêt (503
+avant). L'interface est décrite plus bas (« Interface React »).
+
+## Modes de fonctionnement
+
+| Mode | Contenu | Réglages (`.env`) | Installation | Lancement |
+|---|---|---|---|---|
+| **Mock** (défaut) | Rien à télécharger : passages et réponse simulés (source `doc-demo`). Sert aux tests, à la CI et à l'interface. | `RETRIEVER=mock` `RERANKER=mock` `GENERATOR=mock` | `requirements.txt` | `uvicorn src.api.main:app --env-file .env` ou `docker compose up --build` |
+| **CPU réel** | Vraie recherche (bge-m3) et vrai reranker sur le corpus ; réponse sans LLM (`GENERATOR=fake`, construite à partir des passages). Premier démarrage long : modèles téléchargés, index construit dans `INDEX_DIR`. | `RETRIEVER=dense` `RERANKER=cross` `GENERATOR=fake` | `pip install -r requirements-ml.txt` | comme le mock, ou `ML=1 docker compose up --build` |
+| **GPU** | Pipeline complet : Qwen2.5-7B en 4 bits et adaptateur QLoRA de M3. Configuration de référence : `.env.demo-gpu`. | `GENERATOR=hf` `LLM_QUANT=4bit` `LLM_ADAPTER=…`, en plus des réglages du mode CPU réel | `requirements-ml.txt`, pilote NVIDIA | `uvicorn src.api.main:app --env-file .env.demo-gpu` ou `docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build` |
+| **Kaggle** | Démo publique sur 2×T4, par un tunnel temporaire. | `.env.demo-gpu` et `DEMO_MODE=1`, posés par le notebook | automatique | `notebooks/demo_kaggle.ipynb` (section « Démo Kaggle ») |
+
+`requirements-ml.txt` n'est pas encore figé : son en-tête donne les versions relevées sur Kaggle (liste incomplète).
+Un LLM de 7 milliards de paramètres est trop lent sur CPU : sans GPU, garder `fake` ou `mock`.
+
+## Lancer l'API et l'interface
+
+Lancer l'API : `uvicorn src.api.main:app --env-file .env` (copier `.env.example` en `.env`) ; modes et réglages
+dans le tableau ci-dessus.
 
 `/health` répond dès le démarrage ; `/ready` renvoie 503 tant que le pipeline n'est pas chargé et préchauffé.
 
@@ -102,6 +125,51 @@ dossier servi. `DEMO_MODE=1` retire `/docs`, `/redoc` et `/openapi.json` (démo 
 pip install -r requirements-app.txt
 python -m src.app.main      # http://127.0.0.1:7860 ; API_URL (défaut http://127.0.0.1:8000) : adresse de l'API
 ```
+
+## Variables d'environnement
+
+Modèle commenté : [`.env.example`](.env.example). Le code ne charge pas `.env` : hors Docker, utiliser
+`uvicorn … --env-file .env`, ou exporter les variables dans le shell (scripts, interface Gradio).
+
+**Pipeline**
+
+| Variable | Rôle | Défaut |
+|---|---|---|
+| `RETRIEVER` | `mock`, `dense` (numpy) ou `pgvector` | `mock` |
+| `RERANKER` | `mock` ou `cross` (cross-encoder de M2) | `mock` |
+| `GENERATOR` | `mock`, `fake` (sans LLM) ou `hf` (LLM local) | `mock` |
+| `CORPUS_DIR`, `CORPUS_SNAPSHOT` | corpus de M4 et snapshot (`review` : 20 sources ; `core` : DOC002 et DOC003) | `data`, `review` |
+| `EMBEDDING_MODEL`, `EMBEDDING_MODEL_PATH`, `INDEX_DIR` | modèle d'embeddings, son chemin local, dossier de l'index | `bge-m3`, vide, `data/index/bge-m3-review` |
+| `K_RETRIEVE` | passages envoyés au reranker | 6 avec `cross`, 20 sinon |
+| `RERANK_THRESHOLD` | seuil de refus unique ; vide : seuils par langue | vide |
+| `RERANK_THRESHOLD_FR`, `_EN`, `_AR` | seuil par langue | FR 0,564 ; EN 0,0663 ; AR 0,0012 (0,0147 si l'arabe est traduit) |
+| `RERANK_TRANSLATE_LANGS`, `RERANKER_MODEL` | langues traduites en français avant le reranker ; modèle du reranker | `en`, vide |
+| `LLM_MODEL`, `LLM_QUANT`, `LLM_ADAPTER` | LLM, quantification, adaptateur QLoRA (vide : modèle de base) | `Qwen/Qwen2.5-7B-Instruct`, `4bit`, vide |
+| `LLM_MAX_TIME` | durée maximale de génération en secondes ; une sortie coupée passe par le repli | 20 (15 dans `.env.demo-gpu`) |
+| `HF_TOKEN` | jeton Hugging Face, seulement pour un modèle ou un adaptateur privé | vide |
+| `PGVECTOR_ACCEPTED_STATUSES` | statuts de source acceptés avec `RETRIEVER=pgvector` (`validated`), séparés par une barre verticale | vide : aucun filtre |
+
+**API**
+
+| Variable | Rôle | Défaut |
+|---|---|---|
+| `API_TIMEOUT_S` | délai maximal d'une question, attente comprise (504 au-delà) | 60 |
+| `API_DEBUG_TIMINGS` | `1` : durées par étage dans l'en-tête `Server-Timing` (mesure de latence) | vide |
+| `DATABASE_URL` | PostgreSQL pour le feedback et `RETRIEVER=pgvector` ; absente : `/api/feedback` répond 503 | vide |
+| `DOCUMENTS_PUBLIC_ONLY` | `1` : `/api/documents` ne sert que les sources publiques. Jamais `0` derrière un tunnel public | `1` |
+| `DEMO_MODE` | `1` : ni `/docs`, ni `/redoc`, ni `/openapi.json` | vide |
+| `FRONTEND_DIST` | dossier de l'interface React servie sur `/` | `frontend/dist` |
+
+**Interface Gradio et Docker**
+
+| Variable | Rôle | Défaut |
+|---|---|---|
+| `API_URL`, `API_PUBLIC_URL` | adresse de l'API pour Gradio et pour le proxy de Vite en développement ; adresse vue par le navigateur pour les liens de Gradio | `http://127.0.0.1:8000`, `API_URL` |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | base de Docker Compose | `assistant`, `change-me`, `assistant` |
+| `API_PORT`, `APP_PORT`, `DB_PORT` | ports publiés : API et interface React, Gradio, base | 8000, 7860, 5432 |
+| `ML`, `API_START_PERIOD` | `1` : image avec torch ; délai laissé à l'API pour charger ses modèles | `0`, `10m` |
+
+`DEMO_MODE` et `FRONTEND_DIST` ne figurent pas encore dans `.env.example`.
 
 ## Docker Compose
 
@@ -179,11 +247,12 @@ tunnel public** vers le port 8000 : cloudflared sans compte, avec ngrok puis un 
   la question sans réponse), puis `python -m scripts.measure_latency --config kaggle-2xT4` avec le CSV et le
   Markdown à télécharger. L'API démarre avec `API_DEBUG_TIMINGS=1` (l'en-tête reste sur la machine) : pas de
   redémarrage pour mesurer, mais la démo est ralentie pendant la mesure. Le notebook écrit aussi un `pip freeze`
-  filtré, pour figer les versions de `requirements-ml.txt`. Essai local sans GPU :
+  filtré (section 6) : à relever après une exécution complète pour figer `requirements-ml.txt`, pas encore figé. Essai local sans GPU :
   `uvicorn src.api.main:app --env-file .env.demo-cpu`, avec `RETRIEVER=mock RERANKER=mock` dans le shell pour se
   passer des modèles.
 - **Limites** : l'URL est temporaire (elle change à chaque lancement et disparaît à l'arrêt de la session, qui a une
-  durée et un quota limités) ; l'arabe est peu calibré (seuil de refus très bas, pas de traduction AR → FR) ;
+  durée et un quota limités) ; l'arabe est peu calibré (seuil de refus très bas, pas de traduction AR → FR par défaut : `RERANK_TRANSLATE_LANGS=en,ar`
+  existe mais n'a pas été mesuré de bout en bout sur Kaggle) ;
   `DOCUMENTS_PUBLIC_ONLY=1` : 14 des 20 sources du snapshot `review` sont servies, les 6 autres sont citées sans
   lien ; sans PostgreSQL (`DATABASE_URL` absente), `/api/feedback` répond 503 et les 👍/👎 ne sont pas enregistrés.
 
@@ -204,7 +273,11 @@ La recherche est exacte, sans index approximatif : avec 115 passages le top-5 es
    `CORPUS_SNAPSHOT` différents de l'import ne donnent qu'un avertissement.
 
 `PGVECTOR_ACCEPTED_STATUSES` (valeurs de `source_status` séparées par `|`, égalité exacte) restreint la recherche ;
-vide par défaut : aucun filtre, tant que M4 n'a pas fixé le vocabulaire de `verification_status`.
+vide par défaut : aucun filtre. `source_status` reprend le champ `status` du manifest (`validated`, ou `draft` : seule
+la source FORM001 l'est aujourd'hui) : `PGVECTOR_ACCEPTED_STATUSES=validated` écarte les sources non validées.
+Le filtre ne vaut qu'avec `RETRIEVER=pgvector` (la recherche dense choisit ses sources par `CORPUS_SNAPSHOT`) et
+`validated` n'autorise pas la diffusion publique : des sources `validated` sont « fournies pour le projet local »
+(voir `DOCUMENTS_PUBLIC_ONLY`).
 
 ## Mesure de la latence
 
@@ -219,6 +292,33 @@ python -m scripts.measure_latency --config kaggle-t4 --api-url http://127.0.0.1:
 Sorties dans `docs/results/latency/<date>_<config>.csv` (une ligne par question, sans texte) et `.md` (p50, p95 et max
 par langue, refus séparés des réponses générées, erreurs, timeouts, leviers pour passer sous 8 s). `--repeat 3` rend le
 p95 plus fiable ; `--hardware`, `--timeout`, `--target`, `--dev` et `--calibration` ajustent la mesure.
+
+## Dépannage
+
+| Symptôme | Cause probable | Remède |
+|---|---|---|
+| `/ready` répond 503, l'interface dit « L'assistant démarre » | Modèles en cours de chargement (téléchargement au premier démarrage, préchauffage fr/en/ar) | Attendre ; suivre le journal (lignes `warmup`). Docker : `API_START_PERIOD`. Avec `pgvector` : si ça dure, `EMBEDDING_MODEL` ou la dimension diffèrent de l'import (message dans le journal). |
+| Réponse « La réponse prend trop de temps » (504) | Génération lente ou file d'attente (une question à la fois) | `API_TIMEOUT_S` (60 s), `LLM_MAX_TIME`. Sur T4, compter environ 10 s par réponse. |
+| Message « Question trop longue » (422) | Plus de 1000 caractères | Raccourcir la question. |
+| 👍/👎 sans message de remerciement | `/api/feedback` répond 503 : `DATABASE_URL` absente ou base arrêtée (cas de Kaggle) | `docker compose up -d db` et `DATABASE_URL` dans `.env`. Le silence est voulu : l'interface n'affiche rien si l'envoi échoue. |
+| Source citée sans lien | Source non publique (`access_scope` autre que `public_site`, avec `DOCUMENTS_PUBLIC_ONLY=1`) ou `CORPUS_DIR` absent | Normal pour 6 des 20 sources du snapshot `review`. Vérifier `GET /api/documents` (liste des `doc_id` servis). |
+| Les variables de `.env` n'ont aucun effet | Le code ne charge pas `.env` | `uvicorn … --env-file .env` ; exporter les variables pour les scripts et pour Gradio. |
+| `ModuleNotFoundError: No module named 'src'` | Commande lancée hors de la racine du dépôt | Se placer à la racine et utiliser `python -m scripts.<nom>`. |
+| `/` répond 404, l'API répond mais pas d'interface | `frontend/dist` absent : l'API tourne seule | `cd frontend && npm ci && npm run build`, ou utiliser Vite sur le port 5173. |
+| Erreur de version Node au build | Vite 8 demande Node ≥ 22.12 | `node --version` ; installer Node 22. Docker n'a pas ce souci. |
+| Port 8000 ou 5173 déjà pris | Autre processus | `uvicorn … --port 8765` puis `API_URL=http://127.0.0.1:8765 npm run dev` ; Docker : `API_PORT`. |
+| Windows : « Unlink failed » en changeant de branche | Vite (ou un terminal, un éditeur) garde `frontend/node_modules` ou `frontend/dist` ouverts | **Arrêter Vite** et fermer les programmes qui ouvrent `frontend/`, puis `git switch`. `node_modules` et `dist` sont ignorés par Git : on peut les supprimer et refaire `npm ci`. |
+| Mode mock : texte `[p1]` visible, source `doc-demo` | Le générateur simulé ne renumérote pas les marqueurs | Normal ; le vrai générateur donne `[1]`, `[2]`, cliquables. |
+| `pytest` : tests ignorés (`skipped`) | Les tests `pgvector` demandent `DATABASE_URL` | `docker compose up -d db`, puis définir `DATABASE_URL` dans le shell. |
+| Docker GPU : échec au chargement de CUDA | Pilote NVIDIA trop ancien pour l'index `cu132` | Changer `TORCH_INDEX_URL` (voir `docker-compose.gpu.yml`). |
+| Kaggle : cloudflared répond 429 | Limite des tunnels rapides (IP Kaggle partagées) | Rejouer la cellule du tunnel plus tard, ou ajouter le secret `NGROK_AUTHTOKEN` (`TUNNEL = "ngrok"`). |
+| Kaggle : l'interface React n'est pas construite | `BRANCH` ne contient pas `frontend/` | Choisir une branche qui le contient (voir « Démo Kaggle »). |
+
+## Soutenance et bilan
+
+- [`docs/demo.md`](docs/demo.md) : scénario de démonstration de 5 minutes (français, anglais, arabe).
+- [`docs/integration_bilan.md`](docs/integration_bilan.md) : exigences F01 à F09, résultats mesurés, limites, décisions.
+- [`docs/results/latency/`](docs/results/latency/) : mesure de latence sur Kaggle 2×T4 (CSV et rapport).
 
 ## Règles de travail
 

@@ -1,0 +1,28 @@
+{
+  "page_url": "https://www.esprim.tn/formation/cycle-preparatoire",
+  "component_url": "https://www.esprim.tn/static/js/13.d156c09d.chunk.js",
+  "checked_on": "2026-12-08",
+  "method": "official published React component; module-to-image and section/year references",
+  "mappings": [
+    {
+      "doc_id": "IMG004",
+      "image": "physique2.06273440.png",
+      "section": "MP",
+      "year": 2,
+      "module": 154,
+      "variable": "N.a",
+      "context_excerpt": "FILI\\xc8RE : MATH\\xc9MATIQUES PHYSIQUE (MP)\"),r.a.createElement(\"div\",{className:\"services-box-desc\"},r.a.createElement(\"p\",null)))))),r.a.createElement(i.a,{style:{marginBottom:\"60px\"}},r.a.createElement(m.a,{md:12,xs:12},r.a.createElement(\"div\",{style:{display:\"flow-root\"}},r.a.createElement(\"h3\",{className:\"text-esprit\"},\"1\\xe8re ann\\xe9e \"),r.a.createElement(s.a,null)),r.a.createElement(\"br\",null)),r.a.createElement(m.a,{md:12,xs:12},r.a.createElement(\"div\",{className:\"work-details\"},r.a.createElement(\"figure\",null,r.a.createElement(\"img\",{src:b.a,alt:\"tableau mati\\xe9re\",className:\"img-fluid\"})))),r.a.createElement(m.a,{md:12,xs:12},r.a.createElement(\"div\",{style:{display:\"flow-root\"}},r.a.createElement(\"h3\",{className:\"text-esprit\"},\"2\\xe8me ann\\xe9e\"),r.a.createElement(s.a,null)),r.a.createElement(\"br\",null)),r.a.createElement(m.a,{md:12,xs:12},r.a.createElement(\"div\",{className:\"work-details\"},r.a.createElement(\"figure\",null,r.a.createElement(\"img\",{src:N.a,alt:\"tableau mati\\xe9re\",className:\"img-fluid\"}))))),r.a.createElement(i.a,{style:{marginBottom:\"60px\"}},r.a.createElement(m.a,null,r.a.createElement(\"div\",{className:\"services-box\"},r.a.createElement(\"div\",{className:\"services-box-icon\"},r.a.createElement(\"div\",{className:\"services-box-icon-inner\"},r.a.createElement(\"i\",{className:\"services-box-fonticon icofont-flash\"}))),r.a.createElement(\"div\",{className:\"services-box-content\"},r.a.createElement(\"h4\",{className:\"services-box-title\"},\""
+    },
+    {
+      "doc_id": "IMG005",
+      "image": "chimie1.58cefff8.png",
+      "section": "PC",
+      "year": 1,
+      "module": 155,
+      "variable": "h.a",
+      "context_excerpt": "FILI\\xc8RE : PHYSIQUE CHIMIE (PC)\"),r.a.createElement(\"div\",{className:\"services-box-desc\"},r.a.createElement(\"p\",null)))))),r.a.createElement(i.a,{style:{marginBottom:\"60px\"}},r.a.createElement(m.a,{md:12,xs:12},r.a.createElement(\"div\",{style:{display:\"flow-root\"}},r.a.createElement(\"h3\",{className:\"text-esprit\"},\"1\\xe8re ann\\xe9e \"),r.a.createElement(s.a,null)),r.a.createElement(\"br\",null)),r.a.createElement(m.a,{md:12,xs:12},r.a.createElement(\"div\",{className:\"work-details\"},r.a.createElement(\"figure\",null,r.a.createElement(\"img\",{src:h.a,alt:\"tableau mati\\xe9re\",className:\"img-fluid\"})))),r.a.createElement(m.a,{md:12,xs:12},r.a.createElement(\"div\",{style:{display:\"flow-root\"}},r.a.createElement(\"h3\",{className:\"text-esprit\"},\"2\\xe8me ann\\xe9e\"),r.a.createElement(s.a,null)),r.a.createElement(\"br\",null)),r.a.createElement(m.a,{md:12,xs:12},r.a.createElement(\"div\",{className:\"work-details\"},r.a.createElement(\"figure\",null,r.a.createElement(\"img\",{src:I.a,alt:\"tableau mati\\xe9re\",className:\"img-fluid\"}))))),r.a.createElement(i.a,{style:{marginBottom:\"60px\"}},r.a.createElement(m.a,null,r.a.createElement(\"div\",{className:\"services-box\"},r.a.createElement(\"div\",{className:\"services-box-icon\"},r.a.createElement(\"div\",{className:\"services-box-icon-inner\"},r.a.createElement(\"i\",{className:\"services-box-fonticon icofont-flash\"}))),r.a.createElement(\"div\",{className:\"services-box-content\"},r.a.createElement(\"h4\",{className:\"services-box-title\"},\"R\\xc9GIME DES EXAMENS\"),r.a.createElement(\"div\",{className:\"services-box-desc\"},r.a.createElement(\"p\",null,\"Le degr\\xe9 d\\u2019assimilation des diff\\xe9rentes notions abord\\xe9es est contr\\xf4l\\xe9 \\xe0 chaque semestre de fa\\xe7on r\\xe9guli\\xe8re et continue. Pour chacune des mati\\xe8res enseign\\xe9es, il est organis\\xe9 au moins un test de contr\\xf4le, un devoir surveill\\xe9,  et un examen final pour chaque semestre. De m\\xeame, les enseignements pratiques sont \\xe9valu\\xe9s sur la base d\\u2019un contr\\xf4le continu. Le calendrier de contr\\xf4le des connaissances est fix\\xe9 par l\\u2019administration au d\\xe9but de chaque ann\\xe9e. A la fin de chaque semestre, la moyenne des notes de l\\u2019\\xe9tudiant pour les mati\\xe8res ense"
+    }
+  ],
+  "limitation": "Context corroboration only; corpus snapshot and indexed texts are unchanged.",
+  "saved_component_sha256": "ce42a8a0d9922860d08a0ff92c6ad79a3a20990c20c3970d1174fe4fb1600863"
+}

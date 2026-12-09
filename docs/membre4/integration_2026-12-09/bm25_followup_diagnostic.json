@@ -1,0 +1,2042 @@
+{
+  "kind": "provisional_conversational_DEV_diagnostic",
+  "reports": {
+    "raw": {
+      "all": {
+        "kind": "provisional_development_diagnostic",
+        "corpus_id": "ESPRIM-core-6470bd3da9b7a6a6",
+        "splits": [
+          "dev_followup"
+        ],
+        "unapproved_qids": [
+          "FOLLOWUP-FR-001",
+          "FOLLOWUP-EN-001",
+          "FOLLOWUP-AR-001",
+          "FOLLOWUP-FR-002",
+          "FOLLOWUP-EN-002",
+          "FOLLOWUP-AR-002",
+          "FOLLOWUP-FR-003",
+          "FOLLOWUP-EN-003",
+          "FOLLOWUP-AR-003",
+          "FOLLOWUP-FR-004",
+          "FOLLOWUP-EN-004",
+          "FOLLOWUP-AR-004",
+          "FOLLOWUP-FR-005",
+          "FOLLOWUP-EN-005",
+          "FOLLOWUP-AR-005",
+          "FOLLOWUP-FR-006",
+          "FOLLOWUP-EN-006",
+          "FOLLOWUP-AR-006"
+        ],
+        "metrics": {
+          "all": {
+            "n": 18,
+            "n_answerable": 15,
+            "retrieval": {
+              "recall@1": 0.3333333333333333,
+              "recall@3": 0.8666666666666667,
+              "recall@5": 1.0,
+              "hit@1": 0.3333333333333333,
+              "hit@3": 0.8666666666666667,
+              "hit@5": 1.0,
+              "mrr@10": 0.5777777777777777,
+              "ndcg@5": 0.6836094917907439
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          },
+          "fr": {
+            "n": 6,
+            "n_answerable": 5,
+            "retrieval": {
+              "recall@1": 0.6,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.6,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.7333333333333333,
+              "ndcg@5": 0.8
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          },
+          "en": {
+            "n": 6,
+            "n_answerable": 5,
+            "retrieval": {
+              "recall@1": 0.4,
+              "recall@3": 0.8,
+              "recall@5": 1.0,
+              "hit@1": 0.4,
+              "hit@3": 0.8,
+              "hit@5": 1.0,
+              "mrr@10": 0.6166666666666667,
+              "ndcg@5": 0.7123212623289701
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          },
+          "ar": {
+            "n": 6,
+            "n_answerable": 5,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 0.8,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 0.8,
+              "hit@5": 1.0,
+              "mrr@10": 0.3833333333333333,
+              "ndcg@5": 0.5385072130432617
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          }
+        },
+        "limitations": [
+          "Citation metric measures matching gold pages, not semantic support of every claim.",
+          "No faithfulness score without separate claim-level judge outputs and human audit.",
+          "XLSX sheet ordinals are not original PDF pages; use source_locator when displaying citations."
+        ],
+        "per_question": [
+          {
+            "qid": "FOLLOWUP-FR-001",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@5": 0.5
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-001",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@5": 0.6309297535714575
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-001",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@5": 0.6309297535714575
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-FR-002",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 1.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@5": 1.0
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-002",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@5": 0.5
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-002",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@5": 0.5
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-FR-003",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 1.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@5": 1.0
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-003",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 0.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 0.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.25,
+              "ndcg@5": 0.43067655807339306
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-003",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 0.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 0.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.25,
+              "ndcg@5": 0.43067655807339306
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-FR-004",
+            "answerable": false,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": null,
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-004",
+            "answerable": false,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": null,
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-004",
+            "answerable": false,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": null,
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-FR-005",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@5": 0.5
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-005",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 1.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@5": 1.0
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-005",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@5": 0.6309297535714575
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-FR-006",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 1.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@5": 1.0
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-006",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 1.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@5": 1.0
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-006",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@5": 0.5
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          }
+        ]
+      },
+      "followups": {
+        "kind": "provisional_development_diagnostic",
+        "corpus_id": "ESPRIM-core-6470bd3da9b7a6a6",
+        "splits": [
+          "dev_followup"
+        ],
+        "unapproved_qids": [
+          "FOLLOWUP-FR-001",
+          "FOLLOWUP-EN-001",
+          "FOLLOWUP-AR-001",
+          "FOLLOWUP-FR-002",
+          "FOLLOWUP-EN-002",
+          "FOLLOWUP-AR-002",
+          "FOLLOWUP-FR-003",
+          "FOLLOWUP-EN-003",
+          "FOLLOWUP-AR-003",
+          "FOLLOWUP-FR-004",
+          "FOLLOWUP-EN-004",
+          "FOLLOWUP-AR-004"
+        ],
+        "metrics": {
+          "all": {
+            "n": 12,
+            "n_answerable": 9,
+            "retrieval": {
+              "recall@1": 0.2222222222222222,
+              "recall@3": 0.7777777777777778,
+              "recall@5": 1.0,
+              "hit@1": 0.2222222222222222,
+              "hit@3": 0.7777777777777778,
+              "hit@5": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@5": 0.6248014025877445
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          },
+          "fr": {
+            "n": 4,
+            "n_answerable": 3,
+            "retrieval": {
+              "recall@1": 0.6666666666666666,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.6666666666666666,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.7777777777777778,
+              "ndcg@5": 0.8333333333333334
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          },
+          "en": {
+            "n": 4,
+            "n_answerable": 3,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 0.6666666666666666,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 0.6666666666666666,
+              "hit@5": 1.0,
+              "mrr@10": 0.3611111111111111,
+              "ndcg@5": 0.5205354372149502
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          },
+          "ar": {
+            "n": 4,
+            "n_answerable": 3,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 0.6666666666666666,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 0.6666666666666666,
+              "hit@5": 1.0,
+              "mrr@10": 0.3611111111111111,
+              "ndcg@5": 0.5205354372149502
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          }
+        },
+        "limitations": [
+          "Citation metric measures matching gold pages, not semantic support of every claim.",
+          "No faithfulness score without separate claim-level judge outputs and human audit.",
+          "XLSX sheet ordinals are not original PDF pages; use source_locator when displaying citations."
+        ],
+        "per_question": [
+          {
+            "qid": "FOLLOWUP-FR-001",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@5": 0.5
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-001",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@5": 0.6309297535714575
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-001",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@5": 0.6309297535714575
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-FR-002",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 1.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@5": 1.0
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-002",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@5": 0.5
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-002",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@5": 0.5
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-FR-003",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 1.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@5": 1.0
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-003",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 0.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 0.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.25,
+              "ndcg@5": 0.43067655807339306
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-003",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 0.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 0.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.25,
+              "ndcg@5": 0.43067655807339306
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-FR-004",
+            "answerable": false,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": null,
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-004",
+            "answerable": false,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": null,
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-004",
+            "answerable": false,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": null,
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          }
+        ]
+      },
+      "independent_controls": {
+        "kind": "provisional_development_diagnostic",
+        "corpus_id": "ESPRIM-core-6470bd3da9b7a6a6",
+        "splits": [
+          "dev_followup"
+        ],
+        "unapproved_qids": [
+          "FOLLOWUP-FR-005",
+          "FOLLOWUP-EN-005",
+          "FOLLOWUP-AR-005",
+          "FOLLOWUP-FR-006",
+          "FOLLOWUP-EN-006",
+          "FOLLOWUP-AR-006"
+        ],
+        "metrics": {
+          "all": {
+            "n": 6,
+            "n_answerable": 6,
+            "retrieval": {
+              "recall@1": 0.5,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.5,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.6944444444444444,
+              "ndcg@5": 0.7718216255952429
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          },
+          "fr": {
+            "n": 2,
+            "n_answerable": 2,
+            "retrieval": {
+              "recall@1": 0.5,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.5,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.6666666666666666,
+              "ndcg@5": 0.75
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          },
+          "en": {
+            "n": 2,
+            "n_answerable": 2,
+            "retrieval": {
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 1.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@5": 1.0
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          },
+          "ar": {
+            "n": 2,
+            "n_answerable": 2,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.41666666666666663,
+              "ndcg@5": 0.5654648767857288
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          }
+        },
+        "limitations": [
+          "Citation metric measures matching gold pages, not semantic support of every claim.",
+          "No faithfulness score without separate claim-level judge outputs and human audit.",
+          "XLSX sheet ordinals are not original PDF pages; use source_locator when displaying citations."
+        ],
+        "per_question": [
+          {
+            "qid": "FOLLOWUP-FR-005",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@5": 0.5
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-005",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 1.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@5": 1.0
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-005",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@5": 0.6309297535714575
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-FR-006",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 1.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@5": 1.0
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-006",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 1.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@5": 1.0
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-006",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@5": 0.5
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          }
+        ]
+      }
+    },
+    "rewritten": {
+      "all": {
+        "kind": "provisional_development_diagnostic",
+        "corpus_id": "ESPRIM-core-6470bd3da9b7a6a6",
+        "splits": [
+          "dev_followup"
+        ],
+        "unapproved_qids": [
+          "FOLLOWUP-FR-001",
+          "FOLLOWUP-EN-001",
+          "FOLLOWUP-AR-001",
+          "FOLLOWUP-FR-002",
+          "FOLLOWUP-EN-002",
+          "FOLLOWUP-AR-002",
+          "FOLLOWUP-FR-003",
+          "FOLLOWUP-EN-003",
+          "FOLLOWUP-AR-003",
+          "FOLLOWUP-FR-004",
+          "FOLLOWUP-EN-004",
+          "FOLLOWUP-AR-004",
+          "FOLLOWUP-FR-005",
+          "FOLLOWUP-EN-005",
+          "FOLLOWUP-AR-005",
+          "FOLLOWUP-FR-006",
+          "FOLLOWUP-EN-006",
+          "FOLLOWUP-AR-006"
+        ],
+        "metrics": {
+          "all": {
+            "n": 18,
+            "n_answerable": 15,
+            "retrieval": {
+              "recall@1": 0.26666666666666666,
+              "recall@3": 0.8666666666666667,
+              "recall@5": 1.0,
+              "hit@1": 0.26666666666666666,
+              "hit@3": 0.8666666666666667,
+              "hit@5": 1.0,
+              "mrr@10": 0.5444444444444444,
+              "ndcg@5": 0.6590048086955077
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          },
+          "fr": {
+            "n": 6,
+            "n_answerable": 5,
+            "retrieval": {
+              "recall@1": 0.4,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.4,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.6333333333333333,
+              "ndcg@5": 0.7261859507142915
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          },
+          "en": {
+            "n": 6,
+            "n_answerable": 5,
+            "retrieval": {
+              "recall@1": 0.4,
+              "recall@3": 0.8,
+              "recall@5": 1.0,
+              "hit@1": 0.4,
+              "hit@3": 0.8,
+              "hit@5": 1.0,
+              "mrr@10": 0.6166666666666667,
+              "ndcg@5": 0.7123212623289701
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          },
+          "ar": {
+            "n": 6,
+            "n_answerable": 5,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 0.8,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 0.8,
+              "hit@5": 1.0,
+              "mrr@10": 0.3833333333333333,
+              "ndcg@5": 0.5385072130432617
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          }
+        },
+        "limitations": [
+          "Citation metric measures matching gold pages, not semantic support of every claim.",
+          "No faithfulness score without separate claim-level judge outputs and human audit.",
+          "XLSX sheet ordinals are not original PDF pages; use source_locator when displaying citations."
+        ],
+        "per_question": [
+          {
+            "qid": "FOLLOWUP-FR-001",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@5": 0.5
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-001",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@5": 0.6309297535714575
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-001",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@5": 0.6309297535714575
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-FR-002",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 1.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@5": 1.0
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-002",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@5": 0.5
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-002",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@5": 0.5
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-FR-003",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@5": 0.6309297535714575
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-003",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 0.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 0.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.25,
+              "ndcg@5": 0.43067655807339306
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-003",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 0.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 0.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.25,
+              "ndcg@5": 0.43067655807339306
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-FR-004",
+            "answerable": false,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": null,
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-004",
+            "answerable": false,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": null,
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-004",
+            "answerable": false,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": null,
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-FR-005",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@5": 0.5
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-005",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 1.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@5": 1.0
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-005",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@5": 0.6309297535714575
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-FR-006",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 1.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@5": 1.0
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-006",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 1.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@5": 1.0
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-006",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@5": 0.5
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          }
+        ]
+      },
+      "followups": {
+        "kind": "provisional_development_diagnostic",
+        "corpus_id": "ESPRIM-core-6470bd3da9b7a6a6",
+        "splits": [
+          "dev_followup"
+        ],
+        "unapproved_qids": [
+          "FOLLOWUP-FR-001",
+          "FOLLOWUP-EN-001",
+          "FOLLOWUP-AR-001",
+          "FOLLOWUP-FR-002",
+          "FOLLOWUP-EN-002",
+          "FOLLOWUP-AR-002",
+          "FOLLOWUP-FR-003",
+          "FOLLOWUP-EN-003",
+          "FOLLOWUP-AR-003",
+          "FOLLOWUP-FR-004",
+          "FOLLOWUP-EN-004",
+          "FOLLOWUP-AR-004"
+        ],
+        "metrics": {
+          "all": {
+            "n": 12,
+            "n_answerable": 9,
+            "retrieval": {
+              "recall@1": 0.1111111111111111,
+              "recall@3": 0.7777777777777778,
+              "recall@5": 1.0,
+              "hit@1": 0.1111111111111111,
+              "hit@3": 0.7777777777777778,
+              "hit@5": 1.0,
+              "mrr@10": 0.4444444444444444,
+              "ndcg@5": 0.5837935974290176
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          },
+          "fr": {
+            "n": 4,
+            "n_answerable": 3,
+            "retrieval": {
+              "recall@1": 0.3333333333333333,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.3333333333333333,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.6111111111111112,
+              "ndcg@5": 0.7103099178571525
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          },
+          "en": {
+            "n": 4,
+            "n_answerable": 3,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 0.6666666666666666,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 0.6666666666666666,
+              "hit@5": 1.0,
+              "mrr@10": 0.3611111111111111,
+              "ndcg@5": 0.5205354372149502
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          },
+          "ar": {
+            "n": 4,
+            "n_answerable": 3,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 0.6666666666666666,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 0.6666666666666666,
+              "hit@5": 1.0,
+              "mrr@10": 0.3611111111111111,
+              "ndcg@5": 0.5205354372149502
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          }
+        },
+        "limitations": [
+          "Citation metric measures matching gold pages, not semantic support of every claim.",
+          "No faithfulness score without separate claim-level judge outputs and human audit.",
+          "XLSX sheet ordinals are not original PDF pages; use source_locator when displaying citations."
+        ],
+        "per_question": [
+          {
+            "qid": "FOLLOWUP-FR-001",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@5": 0.5
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-001",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@5": 0.6309297535714575
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-001",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@5": 0.6309297535714575
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-FR-002",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 1.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@5": 1.0
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-002",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@5": 0.5
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-002",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@5": 0.5
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-FR-003",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@5": 0.6309297535714575
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-003",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 0.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 0.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.25,
+              "ndcg@5": 0.43067655807339306
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-003",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 0.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 0.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.25,
+              "ndcg@5": 0.43067655807339306
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-FR-004",
+            "answerable": false,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": null,
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-004",
+            "answerable": false,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": null,
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-004",
+            "answerable": false,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": null,
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          }
+        ]
+      },
+      "independent_controls": {
+        "kind": "provisional_development_diagnostic",
+        "corpus_id": "ESPRIM-core-6470bd3da9b7a6a6",
+        "splits": [
+          "dev_followup"
+        ],
+        "unapproved_qids": [
+          "FOLLOWUP-FR-005",
+          "FOLLOWUP-EN-005",
+          "FOLLOWUP-AR-005",
+          "FOLLOWUP-FR-006",
+          "FOLLOWUP-EN-006",
+          "FOLLOWUP-AR-006"
+        ],
+        "metrics": {
+          "all": {
+            "n": 6,
+            "n_answerable": 6,
+            "retrieval": {
+              "recall@1": 0.5,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.5,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.6944444444444444,
+              "ndcg@5": 0.7718216255952429
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          },
+          "fr": {
+            "n": 2,
+            "n_answerable": 2,
+            "retrieval": {
+              "recall@1": 0.5,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.5,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.6666666666666666,
+              "ndcg@5": 0.75
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          },
+          "en": {
+            "n": 2,
+            "n_answerable": 2,
+            "retrieval": {
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 1.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@5": 1.0
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          },
+          "ar": {
+            "n": 2,
+            "n_answerable": 2,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.41666666666666663,
+              "ndcg@5": 0.5654648767857288
+            },
+            "refusal": null,
+            "latency": {
+              "n": 0,
+              "mean_ms": null,
+              "p95_ms": null
+            },
+            "citation_gold_page_precision": null
+          }
+        },
+        "limitations": [
+          "Citation metric measures matching gold pages, not semantic support of every claim.",
+          "No faithfulness score without separate claim-level judge outputs and human audit.",
+          "XLSX sheet ordinals are not original PDF pages; use source_locator when displaying citations."
+        ],
+        "per_question": [
+          {
+            "qid": "FOLLOWUP-FR-005",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@5": 0.5
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-005",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 1.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@5": 1.0
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-005",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.5,
+              "ndcg@5": 0.6309297535714575
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-FR-006",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 1.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@5": 1.0
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-EN-006",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 1.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 1.0,
+              "ndcg@5": 1.0
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          },
+          {
+            "qid": "FOLLOWUP-AR-006",
+            "answerable": true,
+            "refused": null,
+            "latency_ms": null,
+            "retrieval": {
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "hit@1": 0.0,
+              "hit@3": 1.0,
+              "hit@5": 1.0,
+              "mrr@10": 0.3333333333333333,
+              "ndcg@5": 0.5
+            },
+            "citation_gold_hits": 0,
+            "citation_count": 0
+          }
+        ]
+      }
+    }
+  },
+  "query_audit": [
+    {
+      "qid": "FOLLOWUP-FR-001",
+      "case_kind": "followup",
+      "raw_query": "Et qui remplit mes informations ?",
+      "effective_query": "Et qui remplit mes informations ? — contexte : Quels documents faut-il transmettre à l'entreprise pour demander un stage d'été ?",
+      "changed": true,
+      "should_use_history": true
+    },
+    {
+      "qid": "FOLLOWUP-EN-001",
+      "case_kind": "followup",
+      "raw_query": "And who fills in my student details?",
+      "effective_query": "And who fills in my student details? — contexte : Which documents should I send to a company to request a summer internship?",
+      "changed": true,
+      "should_use_history": true
+    },
+    {
+      "qid": "FOLLOWUP-AR-001",
+      "case_kind": "followup",
+      "raw_query": "ماذا عن بيانات الطالب، من يملؤها؟",
+      "effective_query": "ماذا عن بيانات الطالب، من يملؤها؟ — contexte : ما الوثائق التي أرسلها إلى المؤسسة لطلب تربص صيفي؟",
+      "changed": true,
+      "should_use_history": true
+    },
+    {
+      "qid": "FOLLOWUP-FR-002",
+      "case_kind": "followup",
+      "raw_query": "Et après sa fin, que dois-je remettre ?",
+      "effective_query": "Et après sa fin, que dois-je remettre ? — contexte : Quand remettre la fiche d'affectation du stage d'été ?",
+      "changed": true,
+      "should_use_history": true
+    },
+    {
+      "qid": "FOLLOWUP-EN-002",
+      "case_kind": "followup",
+      "raw_query": "And after it ends, what should I submit?",
+      "effective_query": "And after it ends, what should I submit? — contexte : When should I give the summer-internship assignment letter to the company?",
+      "changed": true,
+      "should_use_history": true
+    },
+    {
+      "qid": "FOLLOWUP-AR-002",
+      "case_kind": "followup",
+      "raw_query": "ماذا عن نهايته، ما الوثائق التي أقدمها؟",
+      "effective_query": "ماذا عن نهايته، ما الوثائق التي أقدمها؟ — contexte : متى أسلم رسالة تعيين التربص الصيفي للمؤسسة؟",
+      "changed": true,
+      "should_use_history": true
+    },
+    {
+      "qid": "FOLLOWUP-FR-003",
+      "case_kind": "followup",
+      "raw_query": "Et pour le PFE ?",
+      "effective_query": "Et pour le PFE ? — contexte : Quels documents faut-il transmettre à l'entreprise pour demander un stage d'été ?",
+      "changed": true,
+      "should_use_history": true
+    },
+    {
+      "qid": "FOLLOWUP-EN-003",
+      "case_kind": "followup",
+      "raw_query": "What about a final-year project?",
+      "effective_query": "What about a final-year project? — contexte : Which documents should I send to a company to request a summer internship?",
+      "changed": true,
+      "should_use_history": true
+    },
+    {
+      "qid": "FOLLOWUP-AR-003",
+      "case_kind": "followup",
+      "raw_query": "ماذا عن مشروع ختم الدراسة؟",
+      "effective_query": "ماذا عن مشروع ختم الدراسة؟ — contexte : ما الوثائق التي أرسلها إلى المؤسسة لطلب تربص صيفي؟",
+      "changed": true,
+      "should_use_history": true
+    },
+    {
+      "qid": "FOLLOWUP-FR-004",
+      "case_kind": "followup",
+      "raw_query": "Et si je la perds, comment la remplacer ?",
+      "effective_query": "Et si je la perds, comment la remplacer ? — contexte : Combien de lettres d'affectation de PFE peut-on obtenir ?",
+      "changed": true,
+      "should_use_history": true
+    },
+    {
+      "qid": "FOLLOWUP-EN-004",
+      "case_kind": "followup",
+      "raw_query": "And if I lose it, how can I replace it?",
+      "effective_query": "And if I lose it, how can I replace it? — contexte : How many final-year-project assignment letters can I obtain?",
+      "changed": true,
+      "should_use_history": true
+    },
+    {
+      "qid": "FOLLOWUP-AR-004",
+      "case_kind": "followup",
+      "raw_query": "ماذا عن ضياعها، كيف أعوضها؟",
+      "effective_query": "ماذا عن ضياعها، كيف أعوضها؟ — contexte : كم رسالة تعيين لمشروع ختم الدراسة يمكنني الحصول عليها؟",
+      "changed": true,
+      "should_use_history": true
+    },
+    {
+      "qid": "FOLLOWUP-FR-005",
+      "case_kind": "independent_control",
+      "raw_query": "Qui remplit la partie Identification Étudiant de la fiche d'accord de stage d'été ?",
+      "effective_query": "Qui remplit la partie Identification Étudiant de la fiche d'accord de stage d'été ?",
+      "changed": false,
+      "should_use_history": false
+    },
+    {
+      "qid": "FOLLOWUP-EN-005",
+      "case_kind": "independent_control",
+      "raw_query": "Who fills in the student-identification section of the summer-internship agreement form?",
+      "effective_query": "Who fills in the student-identification section of the summer-internship agreement form?",
+      "changed": false,
+      "should_use_history": false
+    },
+    {
+      "qid": "FOLLOWUP-AR-005",
+      "case_kind": "independent_control",
+      "raw_query": "من يملأ قسم بيانات الطالب في استمارة الموافقة على التربص الصيفي؟",
+      "effective_query": "من يملأ قسم بيانات الطالب في استمارة الموافقة على التربص الصيفي؟",
+      "changed": false,
+      "should_use_history": false
+    },
+    {
+      "qid": "FOLLOWUP-FR-006",
+      "case_kind": "independent_control",
+      "raw_query": "Pour un stage d'été, quels documents remettre à l'administration après la fin du stage ?",
+      "effective_query": "Pour un stage d'été, quels documents remettre à l'administration après la fin du stage ? — contexte : Quels documents transmettre à l'entreprise pour demander un PFE ?",
+      "changed": true,
+      "should_use_history": false
+    },
+    {
+      "qid": "FOLLOWUP-EN-006",
+      "case_kind": "independent_control",
+      "raw_query": "For a summer internship, which documents should I submit to the administration after the internship ends?",
+      "effective_query": "For a summer internship, which documents should I submit to the administration after the internship ends?",
+      "changed": false,
+      "should_use_history": false
+    },
+    {
+      "qid": "FOLLOWUP-AR-006",
+      "case_kind": "independent_control",
+      "raw_query": "بالنسبة إلى نهاية التربص الصيفي، ما الوثائق التي أقدمها للإدارة؟",
+      "effective_query": "بالنسبة إلى نهاية التربص الصيفي، ما الوثائق التي أقدمها للإدارة؟ — contexte : ما الوثائق التي أرسلها إلى المؤسسة لطلب مشروع ختم الدراسة؟",
+      "changed": true,
+      "should_use_history": false
+    }
+  ],
+  "independent_queries_modified": 2,
+  "limitations": [
+    "Not final-test results; cases intentionally overlap existing core DEV intents.",
+    "Retrieval-only ablation: no response faithfulness or refusal quality is measured.",
+    "Three provisional refusals are excluded from positive retrieval metrics.",
+    "Paired languages represent six scenarios, not 18 independent intentions."
+  ],
+  "config": {
+    "model": "bm25",
+    "snapshot": "core",
+    "corpus_id": "ESPRIM-core-6470bd3da9b7a6a6",
+    "chunk_size": 300,
+    "overlap": 50,
+    "k": 20
+  }
+}
