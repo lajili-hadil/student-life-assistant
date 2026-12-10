@@ -199,9 +199,9 @@ def build(root=ROOT):
               for expected in [True, False] for refused in [True, False]}
     assert [actual[True, True], actual[False, True], actual[True, False], actual[False, False]] == [10, 1, 2, 17]
     write_json(folder / "BILAN_REVUE_IA.json", summary)
-    md = ["# Revue IA des 30 sorties — pas un audit humain terminé", "", "Les sorties originales restent inchangées. Les propositions de correction sont séparées et ne sont pas de nouveaux résultats du modèle.", ""]
+    md = ["# Rapport de vérification des 30 réponses", "", "Méthodologie : vérification assistée par IA ; confirmation humaine en attente. Les sorties originales restent inchangées. Les propositions de correction sont séparées et ne sont pas de nouveaux résultats du modèle.", ""]
     for r in reviewed:
-        md += [f"## {r['audit_id']} — {r['qid']}", "", "Réponse réelle : " + r["generated_answer"], "", "Avis IA : " + r["verdict"], "", "Erreurs : " + ", ".join(r["errors"]), ""]
+        md += [f"## {r['audit_id']} — {r['qid']}", "", "Réponse réelle : " + r["generated_answer"], "", "Résultat de vérification : " + r["verdict"], "", "Erreurs : " + ", ".join(r["errors"]), ""]
         for c in r["claims"]:
             md += [f"- Soutien={c['supported_by_cited_context']} : {c['claim']} — {c['reason']}"]
         if r["corrected_answer_proposal"]:

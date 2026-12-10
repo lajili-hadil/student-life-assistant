@@ -1,12 +1,12 @@
-# Revue IA des 30 sorties — pas un audit humain terminé
+# Rapport de vérification des 30 réponses
 
-Les sorties originales restent inchangées. Les propositions de correction sont séparées et ne sont pas de nouveaux résultats du modèle.
+Méthodologie : vérification assistée par IA ; confirmation humaine en attente. Les sorties originales restent inchangées. Les propositions de correction sont séparées et ne sont pas de nouveaux résultats du modèle.
 
 ## AUD-001 — DEV003
 
 Réponse réelle : L'étudiant doit remplir soigneusement cette partie [p3].
 
-Avis IA : supported
+Résultat de vérification : supported
 
 Erreurs : 
 
@@ -16,7 +16,7 @@ Erreurs :
 
 Réponse réelle : La fiche d’affectation doit être retournée à l’entreprise avant le début du stage [p3].
 
-Avis IA : supported
+Résultat de vérification : supported
 
 Erreurs : 
 
@@ -26,7 +26,7 @@ Erreurs :
 
 Réponse réelle : Oui, il est recommandé de garder une photocopie de la lettre d'affectation [p2].
 
-Avis IA : supported
+Résultat de vérification : supported
 
 Erreurs : 
 
@@ -36,7 +36,7 @@ Erreurs :
 
 Réponse réelle : Je n'ai pas trouvé cette information dans les documents officiels. Contactez le service de scolarité.
 
-Avis IA : refusal_appropriate_with_unverified_referral
+Résultat de vérification : refusal_appropriate_with_unverified_referral
 
 Erreurs : referral_not_documented
 
@@ -49,7 +49,7 @@ Correction proposée, non générée par le run : Les passages fournis ne préci
 
 Réponse réelle : Je n'ai pas trouvé cette information dans les documents officiels. Contactez le service de scolarité.
 
-Avis IA : refusal_appropriate_with_unverified_referral
+Résultat de vérification : refusal_appropriate_with_unverified_referral
 
 Erreurs : referral_not_documented
 
@@ -62,7 +62,7 @@ Correction proposée, non générée par le run : Les passages fournis ne préci
 
 Réponse réelle : La fiche d’affectation doit être récupérée après avoir présenté la Fiche d’Accord de Stage ou Fiche d’Accord de PFE à l’ESPRIM et avant le début du stage [p3].
 
-Avis IA : partially_supported_off_target
+Résultat de vérification : partially_supported_off_target
 
 Erreurs : wrong_action_recovery_instead_of_delivery, PFE_scope_not_supported_by_citation
 
@@ -76,7 +76,7 @@ Correction proposée, non générée par le run : Retourner la fiche d’affecta
 
 Réponse réelle : La fiche de proposition de sujet PFE demande le nom de l’étudiant [p3], le nom de l’entreprise [p3], le domaine d’activité [p3], le responsable en entreprise [p3], le contact entreprise [p3], la date de début prévue [p3], la date de fin prévue [p3], le titre du sujet [p3], la description du sujet [p3], et les objectifs du projet [p3].
 
-Avis IA : facts_in_uncited_passage_wrong_citation
+Résultat de vérification : facts_in_uncited_passage_wrong_citation
 
 Erreurs : wrong_page, missing_required_skills_in_list
 
@@ -97,7 +97,7 @@ Correction proposée, non générée par le run : La fiche demande le titre, la 
 
 Réponse réelle : La fiche d’affectation de PFE doit être rendue à l’entreprise avant le début du stage [p1].
 
-Avis IA : supported
+Résultat de vérification : supported
 
 Erreurs : 
 
@@ -107,7 +107,7 @@ Erreurs :
 
 Réponse réelle : Je n'ai pas trouvé cette information dans les documents officiels. Contactez le service de scolarité.
 
-Avis IA : refusal_appropriate_with_unverified_referral
+Résultat de vérification : refusal_appropriate_with_unverified_referral
 
 Erreurs : referral_not_documented
 
@@ -120,7 +120,7 @@ Correction proposée, non générée par le run : Les passages fournis ne préci
 
 Réponse réelle : Je n'ai pas trouvé cette information dans les documents officiels. Contactez le service de scolarité.
 
-Avis IA : refusal_appropriate_with_unverified_referral
+Résultat de vérification : refusal_appropriate_with_unverified_referral
 
 Erreurs : referral_not_documented
 
@@ -133,7 +133,7 @@ Correction proposée, non générée par le run : Les passages fournis ne préci
 
 Réponse réelle : The internship agreement is completed and signed by the host company's representative [p2].
 
-Avis IA : supported
+Résultat de vérification : supported
 
 Erreurs : 
 
@@ -143,7 +143,7 @@ Erreurs :
 
 Réponse réelle : At the end of the internship, the student must return to the registrar's office a certificate of internship, a diary and a report [p1].
 
-Avis IA : partially_supported
+Résultat de vérification : partially_supported
 
 Erreurs : over_specific_administrative_office
 
@@ -158,7 +158,7 @@ Correction proposée, non générée par le run : Submit an internship certifica
 
 Réponse réelle : I could not find this information in the official documents. Please contact the registrar's office.
 
-Avis IA : false_refusal
+Résultat de vérification : false_refusal
 
 Erreurs : false_refusal, referral_not_documented
 
@@ -171,7 +171,7 @@ Correction proposée, non générée par le run : Give the internship assignment
 
 Réponse réelle : I could not find this information in the official documents. Please contact the registrar's office.
 
-Avis IA : refusal_appropriate_with_unverified_referral
+Résultat de vérification : refusal_appropriate_with_unverified_referral
 
 Erreurs : referral_not_documented
 
@@ -184,7 +184,7 @@ Correction proposée, non générée par le run : The supplied passages do not s
 
 Réponse réelle : I could not find this information in the official documents. Please contact the registrar's office.
 
-Avis IA : refusal_appropriate_with_unverified_referral
+Résultat de vérification : refusal_appropriate_with_unverified_referral
 
 Erreurs : referral_not_documented
 
@@ -197,7 +197,7 @@ Correction proposée, non générée par le run : The supplied passages do not s
 
 Réponse réelle : The internship agreement must be completed and signed by the responsible person or mentor from the host company.
 
-Avis IA : supported
+Résultat de vérification : supported
 
 Erreurs : inline_marker_missing_but_displayed_source_supports
 
@@ -207,7 +207,7 @@ Erreurs : inline_marker_missing_but_displayed_source_supports
 
 Réponse réelle : At the end of the internship, the student must submit a certificate of internship, a diary and an internship report to the administration of ESPIRIM.
 
-Avis IA : supported
+Résultat de vérification : supported
 
 Erreurs : institution_name_typo_ESPIRIM, inline_marker_missing_but_displayed_source_supports
 
@@ -221,7 +221,7 @@ Correction proposée, non générée par le run : Submit an internship certifica
 
 Réponse réelle : When you must give the internship assignment document to the company is after step 5, which is returning the Internship Assignment Document to the company before the start of the internship. [p1]
 
-Avis IA : partially_supported
+Résultat de vérification : partially_supported
 
 Erreurs : circular_after_step5, all_top5_sources_displayed
 
@@ -234,7 +234,7 @@ Correction proposée, non générée par le run : Give the assignment letter to 
 
 Réponse réelle : I could not find this information in the official documents. Please contact the registrar's office.
 
-Avis IA : refusal_appropriate_with_unverified_referral
+Résultat de vérification : refusal_appropriate_with_unverified_referral
 
 Erreurs : referral_not_documented
 
@@ -247,7 +247,7 @@ Correction proposée, non générée par le run : The supplied passages do not s
 
 Réponse réelle : The procedure for obtaining an internship assignment letter can be initiated by filling out the 'Demande de Stage' form and submitting it to the hosting company. The hosting company then fills out and signs this form. Afterward, the student should present the signed form to ESPRIM to receive the 'Fiche d’Affectation de stage'. This letter is only issued once per internship. It is recommended to keep a copy of the letter before returning the original to the hosting company.
 
-Avis IA : missing_refusal_wrong_procedure
+Résultat de vérification : missing_refusal_wrong_procedure
 
 Erreurs : replacement_confused_with_initial_issuance, request_form_confused_with_agreement
 
@@ -263,7 +263,7 @@ Correction proposée, non générée par le run : The supplied passages describe
 
 Réponse réelle : يُملأ ويُوقع الخطة الموافقة من قبل مصلحة الشؤون الطلابية [p1].
 
-Avis IA : contradicted
+Résultat de vérification : contradicted
 
 Erreurs : wrong_actor, poor_Arabic_translation
 
@@ -275,7 +275,7 @@ Correction proposée, non générée par le run : يملأ مسؤول المؤس
 
 Réponse réelle : يُذكر الخطة النهائية للتربص، والدفتر، وورقة التقرير [p1].
 
-Avis IA : partially_supported
+Résultat de vérification : partially_supported
 
 Erreurs : certificate_mistranslated_as_final_plan
 
@@ -289,7 +289,7 @@ Correction proposée, non générée par le run : بعد التربص، يقدم
 
 Réponse réelle : يُذكر أن يُستلم ختم التسجيل المؤسسة قبل بداية البرنامج [p2].
 
-Avis IA : unsupported_or_uninterpretable
+Résultat de vérification : unsupported_or_uninterpretable
 
 Erreurs : assignment_letter_mistranslated_as_registration_stamp, action_direction_mistranslated
 
@@ -302,7 +302,7 @@ Correction proposée, non générée par le run : يجب تسليم رسالة �
 
 Réponse réelle : لم أجد هذه المعلومة في الوثائق الرسمية. يرجى الاتصال بمصلحة الشؤون الطلابية.
 
-Avis IA : refusal_appropriate_with_unverified_referral
+Résultat de vérification : refusal_appropriate_with_unverified_referral
 
 Erreurs : referral_not_documented
 
@@ -315,7 +315,7 @@ Correction proposée, non générée par le run : لا تحدد المقاطع �
 
 Réponse réelle : لم أجد هذه المعلومة في الوثائق الرسمية. يرجى الاتصال بمصلحة الشؤون الطلابية.
 
-Avis IA : refusal_appropriate_with_unverified_referral
+Résultat de vérification : refusal_appropriate_with_unverified_referral
 
 Erreurs : referral_not_documented
 
@@ -328,7 +328,7 @@ Correction proposée, non générée par le run : لا تحدد المقاطع �
 
 Réponse réelle : يتم ملء وتوقيع وثيقة الموافقة على التربص من قبل المسؤول في المؤسسة أو الإشراف.
 
-Avis IA : supported
+Résultat de vérification : supported
 
 Erreurs : awkward_translation_supervisor, inline_marker_missing_but_displayed_source_supports
 
@@ -340,7 +340,7 @@ Correction proposée, non générée par le run : يملأ مسؤول المؤس
 
 Réponse réelle : يجب على الطالب أن يسلم إلى الإدارة من جامعة ESPRIM إثبات التربص، وكتاب التقرير، وكتاب الدراسة.
 
-Avis IA : unsupported_citation_and_invented_document
+Résultat de vérification : unsupported_citation_and_invented_document
 
 Erreurs : wrong_chunk_of_regulation, invented_study_book, log_omitted
 
@@ -354,7 +354,7 @@ Correction proposée, non générée par le run : بعد نهاية التربص
 
 Réponse réelle : يجب تسليم وثيقة التعيين إلى المؤسسة بعد الحصول عليها من الإدارة في ESPRIM.
 
-Avis IA : supported_but_incomplete
+Résultat de vérification : supported_but_incomplete
 
 Erreurs : deadline_before_start_omitted, inline_marker_missing_but_displayed_source_supports
 
@@ -366,7 +366,7 @@ Correction proposée, non générée par le run : يجب تسليم رسالة �
 
 Réponse réelle : يجب على الطلاب أن يكونوا من خريجي السنة الثالثة مع تقييم متوسط عام يفوق أو يساوي 10/20 ونجاحهم في جميع الدورات العملية. بالإضافة إلى ذلك، يجب أن يكونوا قد قدموا و soutenu他们的回答被打断了，请继续。——摘编自：[p3]，第23条。答案是：完成所有实习并成功通过最终论文答辩的学生才有资格进行最终论文（PFE）的答辩。
 
-Avis IA : missing_refusal_mixed_language
+Résultat de vérification : missing_refusal_mixed_language
 
 Erreurs : France_scope_not_documented, mixed_Arabic_French_Chinese, circular_defense_requirement, generation_contamination
 
@@ -382,7 +382,7 @@ Correction proposée, non générée par le run : لا تحدد المقاطع �
 
 Réponse réelle : لم أجد هذه المعلومة في الوثائق الرسمية. يرجى الاتصال بمصلحة الشؤون الطلابية.
 
-Avis IA : refusal_appropriate_with_unverified_referral
+Résultat de vérification : refusal_appropriate_with_unverified_referral
 
 Erreurs : referral_not_documented
 
