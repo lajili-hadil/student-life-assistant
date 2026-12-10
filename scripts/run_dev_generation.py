@@ -274,7 +274,7 @@ def summarize(rows: list[dict]) -> dict:
 
 
 TABLE_HEAD = ("| Configuration | n | langue OK | citations OK | refus OK | refus P / R "
-              "| JSON valide | phrases soutenues | p50 (ms) | p95 (ms) |")
+              "| JSON valide | phrases avec marqueur (heuristique) | p50 (ms) | p95 (ms) |")
 
 
 def comparison_row(name: str, summary: dict) -> str:
