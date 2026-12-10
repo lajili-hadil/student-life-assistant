@@ -167,14 +167,18 @@ def test_clarification_lists_each_document_once_and_can_be_disabled(monkeypatch)
     from src.common.refusal import refusal_message
     from src.common.schemas import Chunk
 
-    def p(doc, page):
+    def p(doc, page, score=0.1):
         return Passage(chunk=Chunk(chunk_id=f"{doc}{page}", doc_id=doc, page=page, language="fr", text="t",
-                                   title=f"Titre {doc}"), score=0.1, stage="rerank")
+                                   title=f"Titre {doc}"), score=score, stage="rerank")
 
     answer = clarification_answer("fr", [p("DOC005", 1), p("DOC005", 4), p("IMG001", 1), p("DOC004", 2), p("X", 1)])
     assert [c.doc_id for c in answer.sources] == ["DOC005", "IMG001", "DOC004"]
     assert "1. Titre DOC005 [1]" in answer.answer
     assert clarification_answer("fr", []) is None
+    # documents trop éloignés (« paiement » : 0.0039 et moins) : pas de liste, refus habituel
+    assert clarification_answer("fr", [p("DOC003", 1, 0.0039), p("DOC002", 2, 0.0005)]) is None
+    mixed = clarification_answer("fr", [p("DOC004", 3, 0.186), p("DOC006", 5, 0.0101)])
+    assert [c.doc_id for c in mixed.sources] == ["DOC004"]
     assert is_vague("plan d'étude") and is_vague("الجدول الزمني") and not is_vague("Quels sont les modules du S1 ?")
     monkeypatch.setattr(pipeline, "CLARIFY", False)
     refused = RAGPipeline(MockRetriever(), AlwaysRefuse(), MockGenerator()).answer("plan d'étude", "fr")

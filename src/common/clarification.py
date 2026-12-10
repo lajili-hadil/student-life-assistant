@@ -5,18 +5,25 @@ reranker lui donne un score trop bas pour répondre sans risque. Plutôt qu'un r
 documents retrouvés et demande de préciser (spécialité, année, module…). Il n'affirme rien d'autre : aucune réponse
 n'est générée, la réponse reste marquée `refused` et ne cite que les documents trouvés.
 
+Seuls les documents dont le score du reranker atteint CLARIFY_MIN_SCORE (0.05) sont proposés ; sans document assez
+proche, le refus habituel s'applique (« paiement » ne retrouve que des documents sans rapport, scores ≤ 0.004).
+Mesure sur 24 questions courtes FR/EN/AR (scripts/clarification_scores.py, docs/results/clarification/) : questions
+avec documents pertinents à 0.18 au moins, questions sans document pertinent à 0.013 au plus.
+
 Les questions longues sous le seuil restent refusées comme avant : une question précise sans réponse dans le corpus
 ne doit pas recevoir de liste de documents qui laisserait croire que la réponse s'y trouve.
 """
 
 from __future__ import annotations
 
+import os
 import re
 
 from src.common.schemas import Answer, Citation, Lang, Passage
 
 MAX_WORDS = 4  # au-delà, la question est assez précise : refus habituel sous le seuil
 MAX_DOCUMENTS = 3
+MIN_SCORE = float(os.getenv("CLARIFY_MIN_SCORE") or 0.05)  # score reranker minimal d'un document proposé
 _WORD = re.compile(r"[^\W\d_]+", re.UNICODE)  # suites de lettres, toutes écritures (latin, arabe)
 
 INTRO: dict[Lang, str] = {
@@ -44,11 +51,14 @@ def _citation(passage: Passage) -> Citation:
                     source_url=source_url_for(passage), locator_kind=chunk.locator_kind, locator=chunk.locator)
 
 
-def clarification_answer(language: Lang, passages: list[Passage]) -> Answer | None:
-    """Liste des documents retrouvés (un par document, dans l'ordre du reranker) et demande de précision.
-    None si aucun passage : le refus habituel s'applique."""
+def clarification_answer(language: Lang, passages: list[Passage], min_score: float | None = None) -> Answer | None:
+    """Liste des documents retrouvés (un par document, dans l'ordre du reranker, score >= min_score) et demande
+    de précision. None si aucun document assez proche : le refus habituel s'applique."""
+    floor = MIN_SCORE if min_score is None else min_score
     citations: list[Citation] = []
     for passage in passages:
+        if passage.score < floor:
+            continue
         if passage.chunk.doc_id not in {c.doc_id for c in citations}:
             citations.append(_citation(passage))
         if len(citations) == MAX_DOCUMENTS:
