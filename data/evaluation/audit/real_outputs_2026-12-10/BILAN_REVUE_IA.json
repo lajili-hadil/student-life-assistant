@@ -1,0 +1,40 @@
+{
+  "n_assistant_reviewed": 30,
+  "human_audit_completed": false,
+  "independent_judge_completed": false,
+  "human_judge_agreement": null,
+  "sample_sha256": "b6ea11d822c6694bcaf2bd0a8584287d3cde5b65d45099d81ef9f3dd0c1e9866",
+  "assistant_verdicts": {
+    "supported": 8,
+    "refusal_appropriate_with_unverified_referral": 10,
+    "partially_supported_off_target": 1,
+    "facts_in_uncited_passage_wrong_citation": 1,
+    "partially_supported": 3,
+    "false_refusal": 1,
+    "missing_refusal_wrong_procedure": 1,
+    "contradicted": 1,
+    "unsupported_or_uninterpretable": 1,
+    "unsupported_citation_and_invented_document": 1,
+    "supported_but_incomplete": 1,
+    "missing_refusal_mixed_language": 1
+  },
+  "refusal_diagnostic_against_original_provisional_DEV": {
+    "tp": 10,
+    "fp": 1,
+    "fn": 2,
+    "tn": 17,
+    "warning": "not final-test or human-certified refusal performance"
+  },
+  "critical_examples": [
+    "AUD-007: correct form fields occur in an uncited page",
+    "AUD-013: false refusal despite explicit context",
+    "AUD-021: wrong company signatory in Arabic",
+    "AUD-027: invented study book and wrong cited chunk",
+    "AUD-029: multilingual corruption and no France-specific evidence"
+  ],
+  "remaining": [
+    "Human confirmation/correction of claim decomposition and verdicts",
+    "Independent judge on identical claims and frozen cited excerpts with full model/prompt provenance",
+    "Human-vs-judge comparison only after both exist"
+  ]
+}

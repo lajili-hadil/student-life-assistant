@@ -1,0 +1,181 @@
+{
+  "selection_plan": "score-blind by original DEV answerability, 3 positive + 2 negative per language/run; seed salt audit30-v1|42",
+  "n_real_outputs": 30,
+  "n_distinct_qids": 17,
+  "n_per_language": {
+    "fr": 10,
+    "en": 10,
+    "ar": 10
+  },
+  "n_per_configuration": {
+    "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__qlora": 15,
+    "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__prompt_v2": 15
+  },
+  "selected_qids": [
+    {
+      "audit_id": "AUD-001",
+      "qid": "DEV003",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__qlora"
+    },
+    {
+      "audit_id": "AUD-002",
+      "qid": "DEV007",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__qlora"
+    },
+    {
+      "audit_id": "AUD-003",
+      "qid": "DEV008",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__qlora"
+    },
+    {
+      "audit_id": "AUD-004",
+      "qid": "DEV019",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__qlora"
+    },
+    {
+      "audit_id": "AUD-005",
+      "qid": "DEV020",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__qlora"
+    },
+    {
+      "audit_id": "AUD-006",
+      "qid": "DEV007",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__prompt_v2"
+    },
+    {
+      "audit_id": "AUD-007",
+      "qid": "DEV011",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__prompt_v2"
+    },
+    {
+      "audit_id": "AUD-008",
+      "qid": "DEV012",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__prompt_v2"
+    },
+    {
+      "audit_id": "AUD-009",
+      "qid": "DEV019",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__prompt_v2"
+    },
+    {
+      "audit_id": "AUD-010",
+      "qid": "DEV020",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__prompt_v2"
+    },
+    {
+      "audit_id": "AUD-011",
+      "qid": "DEV013",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__qlora"
+    },
+    {
+      "audit_id": "AUD-012",
+      "qid": "DEV014",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__qlora"
+    },
+    {
+      "audit_id": "AUD-013",
+      "qid": "DEV015",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__qlora"
+    },
+    {
+      "audit_id": "AUD-014",
+      "qid": "DEV021",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__qlora"
+    },
+    {
+      "audit_id": "AUD-015",
+      "qid": "DEV022",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__qlora"
+    },
+    {
+      "audit_id": "AUD-016",
+      "qid": "DEV013",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__prompt_v2"
+    },
+    {
+      "audit_id": "AUD-017",
+      "qid": "DEV014",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__prompt_v2"
+    },
+    {
+      "audit_id": "AUD-018",
+      "qid": "DEV015",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__prompt_v2"
+    },
+    {
+      "audit_id": "AUD-019",
+      "qid": "DEV021",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__prompt_v2"
+    },
+    {
+      "audit_id": "AUD-020",
+      "qid": "DEV022",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__prompt_v2"
+    },
+    {
+      "audit_id": "AUD-021",
+      "qid": "DEV016",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__qlora"
+    },
+    {
+      "audit_id": "AUD-022",
+      "qid": "DEV017",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__qlora"
+    },
+    {
+      "audit_id": "AUD-023",
+      "qid": "DEV018",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__qlora"
+    },
+    {
+      "audit_id": "AUD-024",
+      "qid": "DEV023",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__qlora"
+    },
+    {
+      "audit_id": "AUD-025",
+      "qid": "DEV024",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__qlora"
+    },
+    {
+      "audit_id": "AUD-026",
+      "qid": "DEV016",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__prompt_v2"
+    },
+    {
+      "audit_id": "AUD-027",
+      "qid": "DEV017",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__prompt_v2"
+    },
+    {
+      "audit_id": "AUD-028",
+      "qid": "DEV018",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__prompt_v2"
+    },
+    {
+      "audit_id": "AUD-029",
+      "qid": "DEV023",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__prompt_v2"
+    },
+    {
+      "audit_id": "AUD-030",
+      "qid": "DEV024",
+      "run": "gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__prompt_v2"
+    }
+  ],
+  "selection_uses_output_metrics": false,
+  "human_audit_completed": false,
+  "independent_judge_run": false,
+  "context_provenance": "DEV contexts are the exact saved review top5 used by the generation provider; declared run snapshot core does not override precomputed DEV passages",
+  "limitations": [
+    "Two historical generation configurations, not 30 retained-model outputs or latest full API demo runs.",
+    "Paired/repeated DEV questions across configurations; not 30 independent questions.",
+    "Existing supported metric counts citation markers, not semantic faithfulness or LLM-judge decisions.",
+    "Refusal appropriateness needs full provided context; original DEV labels are provisional."
+  ],
+  "inputs_sha256": {
+    "docs\\results\\dev_review_k20\\bge-m3__cs300_ov50_ctx\\resultats_dev.jsonl": "cbd451482ca85b5ec16ada724bb592b53feb4463808175dda2aab183a76fc87a",
+    "docs\\results\\dev_generation\\gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__qlora\\resultats_dev.jsonl": "4688b2e7ea723d985aade76c4a6b355f211962d845b09680cb78177c053bd12b",
+    "docs\\results\\dev_generation\\gen_hf__Qwen_Qwen2.5-7B-Instruct__4bit__prompt_v2\\resultats_dev.jsonl": "9c0bd9c4a4d40c7e96acee0fa02ead6c61569ae712fee8105680a37f80e90c07"
+  }
+}
