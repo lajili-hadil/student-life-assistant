@@ -6,7 +6,11 @@ import logging
 import os
 import time
 
-from src.common.clarification import clarification_answer, is_vague
+from src.common.clarification import (
+    clarification_answer,
+    is_vague,
+    short_refusal_message,
+)
 from src.common.interfaces import (
     Generator,
     MockGenerator,
@@ -63,6 +67,8 @@ class RAGPipeline:
                 if clarification is not None:
                     logger.info("clarification documents=%d", len(clarification.sources))
                     return clarification
+                # aucun document assez proche (« paiement ») : refus + invitation à reformuler
+                return Answer(answer=short_refusal_message(language), language=language, refused=True)
             return Answer(answer=refusal_message(language), language=language, refused=True)
         return _timed("generate", self.generator.generate, query, language, passages,
                       history or [], timings=timings)

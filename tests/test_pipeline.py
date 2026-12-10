@@ -177,6 +177,18 @@ def test_clarification_lists_each_document_once_and_can_be_disabled(monkeypatch)
     assert clarification_answer("fr", []) is None
     # documents trop éloignés (« paiement » : 0.0039 et moins) : pas de liste, refus habituel
     assert clarification_answer("fr", [p("DOC003", 1, 0.0039), p("DOC002", 2, 0.0005)]) is None
+    from src.common.clarification import REPHRASE
+
+    class FarPassages(AlwaysRefuse):  # « paiement » : documents retrouvés, tous sans rapport
+        def rerank(self, query, passages, k=5):
+            return [p("DOC003", 1, 0.0039)]
+
+    far = RAGPipeline(MockRetriever(), FarPassages(), MockGenerator())
+    for lang in ("fr", "en", "ar"):
+        short = far.answer("paiement", lang)
+        assert short.refused and not short.sources
+        assert short.answer == f"{refusal_message(lang)}\n\n{REPHRASE[lang]}"
+    assert far.answer("Quel est le prix du ticket de bus pour aller à l'école ?", "fr").answer == refusal_message("fr")
     mixed = clarification_answer("fr", [p("DOC004", 3, 0.186), p("DOC006", 5, 0.0101)])
     assert [c.doc_id for c in mixed.sources] == ["DOC004"]
     assert is_vague("plan d'étude") and is_vague("الجدول الزمني") and not is_vague("Quels sont les modules du S1 ?")

@@ -6,7 +6,8 @@ documents retrouvés et demande de préciser (spécialité, année, module…). 
 n'est générée, la réponse reste marquée `refused` et ne cite que les documents trouvés.
 
 Seuls les documents dont le score du reranker atteint CLARIFY_MIN_SCORE (0.05) sont proposés ; sans document assez
-proche, le refus habituel s'applique (« paiement » ne retrouve que des documents sans rapport, scores ≤ 0.004).
+proche, le refus habituel s'applique, suivi d'une invitation à reformuler (« paiement » ne retrouve que des documents
+sans rapport, scores ≤ 0.004).
 Mesure sur 24 questions courtes FR/EN/AR (scripts/clarification_scores.py, docs/results/clarification/) : questions
 avec documents pertinents à 0.18 au moins, questions sans document pertinent à 0.013 au plus.
 
@@ -36,6 +37,19 @@ ASK: dict[Lang, str] = {
     "en": "Please make your question more specific (for example the programme, year, semester or course) so that I can answer.",
     "ar": "يرجى توضيح سؤالك (مثلاً الاختصاص أو السنة أو السداسي أو المادة) حتى أتمكن من الإجابة.",
 }
+
+REPHRASE: dict[Lang, str] = {
+    "fr": "Vous pouvez aussi reformuler votre question avec plus de détails (ce que vous cherchez exactement).",
+    "en": "You can also rephrase your question with more details (what exactly you are looking for).",
+    "ar": "يمكنك أيضاً إعادة صياغة سؤالك بمزيد من التفاصيل (ما الذي تبحث عنه بالضبط).",
+}
+
+
+def short_refusal_message(language: Lang) -> str:
+    """Refus d'une question courte sans document assez proche : refus habituel + invitation à reformuler."""
+    from src.common.refusal import refusal_message
+
+    return f"{refusal_message(language)}\n\n{REPHRASE.get(language, REPHRASE['fr'])}"
 
 
 def is_vague(query: str) -> bool:
