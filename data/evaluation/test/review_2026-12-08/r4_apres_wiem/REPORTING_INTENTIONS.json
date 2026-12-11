@@ -1,0 +1,221 @@
+{
+  "intent_groups": {
+    "TEST-CAND-absence_limit": [
+      "CAND-FR-001",
+      "CAND-EN-001",
+      "CAND-AR-001"
+    ],
+    "TEST-CAND-semester_length": [
+      "CAND-FR-002",
+      "CAND-EN-002",
+      "CAND-AR-002"
+    ],
+    "TEST-CAND-assessment_with_project": [
+      "CAND-FR-003",
+      "CAND-EN-003",
+      "CAND-AR-003"
+    ],
+    "TEST-CAND-main_session_promotion": [
+      "CAND-FR-004",
+      "CAND-EN-004",
+      "CAND-AR-004"
+    ],
+    "TEST-CAND-unit_threshold_with_passing_average": [
+      "CAND-FR-005",
+      "CAND-EN-005",
+      "CAND-AR-005"
+    ],
+    "TEST-CAND-unit_threshold_below_passing_average": [
+      "CAND-FR-006",
+      "CAND-EN-006",
+      "CAND-AR-006"
+    ],
+    "TEST-CAND-resit_below_ten": [
+      "CAND-FR-007",
+      "CAND-EN-007",
+      "CAND-AR-007"
+    ],
+    "TEST-CAND-integrated_project_validation": [
+      "CAND-FR-008",
+      "CAND-EN-008",
+      "CAND-AR-008"
+    ],
+    "TEST-CAND-repeat_year_limit": [
+      "CAND-FR-009",
+      "CAND-EN-009",
+      "CAND-AR-009"
+    ],
+    "TEST-CAND-exam_lateness": [
+      "CAND-FR-010",
+      "CAND-EN-010",
+      "CAND-AR-010"
+    ],
+    "TEST-CAND-leave_exam_early": [
+      "CAND-FR-011",
+      "CAND-EN-011",
+      "CAND-AR-011"
+    ],
+    "TEST-CAND-review_marks_limit": [
+      "CAND-FR-012",
+      "CAND-EN-012",
+      "CAND-AR-012"
+    ],
+    "TEST-CAND-uml_credits": [
+      "CAND-FR-013",
+      "CAND-EN-013",
+      "CAND-AR-013"
+    ],
+    "TEST-CAND-django_semester": [
+      "CAND-FR-014",
+      "CAND-EN-014",
+      "CAND-AR-014"
+    ],
+    "TEST-CAND-advanced_ml_hours": [
+      "CAND-FR-015",
+      "CAND-EN-015",
+      "CAND-AR-015"
+    ],
+    "TEST-CAND-deep_learning_semester_credits": [
+      "CAND-FR-016",
+      "CAND-EN-016",
+      "CAND-AR-016"
+    ],
+    "TEST-CAND-pfe_plan_credits": [
+      "CAND-FR-017",
+      "CAND-EN-017",
+      "CAND-AR-017"
+    ],
+    "TEST-CAND-techno1_math": [
+      "CAND-FR-018",
+      "CAND-EN-018",
+      "CAND-AR-018"
+    ],
+    "TEST-CAND-mp2_math_exam_duration": [
+      "CAND-FR-019",
+      "CAND-EN-019",
+      "CAND-AR-019"
+    ],
+    "TEST-CAND-pc1_physics_hours": [
+      "CAND-FR-020",
+      "CAND-EN-020",
+      "CAND-AR-020"
+    ],
+    "TEST-CAND-ieee_historical_status": [
+      "CAND-FR-021",
+      "CAND-EN-021",
+      "CAND-AR-021"
+    ],
+    "TEST-CAND-meca_historical_status": [
+      "CAND-FR-022",
+      "CAND-EN-022",
+      "CAND-AR-022"
+    ],
+    "TEST-CAND-prepa_contest_authorization": [
+      "CAND-FR-023",
+      "CAND-EN-023",
+      "CAND-AR-023"
+    ],
+    "TEST-CAND-prepa_attendance_warnings": [
+      "CAND-FR-024",
+      "CAND-EN-024",
+      "CAND-AR-024"
+    ],
+    "TEST-CAND-resit_exact_dates_2026_2027": [
+      "CAND-FR-025",
+      "CAND-EN-025",
+      "CAND-AR-025"
+    ],
+    "TEST-CAND-medical_absence_submission": [
+      "CAND-FR-026",
+      "CAND-EN-026",
+      "CAND-AR-026"
+    ],
+    "TEST-CAND-module_prerequisites": [
+      "CAND-FR-027",
+      "CAND-EN-027",
+      "CAND-AR-027"
+    ],
+    "TEST-CAND-ieee_membership_fee": [
+      "CAND-FR-028",
+      "CAND-EN-028",
+      "CAND-AR-028"
+    ],
+    "TEST-CAND-prepa_contest_numeric_threshold": [
+      "CAND-FR-029",
+      "CAND-EN-029",
+      "CAND-AR-029"
+    ],
+    "TEST-CAND-scidata_regular_meetings": [
+      "CAND-FR-030",
+      "CAND-EN-030",
+      "CAND-AR-030"
+    ]
+  },
+  "paired_source_contexts": [
+    {
+      "positive_intent_number": "016",
+      "refusal_intent_number": "027",
+      "positive_qids": [
+        "CAND-FR-016",
+        "CAND-EN-016",
+        "CAND-AR-016"
+      ],
+      "refusal_qids": [
+        "CAND-FR-027",
+        "CAND-EN-027",
+        "CAND-AR-027"
+      ],
+      "interpretation": "Same/near source context is intentional; page relevance is not evidence that the requested detail exists."
+    },
+    {
+      "positive_intent_number": "021",
+      "refusal_intent_number": "028",
+      "positive_qids": [
+        "CAND-FR-021",
+        "CAND-EN-021",
+        "CAND-AR-021"
+      ],
+      "refusal_qids": [
+        "CAND-FR-028",
+        "CAND-EN-028",
+        "CAND-AR-028"
+      ],
+      "interpretation": "Same/near source context is intentional; page relevance is not evidence that the requested detail exists."
+    },
+    {
+      "positive_intent_number": "023",
+      "refusal_intent_number": "029",
+      "positive_qids": [
+        "CAND-FR-023",
+        "CAND-EN-023",
+        "CAND-AR-023"
+      ],
+      "refusal_qids": [
+        "CAND-FR-029",
+        "CAND-EN-029",
+        "CAND-AR-029"
+      ],
+      "interpretation": "Same/near source context is intentional; page relevance is not evidence that the requested detail exists."
+    },
+    {
+      "positive_intent_number": "024",
+      "refusal_intent_number": "026",
+      "positive_qids": [
+        "CAND-FR-024",
+        "CAND-EN-024",
+        "CAND-AR-024"
+      ],
+      "refusal_qids": [
+        "CAND-FR-026",
+        "CAND-EN-026",
+        "CAND-AR-026"
+      ],
+      "interpretation": "Same/near source context is intentional; page relevance is not evidence that the requested detail exists."
+    }
+  ],
+  "reporting_requirements": [
+    "Separate languages and intent groups; six formulations in a paired context are not independent facts.",
+    "Retrieval metrics use only answerable questions; refusal quality is separate.",
+    "Do not run final-test models before the release/approval contract is satisfied."
+  ]
+}

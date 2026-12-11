@@ -1,0 +1,54 @@
+{
+  "calibration_version": "v1-r2",
+  "created_on": "2026-12-04",
+  "corpus_id": "ESPRIM-DOC002-DOC003-7c315cfaca3a",
+  "corpus_id_note": "Identifiant historique v1 conservé : PDF inchangés. Ne pas confondre avec les identifiants de snapshots fondés sur le texte extrait.",
+  "documents": [
+    {
+      "source_id": "DOC002",
+      "file": "documents/stage_perfectionnement_site.pdf",
+      "sha256": "584411fc13bbb0c5b7544c00ed526307a833edc97767f0543d13d1c8411bcab6",
+      "page_count": 3,
+      "source_url": "https://esprim.tn/static/media/DOC-STG-03%20-%20Demande%20de%20stage%20de%20perfectionnement.0d380231.pdf",
+      "local_git_path": "data/raw/stages_pfe/stage_perfectionnement_site.pdf"
+    },
+    {
+      "source_id": "DOC003",
+      "file": "documents/pfe_2025.pdf",
+      "sha256": "8383c2ca40d3481c6374d39892828cf442f5a7e755e646f5dc701d3b09429bb0",
+      "page_count": 3,
+      "source_url": "https://www.esprim.tn/static/media/DOC-STG-01%20-%20Fiche%20Proposition%20PFE%202025.82e250e8.pdf",
+      "local_git_path": "data/raw/stages_pfe/pfe_2025.pdf"
+    }
+  ],
+  "counts": {
+    "total": 30,
+    "answerable": 15,
+    "unanswerable": 15,
+    "per_language": 10
+  },
+  "parent_archive_sha256": "994b3024992547db263460e4bec32e9e9d4fcce741cd2cb66c64dd85cb3eea23",
+  "dataset_annotations_sha256": "cdfae7ba783e1f4bd6a9541ca4d97f769b18e8c7293eeb49777ac2df7ca665ee",
+  "branch_reported_by_team": "develop",
+  "git_commit": null,
+  "git_commit_note": "Commit réellement indexé par Wiem non communiqué ; aucune vérification de la branche distante actuelle effectuée.",
+  "local_pdf_verification": {
+    "commit": "6fd83aa234e1469e0bdb352d4f0bebc59c798d34",
+    "meaning": "PDF locaux et blobs de ce commit strictement identiques aux empreintes R1 ; ne prouve pas le commit du pipeline de Wiem."
+  },
+  "origin": "ai_assisted_requires_human_review",
+  "human_review_status": "pending",
+  "status": "technical_review_complete_human_review_pending",
+  "approved_for_calibration": false,
+  "intended_use": "calibrate_refusal_only_not_final_test",
+  "revalidate_on_corpus_change": true,
+  "priority_qids": [
+    "CAL-FR-006",
+    "CAL-FR-007"
+  ],
+  "provenance_note": "Les affirmations datées du 03/12 et du 04/12 dans R1 sont conservées dans l’archive historique, sans être reprises comme confirmation de visite ou d’état actuel. La correspondance fournie évoque également le 19/11. Les empreintes PDF sont vérifiées indépendamment.",
+  "exclusions": [
+    "DOC001",
+    "autres PDF, Excel, règlement, mobilité et captures du projet"
+  ]
+}

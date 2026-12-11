@@ -1,0 +1,43 @@
+{
+  "pages_in_review": 83,
+  "terms": [
+    "rattrapage",
+    "resit",
+    "calendrier",
+    "2026",
+    "2027",
+    "تدارك"
+  ],
+  "pages_to_examine": [
+    {
+      "doc_id": "DOC004",
+      "page": 1,
+      "terms": [
+        "rattrapage"
+      ]
+    },
+    {
+      "doc_id": "DOC004",
+      "page": 2,
+      "terms": [
+        "rattrapage"
+      ]
+    },
+    {
+      "doc_id": "DOC008",
+      "page": 1,
+      "terms": [
+        "2026"
+      ]
+    },
+    {
+      "doc_id": "DOC014",
+      "page": 1,
+      "terms": [
+        "calendrier",
+        "2026"
+      ]
+    }
+  ],
+  "status": "search aid, not a new human corpus-wide absence approval"
+}

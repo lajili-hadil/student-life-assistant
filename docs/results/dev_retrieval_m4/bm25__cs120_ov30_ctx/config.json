@@ -1,0 +1,15 @@
+{
+  "model": "bm25",
+  "chunk_size": 120,
+  "overlap": 30,
+  "token_unit": "mot",
+  "n_chunks": 13,
+  "k": 5,
+  "context_header": true,
+  "corpus_id": "ESPRIM-core-6470bd3da9b7a6a6",
+  "sources": [
+    "DOC002",
+    "DOC003"
+  ],
+  "n_pages": 6
+}

@@ -1,0 +1,10 @@
+Transcription visuelle de physique1.41842497.png
+Colonnes : matière | volume horaire hebdomadaire | cours | TD | TP | coefficient | durée épreuve
+Mathématiques | 12h00 | 8h00 | 4h00 | . | 14 | De 04h00 à 5h00
+Physique | 07h00 | 4h00 | 2h00 | 01h00 | 8 | 03h00
+Chimie | 03h00 | 2h00 | 0h30 | 0h30 | 4 | 02h00
+Français | 02h00 | 2h00 | . | . | 3 | 02h00
+Anglais | 02h00 | 2h00 | . | . | 3 | 02h00
+Informatique | 02h00 | 1h00 | 1h00 | . | 4 | 02h00
+Systèmes techniques automatisés | 03h00 | 1h40 | 0h50 | 0h30 | 5 | 03h00
+Total | 31h00 | 20h40 | 8h20 | 02h00 | 41 |

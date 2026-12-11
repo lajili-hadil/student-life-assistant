@@ -19,11 +19,19 @@ from src.retrieval.bm25 import BM25
 from src.retrieval.embedders import Embedder
 
 
+def index_text(chunk: Chunk, use_context: bool) -> str:
+    """Texte indexé : titre de contexte + passage. Le passage seul reste affiché et cité."""
+    if use_context and chunk.context:
+        return f"{chunk.context}\n{chunk.text}"
+    return chunk.text
+
+
 class DenseRetriever:
-    def __init__(self, embedder: Embedder, chunks: list[Chunk]):
+    def __init__(self, embedder: Embedder, chunks: list[Chunk], use_context: bool = True):
         self.embedder = embedder
         self.chunks = chunks
-        self.matrix = embedder.encode_passages([c.text for c in chunks]).astype(np.float32)
+        texts = [index_text(c, use_context) for c in chunks]
+        self.matrix = embedder.encode_passages(texts).astype(np.float32)
 
     def retrieve(self, query: str, language: Lang | None = None, k: int = 5) -> list[Passage]:
         q = self.embedder.encode_queries([query])[0]
@@ -42,9 +50,9 @@ class DenseRetriever:
 
 
 class BM25Retriever:
-    def __init__(self, chunks: list[Chunk]):
+    def __init__(self, chunks: list[Chunk], use_context: bool = True):
         self.chunks = chunks
-        self.bm25 = BM25([c.text for c in chunks])
+        self.bm25 = BM25([index_text(c, use_context) for c in chunks])
 
     def retrieve(self, query: str, language: Lang | None = None, k: int = 5) -> list[Passage]:
         scores = self.bm25.scores(query)
@@ -64,11 +72,33 @@ def to_contract(question_id: str, passages: list[Passage], latency_ms: float | N
                 "language": p.chunk.language,
                 "file": p.chunk.file,
                 "source_url": p.chunk.source_url,
+                "title": p.chunk.title,
+                "locator_kind": p.chunk.locator_kind,
+                "locator": p.chunk.locator,
+                "warning": p.chunk.warning,
                 "text": p.chunk.text,
                 "score": round(p.score, 4),
             }
             for p in passages
         ],
+    }
+    if latency_ms is not None:
+        out["latency_ms"] = round(latency_ms, 1)
+    return out
+
+
+def to_m4_prediction(qid: str, corpus_id: str | None, passages: list[Passage],
+                     latency_ms: float | None = None) -> dict:
+    """Format de l'évaluateur du membre 4 : {qid, corpus_id, results: [{doc_id, page, score}]}.
+
+    Pas de champ `refused` : la recherche seule ne refuse pas (c'est le rôle du reranker).
+    La latence est celle de la recherche seule, pas du chatbot complet.
+    """
+    out = {
+        "qid": qid,
+        "corpus_id": corpus_id,
+        "results": [{"doc_id": p.chunk.doc_id, "page": p.chunk.page, "chunk_id": p.chunk.chunk_id,
+                     "score": round(p.score, 4)} for p in passages],
     }
     if latency_ms is not None:
         out["latency_ms"] = round(latency_ms, 1)

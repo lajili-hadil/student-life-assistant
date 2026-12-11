@@ -1,0 +1,63 @@
+{
+  "ar": {
+    "language_ok": 0.467,
+    "has_sources": 1.0,
+    "citations_ok": 1.0,
+    "refusal_ok": 0.533,
+    "supported": 0.122,
+    "valid_json": 0.333,
+    "n": 15,
+    "refusal": {
+      "precision": null,
+      "recall": 0.0,
+      "n_unanswerable": 7
+    }
+  },
+  "en": {
+    "language_ok": 0.667,
+    "has_sources": 1.0,
+    "citations_ok": 1.0,
+    "refusal_ok": 0.533,
+    "supported": 0.111,
+    "valid_json": 0.333,
+    "n": 15,
+    "refusal": {
+      "precision": null,
+      "recall": 0.0,
+      "n_unanswerable": 7
+    }
+  },
+  "fr": {
+    "language_ok": 1.0,
+    "has_sources": 1.0,
+    "citations_ok": 1.0,
+    "refusal_ok": 0.708,
+    "supported": 0.021,
+    "valid_json": 0.583,
+    "n": 24,
+    "refusal": {
+      "precision": null,
+      "recall": 0.0,
+      "n_unanswerable": 7
+    }
+  },
+  "all": {
+    "language_ok": 0.759,
+    "has_sources": 1.0,
+    "citations_ok": 1.0,
+    "refusal_ok": 0.611,
+    "supported": 0.074,
+    "valid_json": 0.444,
+    "n": 54,
+    "refusal": {
+      "precision": null,
+      "recall": 0.0,
+      "n_unanswerable": 21
+    }
+  },
+  "latency_ms": {
+    "mean": 6246.2,
+    "p50": 5036.1,
+    "p95": 13546.9
+  }
+}

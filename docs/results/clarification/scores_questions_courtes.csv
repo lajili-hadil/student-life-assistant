@@ -1,0 +1,121 @@
+language,query,threshold,rank,score,ratio,doc_id,page,title
+fr,plan d'étude,0.564,1,0.1787,0.317,DOC005,5,Plans du cycle ingénieur
+fr,plan d'étude,0.564,2,0.1739,0.308,DOC005,4,Plans du cycle ingénieur
+fr,plan d'étude,0.564,3,0.1625,0.288,DOC005,8,Plans du cycle ingénieur
+fr,plan d'étude,0.564,4,0.1383,0.245,DOC005,5,Plans du cycle ingénieur
+fr,plan d'étude,0.564,5,0.1361,0.241,DOC005,4,Plans du cycle ingénieur
+fr,paiement,0.564,1,0.0039,0.007,DOC003,1,Demande et proposition PFE
+fr,paiement,0.564,2,0.0005,0.001,DOC002,2,Stage de perfectionnement
+fr,paiement,0.564,3,0.0001,0.0,DOC006,23,Présentation mobilité ESPRIT
+fr,paiement,0.564,4,0.0001,0.0,DOC006,42,Présentation mobilité ESPRIT
+fr,paiement,0.564,5,0.0001,0.0,DOC006,31,Présentation mobilité ESPRIT
+fr,frais de scolarité,0.564,1,0.0012,0.002,DOC006,23,Présentation mobilité ESPRIT
+fr,frais de scolarité,0.564,2,0.0011,0.002,DOC004,3,Extrait du règlement interne ESPRIM
+fr,frais de scolarité,0.564,3,0.0009,0.002,DOC004,1,Extrait du règlement interne ESPRIM
+fr,frais de scolarité,0.564,4,0.0002,0.0,DOC006,31,Présentation mobilité ESPRIT
+fr,frais de scolarité,0.564,5,0.0002,0.0,DOC006,33,Présentation mobilité ESPRIT
+fr,emploi du temps,0.564,1,0.0044,0.008,DOC002,2,Stage de perfectionnement
+fr,emploi du temps,0.564,2,0.0011,0.002,DOC004,3,Extrait du règlement interne ESPRIM
+fr,emploi du temps,0.564,3,0.001,0.002,IMG003,1,Plan préparatoire physique1
+fr,emploi du temps,0.564,4,0.0009,0.002,IMG005,1,Plan préparatoire chimie1
+fr,emploi du temps,0.564,5,0.0008,0.001,DOC008,6,Clubs et activités ESPRIM
+fr,stage,0.564,1,0.692,1.227,DOC002,3,Stage de perfectionnement
+fr,stage,0.564,2,0.5742,1.018,DOC004,3,Extrait du règlement interne ESPRIM
+fr,stage,0.564,3,0.5212,0.924,CAP001,1,Formulaire affectation 1
+fr,stage,0.564,4,0.4819,0.855,DOC002,1,Stage de perfectionnement
+fr,stage,0.564,5,0.4348,0.771,DOC003,2,Demande et proposition PFE
+fr,absence,0.564,1,0.4616,0.818,DOC004,1,Extrait du règlement interne ESPRIM
+fr,absence,0.564,2,0.0026,0.005,DOC004,3,Extrait du règlement interne ESPRIM
+fr,absence,0.564,3,0.0004,0.001,DOC006,6,Présentation mobilité ESPRIT
+fr,absence,0.564,4,0.0002,0.0,DOC006,24,Présentation mobilité ESPRIT
+fr,absence,0.564,5,0.0001,0.0,DOC008,12,Clubs et activités ESPRIM
+fr,rattrapage,0.564,1,0.7249,1.285,DOC004,2,Extrait du règlement interne ESPRIM
+fr,rattrapage,0.564,2,0.3865,0.685,DOC004,2,Extrait du règlement interne ESPRIM
+fr,rattrapage,0.564,3,0.0002,0.0,DOC008,12,Clubs et activités ESPRIM
+fr,rattrapage,0.564,4,0.0002,0.0,DOC003,2,Demande et proposition PFE
+fr,rattrapage,0.564,5,0.0001,0.0,DOC006,16,Présentation mobilité ESPRIT
+fr,bourse,0.564,1,0.186,0.33,DOC004,3,Extrait du règlement interne ESPRIM
+fr,bourse,0.564,2,0.0101,0.018,DOC006,5,Présentation mobilité ESPRIT
+fr,bourse,0.564,3,0.0003,0.001,DOC009,1,Brochure génie informatique
+fr,bourse,0.564,4,0.0001,0.0,DOC006,39,Présentation mobilité ESPRIT
+fr,bourse,0.564,5,0.0001,0.0,DOC006,13,Présentation mobilité ESPRIT
+fr,clubs,0.564,1,0.5125,0.909,DOC008,2,Clubs et activités ESPRIM
+fr,clubs,0.564,2,0.4461,0.791,DOC008,5,Clubs et activités ESPRIM
+fr,clubs,0.564,3,0.3432,0.608,DOC008,1,Clubs et activités ESPRIM
+fr,clubs,0.564,4,0.3071,0.544,DOC008,7,Clubs et activités ESPRIM
+fr,clubs,0.564,5,0.1146,0.203,DOC008,3,Clubs et activités ESPRIM
+fr,PFE,0.564,1,0.9781,1.734,DOC003,1,Demande et proposition PFE
+fr,PFE,0.564,2,0.9646,1.71,DOC003,2,Demande et proposition PFE
+fr,PFE,0.564,3,0.9071,1.608,DOC004,3,Extrait du règlement interne ESPRIM
+fr,PFE,0.564,4,0.7159,1.269,DOC003,3,Demande et proposition PFE
+fr,PFE,0.564,5,0.6801,1.206,DOC006,31,Présentation mobilité ESPRIT
+fr,parking,0.564,1,0.0,0.0,DOC006,26,Présentation mobilité ESPRIT
+fr,parking,0.564,2,0.0,0.0,DOC006,5,Présentation mobilité ESPRIT
+fr,parking,0.564,3,0.0,0.0,DOC006,21,Présentation mobilité ESPRIT
+fr,parking,0.564,4,0.0,0.0,DOC008,12,Clubs et activités ESPRIM
+fr,parking,0.564,5,0.0,0.0,DOC006,25,Présentation mobilité ESPRIT
+fr,cantine,0.564,1,0.0011,0.002,DOC004,3,Extrait du règlement interne ESPRIM
+fr,cantine,0.564,2,0.0002,0.0,DOC002,2,Stage de perfectionnement
+fr,cantine,0.564,3,0.0001,0.0,DOC003,2,Demande et proposition PFE
+fr,cantine,0.564,4,0.0001,0.0,DOC009,1,Brochure génie informatique
+fr,cantine,0.564,5,0.0001,0.0,DOC003,3,Demande et proposition PFE
+fr,wifi,0.564,1,0.0126,0.022,DOC005,11,Plans du cycle ingénieur
+fr,wifi,0.564,2,0.0008,0.001,DOC011,1,Brochure électronique embarquée et télécom
+fr,wifi,0.564,3,0.0001,0.0,DOC008,6,Clubs et activités ESPRIM
+fr,wifi,0.564,4,0.0001,0.0,DOC009,1,Brochure génie informatique
+fr,wifi,0.564,5,0.0,0.0,DOC006,5,Présentation mobilité ESPRIT
+fr,transport,0.564,1,0.0001,0.0,DOC006,26,Présentation mobilité ESPRIT
+fr,transport,0.564,2,0.0001,0.0,DOC006,28,Présentation mobilité ESPRIT
+fr,transport,0.564,3,0.0001,0.0,DOC006,18,Présentation mobilité ESPRIT
+fr,transport,0.564,4,0.0,0.0,DOC006,13,Présentation mobilité ESPRIT
+fr,transport,0.564,5,0.0,0.0,DOC006,25,Présentation mobilité ESPRIT
+en,study plan,0.0663,1,0.1787,2.696,DOC005,5,Plans du cycle ingénieur
+en,study plan,0.0663,2,0.1625,2.451,DOC005,8,Plans du cycle ingénieur
+en,study plan,0.0663,3,0.1383,2.085,DOC005,5,Plans du cycle ingénieur
+en,study plan,0.0663,4,0.1361,2.053,DOC005,4,Plans du cycle ingénieur
+en,study plan,0.0663,5,0.0453,0.683,IMG005,1,Plan préparatoire chimie1
+en,payment,0.0663,1,0.0001,0.002,DOC004,2,Extrait du règlement interne ESPRIM
+en,payment,0.0663,2,0.0001,0.001,DOC006,23,Présentation mobilité ESPRIT
+en,payment,0.0663,3,0.0001,0.001,DOC006,32,Présentation mobilité ESPRIT
+en,payment,0.0663,4,0.0001,0.001,DOC006,42,Présentation mobilité ESPRIT
+en,payment,0.0663,5,0.0001,0.001,DOC006,31,Présentation mobilité ESPRIT
+en,internship,0.0663,1,0.2862,4.316,DOC003,2,Demande et proposition PFE
+en,internship,0.0663,2,0.2722,4.106,DOC002,1,Stage de perfectionnement
+en,internship,0.0663,3,0.0056,0.085,DOC006,6,Présentation mobilité ESPRIT
+en,internship,0.0663,4,0.0034,0.052,DOC004,1,Extrait du règlement interne ESPRIM
+en,internship,0.0663,5,0.0033,0.05,DOC006,3,Présentation mobilité ESPRIT
+en,absences,0.0663,1,0.3355,5.06,DOC004,1,Extrait du règlement interne ESPRIM
+en,absences,0.0663,2,0.0004,0.006,DOC006,24,Présentation mobilité ESPRIT
+en,absences,0.0663,3,0.0004,0.006,DOC006,6,Présentation mobilité ESPRIT
+en,absences,0.0663,4,0.0,0.001,DOC006,7,Présentation mobilité ESPRIT
+en,absences,0.0663,5,0.0,0.0,DOC006,21,Présentation mobilité ESPRIT
+en,parking,0.0663,1,0.0001,0.001,DOC008,12,Clubs et activités ESPRIM
+en,parking,0.0663,2,0.0001,0.001,DOC006,26,Présentation mobilité ESPRIT
+en,parking,0.0663,3,0.0,0.0,DOC006,5,Présentation mobilité ESPRIT
+en,parking,0.0663,4,0.0,0.0,DOC006,21,Présentation mobilité ESPRIT
+en,parking,0.0663,5,0.0,0.0,DOC006,25,Présentation mobilité ESPRIT
+ar,خطة الدراسة,0.0012,1,0.0256,21.374,DOC005,8,Plans du cycle ingénieur
+ar,خطة الدراسة,0.0012,2,0.0247,20.625,IMG005,1,Plan préparatoire chimie1
+ar,خطة الدراسة,0.0012,3,0.024,19.988,IMG003,1,Plan préparatoire physique1
+ar,خطة الدراسة,0.0012,4,0.0186,15.496,IMG001,1,Plan préparatoire techno1
+ar,خطة الدراسة,0.0012,5,0.0179,14.915,IMG006,1,Plan préparatoire chimie2
+ar,الدفع,0.0012,1,0.0003,0.224,DOC005,5,Plans du cycle ingénieur
+ar,الدفع,0.0012,2,0.0002,0.153,DOC005,3,Plans du cycle ingénieur
+ar,الدفع,0.0012,3,0.0002,0.142,DOC002,2,Stage de perfectionnement
+ar,الدفع,0.0012,4,0.0001,0.112,CAP002,1,Formulaire affectation 2
+ar,الدفع,0.0012,5,0.0001,0.079,DOC006,23,Présentation mobilité ESPRIT
+ar,التربص,0.0012,1,0.0002,0.138,DOC003,2,Demande et proposition PFE
+ar,التربص,0.0012,2,0.0,0.03,DOC004,1,Extrait du règlement interne ESPRIM
+ar,التربص,0.0012,3,0.0,0.027,DOC004,3,Extrait du règlement interne ESPRIM
+ar,التربص,0.0012,4,0.0,0.022,DOC002,1,Stage de perfectionnement
+ar,التربص,0.0012,5,0.0,0.018,DOC004,2,Extrait du règlement interne ESPRIM
+ar,الغيابات,0.0012,1,0.0011,0.903,DOC006,24,Présentation mobilité ESPRIT
+ar,الغيابات,0.0012,2,0.001,0.793,DOC006,39,Présentation mobilité ESPRIT
+ar,الغيابات,0.0012,3,0.0003,0.269,DOC006,5,Présentation mobilité ESPRIT
+ar,الغيابات,0.0012,4,0.0003,0.24,DOC006,6,Présentation mobilité ESPRIT
+ar,الغيابات,0.0012,5,0.0002,0.15,DOC006,43,Présentation mobilité ESPRIT
+ar,موقف السيارات,0.0012,1,0.0003,0.222,DOC006,26,Présentation mobilité ESPRIT
+ar,موقف السيارات,0.0012,2,0.0,0.027,DOC006,28,Présentation mobilité ESPRIT
+ar,موقف السيارات,0.0012,3,0.0,0.021,DOC006,24,Présentation mobilité ESPRIT
+ar,موقف السيارات,0.0012,4,0.0,0.016,DOC006,21,Présentation mobilité ESPRIT
+ar,موقف السيارات,0.0012,5,0.0,0.016,DOC008,12,Clubs et activités ESPRIM

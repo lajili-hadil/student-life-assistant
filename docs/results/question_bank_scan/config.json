@@ -1,0 +1,13 @@
+{
+  "model": "bge-m3",
+  "snapshot": "review",
+  "corpus_id": "ESPRIM-review-d02ed655afad22b4",
+  "n_chunks": 115,
+  "chunk_size": 300,
+  "overlap": 50,
+  "k": 5,
+  "high": 0.6,
+  "low": 0.45,
+  "bank": "data/question_bank/esprim_web_2026-12-04/questions_candidates.jsonl",
+  "n_questions": 1200
+}

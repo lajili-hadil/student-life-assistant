@@ -1,0 +1,18 @@
+Feuille 5DS
+B2=UE | C2=Module | D2=ECTS | F2=Vol. Hor. | G2=P1 | H2=P2
+B3=S1
+B4=Analyse des données | C4=Projet IA & congition | D4=4 | E4=7 | F4=30 | G4=21 | H4=9
+C5=Deep Learning Avancé | D5=1.5 | F5=21 | G5=21
+C6=Big Data Analytics | D6=1.5 | F6=21 | G6=21
+B7=Optimisation pour l'IA | C7=Optimisation pour la  ML | D7=2 | E7=4 | F7=30 | G7=21 | H7=9
+C8=Probabilité 2 | D8=2 | F8=30 | G8=21 | H8=9
+B9=IA avancé | C9=NLP et spécialisation | D9=4 | E9=6 | F9=42 | G9=21 | H9=21
+C10=M-vision | D10=2 | F10=21 | G10=21
+B11=Cloud et Sécurité | C11=Initiation au cloud | D11=2 | E11=4 | F11=21 | G11=21
+C12=Blockchain | D12=2 | F12=30 | G12=21 | H12=9
+B13=Préparation à la vie professionnelle | C13=Préparation à la vie professionnelle F | D13=1.5 | E13=4 | F13=15 | H13=15
+C14=Préparation à la vie professionnelle A | D14=1.5 | F14=15 | H14=15
+C15=Déveloopement durable et responsabilité sociétale | D15=1 | F15=15 | H15=15
+B16=Stage et professionnalisation | C16=Stage ingénieur | D16=5 | E16=5
+B17=PFE | C17=Stage PFE | D17=30 | E17=30
+B18=Total | D18=60 | E18=60 | F18=291 | G18=189 | H18=102

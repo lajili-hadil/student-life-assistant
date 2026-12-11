@@ -1,0 +1,541 @@
+{
+ "statut": "PROVISOIRE (approved_for_calibration=false)",
+ "points": [
+  {
+   "qid": "CAL-FR-001",
+   "lang": "fr",
+   "refus": false,
+   "score": 0.94046550989151
+  },
+  {
+   "qid": "CAL-FR-002",
+   "lang": "fr",
+   "refus": false,
+   "score": 0.9865690469741821
+  },
+  {
+   "qid": "CAL-FR-003",
+   "lang": "fr",
+   "refus": false,
+   "score": 0.993118405342102
+  },
+  {
+   "qid": "CAL-FR-004",
+   "lang": "fr",
+   "refus": false,
+   "score": 0.062401168048381805
+  },
+  {
+   "qid": "CAL-FR-005",
+   "lang": "fr",
+   "refus": false,
+   "score": 0.5639981627464294
+  },
+  {
+   "qid": "CAL-EN-001",
+   "lang": "en",
+   "refus": false,
+   "score": 0.0009624825906939805
+  },
+  {
+   "qid": "CAL-EN-002",
+   "lang": "en",
+   "refus": false,
+   "score": 0.0013216144870966673
+  },
+  {
+   "qid": "CAL-EN-003",
+   "lang": "en",
+   "refus": false,
+   "score": 0.0006449130596593022
+  },
+  {
+   "qid": "CAL-EN-004",
+   "lang": "en",
+   "refus": false,
+   "score": 0.000754159118514508
+  },
+  {
+   "qid": "CAL-EN-005",
+   "lang": "en",
+   "refus": false,
+   "score": 0.021953899413347244
+  },
+  {
+   "qid": "CAL-AR-011",
+   "lang": "ar",
+   "refus": false,
+   "score": 0.0030030549969524145
+  },
+  {
+   "qid": "CAL-AR-002",
+   "lang": "ar",
+   "refus": false,
+   "score": 0.09826752543449402
+  },
+  {
+   "qid": "CAL-AR-012",
+   "lang": "ar",
+   "refus": false,
+   "score": 0.0012133665150031447
+  },
+  {
+   "qid": "CAL-AR-013",
+   "lang": "ar",
+   "refus": false,
+   "score": 0.00013535533798858523
+  },
+  {
+   "qid": "CAL-AR-005",
+   "lang": "ar",
+   "refus": false,
+   "score": 0.00023779123148415238
+  },
+  {
+   "qid": "CAL-FR-006",
+   "lang": "fr",
+   "refus": true,
+   "score": 0.036649830639362335
+  },
+  {
+   "qid": "CAL-FR-007",
+   "lang": "fr",
+   "refus": true,
+   "score": 0.02471357397735119
+  },
+  {
+   "qid": "CAL-FR-008",
+   "lang": "fr",
+   "refus": true,
+   "score": 0.38049256801605225
+  },
+  {
+   "qid": "CAL-FR-009",
+   "lang": "fr",
+   "refus": true,
+   "score": 0.02907128818333149
+  },
+  {
+   "qid": "CAL-FR-010",
+   "lang": "fr",
+   "refus": true,
+   "score": 0.5162982940673828
+  },
+  {
+   "qid": "CAL-EN-006",
+   "lang": "en",
+   "refus": true,
+   "score": 8.37320476421155e-05
+  },
+  {
+   "qid": "CAL-EN-007",
+   "lang": "en",
+   "refus": true,
+   "score": 0.0001407367381034419
+  },
+  {
+   "qid": "CAL-EN-008",
+   "lang": "en",
+   "refus": true,
+   "score": 0.000241122193983756
+  },
+  {
+   "qid": "CAL-EN-009",
+   "lang": "en",
+   "refus": true,
+   "score": 0.0002015142235904932
+  },
+  {
+   "qid": "CAL-EN-010",
+   "lang": "en",
+   "refus": true,
+   "score": 0.04112384468317032
+  },
+  {
+   "qid": "CAL-AR-006",
+   "lang": "ar",
+   "refus": true,
+   "score": 0.0009626380633562803
+  },
+  {
+   "qid": "CAL-AR-007",
+   "lang": "ar",
+   "refus": true,
+   "score": 0.005348740145564079
+  },
+  {
+   "qid": "CAL-AR-008",
+   "lang": "ar",
+   "refus": true,
+   "score": 2.4606006263638847e-05
+  },
+  {
+   "qid": "CAL-AR-009",
+   "lang": "ar",
+   "refus": true,
+   "score": 6.952674448257312e-05
+  },
+  {
+   "qid": "CAL-AR-010",
+   "lang": "ar",
+   "refus": true,
+   "score": 2.54919159488054e-05
+  }
+ ],
+ "TOUT": {
+  "courbe": [
+   {
+    "seuil": 2.4606006263638847e-05,
+    "precision": 1.0,
+    "rappel": 0.0
+   },
+   {
+    "seuil": 2.54919159488054e-05,
+    "precision": 1.0,
+    "rappel": 0.06666666666666667
+   },
+   {
+    "seuil": 6.952674448257312e-05,
+    "precision": 1.0,
+    "rappel": 0.13333333333333333
+   },
+   {
+    "seuil": 8.37320476421155e-05,
+    "precision": 1.0,
+    "rappel": 0.2
+   },
+   {
+    "seuil": 0.00013535533798858523,
+    "precision": 1.0,
+    "rappel": 0.26666666666666666
+   },
+   {
+    "seuil": 0.0001407367381034419,
+    "precision": 0.8,
+    "rappel": 0.26666666666666666
+   },
+   {
+    "seuil": 0.0002015142235904932,
+    "precision": 0.8333333333333334,
+    "rappel": 0.3333333333333333
+   },
+   {
+    "seuil": 0.00023779123148415238,
+    "precision": 0.8571428571428571,
+    "rappel": 0.4
+   },
+   {
+    "seuil": 0.000241122193983756,
+    "precision": 0.75,
+    "rappel": 0.4
+   },
+   {
+    "seuil": 0.0006449130596593022,
+    "precision": 0.7777777777777778,
+    "rappel": 0.4666666666666667
+   },
+   {
+    "seuil": 0.000754159118514508,
+    "precision": 0.7,
+    "rappel": 0.4666666666666667
+   },
+   {
+    "seuil": 0.0009624825906939805,
+    "precision": 0.6363636363636364,
+    "rappel": 0.4666666666666667
+   },
+   {
+    "seuil": 0.0009626380633562803,
+    "precision": 0.5833333333333334,
+    "rappel": 0.4666666666666667
+   },
+   {
+    "seuil": 0.0012133665150031447,
+    "precision": 0.6153846153846154,
+    "rappel": 0.5333333333333333
+   },
+   {
+    "seuil": 0.0013216144870966673,
+    "precision": 0.5714285714285714,
+    "rappel": 0.5333333333333333
+   },
+   {
+    "seuil": 0.0030030549969524145,
+    "precision": 0.5333333333333333,
+    "rappel": 0.5333333333333333
+   },
+   {
+    "seuil": 0.005348740145564079,
+    "precision": 0.5,
+    "rappel": 0.5333333333333333
+   },
+   {
+    "seuil": 0.021953899413347244,
+    "precision": 0.5294117647058824,
+    "rappel": 0.6
+   },
+   {
+    "seuil": 0.02471357397735119,
+    "precision": 0.5,
+    "rappel": 0.6
+   },
+   {
+    "seuil": 0.02907128818333149,
+    "precision": 0.5263157894736842,
+    "rappel": 0.6666666666666666
+   },
+   {
+    "seuil": 0.036649830639362335,
+    "precision": 0.55,
+    "rappel": 0.7333333333333333
+   },
+   {
+    "seuil": 0.04112384468317032,
+    "precision": 0.5714285714285714,
+    "rappel": 0.8
+   },
+   {
+    "seuil": 0.062401168048381805,
+    "precision": 0.5909090909090909,
+    "rappel": 0.8666666666666667
+   },
+   {
+    "seuil": 0.09826752543449402,
+    "precision": 0.5652173913043478,
+    "rappel": 0.8666666666666667
+   },
+   {
+    "seuil": 0.38049256801605225,
+    "precision": 0.5416666666666666,
+    "rappel": 0.8666666666666667
+   },
+   {
+    "seuil": 0.5162982940673828,
+    "precision": 0.56,
+    "rappel": 0.9333333333333333
+   },
+   {
+    "seuil": 0.5639981627464294,
+    "precision": 0.5769230769230769,
+    "rappel": 1.0
+   },
+   {
+    "seuil": 0.94046550989151,
+    "precision": 0.5555555555555556,
+    "rappel": 1.0
+   },
+   {
+    "seuil": 0.9865690469741821,
+    "precision": 0.5357142857142857,
+    "rappel": 1.0
+   },
+   {
+    "seuil": 0.993118405342102,
+    "precision": 0.5172413793103449,
+    "rappel": 1.0
+   },
+   {
+    "seuil": 1.01,
+    "precision": 0.5,
+    "rappel": 1.0
+   }
+  ],
+  "seuil_retenu": {
+   "seuil": 0.062401168048381805,
+   "precision": 0.5909090909090909,
+   "rappel": 0.8666666666666667
+  }
+ },
+ "fr": {
+  "courbe": [
+   {
+    "seuil": 0.02471357397735119,
+    "precision": 1.0,
+    "rappel": 0.0
+   },
+   {
+    "seuil": 0.02907128818333149,
+    "precision": 1.0,
+    "rappel": 0.2
+   },
+   {
+    "seuil": 0.036649830639362335,
+    "precision": 1.0,
+    "rappel": 0.4
+   },
+   {
+    "seuil": 0.062401168048381805,
+    "precision": 1.0,
+    "rappel": 0.6
+   },
+   {
+    "seuil": 0.38049256801605225,
+    "precision": 0.75,
+    "rappel": 0.6
+   },
+   {
+    "seuil": 0.5162982940673828,
+    "precision": 0.8,
+    "rappel": 0.8
+   },
+   {
+    "seuil": 0.5639981627464294,
+    "precision": 0.8333333333333334,
+    "rappel": 1.0
+   },
+   {
+    "seuil": 0.94046550989151,
+    "precision": 0.7142857142857143,
+    "rappel": 1.0
+   },
+   {
+    "seuil": 0.9865690469741821,
+    "precision": 0.625,
+    "rappel": 1.0
+   },
+   {
+    "seuil": 0.993118405342102,
+    "precision": 0.5555555555555556,
+    "rappel": 1.0
+   },
+   {
+    "seuil": 1.01,
+    "precision": 0.5,
+    "rappel": 1.0
+   }
+  ],
+  "seuil_retenu": {
+   "seuil": 0.5639981627464294,
+   "precision": 0.8333333333333334,
+   "rappel": 1.0
+  }
+ },
+ "en": {
+  "courbe": [
+   {
+    "seuil": 8.37320476421155e-05,
+    "precision": 1.0,
+    "rappel": 0.0
+   },
+   {
+    "seuil": 0.0001407367381034419,
+    "precision": 1.0,
+    "rappel": 0.2
+   },
+   {
+    "seuil": 0.0002015142235904932,
+    "precision": 1.0,
+    "rappel": 0.4
+   },
+   {
+    "seuil": 0.000241122193983756,
+    "precision": 1.0,
+    "rappel": 0.6
+   },
+   {
+    "seuil": 0.0006449130596593022,
+    "precision": 1.0,
+    "rappel": 0.8
+   },
+   {
+    "seuil": 0.000754159118514508,
+    "precision": 0.8,
+    "rappel": 0.8
+   },
+   {
+    "seuil": 0.0009624825906939805,
+    "precision": 0.6666666666666666,
+    "rappel": 0.8
+   },
+   {
+    "seuil": 0.0013216144870966673,
+    "precision": 0.5714285714285714,
+    "rappel": 0.8
+   },
+   {
+    "seuil": 0.021953899413347244,
+    "precision": 0.5,
+    "rappel": 0.8
+   },
+   {
+    "seuil": 0.04112384468317032,
+    "precision": 0.4444444444444444,
+    "rappel": 0.8
+   },
+   {
+    "seuil": 1.01,
+    "precision": 0.5,
+    "rappel": 1.0
+   }
+  ],
+  "seuil_retenu": {
+   "seuil": 0.0006449130596593022,
+   "precision": 1.0,
+   "rappel": 0.8
+  }
+ },
+ "ar": {
+  "courbe": [
+   {
+    "seuil": 2.4606006263638847e-05,
+    "precision": 1.0,
+    "rappel": 0.0
+   },
+   {
+    "seuil": 2.54919159488054e-05,
+    "precision": 1.0,
+    "rappel": 0.2
+   },
+   {
+    "seuil": 6.952674448257312e-05,
+    "precision": 1.0,
+    "rappel": 0.4
+   },
+   {
+    "seuil": 0.00013535533798858523,
+    "precision": 1.0,
+    "rappel": 0.6
+   },
+   {
+    "seuil": 0.00023779123148415238,
+    "precision": 0.75,
+    "rappel": 0.6
+   },
+   {
+    "seuil": 0.0009626380633562803,
+    "precision": 0.6,
+    "rappel": 0.6
+   },
+   {
+    "seuil": 0.0012133665150031447,
+    "precision": 0.6666666666666666,
+    "rappel": 0.8
+   },
+   {
+    "seuil": 0.0030030549969524145,
+    "precision": 0.5714285714285714,
+    "rappel": 0.8
+   },
+   {
+    "seuil": 0.005348740145564079,
+    "precision": 0.5,
+    "rappel": 0.8
+   },
+   {
+    "seuil": 0.09826752543449402,
+    "precision": 0.5555555555555556,
+    "rappel": 1.0
+   },
+   {
+    "seuil": 1.01,
+    "precision": 0.5,
+    "rappel": 1.0
+   }
+  ],
+  "seuil_retenu": {
+   "seuil": 0.0012133665150031447,
+   "precision": 0.6666666666666666,
+   "rappel": 0.8
+  }
+ }
+}

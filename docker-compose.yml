@@ -1,21 +1,86 @@
+# Mode mock, sans modèle ni .env :           docker compose up --build    (interface React sur http://localhost:8000)
+# Interface Gradio de secours en plus :      docker compose --profile gradio up --build    (http://localhost:7860)
+# Mode réel CPU (variables dans .env) :      ML=1 docker compose up --build
+# Mode réel NVIDIA :                         docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+# Voir le README. .env est optionnel (modèle : .env.example) ; Compose impose les adresses réseau, les
+# chemins et DATABASE_URL, quelles que soient les valeurs de .env.
+
+x-env-file: &env_file
+  - path: .env
+    required: false
+
 services:
   db:
     image: pgvector/pgvector:pg16
-    env_file: .env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-assistant}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: ${POSTGRES_DB:-assistant}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   api:
-    build: .
-    env_file: .env
+    build:
+      context: .
+      args:
+        ML: ${ML:-0}
+    env_file: *env_file
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      # mot de passe sans caractère spécial d'URL (@ / : ?)
+      DATABASE_URL: postgresql://${POSTGRES_USER:-assistant}:${POSTGRES_PASSWORD:-change-me}@db:5432/${POSTGRES_DB:-assistant}
+      CORPUS_DIR: /app/data
+      INDEX_DIR: /index
+      HF_HOME: /hf
+      DOCUMENTS_PUBLIC_ONLY: ${DOCUMENTS_PUBLIC_ONLY:-1}
     ports:
-      - "8000:8000"
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - ./data:/app/data:ro
+      - index:/index
+      - hf-cache:/hf
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+    healthcheck:
+      # /ready : 503 tant que les modèles ne sont pas chargés (téléchargement au premier démarrage)
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: ${API_START_PERIOD:-10m}
+
+  # Interface Gradio de secours, hors démarrage par défaut : l'interface React est servie par `api` (port 8000).
+  app:
+    profiles: ["gradio"]
+    build:
+      context: .
+      dockerfile: Dockerfile.app
+    env_file: *env_file
+    environment:
+      API_URL: http://api:8000                           # entre conteneurs
+      API_PUBLIC_URL: http://localhost:${API_PORT:-8000}  # liens ouverts par le navigateur
+      GRADIO_SERVER_NAME: 0.0.0.0
+      GRADIO_SERVER_PORT: "7860"
+    ports:
+      - "${APP_PORT:-7860}:7860"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:7860/', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 
 volumes:
   pgdata:
+  index:
+  hf-cache:

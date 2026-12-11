@@ -1,0 +1,73 @@
+Ingénieur systèmes embarqués, Ingénieur en
+conception de circuits imprimés (PCB), ingénieur
+en système de contrôle, ingénieur de test et
+validation, Ingénieur intégrateur de système,
+Chef de projet, Consultant en technologie,
+Développeur de logiciels embarqués, Ingénieur
+en télécommunication, ingénieur de recherche
+et développement, ingénieur en sécurité des
+réseaux, architecte des systèmes
+SPÉCIALITÉ : ELECTRONIQUE EMBARQUÉE & TÉLÉCOM
+Mathématiques Numériques :
+Mathématiques, Algorithmes Et Programmation C,
+Analyse Numérique , Recherche Opérationnelle,
+Langage De Modélisation UML, Systèmes D’exploitation
+(Linux), Réseaux Informatiques, Soft Computing, C
+Embarqué, machine learning, deep learning, flutter
+Sciences De l’Ingénieur :
+Physique Des Semi-Conducteurs, Ondes
+Électromagnétiques, Transfert Thermique, Circuits
+Électrique Et Magnétiques, Mesures Électriques,
+Automatique, Signaux, Systèmes Et Propagation,
+Convertisseurs Statiques, Capteurs, Technologie Et
+Schémas, Composants De L’électronique De Puissance,
+automatismes et industrie 4.0.
+Electronique et télécoms :
+Electronique De Communication, Traitement Du Signal,
+Théorie De L’information, Réseaux Mobiles,
+Communications Numériques, Langage De Description
+Des Circuits Numériques, , Microprocesseurs Et
+Microcontrôleurs, Systèmes D’exploitation Embarqués
+Temps Réel (RTOS Embarqués), Java Embarqué Temps
+Réel, Filtrage Numérique Traitement D’images,
+Hyperfréquences Et Antennes, Réseaux De
+Télécommunications, Systèmes Sur Puces (Soc,Sopc),
+Noc Et Réseaux A Haut Débit, Applications Android Et
+Cartes A Puces (Jacacard), CFAO Des Circuits Intégrés,
+Introduction IOT, Projet IOT, Techniques De
+Transmission, Cryptographie Et Sécurité Des Réseaux
+Télécoms, Planification Et Qos, Programmation WEB Et
+Applications Mobiles .
+Approche Professionnelle :
+Création Et Gestion D’entreprise, Conduite Des Projets,
+TOEIC , Langues (Anglais , Allemand , Italien , Espagnol) ,
+Mini Projet, Techniques De Communication, Stages,
+Projets Pédagogiques, Conférences Et Visites, Projet
+Professionnel (PFE), Certification .
+.
+Former des ingénieurs capables de :
+*Concevoir des circuits électroniques et développer des
+logiciels embarqués avec expertise en traitement du signal
+et maîtrise des langages tels que C, C++, Python et VHDL.
+*Concevoir et valider des systèmes électroniques,
+maîtriser les protocoles de communication standards
+(UART, SPI, I2C, etc.) et utiliser efficacement les outils de
+test et de débogage.
+*Gérer et coordonner des projets, en communiquant
+efficacement avec les équipes et les parties prenantes.
+www.esprim.tn
+L E S M I S S I O N S
+L E S P O I N T S F O R T S
+L E S D É B O U C H É S
++216 94 840 200Monastir , Tunisie
+GÉNIE ÉLÉCTRIQUE
+*Maîtrise de la conception de circuits et de la
+programmation en langages tels que C, Python,
+VHDL, verilog...
+*Expertise en protocoles de communication, à la fois
+filaires et sans fil.
+*Compétences avancées en traitement du signal
+pour optimiser les systèmes de télécommunications.
+*Capacité à gérer des projets et à s'adapter aux
+innovations technologiques, avec une forte aptitude
+à résoudre des problèmes complexes.

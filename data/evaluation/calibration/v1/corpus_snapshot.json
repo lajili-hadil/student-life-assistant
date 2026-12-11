@@ -1,0 +1,41 @@
+{
+  "calibration_version": "v1-draft",
+  "created_on": "2026-11-19",
+  "corpus_id": "ESPRIM-DOC002-DOC003-7c315cfaca3a",
+  "documents": [
+    {
+      "source_id": "DOC002",
+      "file": "documents/stage_perfectionnement_site.pdf",
+      "version": "2024/2025",
+      "sha256": "584411fc13bbb0c5b7544c00ed526307a833edc97767f0543d13d1c8411bcab6",
+      "source_url": "https://esprim.tn/static/media/DOC-STG-03%20-%20Demande%20de%20stage%20de%20perfectionnement.0d380231.pdf",
+      "page_count": 3
+    },
+    {
+      "source_id": "DOC003",
+      "file": "documents/pfe_2025.pdf",
+      "version": "2025 dans nom du fichier",
+      "sha256": "8383c2ca40d3481c6374d39892828cf442f5a7e755e646f5dc701d3b09429bb0",
+      "source_url": "https://www.esprim.tn/static/media/DOC-STG-01%20-%20Fiche%20Proposition%20PFE%202025.82e250e8.pdf",
+      "page_count": 3
+    }
+  ],
+  "branch_reported_by_team": "develop",
+  "git_commit": null,
+  "git_commit_note": "SHA develop non fourni ; vérifier les empreintes avant exécution.",
+  "origin": "ai_assisted_requires_human_review",
+  "status": "draft_for_member4_and_wiem_review",
+  "intended_use": "calibrate_refusal_only_not_final_test",
+  "exclusions": [
+    "DOC001 archive",
+    "captures intranet",
+    "nouvelles sources administration non reçues"
+  ],
+  "counts": {
+    "total": 30,
+    "answerable": 15,
+    "unanswerable": 15,
+    "per_language": 10
+  },
+  "final_test_note": "Ne contient pas les 90 questions humaines ; réserver aussi les paraphrases et traductions de ces intentions hors du test final."
+}

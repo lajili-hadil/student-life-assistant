@@ -1,0 +1,215 @@
+{
+  "run": "bge-m3-ft-20261206-2043",
+  "smoke_test": false,
+  "unapproved_data_used": false,
+  "publishable": true,
+  "train_corpus": {
+    "snapshot": "review",
+    "corpus_id": "ESPRIM-review-d02ed655afad22b4",
+    "n_chunks": 115
+  },
+  "dev_corpus": {
+    "snapshot": "core",
+    "n_chunks": 6
+  },
+  "split_method": "split du membre 4",
+  "negative_sources": {
+    "partition": "train",
+    "allowed_doc_ids": [
+      "DOC009",
+      "DOC010",
+      "DOC011",
+      "DOC012"
+    ],
+    "excluded_validation_doc_ids": [
+      "DOC013"
+    ]
+  },
+  "base_model": "BAAI/bge-m3",
+  "config": {
+    "pack": "data",
+    "pairs": [
+      "data/training/answer_terms_v1_2026-12-06/train_synthetic_DRAFT.jsonl",
+      "data/training/answer_terms_v1_2026-12-06/validation_synthetic_DRAFT.jsonl"
+    ],
+    "include_unapproved": false,
+    "snapshot": null,
+    "smoke": false,
+    "base": "bge-m3",
+    "base_path": null,
+    "chunk_size": 300,
+    "overlap": 50,
+    "no_context": false,
+    "hard_negatives": 1,
+    "negative_partition": "train",
+    "dup_threshold": 0.5,
+    "val_ratio": 0.2,
+    "epochs": 2,
+    "batch_size": 16,
+    "lr": 1e-05,
+    "max_seq_length": 256,
+    "seed": 42,
+    "run_name": null,
+    "models_dir": "models",
+    "results_dir": "docs/results/finetune"
+  },
+  "data": {
+    "pairs": 75,
+    "examples": 75,
+    "skipped": [],
+    "train": 60,
+    "validation": 15,
+    "train_groups": 16,
+    "negatives": {
+      "hard": 60,
+      "random": 0,
+      "rejected_duplicates": 72,
+      "rejected_contains_answer": 0,
+      "rejected_source_policy": 1212,
+      "examples_without_answer_terms": 0
+    }
+  },
+  "train_seconds": 4.6,
+  "device": "cuda",
+  "before": {
+    "validation": {
+      "fr": {
+        "hit@1": 0.6,
+        "hit@3": 0.6,
+        "hit@5": 0.6,
+        "mrr": 0.6,
+        "n": 5
+      },
+      "all": {
+        "hit@1": 0.6,
+        "hit@3": 0.667,
+        "hit@5": 0.667,
+        "mrr": 0.622,
+        "n": 15
+      },
+      "en": {
+        "hit@1": 0.6,
+        "hit@3": 0.8,
+        "hit@5": 0.8,
+        "mrr": 0.667,
+        "n": 5
+      },
+      "ar": {
+        "hit@1": 0.6,
+        "hit@3": 0.6,
+        "hit@5": 0.6,
+        "mrr": 0.6,
+        "n": 5
+      },
+      "scores_top1": {
+        "answerable_mean": 0.49,
+        "unanswerable_mean": null
+      }
+    },
+    "dev": {
+      "fr": {
+        "hit@1": 0.75,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.861,
+        "n": 12
+      },
+      "all": {
+        "hit@1": 0.722,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.852,
+        "n": 18
+      },
+      "en": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "n": 3
+      },
+      "ar": {
+        "hit@1": 0.333,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.667,
+        "n": 3
+      },
+      "scores_top1": {
+        "answerable_mean": 0.5762,
+        "unanswerable_mean": 0.5001
+      }
+    }
+  },
+  "after": {
+    "validation": {
+      "fr": {
+        "hit@1": 0.4,
+        "hit@3": 0.6,
+        "hit@5": 0.6,
+        "mrr": 0.5,
+        "n": 5
+      },
+      "all": {
+        "hit@1": 0.467,
+        "hit@3": 0.6,
+        "hit@5": 0.667,
+        "mrr": 0.55,
+        "n": 15
+      },
+      "en": {
+        "hit@1": 0.4,
+        "hit@3": 0.6,
+        "hit@5": 0.8,
+        "mrr": 0.55,
+        "n": 5
+      },
+      "ar": {
+        "hit@1": 0.6,
+        "hit@3": 0.6,
+        "hit@5": 0.6,
+        "mrr": 0.6,
+        "n": 5
+      },
+      "scores_top1": {
+        "answerable_mean": 0.4863,
+        "unanswerable_mean": null
+      }
+    },
+    "dev": {
+      "fr": {
+        "hit@1": 0.75,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.861,
+        "n": 12
+      },
+      "all": {
+        "hit@1": 0.722,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.852,
+        "n": 18
+      },
+      "en": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "n": 3
+      },
+      "ar": {
+        "hit@1": 0.333,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.667,
+        "n": 3
+      },
+      "scores_top1": {
+        "answerable_mean": 0.576,
+        "unanswerable_mean": 0.5035
+      }
+    }
+  },
+  "model_dir": "models/bge-m3-ft-20261206-2043"
+}

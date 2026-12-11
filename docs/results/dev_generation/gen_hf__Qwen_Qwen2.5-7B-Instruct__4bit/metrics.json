@@ -1,0 +1,63 @@
+{
+  "ar": {
+    "language_ok": 0.867,
+    "has_sources": 0.467,
+    "citations_ok": 0.714,
+    "refusal_ok": 0.933,
+    "supported": 0.0,
+    "valid_json": 1.0,
+    "n": 15,
+    "refusal": {
+      "precision": 0.875,
+      "recall": 1.0,
+      "n_unanswerable": 7
+    }
+  },
+  "en": {
+    "language_ok": 0.267,
+    "has_sources": 0.733,
+    "citations_ok": 0.75,
+    "refusal_ok": 0.8,
+    "supported": 0.0,
+    "valid_json": 1.0,
+    "n": 15,
+    "refusal": {
+      "precision": 1.0,
+      "recall": 0.571,
+      "n_unanswerable": 7
+    }
+  },
+  "fr": {
+    "language_ok": 1.0,
+    "has_sources": 0.833,
+    "citations_ok": 0.765,
+    "refusal_ok": 0.875,
+    "supported": 0.05,
+    "valid_json": 1.0,
+    "n": 24,
+    "refusal": {
+      "precision": 1.0,
+      "recall": 0.571,
+      "n_unanswerable": 7
+    }
+  },
+  "all": {
+    "language_ok": 0.759,
+    "has_sources": 0.704,
+    "citations_ok": 0.75,
+    "refusal_ok": 0.87,
+    "supported": 0.026,
+    "valid_json": 1.0,
+    "n": 54,
+    "refusal": {
+      "precision": 0.938,
+      "recall": 0.714,
+      "n_unanswerable": 21
+    }
+  },
+  "latency_ms": {
+    "mean": 8981.7,
+    "p50": 6786.0,
+    "p95": 9454.5
+  }
+}

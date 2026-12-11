@@ -1,0 +1,137 @@
+{
+  "review_source": {
+    "file": "reviews/TABLEAU_RELECTURE_40_avis_Wiem.csv",
+    "sha256": "852583d89fce7895f3863b1d2889a1e6d452469806de728e380eea0aac9980b6",
+    "reviewer": "Wiem (recoupements et restrictions d’usage)",
+    "date_as_supplied": "2026-12-04",
+    "received_on": "2026-12-05",
+    "scope": "overlaps_and_usage_restrictions_only_not_final_answer_or_training_approval"
+  },
+  "training_source_groups": {
+    "GI": {
+      "doc_id": "DOC009",
+      "pilot_numbers": [
+        1,
+        15,
+        28
+      ]
+    },
+    "Meca": {
+      "doc_id": "DOC010",
+      "pilot_numbers": [
+        2,
+        16,
+        29
+      ]
+    },
+    "SAMI": {
+      "doc_id": "DOC012",
+      "pilot_numbers": [
+        3,
+        17,
+        30
+      ]
+    },
+    "Embarque": {
+      "doc_id": "DOC011",
+      "pilot_numbers": [
+        4,
+        18,
+        31
+      ]
+    }
+  },
+  "intent_group_updates": [
+    {
+      "pilot_numbers": [
+        3,
+        17,
+        30
+      ],
+      "intent_group": "PILOT40-sami_technical_areas",
+      "reason": "Regroupement conservateur demandé par Wiem : automatisation et domaines techniques SAMI."
+    },
+    {
+      "pilot_numbers": [
+        5,
+        19,
+        32
+      ],
+      "intent_group": "PILOT40-prep_duration",
+      "reason": "Regroupement conservateur demandé par Wiem : informations sur le cursus national, deux ans et quatre semestres."
+    }
+  ],
+  "dev_calibration_overlaps": {
+    "quasi_duplicate": [
+      11,
+      24,
+      25,
+      37,
+      38
+    ],
+    "partial": [
+      9,
+      10,
+      23,
+      36
+    ],
+    "new_intent": [
+      12,
+      14,
+      40
+    ]
+  },
+  "test_overlaps": {
+    "8": {
+      "kind": "quasi_duplicate",
+      "candidate_numbers": [
+        9
+      ]
+    },
+    "13": {
+      "kind": "answer_inclusion",
+      "candidate_numbers": [
+        21,
+        22
+      ]
+    },
+    "20": {
+      "kind": "quasi_duplicate",
+      "candidate_numbers": [
+        1
+      ]
+    },
+    "27": {
+      "kind": "answer_inclusion",
+      "candidate_numbers": [
+        21,
+        22
+      ]
+    }
+  },
+  "applicability_review_required": [
+    8
+  ],
+  "negative_pool": {
+    "allowed_doc_ids": [
+      "DOC009",
+      "DOC010",
+      "DOC011",
+      "DOC012"
+    ],
+    "require_same_train_partition": true,
+    "exclude_positive_source": true,
+    "unknown_sources_allowed": false,
+    "actual_negatives_generated": false,
+    "consumer_integration": "M1 training code is unchanged; use this allowlist plus an explicit partition and answer/alias checks before mining."
+  },
+  "all_40": {
+    "add_to_existing_dev": false,
+    "add_to_frozen_calibration": false,
+    "add_to_final_test": false,
+    "approved_for_training": false,
+    "approved_for_calibration": false,
+    "approved_for_final_test": false,
+    "answer_and_translation_review": "pending"
+  }
+}

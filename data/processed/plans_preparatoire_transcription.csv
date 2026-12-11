@@ -1,0 +1,51 @@
+﻿doc_id,image_row,matiere,volume_hebdo,cours,td,tp,coefficient,duree_epreuve,review_status
+IMG001,1,Mathématiques,10h00,06h00,04h00,.,10,04h00,ai_visual_transcription_pending_human
+IMG001,2,Physique,07h00,04h00,02h00,01h00,8,03h00,ai_visual_transcription_pending_human
+IMG001,3,Chimie,03h00,02h00,00h30,00h30,4,02h00,ai_visual_transcription_pending_human
+IMG001,4,Français,02h00,02h00,.,.,3,02h00,ai_visual_transcription_pending_human
+IMG001,5,Anglais,02h00,02h00,.,.,3,02h00,ai_visual_transcription_pending_human
+IMG001,6,Informatique,02h00,01h00,01h00,.,4,02h00,ai_visual_transcription_pending_human
+IMG001,7,Systèmes techniques automatisés,03h30,02h00,01h00,00h30,5,03h00,ai_visual_transcription_pending_human
+IMG001,8,Conception et fabrication mécanique,05h30,03h20,01h40,00h30,7,04h00,ai_visual_transcription_pending_human
+IMG001,9,Total,35h00,22h20,10h10,02h30,44,,ai_visual_transcription_pending_human
+IMG002,1,Mathématiques,10h00,06h00,04h00,.,10,04h00,ai_visual_transcription_pending_human
+IMG002,2,Physique,07h00,04h00,02h00,01h00,10,03h00,ai_visual_transcription_pending_human
+IMG002,3,Chimie,02h30,01h30,00h30,00h30,4,02h00,ai_visual_transcription_pending_human
+IMG002,4,Français,02h00,02h00,.,.,3,02h00,ai_visual_transcription_pending_human
+IMG002,5,Anglais,02h00,02h00,.,.,3,02h00,ai_visual_transcription_pending_human
+IMG002,6,Informatique,02h00,01h00,01h00,.,4,02h00,ai_visual_transcription_pending_human
+IMG002,7,Systèmes techniques automatisés,04h15,02h40,01h20,00h15,6,03h00,ai_visual_transcription_pending_human
+IMG002,8,Conception et fabrication mécanique,04h15,02h40,01h20,00h15,6,04h00,ai_visual_transcription_pending_human
+IMG002,9,Total,34h00,21h50,10h10,02h00,46,,ai_visual_transcription_pending_human
+IMG003,1,Mathématiques,12h00,8h00,4h00,.,14,De 04h00 à 5h00,ai_visual_transcription_pending_human
+IMG003,2,Physique,07h00,4h00,2h00,01h00,8,03h00,ai_visual_transcription_pending_human
+IMG003,3,Chimie,03h00,2h00,0h30,0h30,4,02h00,ai_visual_transcription_pending_human
+IMG003,4,Français,02h00,2h00,.,.,3,02h00,ai_visual_transcription_pending_human
+IMG003,5,Anglais,02h00,2h00,.,.,3,02h00,ai_visual_transcription_pending_human
+IMG003,6,Informatique,02h00,1h00,1h00,.,4,02h00,ai_visual_transcription_pending_human
+IMG003,7,Systèmes techniques automatisés,03h00,1h40,0h50,0h30,5,03h00,ai_visual_transcription_pending_human
+IMG003,8,Total,31h00,20h40,8h20,02h00,41,,ai_visual_transcription_pending_human
+IMG004,1,Mathématiques,12h00,8h00,4h00,.,14,7h00,ai_visual_transcription_pending_human
+IMG004,2,Physique,07h00,4h00,02h00,1h00,10,4h00,ai_visual_transcription_pending_human
+IMG004,3,Chimie,02h30,1h30,0h30,0h30,4,2h00,ai_visual_transcription_pending_human
+IMG004,4,Français,02h00,2h00,.,.,3,2h00,ai_visual_transcription_pending_human
+IMG004,5,Anglais,02h00,2h00,.,.,3,2h00,ai_visual_transcription_pending_human
+IMG004,6,Informatique,02h00,1h00,1h00,.,4,2h00,ai_visual_transcription_pending_human
+IMG004,7,Systèmes techniques automatisés,03h00,1h40,0h50,0h30,6,3h00,ai_visual_transcription_pending_human
+IMG004,8,Total,30h30,20h10,8h20,2h00,44,,ai_visual_transcription_pending_human
+IMG005,1,Mathématiques,10h00,06h00,04h00,.,10,04h00,ai_visual_transcription_pending_human
+IMG005,2,Physique,09h00,05h00,02h00,02h00,10,03h00,ai_visual_transcription_pending_human
+IMG005,3,Chimie,06h00,03h45,01h15,01h00,6,03h00,ai_visual_transcription_pending_human
+IMG005,4,Français,02h00,02h00,.,.,3,02h00,ai_visual_transcription_pending_human
+IMG005,5,Anglais,02h00,02h00,.,.,3,02h00,ai_visual_transcription_pending_human
+IMG005,6,Informatique,02h00,01h00,01h00,.,4,02h00,ai_visual_transcription_pending_human
+IMG005,7,Systèmes techniques automatisés,03h00,01h40,00h50,00h30,5,03h00,ai_visual_transcription_pending_human
+IMG005,8,Total,34h00,21h25,09h05,03h30,41,,ai_visual_transcription_pending_human
+IMG006,1,Mathématiques,10h00,06h00,04h00,.,10,04h00,ai_visual_transcription_pending_human
+IMG006,2,Physique,09h00,05h00,02h00,02h00,11,04h00,ai_visual_transcription_pending_human
+IMG006,3,Chimie,05h00,03h00,01h00,01h00,7,03h00,ai_visual_transcription_pending_human
+IMG006,4,Français,02h00,02h00,.,.,3,02h00,ai_visual_transcription_pending_human
+IMG006,5,Anglais,02h00,02h00,.,.,3,02h00,ai_visual_transcription_pending_human
+IMG006,6,Informatique,02h00,01h00,01h00,.,4,02h00,ai_visual_transcription_pending_human
+IMG006,7,Systèmes techniques automatisés,03h00,01h40,00h50,00h30,6,03h00,ai_visual_transcription_pending_human
+IMG006,8,Total,33h00,20h40,08h50,03h30,44,,ai_visual_transcription_pending_human

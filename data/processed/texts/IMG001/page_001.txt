@@ -1,0 +1,11 @@
+Transcription visuelle de techno1.be232913.png
+Colonnes : matière | volume horaire hebdomadaire | cours | TD | TP | coefficient | durée épreuve
+Mathématiques | 10h00 | 06h00 | 04h00 | . | 10 | 04h00
+Physique | 07h00 | 04h00 | 02h00 | 01h00 | 8 | 03h00
+Chimie | 03h00 | 02h00 | 00h30 | 00h30 | 4 | 02h00
+Français | 02h00 | 02h00 | . | . | 3 | 02h00
+Anglais | 02h00 | 02h00 | . | . | 3 | 02h00
+Informatique | 02h00 | 01h00 | 01h00 | . | 4 | 02h00
+Systèmes techniques automatisés | 03h30 | 02h00 | 01h00 | 00h30 | 5 | 03h00
+Conception et fabrication mécanique | 05h30 | 03h20 | 01h40 | 00h30 | 7 | 04h00
+Total | 35h00 | 22h20 | 10h10 | 02h30 | 44 |

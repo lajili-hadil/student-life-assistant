@@ -1,0 +1,35 @@
+Feuille 4CC
+B2=4CC
+B3=UE | C3=Module | D3=ECTS | F3=Vol. Hor. | G3=P1 | H3=P2
+B4=S1
+B5=Apprentissage automatique et développement d’applications I | C5=Machine learning avancé | D5=2 | E5=2 | F5=42 | G5=21 | H5=21
+B6=Administration Systèmes et Réseaux  | C6=Sys exploi avancés | D6=2 | E6=8 | F6=21 | G6=21
+C7=Services et administration réseaux | D7=2 | F7=21 | G7=21
+C8=Sécurité informatique | D8=2 | F8=21 | G8=21
+C9=Virtualisation et Cloud | D9=2 | F9=30 | G9=30
+B10=Architecture n tiers I | C10=Architecture des SI  | D10=3 | E10=3 | F10=42 | G10=21 | H10=21
+B11=Management et Pilotage des projets | C11=Gestion de Projet | D11=1.5 | E11=3.5 | F11=21 | H11=21
+C12=Design & Ingénierie de l'innovation | D12=2 | F12=42 | G12=21 | H12=21
+B13=Comunication, culture, citoyenneté Français | C13=CCC F4 | D13=2 | E13=2 | F13=30 | H13=30
+B14=Stage | C14=Stage d'immersion en entreprise | D14=2 | E14=2
+B15=Securing Systems | C15=Access Control & Identity Managment | D15=2 | E15=5 | F15=21 | H15=21
+B16=and Infrastructures I | C16=Cyber defense - systems & Net | D16=2 | F16=21 | H16=21
+C17=Certification CCNA security | D17=1 | F17=9 | H17=9
+B18=Administration et automatisation desinfrastructures Cloud I | C18=Administration des serveurs Unix | D18=2 | E18=3 | F18=30 | G18=30
+C19=Advanced cloud infrastructure | D19=1 | F19=12 | H19=12
+B20=Total | D20=28.5 | E20=28.5 | F20=363 | G20=186 | H20=177
+B21=S2
+B22=Apprentissage automatique et développement | C22=Deep learning | D22=2 | E22=4 | F22=21 | G22=21
+B23=d’applications II | C23=Application coté client | D23=2 | F23=21 | H23=21
+B24=Architecture n tiers II | C24=DEVOPS | D24=2 | E24=5 | F24=21 | H24=21
+C25=Archi web distribué | D25=3 | F25=30 | G25=30
+B26=Recherche Opérationnelle | C26=Programmation Linéaire | D26=2 | E26=4 | F26=30 | G26=30
+C27=Graphes et appli | D27=2 | F27=21 | H27=21
+B28=Comunication, culture, citoyenneté Anglais | C28=CCC A3 | D28=3 | E28=3 | F28=42 | G28=21 | H28=21
+B29=Gestion des Données | C29=Administration des bases de données | D29=2 | E29=4 | F29=21 | G29=21
+C30=Big Data | D30=2 | F30=21 | H30=21
+B31=Projet d'intégration | C31=Projet d'intégration | D31=6 | E31=6 | F31=84 | G31=42 | H31=42
+B32=Securing Systems and Infrastructures II | C32=Sécurité opérationnelle avancée | D32=2 | E32=2 | F32=21 | G32=21
+B33=Administration et automatisation des infrastructures Cloud II | C33=Orchestration of Containerized | D33=2 | E33=3 | F33=30 | H33=30
+C34=Initiation à l'automatisation | D34=1 | F34=12 | G34=12
+B35=Total | D35=31 | E35=31 | F35=375 | G35=198 | H35=177

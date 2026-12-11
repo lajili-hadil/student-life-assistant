@@ -1,0 +1,28 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "data": "data/training/llm_lora",
+  "out": "models/qwen2.5-7b-qlora-m3",
+  "results": "docs/results/qlora",
+  "epochs": 3,
+  "lr": 0.0002,
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "grad_accum": 8,
+  "max_length": 3072,
+  "seed": 42,
+  "trainable_params": 40370176,
+  "total_params": 7655986688,
+  "n_train": 120,
+  "n_validation": 30,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "gpu": "Tesla T4"
+}

@@ -1,0 +1,2 @@
+# Preserve immutable input/output bytes and the exported source fingerprints.
+* -text -whitespace
